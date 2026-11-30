@@ -1,0 +1,82 @@
+# robots.txt — https://kantibat.com/
+#
+# Une page unique, publique, sans espace privé : il n'y a rien à cacher aux
+# moteurs. Ce fichier sert donc à deux choses, et deux seulement.
+#
+# 1. DÉCLARER LE SITEMAP. C'est sa fonction principale ici : sans lui, la
+#    seule façon de faire connaître l'adresse est de la soumettre à la main
+#    dans chaque outil pour webmasters.
+#
+# 2. NOMMER EXPLICITEMENT LES ROBOTS D'IA. Le groupe `*` ci-dessous les
+#    autorise déjà — les nommer ne change RIEN au comportement d'un robot qui
+#    lit correctement ce fichier. C'est assumé : la liste documente une
+#    décision (ces robots sont les bienvenus) et protège d'un futur blocage
+#    par défaut, chez l'hébergeur ou dans une version ultérieure de ce
+#    fichier. Ne pas y voir un levier de référencement : aucun robot ne vient
+#    parce qu'il est cité ici.
+#
+# Le seul refus concerne `envoyer.php` : un point d'entrée POST, sans contenu
+# à lire, qui n'a aucune raison d'apparaître dans un index.
+#
+# ⚠️ `incident.html` N'EST PAS REFUSÉE ICI, ET C'EST VOLONTAIRE. Cette page dit
+# « nos serveurs ne répondent pas » et ne doit pas s'afficher dans les résultats
+# de recherche du produit des mois après l'incident — mais le geste qui l'en
+# empêche est le `noindex` de son en-tête, PAS une ligne ici. Les deux se
+# contredisent : un robot à qui l'on interdit de visiter la page ne peut pas y
+# lire l'instruction de ne pas l'indexer, et une adresse refusée mais rencontrée
+# ailleurs finit indexée sans son contenu, sous son seul intitulé — soit
+# exactement le résultat qu'on voulait éviter, en pire. On laisse donc le robot
+# entrer, précisément pour qu'il lise qu'il doit repartir sans rien garder.
+
+User-agent: *
+Allow: /
+Disallow: /envoyer.php
+
+# ── Robots d'IA, par éditeur ──────────────────────────────────────────────
+# OpenAI : GPTBot (collecte), OAI-SearchBot (index de recherche de ChatGPT),
+# ChatGPT-User (visite déclenchée par une question d'utilisateur).
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+# Anthropic : ClaudeBot (collecte), Claude-SearchBot (index de recherche),
+# Claude-User (visite déclenchée par une question d'utilisateur).
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+# Google : Googlebot indexe pour la recherche ; Google-Extended est un jeton
+# SÉPARÉ qui n'autorise que Gemini. Le bloquer n'améliore pas le classement
+# dans la recherche Google, et prive Gemini de la page.
+User-agent: Googlebot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+# Autres moteurs de réponse.
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+# Common Crawl : archive publique dont sont tirés beaucoup de corpus
+# d'entraînement. C'est le robot le moins visible et l'un des plus utiles.
+User-agent: CCBot
+Allow: /
+
+Sitemap: https://kantibat.com/sitemap.xml

@@ -1,0 +1,16 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "5PFM9T25HT.com.kantibat.ardoise",
+          "5PFM9T25HT.com.kantibat.ardoise.recette"
+        ],
+        "components": [
+          { "/": "/t/*", "comment": "Envoi du poste vers la tablette : le poste est dans le fragment." },
+          { "/": "/r/*", "comment": "Réception par le poste depuis la tablette : le poste est dans le fragment." }
+        ]
+      }
+    ]
+  }
+}

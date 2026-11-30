@@ -1,0 +1,22 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.kantibat.ardoise",
+      "sha256_cert_fingerprints": [
+        "F7:B2:90:DE:2F:68:EF:8A:70:6A:5F:4B:6E:F9:C4:B4:60:70:69:35:27:00:72:8B:32:3C:2C:EF:04:CF:28:F4"
+      ]
+    }
+  },
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.kantibat.ardoise.recette",
+      "sha256_cert_fingerprints": [
+        "73:A4:0D:CC:01:A5:B0:24:C5:27:83:80:03:33:73:AE:21:27:91:33:B5:6A:71:40:9C:35:80:E8:97:27:86:2C"
+      ]
+    }
+  }
+]

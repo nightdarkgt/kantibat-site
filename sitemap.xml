@@ -1,0 +1,459 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Ce n'est pas une formalité vide : le sitemap est ce qu'on soumet dans
+  Google Search Console et Bing Webmaster Tools, et `lastmod` est le signal
+  qui déclenche une nouvelle visite après une modification.
+
+  `lastmod` DOIT être remis à la date du jour à chaque mise en ligne d'une
+  page modifiée — celle-là seulement, pas toutes. Une date figée pendant que
+  la page change apprend au moteur à ne plus faire confiance au fichier ;
+  une date fraîche sur une page inchangée le lui apprend tout autant.
+
+  Toute page nouvelle s'ajoute ici le jour où elle est déposée sur le
+  serveur, jamais avant : une adresse déclarée et absente rend un 404 au
+  robot qui vient la chercher.
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://kantibat.com/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://kantibat.com/metre-sur-plan-pdf/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kantibat.com/verifier-metre-dpgf/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <!-- Les deux pages « réponse directe » (2026-11-29), chacune avec sa jumelle anglaise : compter
+       les symboles d'un plan, et ce que « hors ligne » veut dire. Elles répondent à une question
+       d'acheteur en une phrase qui reste vraie sortie de son contexte. -->
+  <url>
+    <loc>https://kantibat.com/compter-symboles-plan-pdf/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kantibat.com/logiciel-metre-hors-ligne/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <!-- `monthly` et non `yearly` : ce comparatif décrit des produits qui
+       bougent sans nous prévenir, et il porte une date de consultation. Une
+       page qui se périme toute seule doit être revisitée plus souvent. -->
+  <url>
+    <loc>https://kantibat.com/comparatif-logiciels-metre/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <!-- Les trois pages « alternative à… » : `monthly` pour la raison du
+       comparatif — elles citent des pages d'éditeurs consultées à une date
+       donnée, et se périment seules. `priority` plus basse que le comparatif
+       dont elles sont les satellites. -->
+  <!-- RETENUES AU DÉPÔT : les trois pages alternative-quoter-plan/,
+       alternative-quantiplan/ et alternative-calculocad/ existent mais ne sont
+       PAS déclarées ici, donc le manifeste ne les dépose pas (voir
+       scripts/site-manifeste.mjs : « le sitemap décide, seul »). Chacune
+       s'ajoute ici le jour où l'Éditeur a fait le relevé du site de l'éditeur
+       concerné à la main et obtenu la validation juridique C17 de la publicité
+       comparative (décision C89 a, 2026-11-22) — pas avant. Aucune page publiée
+       ne doit renvoyer vers elles d'ici là (garde dans
+       tests/unit/site-pages-alternatives.test.ts). -->
+  <!-- L'annonce de la version 1 (2026-11-22) : la page qui dit ce qui change. Engendrée par
+       `npm run site:version-1` ; ses chiffres du banc viennent de `config/banc-public.json`. -->
+  <url>
+    <loc>https://kantibat.com/version-1/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <!-- Le journal des versions. `weekly` : c'est la page du site qui bouge le
+       plus souvent — elle change à chaque publication, et elle est ENGENDRÉE
+       depuis `CHANGELOG.md` (`npm run site:nouveautes`), jamais écrite ici.
+       `priority` moyenne : ce n'est pas la page qu'on veut voir sortir sur
+       « logiciel de métré », mais c'est celle que cherche un utilisateur qui
+       veut savoir ce qu'apporte la version qu'on lui propose d'installer. -->
+  <url>
+    <loc>https://kantibat.com/nouveautes/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <!-- Le banc de comptage : ses chiffres sont ENGENDRÉS depuis
+       `config/banc-public.json` (`npm run site:banc`), que chaque release relit
+       dans le Drive. Mise à jour à chaque version, comme le journal. -->
+  <url>
+    <loc>https://kantibat.com/banc/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <!-- Sa traduction anglaise, ENGENDRÉE de la même passe et depuis les mêmes
+       données (`npm run site:banc`) : même fréquence, même priorité,
+       même raison d'être. -->
+  <url>
+    <loc>https://kantibat.com/en/counting-benchmark/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <!-- Sa traduction anglaise, engendrée du même geste depuis `CHANGELOG.en.md` :
+       même fréquence, même priorité, même raison d'être. Adresse SANS préfixe
+       `/en/` — contrairement à l'accueil, jamais publiée ni indexée sous une
+       autre forme, et un mot anglais dans l'adresse compte pour le
+       référencement anglophone. -->
+  <url>
+    <loc>https://kantibat.com/news/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <!-- Les mentions légales sont INDEXÉES, et c'est voulu : elles doivent être
+       trouvables par qui cherche à qui appartient le site, sans passer par
+       l'accueil. `priority` basse — ce n'est pas la page qu'on veut voir sortir
+       sur « logiciel de métré » — et `yearly`, parce qu'elle ne bouge qu'aux
+       événements qui la périment : création de la société, ouverture d'une
+       vente, arrivée d'un service tiers. -->
+  <url>
+    <loc>https://kantibat.com/mentions-legales/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <!-- LE CORPUS CONTRACTUEL — cinq documents qui ne valent que publiés.
+
+       Ils sont INDEXÉS, comme les mentions légales et pour la même raison :
+       un client doit pouvoir retrouver le texte qu'il a accepté sans passer
+       par un tunnel d'achat. Le `noindex` qu'ils portaient jusqu'ici était
+       celui du brouillon, pas une politique ; il est tombé avec le verrou.
+
+       `yearly` : une version du corpus ne change pas au fil de l'eau. Toute
+       modification d'un de ces fichiers change son empreinte et impose une
+       réacceptation à tous les clients — c'est le contraire d'une page qu'on
+       retouche. `priority` basse, comme les mentions légales : ce n'est pas
+       ce qu'on veut voir sortir sur « logiciel de métré ».
+
+       `lastmod` au 2026-08-16 : republication du corpus en version 2026-11,
+       passé de cinq à sept documents (`tiers` et `traitement` s'y ajoutent).
+       Contrairement au 2026-08-15 — où seul le pied de page avait bougé —
+       le TEXTE a changé cette fois, et celui des CGV avec lui : la phrase
+       « les huit documents » y annonçait un tableau qui en liste sept. Une
+       empreinte de plus, donc une acceptation de plus à demander. C'est
+       exactement ce que `yearly` dit au moteur de ne pas attendre souvent. -->
+  <url>
+    <loc>https://kantibat.com/cgv/</loc>
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://kantibat.com/cluf/</loc>
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://kantibat.com/support/</loc>
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://kantibat.com/tarifs/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <!-- `monthly` ET NON `yearly` : cette page porte des prix, et un prix bouge
+         plus souvent qu'une mention légale. C'est la seule page du site qui en
+         affiche, et le catalogue Stripe fait foi devant elle. -->
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://kantibat.com/transfert/</loc>
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://kantibat.com/tiers/</loc>
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <!-- Le relevé des composants tiers, une page par version publiée.
+
+       L'annexe ci-dessus l'exige EN LIGNE « pour la version en cours et pour la
+       précédente au moins », et elle ne porte elle-même aucune liste — c'est
+       délibéré, elle explique pourquoi. Ces pages-ci sont la livraison.
+
+       ⚠ CES LIGNES SONT ÉCRITES PAR `scripts/ecrire-releve-tiers.mjs`, entre les
+       deux marques ci-dessous, et elles sont les SEULES du fichier à l'être. La
+       règle de tête vaut pour des pages qu'on écrit une fois ; celles-ci
+       s'ajoutent ET SE RETIRENT à chaque publication, au rythme de la fenêtre des
+       trois dernières versions. Tenue à la main, la liste serait fausse une
+       release sur deux, et fausse dans les deux sens : une adresse sans page
+       derrière, ou une page que le manifeste ne déposerait jamais.
+
+       `changefreq` à `monthly` et non `yearly` : contrairement au texte de
+       l'annexe, ce contenu bouge à chaque version. `priority` basse comme le
+       reste du corpus — ce n'est pas ce qu'on veut voir sortir sur « logiciel de
+       métré », c'est ce qu'on doit pouvoir montrer. `lastmod` est la date de
+       l'ÉTIQUETTE de la version, et non l'horloge du moment : régénérer sans
+       rien changer redaterait ces lignes, et un `lastmod` qui bouge sans que la
+       page bouge apprend au robot à ne plus le croire. -->
+  <!-- DÉBUT RELEVÉ TIERS -->
+  <url>
+    <loc>https://kantibat.com/tiers/releve/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://kantibat.com/tiers/releve/1.0.8/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://kantibat.com/tiers/releve/1.0.7/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://kantibat.com/tiers/releve/1.0.5/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  <!-- FIN RELEVÉ TIERS -->
+  <url>
+    <loc>https://kantibat.com/confidentialite/</loc>
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://kantibat.com/traitement/</loc>
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <!-- La page de vente aux entreprises. `monthly` comme la page de tarifs, et
+       pour la même raison : elle porte des montants et une grille de remise,
+       qui bougent plus souvent qu'une mention légale. `priority` un cran au-
+       dessus des pages contractuelles — c'est elle qu'on veut voir sortir sur
+       « logiciel de métré plusieurs postes », et c'est la seule page du site
+       qui s'adresse à qui achète pour une équipe. -->
+  <url>
+    <loc>https://kantibat.com/entreprises/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <!-- L'offre des établissements d'enseignement, sortie de `/entreprises/`
+       le 2026-09-25 : même rythme et même rang que sa voisine, dont
+       elle suit le parcours côté serveur. -->
+  <url>
+    <loc>https://kantibat.com/ecoles/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <!-- `monthly` pour la même raison que le comparatif : elle cite des
+       paramètres de console et des noms de politiques Microsoft qui changent
+       sans nous prévenir (WDAC est devenu App Control for Business), et elle
+       porte une date de mise à jour visible. `priority` intermédiaire — ce
+       n'est pas la page qu'on veut voir sortir sur « logiciel de métré », mais
+       c'est celle qui décide d'un déploiement d'entreprise. -->
+  <url>
+    <loc>https://kantibat.com/deploiement-entreprise/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <!-- La fiche technique — configuration requise, formats, limites connues.
+       Elle est DÉSIGNÉE PAR LES CGV, qui renvoient à cette adresse exacte :
+       c'est la seule page du site dont l'absence rend faux un document
+       contractuel, et c'est pourquoi elle est indexée plutôt que reléguée.
+
+       `monthly` pour la raison du comparatif : elle cite des versions, des
+       dépendances de distribution et des paliers de mémoire qui bougent avec
+       le produit, et elle porte une date de relecture visible. Une fiche
+       technique périmée est pire qu'absente, puisqu'elle engage.
+
+       `priority` 0.5 : ce n'est pas la page qu'on veut voir sortir sur
+       « logiciel de métré », mais c'est celle que cherche l'acheteur qui se
+       demande si sa machine suffit, et celle vers laquelle pointe le contrat. -->
+  <url>
+    <loc>https://kantibat.com/documentation/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <!-- « Piloter Kantibat avec une IA » (2026-11-17) : comment brancher une IA
+       sur la ligne de commande. `monthly` : elle cite les réglages d'outils
+       d'IA qui changent chez leur éditeur, et porte une date visible. -->
+  <url>
+    <loc>https://kantibat.com/piloter-avec-une-ia/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <!-- « La CLI de Kantibat » et « Brancher Kantibat en MCP » (2026-11-19) :
+       la commande et le MCP pas à pas, en huit langues. `monthly` : /mcp/ cite
+       les réglages d'applications d'IA qui changent chez leur éditeur. -->
+  <url>
+    <loc>https://kantibat.com/cli/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://kantibat.com/mcp/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <!-- La page d'installation, ajoutée le 2026-08-19 avec la PREMIÈRE release
+       téléchargeable. Elle existe pour une raison mesurable : Windows affiche
+       deux avertissements à l'installation d'un logiciel dont le certificat n'a
+       pas encore de réputation, et un acheteur qui les découvre seul renonce.
+       La page les montre À FROID, dit quoi cliquer, et surtout dit quoi
+       VÉRIFIER — le nom de l'éditeur, l'empreinte, la signature.
+
+       `monthly` : elle cite l'empreinte SHA-256 d'une version précise, qui
+       change à chaque publication.
+
+       `priority` 0.6, au-dessus de la fiche technique : c'est la page qu'on
+       envoie à quelqu'un qui vient de télécharger et qui hésite à ouvrir le
+       fichier. Ce moment-là décide d'une installation. -->
+  <!-- L'ACCUEIL EN ANGLAIS. Ce n'est pas une page de plus à rédiger : c'est
+       l'accueil, tiré du dictionnaire qu'il porte déjà, par
+       `npm run site:langue`. Elle est déclarée ici parce qu'une page absente
+       du plan n'est pas visitée — et le travail de traduction, lui, était
+       fait depuis des mois sans qu'aucun moteur ne le voie.
+
+       `priority` 0.9 et non 1.0 : l'accueil français reste la page de tête
+       du site, et `x-default` le désigne. `changefreq` copie celle de
+       l'accueil, dont cette page suit chaque modification. -->
+  <url>
+    <loc>https://kantibat.com/en/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- Les trois pages de fond tirées en anglais du dictionnaire
+       qu'elles embarquent (`npm run site:langue`). Même fréquence et même
+       priorité que leur source : elles en suivent chaque modification. -->
+  <url>
+    <loc>https://kantibat.com/en/pdf-takeoff/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kantibat.com/en/takeoff-software-comparison/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kantibat.com/en/pricing/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Les six pages de fond suivantes, tirées en anglais de la même façon
+       (`npm run site:langue`). Même fréquence et même priorité que leur
+       source. Les versions anglaises de `/cli/` et `/mcp/` y sont aussi : la garde
+       (`PILOTAGE_IA_PUBLIABLE`, scripts/site-garde-pilotage-ia.mjs) est levée,
+       elles partent avec leurs sources. -->
+  <url>
+    <loc>https://kantibat.com/en/documentation/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://kantibat.com/en/download/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://kantibat.com/en/business/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://kantibat.com/en/enterprise-deployment/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://kantibat.com/en/schools/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://kantibat.com/en/legal-notice/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://kantibat.com/en/cli/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://kantibat.com/en/mcp/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://kantibat.com/en/count-symbols-pdf/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kantibat.com/en/offline-takeoff-software/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Et le vietnamien, au même titre et pour la même raison : la traduction
+       existait, elle n'était lue par aucun moteur. -->
+  <url>
+    <loc>https://kantibat.com/vi/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <url>
+    <loc>https://kantibat.com/installer/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+</urlset>

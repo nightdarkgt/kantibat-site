@@ -1,0 +1,1119 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.kantibat.com; media-src 'self' https://api.kantibat.com; font-src 'self'; frame-src 'none'; form-action 'self'; base-uri 'self'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script>try{if(window.top!==window.self){window.top.location=window.self.location}}catch(e){document.documentElement.style.display='none'}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Équiper un établissement d'enseignement — Kantibat</title>
+<meta name="description" content="Kantibat pour les lycées professionnels, CFA, IUT et universités : 50 % de remise dès la première licence, sans devis — compte, justificatif, puis commande par carte.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://kantibat.com/ecoles/">
+<link rel="alternate" hreflang="fr" href="https://kantibat.com/ecoles/">
+<link rel="alternate" hreflang="en" href="https://kantibat.com/en/schools/">
+<link rel="alternate" hreflang="x-default" href="https://kantibat.com/ecoles/">
+<meta property="og:title" content="Équiper un établissement d'enseignement — Kantibat">
+<meta property="og:description" content="Kantibat pour les lycées professionnels, CFA, IUT et universités : 50 % de remise dès la première licence, sans devis — compte, justificatif, puis commande par carte.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kantibat.com/ecoles/">
+<meta property="og:site_name" content="Kantibat">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:image" content="https://kantibat.com/images/kantibat-512.png">
+<meta property="og:image:alt" content="Icône de Kantibat : un plan et sa ligne de cote entre deux points de mesure.">
+<meta name="twitter:image" content="https://kantibat.com/images/kantibat-512.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/images/kantibat-180.png">
+<!-- ══ POURQUOI CETTE PAGE EXISTE (F1549) ══
+     Demandé par l'Éditeur le 2026-09-25, capture entourée à l'appui : « je
+     comprends toujours pas pourquoi j'ai dans /entreprises les CFA et
+     université ». L'offre établissement vivait en section de `/entreprises/`
+     — non parce que c'était sa place, mais parce que le bouton avait été
+     retiré de `/tarifs/` le 2026-09-06 et que T796 exigeait qu'une page du
+     site ouvre encore l'inscription. Une directrice de CFA ne lit pas une page
+     intitulée « Équiper plusieurs métreurs », et l'acheteur d'entreprise y
+     lisait une offre qui ne le concerne pas.
+
+     Côté serveur, l'établissement suit bien le parcours ENTREPRISE — même
+     organisation, même tableau de bord, licences nominatives. Cette page ne
+     dit pas le contraire : elle sépare les LECTEURS, pas les parcours.
+
+     L'habillage (styles, bandeau, socle, pied, scripts) est recopié de
+     `/entreprises/`, sa voisine, à la virgule près : voir LISEZMOI, « Les
+     pages de fond ». ══ -->
+<style>
+  /* ──────────────────────────────────────────────────────────────────────
+     Page de fond — mêmes jetons que l'accueil, VOLONTAIREMENT recopiés.
+     Un fichier de style partagé serait une deuxième requête et une seconde
+     chance de déployer une page sans son habillage ; le bloc `:root`
+     ci-dessous est donc identique à celui d'`index.html`, et doit le rester
+     (voir LISEZMOI, « Les pages de fond »). Aucune ressource externe.
+     ────────────────────────────────────────────────────────────────────── */
+  @font-face {
+    font-family: "Barlow"; font-style: normal; font-weight: 400; font-display: swap;
+    src: url("../polices/Barlow-400-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  @font-face {
+    font-family: "Barlow"; font-style: normal; font-weight: 400; font-display: swap;
+    src: url("../polices/Barlow-400-vietnamese.woff2") format("woff2");
+    unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+  }
+  @font-face {
+    font-family: "Barlow"; font-style: normal; font-weight: 600; font-display: swap;
+    src: url("../polices/Barlow-600-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  @font-face {
+    font-family: "Barlow"; font-style: normal; font-weight: 600; font-display: swap;
+    src: url("../polices/Barlow-600-vietnamese.woff2") format("woff2");
+    unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+  }
+  @font-face {
+    font-family: "Barlow"; font-style: normal; font-weight: 700; font-display: swap;
+    src: url("../polices/Barlow-700-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  @font-face {
+    font-family: "Barlow"; font-style: normal; font-weight: 700; font-display: swap;
+    src: url("../polices/Barlow-700-vietnamese.woff2") format("woff2");
+    unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+  }
+  @font-face {
+    font-family: "Barlow Condensed"; font-style: normal; font-weight: 700; font-display: swap;
+    src: url("../polices/BarlowCondensed-700-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  @font-face {
+    font-family: "Barlow Condensed"; font-style: normal; font-weight: 700; font-display: swap;
+    src: url("../polices/BarlowCondensed-700-vietnamese.woff2") format("woff2");
+    unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+  }
+  @font-face {
+    font-family: "JetBrains Mono"; font-style: normal; font-weight: 400; font-display: swap;
+    src: url("../polices/JetBrainsMono-400-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  @font-face {
+    font-family: "JetBrains Mono"; font-style: normal; font-weight: 400; font-display: swap;
+    src: url("../polices/JetBrainsMono-400-vietnamese.woff2") format("woff2");
+    unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+  }
+
+  :root {
+    color-scheme: light;
+    --surface: #ffffff;
+    --papier: #f4f2ed;
+    --encre: #16181c;
+    --graphite: #5f636b;
+    --filet: #e6e2d8;
+    --filet-fort: #dcd8cf;
+    --cote: #1f4fd0;
+    --surligneur: #f7e05a;
+    --marine: #16181c;
+    --titre: "Barlow Condensed", "Bahnschrift", "DIN Alternate", "Arial Narrow", ui-sans-serif, system-ui, sans-serif;
+    --texte: "Barlow", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --releve: "JetBrains Mono", ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  /* ── LA RACINE SUIT LA FENÊTRE ────────────────────────────────────────
+     CE BLOC EST LE MÊME SUR LES DIX-NEUF PAGES, à la virgule près, et c'est
+     tout l'intérêt qu'il présente. Il a d'abord vécu sur l'accueil seul — et
+     sur ses deux versions de langue, qui en sont la copie tirée par
+     `scripts/site-langue.mjs` : l'accueil grandissait au-delà de 1 920 px
+     pendant que les seize PAGES DE DOCUMENT restaient figées à 17 px, si bien
+     qu'on passait de l'une à l'autre sur un grand écran et que le texte
+     fondait d'un cinquième. Le poser sur
+     `/installer` n'a fait que déplacer la marche d'un cran. Une échelle qui ne
+     vaut pas pour toutes les pages n'est pas une échelle, c'est un écart de
+     plus à retenir — `tests/unit/site-theme-partage.test.ts` le tient
+     désormais avec le reste du chrome.
+
+     `+ 5.4px` n'est pas un réglage à l'œil : c'est l'ordonnée qui fait passer
+     la droite par 16 px À 1 920 PX exactement. SOUS CETTE LARGEUR RIEN NE
+     BOUGE — tout écran d'ordinateur portable rend la page au pixel près comme
+     elle a été validée, et c'est la contrainte qui a dicté la pente, pas
+     l'inverse. Le plafond de 24 px est atteint à 3 380 px.
+
+     TOUT CE QUI EST EN `rem` SUIT, ET C'EST CE QU'ON ACHÈTE : la colonne de la
+     page, ses marges, son pied. Une largeur en `px` posée ici ne suivrait pas
+     et ferait diverger la page de sa propre colonne sur un grand écran ; il
+     n'y en a aucune, et il ne faut pas en introduire.
+
+     `vw` À LA RACINE SE PAIE, et il faut le savoir : les unités de fenêtre ne
+     suivent pas le zoom du navigateur. Le plancher en `px` est ce qui sauve le
+     critère WCAG 1.4.4 — il est atteint dès qu'on zoome, et le zoom reprend
+     alors la main entièrement.
+
+     Les points de rupture ne bougent PAS : une requête de média en `rem` se
+     calcule sur la racine INITIALE (16 px), jamais sur celle-ci. `40rem` vaut
+     donc toujours 640 px de fenêtre, et le repli du téléphone tombe où il
+     tombait. */
+  html {
+    -webkit-text-size-adjust: 100%;
+    font-size: clamp(16px, .55vw + 5.4px, 24px);
+  }
+  body {
+    margin: 0;
+    background: var(--surface);
+    color: var(--encre);
+    font-family: var(--texte);
+    /* 17px à la racine de 16 : le corps suit l'échelle au lieu d'être figé. */
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+
+  /* 48rem, comme la page de déploiement et pour la même raison : celle-ci
+     porte un tableau de tarifs, qui se lit mal replié. */
+  .feuille { max-width: 48rem; margin: 0 auto; padding: 0 clamp(1.25rem, 4vw, 2rem); }
+
+  /* ---- LE SOCLE (F980) — le fond et le filigrane de la porte du client.
+         Mêmes jetons, même tracé, même opacité que `api.kantibat.com` et que
+         `/tarifs/`, qui l'a porté le premier.
+         ⚠️ LA TEINTE SE COMPOSE À PARTIR DE `--cote` au lieu de réclamer un
+         jeton `--cote-doux` : le bloc `:root` de ces pages est une recopie
+         de celui de l'accueil (LISEZMOI, « Les pages de fond »), et y ajouter
+         une variable les ferait diverger de leur modèle. ---- */
+  .socle {
+    position: relative; overflow: hidden;
+    border-bottom: 1px solid var(--filet);
+    background:
+      radial-gradient(120% 90% at 8% 0%, color-mix(in srgb, var(--cote) 9%, #fff) 0%, transparent 62%),
+      linear-gradient(155deg, var(--papier) 0%, var(--surface) 100%);
+  }
+  /* Le filigrane est DERRIÈRE et ne prend jamais le clic : c'est un fond, pas
+     un dessin qu'on vient lire. Son voisin repasse donc en « relative », sans
+     quoi le texte glisserait dessous. */
+  .socle .filigrane {
+    position: absolute; right: -4%; bottom: -18%; width: 42%;
+    color: var(--cote); opacity: .13; pointer-events: none;
+  }
+  .socle > .feuille { position: relative; }
+  /* ---- LE BANDEAU TIENT LE BORD DE LA PAGE (F980) ----
+         Il vivait DANS la colonne de lecture (52 rem, centrée), si bien que sur
+         un écran large la marque et le retour flottaient au milieu du vide —
+         relevé par l'Éditeur le 2026-08-22, flèche tracée jusqu'au bord gauche.
+         Un retour « à gauche » ne veut pas dire « à gauche d'une colonne
+         centrée » : il veut dire au bord, là où la main va le chercher.
+
+         Le débordement vaut la moitié de (fenêtre − 56 rem), soit toujours
+         2 rem de MOINS que la marge libre réelle — ces 2 rem couvrent la barre
+         de défilement, que `100vw` compte et que la feuille ne voit pas. Nul
+         sous 56 rem de fenêtre : sur mobile, le bandeau reste dans sa colonne,
+         qui EST déjà la largeur de l'écran. ---- */
+  /* ---- LE RETOUR PASSE DEVANT LA MARQUE (2026-08-23) ----
+         Demandé par l'Éditeur : le bouton « ← Accueil » est le PREMIER objet du
+         bandeau, le logotype le second. Ce que ça répare tient au sens de
+         lecture — en français, l'œil et le pouce partent du coin haut-gauche,
+         et c'est là qu'on cherche la sortie d'une page de fond. La marque y
+         était assise, si bien que le geste le plus fréquent tombait DERRIÈRE le
+         logotype, à une distance qui dépend de la longueur d'un mot.
+
+         RIEN D'AUTRE NE CHANGE, et c'est le point : les deux mènent déjà à la
+         même page, le cadre et le corps du bouton restent ceux de F966, le
+         bandeau tient toujours le bord (F980). Seul l'ordre bascule.
+
+         MÊME ORDRE DANS L'ESPACE CLIENT (`kantibat-abonnements`, la feuille et
+         les portes), changé le même jour : les deux surfaces venaient à peine
+         de se rejoindre, elles ne doivent pas se remettre à diverger sur le
+         coin qu'on regarde en premier. ---- */
+  .bandeau {
+    display: flex; align-items: center; justify-content: flex-start;
+    gap: 1rem 1.5rem; flex-wrap: wrap;
+    padding: 1.5rem 0 1.25rem;
+    border-bottom: 1px solid var(--filet);
+    margin-inline: calc(-1 * clamp(0rem, (100vw - 56rem) / 2, 100rem));
+  }
+  .marque { font-size: 1.15rem; letter-spacing: .01em; color: var(--encre); text-decoration: none; }
+
+  .marque .eclair { color: var(--graphite); margin-right: .12em; }
+  .marque strong { color: var(--cote); font-weight: 700; }
+  /* Choix de langue — repris à l'identique de l'accueil (F1200) : sélecteur
+     natif à huit options, masqué par défaut, révélé par `site/langue.js`,
+     chaque langue nommée dans sa langue. */
+  .langues { display: flex; margin-left: auto; }
+  .langues[hidden] { display: none; }
+  .langue {
+    font-family: var(--releve); font-size: .86rem; letter-spacing: .06em;
+    background: transparent; border: 1px solid var(--filet); border-radius: 5px;
+    color: var(--graphite); padding: .3rem .5rem; cursor: pointer;
+    transition: color .15s ease, border-color .15s ease;
+  }
+  .langue:hover { color: var(--encre); border-color: var(--filet-fort); }
+  @media (max-width: 30rem) {
+    .langue { min-height: 44px; }
+  }
+  /* ---- LE BOUTON DE RETOUR (F966) ----
+         Demandé par l'Éditeur le 2026-08-22, deux captures comparées : celle du
+         site, où « ← ACCUEIL » sortait en 0,7 rem gris, capitales espacées, à
+         l'autre bout du bandeau — et celle de l'espace client
+         (`api.kantibat.com/connexion`), où le retour est un vrai bouton bordé,
+         à GAUCHE, sous la marque. « Pourquoi le bouton retour est différent ? »
+
+         Il n'y avait aucune raison, et le petit était le mauvais : la sortie
+         d'une page de fond est le geste qu'on cherche quand on a fini de lire,
+         et il était rendu à la taille d'une mention légale, du côté où l'œil ne
+         va pas en français.
+
+         ⚠️ LA PAGE MODÈLE VIT DANS UN AUTRE DÉPÔT (`kantibat-abonnements`) :
+         c'est cette forme-ci qui la rejoint, l'inverse n'est pas possible d'ici.
+         Ce qui est repris est ce qui se voit — cadre, taille de corps, place à
+         gauche —, pas le libellé : « Le site kantibat.com » nomme un domaine
+         qu'on quitte, ce qui n'a pas de sens à l'intérieur du site.
+
+         La flèche est DÉCORATIVE (`aria-hidden`) : un lecteur d'écran annonce
+         « Accueil », et non « flèche vers la gauche Accueil ». ---- */
+  .retour-accueil {
+    display: inline-flex; align-items: center; gap: .45rem;
+    padding: .42rem .85rem;
+    background: var(--surface);
+    border: 1px solid var(--filet-fort);
+    border-radius: .35rem;
+    color: var(--encre); text-decoration: none;
+    font-size: .92rem; font-weight: 600;
+    white-space: nowrap;
+  }
+  .retour-accueil:hover { border-color: var(--cote); color: var(--cote); }
+  .retour-accueil .fleche { line-height: 1; opacity: .8; }
+
+  .entete { padding: clamp(2.6rem, 7vw, 4rem) 0 clamp(1.6rem, 4vw, 2.4rem); }
+  .surtitre {
+    font-family: var(--releve);
+    font-size: .72rem; letter-spacing: .16em; text-transform: uppercase;
+    color: var(--graphite);
+    margin: 0 0 1.1rem;
+  }
+  h1 {
+    font-family: var(--titre);
+    font-weight: 700;
+    font-size: clamp(2.1rem, 5.5vw, 3.4rem);
+    line-height: 1.02; letter-spacing: -.005em;
+    margin: 0; max-width: 20ch;
+  }
+  .chapo {
+    font-size: clamp(1.02rem, 2.2vw, 1.15rem);
+    color: #33312e;
+    margin: 1.5rem 0 0;
+  }
+
+  .corps { padding-bottom: 1rem; }
+  .bloc { padding: clamp(2rem, 4vw, 2.8rem) 0 0; }
+  .bloc h2 {
+    font-family: var(--titre);
+    font-weight: 600;
+    font-size: clamp(1.45rem, 3.2vw, 1.85rem);
+    line-height: 1.14; letter-spacing: .005em;
+    margin: 0 0 .9rem;
+    padding-top: 1.6rem;
+    border-top: 1px solid var(--filet);
+  }
+  .bloc h3 {
+    font-family: var(--titre);
+    font-weight: 600;
+    font-size: 1.12rem; letter-spacing: .005em;
+    margin: 1.8rem 0 .4rem;
+  }
+  .bloc p { margin: 0 0 1rem; }
+  .bloc ul { margin: 0 0 1rem; padding-left: 1.2rem; }
+  .bloc li { margin-bottom: .55rem; }
+  .bloc li::marker { color: var(--cote); }
+  .bloc strong { font-weight: 600; }
+  .bloc a { color: var(--cote); text-decoration-color: var(--filet-fort); text-underline-offset: 3px; }
+  .bloc a:hover { text-decoration-color: var(--cote); }
+  a:focus-visible { outline: 2px solid var(--cote); outline-offset: 3px; }
+
+  code, .releve { font-family: var(--releve); font-size: .88em; }
+  code { background: var(--papier); border: 1px solid var(--filet); border-radius: 4px; padding: .08em .32em; }
+
+  /* Les étapes sont numérotées par le navigateur : une commande d'entreprise
+     se lit dans l'ordre, et un chiffre écrit à la main se décale au premier
+     paragraphe inséré. */
+  .etapes { list-style: decimal; margin: 0 0 1rem; padding-left: 1.4rem; }
+  .etapes li { margin-bottom: .85rem; }
+  .etapes b { font-weight: 600; display: block; }
+
+  .encart {
+    background: var(--papier);
+    border: 1px solid var(--filet);
+    border-left: 3px solid var(--cote);
+    border-radius: 8px;
+    padding: 1.1rem 1.25rem;
+    margin: 0 0 1rem;
+  }
+  .encart p:last-child { margin-bottom: 0; }
+  .encart .intitule-encart {
+    display: block; margin-bottom: .45rem;
+    font-family: var(--releve);
+    font-size: .66rem; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--cote);
+  }
+
+  .tableau { overflow-x: auto; margin: 1rem 0; }
+  .tableau table { border-collapse: collapse; width: 100%; font-size: .93rem; }
+  .tableau th, .tableau td {
+    border: 1px solid var(--filet); padding: .55rem .7rem; text-align: left;
+    vertical-align: top;
+  }
+  .tableau th { background: var(--papier); font-weight: 600; }
+  .tableau td.n { text-align: right; font-family: var(--releve); }
+  .tableau code { background: none; border: none; padding: 0; }
+
+  /* Deux chemins qui correspondent à deux besoins distincts : aller tout de
+     suite à la caisse, ou passer par le service achats. Ils restent séparés
+     jusque dans leurs cartes pour que le tarif public ne ressemble jamais à
+     la voie qui porte les remises. */
+  .chemins {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+    gap: 1rem; margin: 0 0 2rem;
+  }
+  .chemin {
+    display: flex; flex-direction: column;
+    border: 1px solid var(--filet); border-radius: 8px;
+    background: var(--papier); padding: 1.25rem;
+  }
+  .chemin h3 { margin-top: 0; }
+  .chemin .action { margin-top: auto; }
+  .action { text-align: center; padding: 1.4rem 0 .4rem; }
+  .bouton {
+    display: inline-block;
+    background: var(--cote); color: #fff;
+    font-family: var(--titre); font-weight: 700;
+    font-size: 1.12rem; letter-spacing: .01em;
+    text-decoration: none;
+    padding: .72rem 1.9rem; border-radius: 8px;
+  }
+  .bouton:hover { background: #1a44b4; }
+  .bouton.creux {
+    background: transparent; color: var(--cote); border: 1px solid var(--cote);
+    padding: calc(.72rem - 1px) calc(1.9rem - 1px);
+  }
+  .bouton.creux:hover { background: var(--surligneur); }
+  /* ---- LE BOUTON SE REPREND SUR LES LIENS DU TEXTE (F1548) ----
+         Signalé par l'Éditeur le 2026-09-24, capture à l'appui : les deux
+         boutons pleins de la page — « Créer l'espace entreprise », le seul
+         achat direct de la page, et « Créer le compte de l'établissement » —
+         s'affichaient en rectangles bleus MUETS. Le texte y était, écrit en
+         bleu sur bleu : `.bloc a` (une classe ET un type) l'emporte sur
+         `.bouton` (une classe seule) et repeint tous les liens du corps.
+         C'est le défaut exact que `/tarifs/` avait réparé (T912), et qui
+         n'avait pas été cherché ici. La reprise est la même, à la même
+         spécificité, `color` seulement ; le creux garde sa couleur, qui est
+         déjà celle des liens. */
+  .bloc a.bouton { color: #fff; }
+  .bloc a.bouton.creux { color: var(--cote); }
+  .action .apres {
+    margin: .9rem 0 0;
+    font-size: .93rem; color: var(--graphite);
+  }
+
+  /* Le cartouche d'identité, recopié de la page de tarifs — mêmes valeurs, même
+     raison. Une page qui affiche un prix doit porter l'identité complète de
+     l'éditeur (LCEN art. 6 III-1) : c'est ce qui a fait retirer la page de
+     tarifs du serveur le 11 août 2026, et celle-ci porte des montants. */
+  .cartouche {
+    margin: 2.5rem 0 1rem; padding: 1.25rem 1.4rem;
+    background: var(--papier); border-radius: .4rem;
+  }
+  .cartouche dl { margin: 0; display: grid; gap: .5rem 1.5rem; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); }
+  .cartouche dt { font-family: var(--releve); font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: var(--graphite); }
+  .cartouche dd { margin: 0; }
+  .cartouche a { color: var(--cote); text-decoration-color: var(--filet-fort); text-underline-offset: 3px; }
+
+  .pied {
+    max-width: 48rem; margin: 0 auto;
+    padding: 0 clamp(1.25rem, 4vw, 2rem) 3rem;
+    font-family: var(--releve);
+    font-size: .66rem; letter-spacing: .06em;
+    color: var(--graphite);
+    text-align: center; line-height: 1.9;
+  }
+  .pied a { color: inherit; text-decoration-color: var(--filet-fort); text-underline-offset: 3px; }
+  .pied a:hover { color: var(--encre); text-decoration-color: currentColor; }
+
+  @media (max-width: 40rem) {
+    body { font-size: 16px; }
+  }
+
+  /* ---- LES CARTES DE PRIX SONT CELLES DE /tarifs/ (F1551) ----
+         Demandé par l'Éditeur le 2026-09-26 : « refaire la page pour
+         proposer directement la création du compte, et un tarif clair et
+         accessible », puis « regarde comment c'est fait dans /tarif ». Les
+         règles ci-dessous sont RECOPIÉES de `site/tarifs/index.html` — même
+         gabarit, mêmes jetons —, pour la même raison que le bloc `:root` :
+         une feuille partagée serait une requête de plus et une seconde chance
+         de publier une page sans son habillage. Qui change une carte là-bas
+         reporte ici. */
+  :root { --cote-doux: #e9eefc; --debord: calc(-1 * clamp(0rem, (100vw - 56rem) / 2, 10rem)); }
+  .public { display: flex; justify-content: center; margin: 2.2rem 0 0; }
+  .public-rail {
+    display: inline-flex; flex-wrap: wrap; justify-content: center; gap: .2rem;
+    background: var(--papier); border: 1px solid var(--filet-fort);
+    border-radius: 999px; padding: .25rem;
+  }
+  .public-rail a {
+    color: var(--graphite); text-decoration: none; font-weight: 600;
+    padding: .45rem 1.25rem; border-radius: 999px;
+  }
+  .public-rail a:hover { color: var(--encre); }
+  .public-rail a[aria-current="page"] {
+    background: var(--surface); color: var(--encre); box-shadow: 0 0 0 1px var(--filet-fort);
+  }
+  @media (max-width: 30rem) { .public-rail { gap: 0; } .public-rail a { padding: .45rem .7rem; font-size: .95rem; } }
+  @media (max-width: 23rem) { .public-rail a { padding: .45rem .55rem; } }
+  .public + .offres { margin-top: 1.5rem; }
+  .offres {
+    display: grid; gap: 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+    margin: 2.5rem 0 1rem;
+    margin-inline: var(--debord);
+  }
+  .offre {
+    border: 1px solid var(--filet-fort); border-radius: .5rem;
+    padding: clamp(1.5rem, 2.4vw, 2rem); background: var(--surface);
+    display: flex; flex-direction: column;
+  }
+  .offre--mise-en-avant { border-color: var(--cote); box-shadow: 0 0 0 1px var(--cote); }
+  .offre h2 { font-family: var(--titre); font-size: 1.6rem; font-weight: 700; margin: 0 0 .25rem; }
+  .offre { --repere-corps: .65rem; --repere-marge: .15rem; --repere-dessous: .6rem; }
+  .repere {
+    display: inline-block; align-self: flex-start;
+    background: var(--surligneur); color: var(--encre);
+    font-family: var(--releve); font-size: var(--repere-corps);
+    letter-spacing: .12em; text-transform: uppercase;
+    padding: var(--repere-marge) .45rem; border-radius: .2rem;
+    margin-bottom: var(--repere-dessous);
+  }
+  .repere--public { background: var(--cote-doux); color: var(--cote); }
+  .offre:not(:has(.repere))::before {
+    content: ""; display: block;
+    height: calc(var(--repere-corps) * 1.6 + var(--repere-marge) * 2);
+    margin-bottom: var(--repere-dessous);
+  }
+  .montant { font-family: var(--titre); font-size: 2.6rem; line-height: 1; margin: .4rem 0 .1rem; }
+  .montant .unite { font-family: var(--texte); font-size: 1rem; color: var(--graphite); }
+  .montant-ttc { color: var(--graphite); font-size: .95rem; margin: 0 0 .15rem; }
+  .detail { color: var(--graphite); margin: .3rem 0 1rem; font-size: .95rem; }
+  .offre ul { margin: 0 0 1.25rem; padding-left: 1.1rem; }
+  .offre li { margin: .3rem 0; }
+  .offre .action { margin-top: auto; padding: .4rem 0 0; }
+  /* Le bouton des cartes est celui de /tarifs/, police comprise : la page
+     l'écrivait en capitales étroites, et « S'abonner » s'y lisait comme un
+     autre bouton que celui de la page voisine. */
+  .offre .bouton {
+    display: block; text-align: center; font-family: var(--texte);
+    font-weight: 600; font-size: 1rem; letter-spacing: normal;
+    padding: .7rem 1.4rem; border-radius: .35rem; width: 100%;
+  }
+  .offre .bouton.creux { padding: calc(.7rem - 1px) 1.4rem; }
+  .offre a.bouton { color: #fff; }
+  .offre a.bouton.creux { color: var(--cote); }
+  .action-essai, .action-apres { margin: .5rem 0 0; color: var(--graphite); font-size: .82rem; line-height: 1.4; text-align: center; }
+  /* `.action-apres` et non `.action-essai` : F1018 exige de toute ligne
+     `.action-essai` qu'elle dise l'essai, et celle-ci dit l'ouverture et le
+     paiement. */
+  .offre--etudiant .demarche { color: var(--graphite); font-size: .9rem; margin: 0 0 1.25rem; }
+  .offre--etudiant .demarche a { color: var(--cote); text-decoration-color: var(--filet-fort); text-underline-offset: 3px; }
+  .offre--etudiant .demarche a:hover { text-decoration-color: var(--cote); }
+
+  /* Le lien vers l'autre langue, sous le titre. DISCRET, comme sur
+     `/nouveautes/` (F2189) : une ligne en petit, grise, soulignée au survol —
+     la page parle d'abord de son sujet, pas de sa traduction. */
+  .autre-langue {
+    font-size: .85rem;
+    margin: .7rem 0 0;
+  }
+  .autre-langue a {
+    color: var(--graphite);
+    text-decoration-color: var(--filet-fort); text-underline-offset: 3px;
+  }
+  .autre-langue a:hover { color: var(--cote); text-decoration-color: var(--cote); }
+</style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://kantibat.com/ecoles/#page",
+      "url": "https://kantibat.com/ecoles/",
+      "name": "Équiper un établissement d'enseignement — Kantibat",
+      "description": "Kantibat pour les lycées professionnels, CFA, IUT et universités : 50 % de remise dès la première licence, sans devis — compte, justificatif, puis commande par carte.",
+      "inLanguage": "fr-FR",
+      "isPartOf": { "@id": "https://kantibat.com/#site" },
+      "about": { "@id": "https://kantibat.com/#logiciel" },
+      "publisher": { "@id": "https://kantibat.com/#editeur" },
+      "dateModified": "2026-09-25"
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://kantibat.com/#editeur",
+      "name": "Kantibat",
+      "legalName": "KANTIBAT SAS",
+      "email": "contact@kantibat.com",
+      "url": "https://kantibat.com/",
+      "founder": { "@id": "https://kantibat.com/#auteur" },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "147 boulevard Henri Sellier",
+        "postalCode": "92150",
+        "addressLocality": "Suresnes",
+        "addressCountry": "FR"
+      },
+      "identifier": [
+        { "@type": "PropertyValue", "name": "SIREN", "value": "108512070" },
+        { "@type": "PropertyValue", "name": "RCS", "value": "Nanterre 108 512 070" },
+        { "@type": "PropertyValue", "name": "EUID", "value": "FR9201.108512070" }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://kantibat.com/#auteur",
+      "name": "Jérôme Mougin",
+      "url": "https://kantibat.com/"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<!-- ══ LE SOCLE — LA SIGNATURE DE LA PORTE DU CLIENT, SUR TOUTES LES PAGES (F980) ══
+     Demandé par l'Éditeur le 2026-08-22, deux captures comparées : cette
+     page-ci, blanche, contre `api.kantibat.com/connexion`, qui porte le
+     dégradé papier et le filigrane du métré. « Pourquoi je n'ai pas le thème
+     Kantibat comme en PJ2 ? »
+
+     La réponse était : parce qu'il n'existait que sur `/tarifs/`. Il y avait
+     été porté au motif que c'est « la seule page du site où l'on engage de
+     l'argent » — vrai le jour où on l'a écrit, faux depuis : la page
+     d'installation est celle où l'on télécharge un exécutable que Windows va
+     signaler, et « la page a-t-elle l'air vraie » y pèse au moins autant.
+
+     RIEN N'EST CHARGÉ, et c'est la moitié de l'intérêt : le dégradé sort des
+     jetons, le filigrane est un tracé écrit dans le document. Aucune requête
+     ne part vers un tiers. ══ -->
+<div class="socle">
+  <svg class="filigrane" viewBox="0 0 320 240" fill="none"
+    stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
+    <path d="M40 200V70l70-38 70 38v130"/>
+    <path d="M110 200v-56h44v56"/>
+    <path d="M180 200V108h100v92"/>
+    <path d="M204 132h24v24h-24zM248 132h20v24h-20zM204 168h24v20h-24z"/>
+    <path d="M62 96h34v30H62z"/>
+    <path d="M20 214h280" stroke-dasharray="1 7"/>
+    <path d="M40 224v10M180 224v10M40 229h140" stroke-width="1.4"/>
+    <path d="M36 226l4 3-4 3M184 226l-4 3 4 3" stroke-width="1.4"/>
+    <path d="M306 108v92M301 108h10M301 200h10" stroke-width="1.4"/>
+  </svg>
+<div class="feuille">
+
+  <header class="bandeau">
+    <a class="retour-accueil" href="/"><span class="fleche" aria-hidden="true">←</span> <span data-t="accueil">Accueil</span></a>
+    <a class="marque" href="/"><span class="eclair" aria-hidden="true">⌁</span> Kanti<strong>bat</strong></a>
+    <!-- Masqué tant que le script ne l'a pas révélé, même mécanisme que
+         l'accueil (`site/langue.js`). Poussé au bord droit du bandeau par
+         `margin-left: auto`, propre à cette page puisque `.bandeau` y vit en
+         `justify-content: flex-start` et non `space-between`. -->
+    <span class="langues" hidden>
+      <select id="langue" class="langue" data-t-aria="languesAria" aria-label="Choix de la langue">
+        <option value="fr">Français</option>
+        <option value="en">English</option>
+        <option value="de">Deutsch</option>
+        <option value="es">Español</option>
+        <option value="vi">Tiếng Việt</option>
+        <option value="zh">中文</option>
+        <option value="ko">한국어</option>
+        <option value="ar">العربية</option>
+      </select>
+    </span>
+  </header>
+
+  <div class="entete">
+    <p class="surtitre" data-t="surtitre">Écoles, CFA et universités</p>
+    <h1 data-t="titrePrincipal">Équiper un établissement d'enseignement</h1>
+    <p class="autre-langue"><a href="/en/schools/" lang="en" hreflang="en">Read in English</a></p>
+    <p class="chapo" data-t="chapo">&minus;50&nbsp;% dès la première licence, sans devis à demander.</p>
+  </div>
+</div>
+</div>
+
+<div class="feuille">
+<main class="corps">
+
+    <!-- ══ LES DEUX TARIFS DE L'ENSEIGNEMENT, AVANT LE PARCOURS (F1551) ══
+         Demandé par l'Éditeur le 2026-09-26 : le même sélecteur que /tarifs/
+         et /entreprises/ — Individuel, Entreprise, École —, et sous l'onglet
+         École deux cartes : l'établissement, qui achète pour une salle, et
+         l'étudiant, qui s'équipe lui-même. « On peut mettre aussi étudiant dans
+         l'onglet école, dans les deux onglets individuel et école. »
+         LA CARTE ÉTUDIANTE EST CELLE DE /tarifs/, recopiée telle quelle —
+         mêmes clés de traduction, même bouton, même destination. Qui change
+         l'une reporte dans l'autre ; `site-onglets-tarifs.test.ts` tient
+         qu'elles portent le même montant et la même adresse.
+         LA CARTE ÉTABLISSEMENT N'ÉCRIT AUCUN MONTANT REMISÉ, pour la raison que
+         donne « Ce que ça coûte » plus bas : il se lirait au centime près
+         contre ce que la caisse facture. Elle dit le taux — le même que celui
+         des étudiants (T1155). Et elle porte LE bouton d'inscription de la
+         page : il a quitté « Comment ça se passe », où il aurait fait le
+         second, et T1155 n'en admet qu'un. ══ -->
+    <nav class="public" data-t-aria="publicAria" aria-label="Pour qui">
+      <span class="public-rail">
+        <a href="/tarifs/" data-t="publicMoi">Individuel</a>
+        <a href="/entreprises/" data-t="publicEntreprise">Entreprise</a>
+        <a href="/ecoles/" aria-current="page" data-t="publicEcole">École</a>
+      </span>
+    </nav>
+
+    <div class="offres">
+      <section class="offre offre--mise-en-avant">
+        <span class="repere repere--public" data-t="repereEcoles">Écoles, CFA, universités</span>
+        <h2 data-t="offreEtablissementTitre">Établissement</h2>
+        <p class="montant">−50&nbsp;%<span class="unite" data-t="uniteParPoste"> par licence</span></p>
+        <p class="montant-ttc" data-t="etabMention">Sur le tarif public, dès la première licence. TVA non applicable, art. 293 B du CGI.</p>
+        <p class="detail" data-t="etabDetail">L'établissement achète, reçoit la facture et attribue chaque licence.</p>
+        <ul>
+          <li data-t="etabPuce1">Le même espace qu'une entreprise, pour équiper une salle entière</li>
+          <li data-t="etabPuce2">Licences nominatives : enseignants, formateurs, postes de la salle</li>
+          <li data-t="etabPuce3">Pas de devis : justificatif, puis commande directe</li>
+        </ul>
+        <div class="action">
+          <a class="bouton" href="https://api.kantibat.com/compte/inscription?type=etablissement" data-t="boutonAbonner">S'abonner</a>
+          <p class="action-apres" data-t="apres">Compte d'abord, justificatif ensuite, commande après validation.</p>
+        </div>
+      </section>
+      <section class="offre offre--etudiant">
+        <span class="repere repere--public" data-t="repereEtudiants">Étudiants et apprentis</span>
+        <h2 data-t="offreEtudiantTitre">Réduction étudiant &minus;50&nbsp;%</h2>
+        <p class="montant">4,99 €<span class="unite" data-t="uniteMois"> / mois</span></p>
+        <p class="montant-ttc" data-t="tvaMention">TVA non applicable, art. 293 B du CGI — aucune taxe ne s'ajoute.</p>
+        <p class="detail" data-t="detailEtudiant" data-t-html="1"><strong>Ou 44,99 € / an.</strong></p>
+        <ul>
+          <li data-t="memeAppliFonctions">La même application, toutes fonctions comprises</li>
+          <li data-t="douzeMois">12 mois, puis retour au tarif normal, sans coupure</li>
+          <li data-t="pourApprentissage">Pour apprendre le métier, pas pour un poste professionnel</li>
+        </ul>
+        <p class="demarche" data-t="demarcheEtudiant" data-t-html="1">
+          Justificatif demandé à l'étape suivante.
+          <a href="/cgv/">Article 6 des CGV</a>.
+        </p>
+        <div class="action">
+          <a class="bouton creux" data-t="boutonAbonner"
+             href="https://api.kantibat.com/etudiant/connexion">S'abonner</a>
+          <p class="action-essai" data-t="essaiEtudiant">Justificatif d'abord, paiement ensuite. Essai de 60 jours
+          sans carte bancaire : il faut créer un compte.</p>
+        </div>
+      </section>
+    </div>
+
+    <section class="bloc">
+      <h2 data-t="titreParcours">Comment ça se passe</h2>
+      <ol class="etapes">
+        <li><b data-t="etape1Titre">Vous créez le compte de l'établissement</b>
+          <span data-t="etape1Texte">La personne qui le crée devient administratrice de l'organisation. Le compte ouvre aussi l'espace où tout se passe ensuite.</span></li>
+        <li><b data-t="etape2Titre">Vous déposez un justificatif</b>
+          <span data-t="etape2Texte">Depuis l'espace connecté : un document qui atteste qu'il s'agit d'une école, d'un CFA ou d'une université.</span></li>
+        <li><b data-t="etape3Titre">Vous commandez, à &minus;50&nbsp;%</b>
+          <span data-t="etape3Texte" data-t-html="1">Après validation, l'espace ouvre la commande directe par carte avec <strong>50 % de remise</strong>, dès la première licence. Pas de devis à demander.</span></li>
+        <li><b data-t="etape4Titre">Vous attribuez les licences</b>
+          <span data-t="etape4Texte">Elles sont nominatives : l'administrateur les confie aux enseignants, aux formateurs ou aux postes de la salle, depuis le même tableau de bord.</span></li>
+      </ol>
+    </section>
+
+    <section class="bloc">
+      <h2 data-t="titreCout">Ce que ça coûte</h2>
+      <!-- LE TAUX N'EST PAS UN CHIFFRE LIBRE. `REMISE_ETABLISSEMENT` vaut le
+           TARIF ÉTUDIANT (dépôt `kantibat-abonnements`) : « les laisser
+           diverger ferait payer un lycée plus cher que ses propres élèves ».
+           Aucun montant remisé n'est écrit ici — il se lirait au centime près
+           contre ce que la caisse facture ; la page cite le taux et le tarif
+           public dont il part, et T796 tient l'égalité des deux taux. -->
+      <p data-t="coutTexte1" data-t-html="1">La remise est celle du tarif étudiant : <strong>50 % du tarif public</strong> de la <a href="/tarifs/">page Tarifs</a>. TVA non applicable, art. 293 B du CGI — aucune taxe ne s'ajoute.</p>
+    </section>
+
+    <section class="bloc">
+      <h2 data-t="titreQui">Élève ou établissement ?</h2>
+      <p data-t="quiTexte" data-t-html="1">Un étudiant ou un apprenti qui s'équipe lui-même prend le <a href="/tarifs/">tarif étudiant</a>, sur justificatif, pour son usage personnel. Un enseignant, lui, relève de son établissement : c'est la licence de l'établissement qui l'équipe.</p>
+    </section>
+
+    <section class="cartouche">
+      <dl>
+        <div class="champ">
+          <dt>Éditeur</dt>
+          <dd>KANTIBAT SAS au capital de 1 000 €</dd>
+        </div>
+        <div class="champ">
+          <dt>Siège</dt>
+          <dd>147 boulevard Henri Sellier, 92150 Suresnes, France</dd>
+        </div>
+        <div class="champ">
+          <dt>Immatriculation</dt>
+          <dd>RCS Nanterre 108 512 070</dd>
+        </div>
+        <div class="champ">
+          <dt>Contact</dt>
+          <dd><a href="mailto:contact@kantibat.com">contact@kantibat.com</a> · <a href="tel:+33663674447">+33 6 63 67 44 47</a></dd>
+        </div>
+      </dl>
+    </section>
+
+  </main>
+
+</div>
+
+<footer class="pied" data-t="pied" data-t-html="1">
+  © 2026 Kantibat · Site hébergé par GitHub, Inc., San Francisco, États-Unis · Service et données hébergés par OVH SAS, 2 rue Kellermann, 59100 Roubaix, France · <a href="/tarifs/">Tarifs</a> · <a href="https://api.kantibat.com/connexion">Espace client</a> · <a href="/mentions-legales/">Mentions légales</a>
+</footer>
+
+<!-- Les huit langues (F1200/F1207) : moteur partagé, voir `site/langue.js`.
+     Le `defer` du second bloc ne fait rien sur un script inline — l'appel
+     est donc gardé, exactement comme le décrit l'en-tête de `langue.js`. -->
+<script src="/langue.js" defer></script>
+<script defer>
+(function () {
+  "use strict";
+  var TRADUCTIONS = {
+    en: {
+      accueil: "Home",
+      languesAria: "Language",
+      surtitre: "Schools, apprenticeship centres and universities",
+      titrePrincipal: "Equip a teaching institution",
+      chapo: "−50% from the first licence, with no quote to request.",
+      titreParcours: "How it works",
+      etape1Titre: "You create the institution's account",
+      etape1Texte: "The person who creates it becomes the organisation's administrator. The account also opens the space where everything else happens.",
+      etape2Titre: "You upload a proof",
+      etape2Texte: "From the signed-in space: a document showing that you are a school, an apprenticeship centre or a university.",
+      etape3Titre: "You order, at −50%",
+      etape3Texte: "Once validated, the space opens direct ordering by card with a <strong>50% discount</strong>, from the first licence. No quote to request.",
+      etape4Titre: "You assign the licences",
+      etape4Texte: "They are named: the administrator gives them to teachers, trainers or classroom computers, from the same dashboard.",
+      apres: "Account first, proof next, order once validated.",
+      titreCout: "What it costs",
+      coutTexte1: "The discount is the student rate: <strong>50% off the public price</strong> on the <a href=\"/tarifs/\">Pricing page</a>. VAT not applicable, art. 293 B of the French Tax Code — no tax is added.",
+      titreQui: "Student or institution?",
+      quiTexte: "A student or apprentice equipping themselves takes the <a href=\"/tarifs/\">student rate</a>, with proof, for personal use. A teacher is covered by their institution: the institution's licence is what equips them.",
+      pied: "© 2026 Kantibat · Website hosted by GitHub, Inc., San Francisco, USA · Service and data hosted by OVH SAS, 2 rue Kellermann, 59100 Roubaix, France · <a href=\"/tarifs/\">Pricing</a> · <a href=\"https://api.kantibat.com/connexion\">Client area</a> (in French) · <a href=\"/mentions-legales/\">Legal notice</a>",
+      publicAria: "Who it is for",
+      repereEtudiants: "Students and apprentices",
+      offreEtudiantTitre: "Student discount −50%",
+      uniteMois: " / month",
+      tvaMention: "VAT not applicable, art. 293 B of the French Tax Code — no tax is added.",
+      detailEtudiant: "<strong>Or €44.99 / year.</strong>",
+      memeAppliFonctions: "The same application, all features included",
+      douzeMois: "12 months, then back to the standard rate, without interruption",
+      pourApprentissage: "For learning the trade, not for professional use",
+      demarcheEtudiant: "Proof of enrolment requested at the next step. <a href=\"/cgv/\">Article 6 of the Terms of Sale</a>.",
+      boutonAbonner: "Subscribe",
+      essaiEtudiant: "Proof first, payment after. 60-day trial with no card required: you just need to create an account.",
+      publicMoi: "Individual",
+      publicEntreprise: "Company",
+      publicEcole: "School",
+      repereEcoles: "Schools, apprenticeship centres, universities",
+      offreEtablissementTitre: "Institution",
+      uniteParPoste: " per licence",
+      etabMention: "Off the public rate, from the first licence. VAT not applicable, art. 293 B of the French Tax Code.",
+      etabDetail: "The institution buys, receives the invoice and assigns each licence.",
+      etabPuce1: "The same space as a company, to equip a whole classroom",
+      etabPuce2: "Named licences: teachers, trainers, classroom computers",
+      etabPuce3: "No quote: proof first, then direct ordering",
+    },
+    de: {
+      accueil: "Start",
+      languesAria: "Sprache",
+      surtitre: "Schulen, Ausbildungszentren und Hochschulen",
+      titrePrincipal: "Eine Bildungseinrichtung ausstatten",
+      chapo: "−50 % ab der ersten Lizenz, ohne Angebot anzufordern.",
+      titreParcours: "So läuft es ab",
+      etape1Titre: "Sie legen das Konto der Einrichtung an",
+      etape1Texte: "Wer es anlegt, wird Administrator der Organisation. Das Konto öffnet auch den Bereich, in dem alles Weitere geschieht.",
+      etape2Titre: "Sie laden einen Nachweis hoch",
+      etape2Texte: "Im angemeldeten Bereich: ein Dokument, das belegt, dass es sich um eine Schule, ein Ausbildungszentrum oder eine Hochschule handelt.",
+      etape3Titre: "Sie bestellen mit −50 %",
+      etape3Texte: "Nach der Prüfung öffnet der Bereich die direkte Bestellung per Karte mit <strong>50 % Rabatt</strong>, ab der ersten Lizenz. Kein Angebot anzufordern.",
+      etape4Titre: "Sie vergeben die Lizenzen",
+      etape4Texte: "Sie sind personengebunden: Der Administrator weist sie Lehrkräften, Ausbildern oder den Rechnern des Schulungsraums zu, über dasselbe Dashboard.",
+      apres: "Zuerst das Konto, dann der Nachweis, nach der Prüfung die Bestellung.",
+      titreCout: "Was es kostet",
+      coutTexte1: "Der Rabatt entspricht dem Studierendentarif: <strong>50 % auf den öffentlichen Preis</strong> der <a href=\"/tarifs/\">Preisseite</a>. Keine Mehrwertsteuer, Art. 293 B des französischen Steuergesetzbuchs — es wird keine Steuer hinzugefügt.",
+      titreQui: "Lernende oder Einrichtung?",
+      quiTexte: "Studierende oder Auszubildende, die sich selbst ausstatten, nehmen den <a href=\"/tarifs/\">Studierendentarif</a>, mit Nachweis, für den persönlichen Gebrauch. Eine Lehrkraft wird über ihre Einrichtung ausgestattet: Die Lizenz der Einrichtung gilt für sie.",
+      pied: "© 2026 Kantibat · Website gehostet von GitHub, Inc., San Francisco, USA · Dienst und Daten gehostet von OVH SAS, 2 rue Kellermann, 59100 Roubaix, Frankreich · <a href=\"/tarifs/\">Preise</a> · <a href=\"https://api.kantibat.com/connexion\">Kundenbereich</a> (auf Französisch) · <a href=\"/mentions-legales/\">Impressum</a> (auf Französisch)",
+      publicAria: "Für wen",
+      repereEtudiants: "Studierende und Auszubildende",
+      offreEtudiantTitre: "Studierendenrabatt −50 %",
+      uniteMois: " / Monat",
+      tvaMention: "Keine Mehrwertsteuer, Art. 293 B des französischen Steuergesetzbuchs — es wird keine Steuer hinzugefügt.",
+      detailEtudiant: "<strong>Oder 44,99 € / Jahr.</strong>",
+      memeAppliFonctions: "Dieselbe Anwendung, alle Funktionen inbegriffen",
+      douzeMois: "12 Monate, danach ohne Unterbrechung zum normalen Tarif",
+      pourApprentissage: "Zum Erlernen des Berufs, nicht für den professionellen Einsatz",
+      demarcheEtudiant: "Nachweis wird im nächsten Schritt angefordert. <a href=\"/cgv/\">Artikel 6 der Verkaufsbedingungen</a>.",
+      boutonAbonner: "Abonnieren",
+      essaiEtudiant: "Erst Nachweis, dann Zahlung. 60 Tage testen ohne Kreditkarte: Sie müssen nur ein Konto erstellen.",
+      publicMoi: "Einzelperson",
+      publicEntreprise: "Unternehmen",
+      publicEcole: "Schule",
+      repereEcoles: "Schulen, Ausbildungszentren, Hochschulen",
+      offreEtablissementTitre: "Einrichtung",
+      uniteParPoste: " pro Lizenz",
+      etabMention: "Auf den öffentlichen Preis, ab der ersten Lizenz. Keine Mehrwertsteuer, Art. 293 B des französischen Steuergesetzbuchs.",
+      etabDetail: "Die Einrichtung kauft, erhält die Rechnung und weist jede Lizenz zu.",
+      etabPuce1: "Derselbe Bereich wie für ein Unternehmen, um einen ganzen Raum auszustatten",
+      etabPuce2: "Namentliche Lizenzen: Lehrkräfte, Ausbilder, Rechner im Raum",
+      etabPuce3: "Kein Angebot: erst der Nachweis, dann die direkte Bestellung",
+    },
+    es: {
+      accueil: "Inicio",
+      languesAria: "Idioma",
+      surtitre: "Escuelas, centros de formación y universidades",
+      titrePrincipal: "Equipar un centro de enseñanza",
+      chapo: "−50 % desde la primera licencia, sin pedir presupuesto.",
+      titreParcours: "Cómo funciona",
+      etape1Titre: "Crea la cuenta del centro",
+      etape1Texte: "Quien la crea pasa a ser administrador de la organización. La cuenta abre también el espacio donde ocurre todo lo demás.",
+      etape2Titre: "Sube un justificante",
+      etape2Texte: "Desde el espacio conectado: un documento que acredite que se trata de una escuela, un centro de aprendizaje o una universidad.",
+      etape3Titre: "Hace el pedido, con −50 %",
+      etape3Texte: "Tras la validación, el espacio abre el pedido directo con tarjeta con un <strong>50 % de descuento</strong>, desde la primera licencia. Sin presupuesto que pedir.",
+      etape4Titre: "Asigna las licencias",
+      etape4Texte: "Son nominativas: el administrador las asigna a docentes, formadores o equipos del aula, desde el mismo panel.",
+      apres: "Primero la cuenta, luego el justificante, el pedido tras la validación.",
+      titreCout: "Cuánto cuesta",
+      coutTexte1: "El descuento es el de la tarifa de estudiante: <strong>50 % del precio público</strong> de la <a href=\"/tarifs/\">página de tarifas</a>. IVA no aplicable, art. 293 B del Código Fiscal francés — no se añade ningún impuesto.",
+      titreQui: "¿Alumno o centro?",
+      quiTexte: "Un estudiante o aprendiz que se equipa por su cuenta elige la <a href=\"/tarifs/\">tarifa de estudiante</a>, con justificante, para uso personal. Un docente depende de su centro: es la licencia del centro la que lo equipa.",
+      pied: "© 2026 Kantibat · Sitio alojado por GitHub, Inc., San Francisco, EE. UU. · Servicio y datos alojados por OVH SAS, 2 rue Kellermann, 59100 Roubaix, Francia · <a href=\"/tarifs/\">Tarifas</a> · <a href=\"https://api.kantibat.com/connexion\">Área de cliente</a> (en francés) · <a href=\"/mentions-legales/\">Aviso legal</a> (en francés)",
+      publicAria: "Para quién",
+      repereEtudiants: "Estudiantes y aprendices",
+      offreEtudiantTitre: "Descuento estudiante −50 %",
+      uniteMois: " / mes",
+      tvaMention: "IVA no aplicable, art. 293 B del Código Fiscal francés — no se añade ningún impuesto.",
+      detailEtudiant: "<strong>O 44,99 € / año.</strong>",
+      memeAppliFonctions: "La misma aplicación, con todas las funciones incluidas",
+      douzeMois: "12 meses, y después vuelta a la tarifa normal, sin interrupción",
+      pourApprentissage: "Para aprender el oficio, no para un puesto profesional",
+      demarcheEtudiant: "El justificante se solicita en el siguiente paso. <a href=\"/cgv/\">Artículo 6 de las Condiciones de Venta</a>.",
+      boutonAbonner: "Suscribirse",
+      essaiEtudiant: "Primero el justificante, después el pago. 60 días de prueba sin tarjeta bancaria: solo hay que crear una cuenta.",
+      publicMoi: "Individual",
+      publicEntreprise: "Empresa",
+      publicEcole: "Escuela",
+      repereEcoles: "Escuelas, CFA, universidades",
+      offreEtablissementTitre: "Centro educativo",
+      uniteParPoste: " por licencia",
+      etabMention: "Sobre el precio público, desde la primera licencia. IVA no aplicable, art. 293 B del Código General de Impuestos francés.",
+      etabDetail: "El centro compra, recibe la factura y asigna cada licencia.",
+      etabPuce1: "El mismo espacio que una empresa, para equipar un aula entera",
+      etabPuce2: "Licencias nominativas: profesores, formadores, equipos del aula",
+      etabPuce3: "Sin presupuesto: justificante y luego pedido directo",
+    },
+    vi: {
+      accueil: "Trang chủ",
+      languesAria: "Ngôn ngữ",
+      surtitre: "Trường học, trung tâm đào tạo nghề và đại học",
+      titrePrincipal: "Trang bị cho cơ sở giáo dục",
+      chapo: "−50% ngay từ giấy phép đầu tiên, không cần yêu cầu báo giá.",
+      titreParcours: "Quy trình",
+      etape1Titre: "Bạn tạo tài khoản của cơ sở",
+      etape1Texte: "Người tạo tài khoản trở thành quản trị viên của tổ chức. Tài khoản này cũng mở không gian nơi mọi bước tiếp theo diễn ra.",
+      etape2Titre: "Bạn nộp giấy tờ chứng minh",
+      etape2Texte: "Từ không gian đã đăng nhập: một tài liệu xác nhận đây là trường học, trung tâm đào tạo nghề hoặc đại học.",
+      etape3Titre: "Bạn đặt mua với ưu đãi −50%",
+      etape3Texte: "Sau khi được duyệt, không gian mở chức năng đặt mua trực tiếp bằng thẻ với <strong>mức giảm 50 %</strong>, ngay từ giấy phép đầu tiên. Không cần xin báo giá.",
+      etape4Titre: "Bạn phân bổ giấy phép",
+      etape4Texte: "Giấy phép gắn với từng người: quản trị viên giao cho giáo viên, giảng viên hoặc các máy trong phòng học, từ cùng một bảng điều khiển.",
+      apres: "Tài khoản trước, giấy tờ chứng minh sau, đặt mua sau khi được duyệt.",
+      titreCout: "Chi phí",
+      coutTexte1: "Mức giảm bằng mức giá sinh viên: <strong>giảm 50 % so với giá công khai</strong> trên <a href=\"/tarifs/\">trang Bảng giá</a>. Không áp dụng VAT, điều 293 B Bộ luật Thuế Pháp — không có thuế nào được cộng thêm.",
+      titreQui: "Học viên hay cơ sở?",
+      quiTexte: "Sinh viên hoặc người học nghề tự trang bị cho mình thì chọn <a href=\"/tarifs/\">giá sinh viên</a>, có giấy tờ chứng minh, cho mục đích cá nhân. Giáo viên thì thuộc về cơ sở của mình: giấy phép của cơ sở trang bị cho họ.",
+      pied: "© 2026 Kantibat · Trang web được lưu trữ bởi GitHub, Inc., San Francisco, Hoa Kỳ · Dịch vụ và dữ liệu được lưu trữ bởi OVH SAS, 2 rue Kellermann, 59100 Roubaix, Pháp · <a href=\"/tarifs/\">Bảng giá</a> · <a href=\"https://api.kantibat.com/connexion\">Khu vực khách hàng</a> (tiếng Pháp) · <a href=\"/mentions-legales/\">Thông tin pháp lý</a> (tiếng Pháp)",
+      publicAria: "Dành cho ai",
+      repereEtudiants: "Sinh viên và học nghề",
+      offreEtudiantTitre: "Ưu đãi sinh viên −50%",
+      uniteMois: " / tháng",
+      tvaMention: "Không áp dụng VAT, điều 293 B Bộ luật Thuế Pháp — không có thuế nào được cộng thêm.",
+      detailEtudiant: "<strong>Hoặc 44,99 € / năm.</strong>",
+      memeAppliFonctions: "Cùng một ứng dụng, đầy đủ tính năng",
+      douzeMois: "12 tháng, sau đó trở lại giá thông thường, không gián đoạn",
+      pourApprentissage: "Dành để học nghề, không dành cho công việc chuyên nghiệp",
+      demarcheEtudiant: "Giấy tờ chứng minh sẽ được yêu cầu ở bước tiếp theo. <a href=\"/cgv/\">Điều 6 Điều kiện Bán hàng</a>.",
+      boutonAbonner: "Đăng ký",
+      essaiEtudiant: "Giấy tờ trước, thanh toán sau. Dùng thử 60 ngày không cần thẻ ngân hàng: chỉ cần tạo tài khoản.",
+      publicMoi: "Cá nhân",
+      publicEntreprise: "Doanh nghiệp",
+      publicEcole: "Trường học",
+      repereEcoles: "Trường học, CFA, đại học",
+      offreEtablissementTitre: "Cơ sở đào tạo",
+      uniteParPoste: " mỗi giấy phép",
+      etabMention: "Trên giá công khai, ngay từ giấy phép đầu tiên. Không áp dụng VAT, theo điều 293 B của Bộ luật Thuế Pháp.",
+      etabDetail: "Cơ sở mua, nhận hóa đơn và phân bổ từng giấy phép.",
+      etabPuce1: "Cùng không gian như doanh nghiệp, để trang bị cả một phòng học",
+      etabPuce2: "Giấy phép đứng tên: giáo viên, giảng viên, máy trong phòng",
+      etabPuce3: "Không cần báo giá: giấy tờ chứng minh, rồi đặt hàng trực tiếp",
+    },
+    zh: {
+      accueil: "首页",
+      languesAria: "语言",
+      surtitre: "学校、学徒培训中心与大学",
+      titrePrincipal: "为教学机构配置 Kantibat",
+      chapo: "首个许可证起即享 −50%，无需申请报价。",
+      titreParcours: "流程",
+      etape1Titre: "创建机构账户",
+      etape1Texte: "创建者即成为该组织的管理员。该账户同时开启后续所有操作所在的空间。",
+      etape2Titre: "上传证明文件",
+      etape2Texte: "在登录后的空间中上传一份文件，证明贵方为学校、学徒培训中心或大学。",
+      etape3Titre: "以 −50% 优惠下单",
+      etape3Texte: "审核通过后，空间将开放银行卡直接下单，享受 <strong>50% 折扣</strong>，从第一个许可证起适用。无需申请报价。",
+      etape4Titre: "分配许可证",
+      etape4Texte: "许可证为记名制：管理员在同一控制台中将其分配给教师、培训师或教室中的电脑。",
+      apres: "先建账户，再交证明，审核通过后下单。",
+      titreCout: "费用",
+      coutTexte1: "折扣与学生价相同：<a href=\"/tarifs/\">价格页面</a>公开价格的 <strong>50% 折扣</strong>。不适用增值税，依据法国税法第293 B条 — 不额外加收任何税费。",
+      titreQui: "学员还是机构？",
+      quiTexte: "自行购买的学生或学徒请选择<a href=\"/tarifs/\">学生价</a>，需提供证明，仅限个人使用。教师则由所在机构配置：机构的许可证即为其所用。",
+      pied: "© 2026 Kantibat · 网站由 GitHub, Inc. 托管（美国旧金山） · 服务与数据由 OVH SAS 托管，2 rue Kellermann, 59100 Roubaix, 法国 · <a href=\"/tarifs/\">价格</a> · <a href=\"https://api.kantibat.com/connexion\">客户专区</a>（法语）· <a href=\"/mentions-legales/\">法律声明</a>（法语）",
+      publicAria: "适用对象",
+      repereEtudiants: "学生与学徒",
+      offreEtudiantTitre: "学生优惠 −50%",
+      uniteMois: " / 月",
+      tvaMention: "不适用增值税，依据法国税法第293 B条 — 不额外加收任何税费。",
+      detailEtudiant: "<strong>或每年 44.99 €。</strong>",
+      memeAppliFonctions: "同一应用程序，包含全部功能",
+      douzeMois: "12个月，之后无缝恢复至标准价格",
+      pourApprentissage: "用于学习这门技能，而非专业用途",
+      demarcheEtudiant: "证明材料将在下一步骤中要求提供。<a href=\"/cgv/\">销售条款第6条</a>。",
+      boutonAbonner: "订阅",
+      essaiEtudiant: "先提交证明，后付款。60天试用，无需银行卡：只需创建账户。",
+      publicMoi: "个人",
+      publicEntreprise: "企业",
+      publicEcole: "学校",
+      repereEcoles: "学校、学徒培训中心、大学",
+      offreEtablissementTitre: "教育机构",
+      uniteParPoste: " 每个许可证",
+      etabMention: "以公开价格为基准，首个许可证起适用。不适用增值税，依据法国税法第293 B条。",
+      etabDetail: "由机构购买、接收发票并分配每个许可证。",
+      etabPuce1: "与企业相同的空间，可为整间教室配备",
+      etabPuce2: "记名许可证：教师、培训师、教室电脑",
+      etabPuce3: "无需报价：先提交证明，再直接下单",
+    },
+    ko: {
+      accueil: "홈",
+      languesAria: "언어",
+      surtitre: "학교, 직업훈련센터 및 대학",
+      titrePrincipal: "교육 기관에 Kantibat 도입하기",
+      chapo: "첫 라이선스부터 −50%, 견적 요청이 필요 없습니다.",
+      titreParcours: "진행 방식",
+      etape1Titre: "기관 계정을 만듭니다",
+      etape1Texte: "계정을 만든 사람이 조직의 관리자가 됩니다. 이 계정으로 이후 모든 절차가 진행되는 공간도 열립니다.",
+      etape2Titre: "증빙 서류를 제출합니다",
+      etape2Texte: "로그인한 공간에서 학교, 직업훈련센터 또는 대학임을 증명하는 서류를 올립니다.",
+      etape3Titre: "−50% 할인가로 주문합니다",
+      etape3Texte: "승인 후 공간에서 카드로 바로 주문할 수 있으며, 첫 라이선스부터 <strong>50% 할인</strong>이 적용됩니다. 견적 요청은 필요 없습니다.",
+      etape4Titre: "라이선스를 배정합니다",
+      etape4Texte: "라이선스는 기명식입니다. 관리자가 같은 대시보드에서 교사, 강사 또는 실습실 컴퓨터에 배정합니다.",
+      apres: "계정 먼저, 증빙은 다음, 주문은 승인 후.",
+      titreCout: "비용",
+      coutTexte1: "할인율은 학생 요금과 같습니다: <a href=\"/tarifs/\">요금 페이지</a>의 공개 가격에서 <strong>50% 할인</strong>. 부가가치세 미적용, 프랑스 세법 제293 B조 — 어떠한 세금도 추가되지 않습니다.",
+      titreQui: "학생인가요, 기관인가요?",
+      quiTexte: "스스로 구입하는 학생이나 견습생은 증빙을 제출하고 개인 용도로 <a href=\"/tarifs/\">학생 요금</a>을 선택하세요. 교사는 소속 기관을 통해 제공됩니다. 기관의 라이선스가 교사를 위한 것입니다.",
+      pied: "© 2026 Kantibat · 웹사이트: GitHub, Inc.(미국 샌프란시스코) 호스팅 · 서비스 및 데이터: OVH SAS 호스팅, 2 rue Kellermann, 59100 Roubaix, 프랑스 · <a href=\"/tarifs/\">요금</a> · <a href=\"https://api.kantibat.com/connexion\">고객 센터</a>(프랑스어) · <a href=\"/mentions-legales/\">법적 고지</a>(프랑스어)",
+      publicAria: "대상",
+      repereEtudiants: "학생 및 견습생",
+      offreEtudiantTitre: "학생 할인 −50%",
+      uniteMois: " / 월",
+      tvaMention: "부가가치세 미적용, 프랑스 세법 제293 B조 — 어떠한 세금도 추가되지 않습니다.",
+      detailEtudiant: "<strong>또는 연 44.99 €.</strong>",
+      memeAppliFonctions: "동일한 애플리케이션, 모든 기능 포함",
+      douzeMois: "12개월 후 중단 없이 정상 요금으로 전환",
+      pourApprentissage: "직업을 배우기 위한 용도이며, 전문 업무용이 아닙니다",
+      demarcheEtudiant: "다음 단계에서 증빙서류를 요청합니다. <a href=\"/cgv/\">판매약관 제6조</a>.",
+      boutonAbonner: "구독하기",
+      essaiEtudiant: "증빙서류 제출 후 결제. 신용카드 없이 60일 무료 체험: 계정만 만들면 됩니다.",
+      publicMoi: "개인",
+      publicEntreprise: "기업",
+      publicEcole: "학교",
+      repereEcoles: "학교, 직업훈련센터, 대학",
+      offreEtablissementTitre: "교육기관",
+      uniteParPoste: " 라이선스당",
+      etabMention: "공개 요금 기준, 첫 라이선스부터 적용. 프랑스 조세법 제293 B조에 따라 부가가치세 면제.",
+      etabDetail: "기관이 구매하고 청구서를 받아 각 라이선스를 배정합니다.",
+      etabPuce1: "기업과 같은 공간으로 교실 전체를 갖출 수 있습니다",
+      etabPuce2: "기명 라이선스: 교사, 강사, 교실 컴퓨터",
+      etabPuce3: "견적 불필요: 증빙 제출 후 바로 주문",
+    },
+    ar: {
+      accueil: "الرئيسية",
+      languesAria: "اللغة",
+      surtitre: "المدارس ومراكز التكوين المهني والجامعات",
+      titrePrincipal: "تجهيز مؤسسة تعليمية",
+      chapo: "بخصم −50٪ من الترخيص الأول، دون طلب عرض سعر.",
+      titreParcours: "كيف تسير العملية",
+      etape1Titre: "تنشئون حساب المؤسسة",
+      etape1Texte: "يصبح من ينشئه مسؤول المنظمة. ويفتح الحساب أيضًا المساحة التي تجري فيها كل الخطوات التالية.",
+      etape2Titre: "ترفعون وثيقة إثبات",
+      etape2Texte: "من المساحة بعد تسجيل الدخول: وثيقة تثبت أنكم مدرسة أو مركز تكوين أو جامعة.",
+      etape3Titre: "تطلبون بخصم −50٪",
+      etape3Texte: "بعد المصادقة، تفتح المساحة الطلب المباشر بالبطاقة <strong>بخصم 50٪</strong>، ابتداءً من الترخيص الأول. لا حاجة لطلب عرض سعر.",
+      etape4Titre: "توزّعون التراخيص",
+      etape4Texte: "التراخيص اسمية: يسندها المسؤول إلى المدرّسين أو المكوّنين أو أجهزة القاعة، من لوحة التحكم نفسها.",
+      apres: "الحساب أولًا، ثم الإثبات، ثم الطلب بعد المصادقة.",
+      titreCout: "كم يكلّف",
+      coutTexte1: "الخصم هو نفسه خصم الطلاب: <strong>50٪ من السعر العام</strong> المعروض في <a href=\"/tarifs/\">صفحة الأسعار</a>. لا تُطبَّق ضريبة القيمة المضافة، وفق المادة 293 B من قانون الضرائب الفرنسي — لا تُضاف أي ضريبة.",
+      titreQui: "طالب أم مؤسسة؟",
+      quiTexte: "الطالب أو المتدرّب الذي يجهّز نفسه يختار <a href=\"/tarifs/\">سعر الطلاب</a>، مع إثبات، للاستخدام الشخصي. أما المدرّس فتجهّزه مؤسسته: ترخيص المؤسسة هو ما يغطيه.",
+      pied: "© 2026 Kantibat · استضافة الموقع لدى GitHub, Inc.، سان فرانسيسكو، الولايات المتحدة · استضافة الخدمة والبيانات لدى OVH SAS، 2 rue Kellermann، 59100 Roubaix، فرنسا · <a href=\"/tarifs/\">الأسعار</a> · <a href=\"https://api.kantibat.com/connexion\">مساحة العميل</a> (بالفرنسية) · <a href=\"/mentions-legales/\">إشعار قانوني</a> (بالفرنسية)",
+      publicAria: "لمن",
+      repereEtudiants: "الطلاب والمتدربون",
+      offreEtudiantTitre: "خصم الطلاب −50٪",
+      uniteMois: " / شهر",
+      tvaMention: "لا تُطبَّق ضريبة القيمة المضافة، وفق المادة 293 B من قانون الضرائب الفرنسي — لا تُضاف أي ضريبة.",
+      detailEtudiant: "<strong>أو 44.99 € سنويًا.</strong>",
+      memeAppliFonctions: "التطبيق نفسه، بجميع الميزات",
+      douzeMois: "12 شهرًا، ثم العودة إلى السعر العادي دون انقطاع",
+      pourApprentissage: "لتعلّم المهنة، وليس لاستخدام مهني",
+      demarcheEtudiant: "سيُطلب إثبات في الخطوة التالية. <a href=\"/cgv/\">المادة 6 من شروط البيع</a>.",
+      boutonAbonner: "اشترك",
+      essaiEtudiant: "الإثبات أولًا، ثم الدفع. تجربة مجانية لمدة 60 يومًا دون بطاقة مصرفية: يكفي إنشاء حساب.",
+      publicMoi: "فردي",
+      publicEntreprise: "شركة",
+      publicEcole: "مدرسة",
+      repereEcoles: "مدارس، مراكز تدريب مهني، جامعات",
+      offreEtablissementTitre: "مؤسسة تعليمية",
+      uniteParPoste: " لكل ترخيص",
+      etabMention: "على السعر العام، من الترخيص الأول. لا تنطبق ضريبة القيمة المضافة، المادة 293 B من قانون الضرائب الفرنسي.",
+      etabDetail: "المؤسسة هي التي تشتري وتتلقى الفاتورة وتُسند كل ترخيص.",
+      etabPuce1: "المساحة نفسها المخصصة للشركات، لتجهيز قاعة كاملة",
+      etabPuce2: "تراخيص بأسماء أصحابها: معلمون، مدربون، أجهزة القاعة",
+      etabPuce3: "دون عرض سعر: الإثبات أولًا، ثم الطلب المباشر",
+    }
+  };
+  var HORS_DOM = {};
+  function demarrer() { window.KantibatLangue.init(TRADUCTIONS, HORS_DOM); }
+  if (window.KantibatLangue) { demarrer(); }
+  else { document.addEventListener("DOMContentLoaded", demarrer); }
+})();
+</script>
+
+<!-- La bulle de discussion. `defer` : elle ne retarde pas la page, et la
+     page reste entière sans elle. CHEMIN ABSOLU, et c'est ce qui compte ici :
+     depuis une page en dossier, `discussion.js` viserait
+     `/tarifs/discussion.js` — la bulle disparaîtrait sans une erreur, ni en
+     console ni ailleurs. Voir `site/discussion.js`. -->
+<script src="/discussion.js" defer></script>
+
+
+<!-- Le bandeau d'incident. Ce site est sur un autre hébergement que
+     `api.kantibat.com` : le jour où le serveur tombe, ces pages restent
+     debout tandis que chacun de leurs liens vers le serveur mène au vide.
+     Ce script le constate et le dit. `defer`, et la page reste entière sans
+     lui. Voir `site/sonde-api.js`. -->
+<script src="/sonde-api.js" defer></script>
+<script src="/audience.js" defer></script>
+<script src="/bandeau-v1.js" defer></script>
+</body>
+</html>

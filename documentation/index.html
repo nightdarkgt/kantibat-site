@@ -1,0 +1,1586 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.kantibat.com; media-src 'self' https://api.kantibat.com; font-src 'self'; frame-src 'none'; form-action 'self'; base-uri 'self'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script>try{if(window.top!==window.self){window.top.location=window.self.location}}catch(e){document.documentElement.style.display='none'}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Configuration requise et formats — Kantibat</title>
+<meta name="description" content="Configuration minimale et recommandée de Kantibat sous Windows, Linux et macOS ; formats de plans lus et exportés ; limites connues du produit.">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://kantibat.com/documentation/">
+<link rel="alternate" hreflang="fr" href="https://kantibat.com/documentation/">
+<link rel="alternate" hreflang="en" href="https://kantibat.com/en/documentation/">
+<link rel="alternate" hreflang="x-default" href="https://kantibat.com/documentation/">
+<meta property="og:title" content="Configuration requise, formats et limites connues">
+<meta property="og:description" content="Configuration minimale et recommandée sous Windows, Linux et macOS ; formats lus et exportés ; limites connues.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kantibat.com/documentation/">
+<meta property="og:site_name" content="Kantibat">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:image" content="https://kantibat.com/images/kantibat-512.png">
+<meta property="og:image:alt" content="Icône de Kantibat : un plan et sa ligne de cote entre deux points de mesure.">
+<meta name="twitter:image" content="https://kantibat.com/images/kantibat-512.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/images/kantibat-180.png">
+<style>
+  /* ──────────────────────────────────────────────────────────────────────
+     Page de fond — mêmes jetons que l'accueil, VOLONTAIREMENT recopiés.
+     Un fichier de style partagé serait une deuxième requête et une seconde
+     chance de déployer une page sans son habillage ; le bloc `:root`
+     ci-dessous est donc identique à celui d'`index.html`, et doit le rester
+     (voir LISEZMOI, « Les pages de fond »). Aucune ressource externe.
+     ────────────────────────────────────────────────────────────────────── */
+  @font-face {
+    font-family: "Barlow"; font-style: normal; font-weight: 400; font-display: swap;
+    src: url("../polices/Barlow-400-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  @font-face {
+    font-family: "Barlow"; font-style: normal; font-weight: 400; font-display: swap;
+    src: url("../polices/Barlow-400-vietnamese.woff2") format("woff2");
+    unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+  }
+  @font-face {
+    font-family: "Barlow"; font-style: normal; font-weight: 600; font-display: swap;
+    src: url("../polices/Barlow-600-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  @font-face {
+    font-family: "Barlow"; font-style: normal; font-weight: 600; font-display: swap;
+    src: url("../polices/Barlow-600-vietnamese.woff2") format("woff2");
+    unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+  }
+  @font-face {
+    font-family: "Barlow"; font-style: normal; font-weight: 700; font-display: swap;
+    src: url("../polices/Barlow-700-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  @font-face {
+    font-family: "Barlow"; font-style: normal; font-weight: 700; font-display: swap;
+    src: url("../polices/Barlow-700-vietnamese.woff2") format("woff2");
+    unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+  }
+  @font-face {
+    font-family: "Barlow Condensed"; font-style: normal; font-weight: 700; font-display: swap;
+    src: url("../polices/BarlowCondensed-700-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  @font-face {
+    font-family: "Barlow Condensed"; font-style: normal; font-weight: 700; font-display: swap;
+    src: url("../polices/BarlowCondensed-700-vietnamese.woff2") format("woff2");
+    unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+  }
+  @font-face {
+    font-family: "JetBrains Mono"; font-style: normal; font-weight: 400; font-display: swap;
+    src: url("../polices/JetBrainsMono-400-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  @font-face {
+    font-family: "JetBrains Mono"; font-style: normal; font-weight: 400; font-display: swap;
+    src: url("../polices/JetBrainsMono-400-vietnamese.woff2") format("woff2");
+    unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+  }
+
+  :root {
+    color-scheme: light;
+    --surface: #ffffff;
+    --papier: #f4f2ed;
+    --encre: #16181c;
+    --graphite: #5f636b;
+    --filet: #e6e2d8;
+    --filet-fort: #dcd8cf;
+    --cote: #1f4fd0;
+    --surligneur: #f7e05a;
+    --marine: #16181c;
+    --titre: "Barlow Condensed", "Bahnschrift", "DIN Alternate", "Arial Narrow", ui-sans-serif, system-ui, sans-serif;
+    --texte: "Barlow", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --releve: "JetBrains Mono", ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  /* ── LA RACINE SUIT LA FENÊTRE ────────────────────────────────────────
+     CE BLOC EST LE MÊME SUR LES DIX-NEUF PAGES, à la virgule près, et c'est
+     tout l'intérêt qu'il présente. Il a d'abord vécu sur l'accueil seul — et
+     sur ses deux versions de langue, qui en sont la copie tirée par
+     `scripts/site-langue.mjs` : l'accueil grandissait au-delà de 1 920 px
+     pendant que les seize PAGES DE DOCUMENT restaient figées à 17 px, si bien
+     qu'on passait de l'une à l'autre sur un grand écran et que le texte
+     fondait d'un cinquième. Le poser sur
+     `/installer` n'a fait que déplacer la marche d'un cran. Une échelle qui ne
+     vaut pas pour toutes les pages n'est pas une échelle, c'est un écart de
+     plus à retenir — `tests/unit/site-theme-partage.test.ts` le tient
+     désormais avec le reste du chrome.
+
+     `+ 5.4px` n'est pas un réglage à l'œil : c'est l'ordonnée qui fait passer
+     la droite par 16 px À 1 920 PX exactement. SOUS CETTE LARGEUR RIEN NE
+     BOUGE — tout écran d'ordinateur portable rend la page au pixel près comme
+     elle a été validée, et c'est la contrainte qui a dicté la pente, pas
+     l'inverse. Le plafond de 24 px est atteint à 3 380 px.
+
+     TOUT CE QUI EST EN `rem` SUIT, ET C'EST CE QU'ON ACHÈTE : la colonne de la
+     page, ses marges, son pied. Une largeur en `px` posée ici ne suivrait pas
+     et ferait diverger la page de sa propre colonne sur un grand écran ; il
+     n'y en a aucune, et il ne faut pas en introduire.
+
+     `vw` À LA RACINE SE PAIE, et il faut le savoir : les unités de fenêtre ne
+     suivent pas le zoom du navigateur. Le plancher en `px` est ce qui sauve le
+     critère WCAG 1.4.4 — il est atteint dès qu'on zoome, et le zoom reprend
+     alors la main entièrement.
+
+     Les points de rupture ne bougent PAS : une requête de média en `rem` se
+     calcule sur la racine INITIALE (16 px), jamais sur celle-ci. `40rem` vaut
+     donc toujours 640 px de fenêtre, et le repli du téléphone tombe où il
+     tombait. */
+  html {
+    -webkit-text-size-adjust: 100%;
+    font-size: clamp(16px, .55vw + 5.4px, 24px);
+  }
+  body {
+    margin: 0;
+    background: var(--surface);
+    color: var(--encre);
+    font-family: var(--texte);
+    /* 17px à la racine de 16 : le corps suit l'échelle au lieu d'être figé. */
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+
+  /* 48rem plutôt que les 44rem des autres pages de fond : celle-ci porte des
+     tableaux de paramètres et des commandes, qui se lisent mal repliés. Le
+     texte suivi y perd un peu, les relevés y gagnent beaucoup. */
+  .feuille { max-width: 48rem; margin: 0 auto; padding: 0 clamp(1.25rem, 4vw, 2rem); }
+
+  /* ---- LE SOCLE (F980) — le fond et le filigrane de la porte du client.
+         Mêmes jetons, même tracé, même opacité que `api.kantibat.com` et que
+         `/tarifs/`, qui l'a porté le premier.
+         ⚠️ LA TEINTE SE COMPOSE À PARTIR DE `--cote` au lieu de réclamer un
+         jeton `--cote-doux` : le bloc `:root` de ces pages est une recopie
+         de celui de l'accueil (LISEZMOI, « Les pages de fond »), et y ajouter
+         une variable les ferait diverger de leur modèle. ---- */
+  .socle {
+    position: relative; overflow: hidden;
+    border-bottom: 1px solid var(--filet);
+    background:
+      radial-gradient(120% 90% at 8% 0%, color-mix(in srgb, var(--cote) 9%, #fff) 0%, transparent 62%),
+      linear-gradient(155deg, var(--papier) 0%, var(--surface) 100%);
+  }
+  /* Le filigrane est DERRIÈRE et ne prend jamais le clic : c'est un fond, pas
+     un dessin qu'on vient lire. Son voisin repasse donc en « relative », sans
+     quoi le texte glisserait dessous. */
+  .socle .filigrane {
+    position: absolute; right: -4%; bottom: -18%; width: 42%;
+    color: var(--cote); opacity: .13; pointer-events: none;
+  }
+  .socle > .feuille { position: relative; }
+  /* ---- LE BANDEAU TIENT LE BORD DE LA PAGE (F980) ----
+         Il vivait DANS la colonne de lecture (52 rem, centrée), si bien que sur
+         un écran large la marque et le retour flottaient au milieu du vide —
+         relevé par l'Éditeur le 2026-08-22, flèche tracée jusqu'au bord gauche.
+         Un retour « à gauche » ne veut pas dire « à gauche d'une colonne
+         centrée » : il veut dire au bord, là où la main va le chercher.
+
+         Le débordement vaut la moitié de (fenêtre − 56 rem), soit toujours
+         2 rem de MOINS que la marge libre réelle — ces 2 rem couvrent la barre
+         de défilement, que `100vw` compte et que la feuille ne voit pas. Nul
+         sous 56 rem de fenêtre : sur mobile, le bandeau reste dans sa colonne,
+         qui EST déjà la largeur de l'écran. ---- */
+  /* ---- LE RETOUR PASSE DEVANT LA MARQUE (2026-08-23) ----
+         Demandé par l'Éditeur : le bouton « ← Accueil » est le PREMIER objet du
+         bandeau, le logotype le second. Ce que ça répare tient au sens de
+         lecture — en français, l'œil et le pouce partent du coin haut-gauche,
+         et c'est là qu'on cherche la sortie d'une page de fond. La marque y
+         était assise, si bien que le geste le plus fréquent tombait DERRIÈRE le
+         logotype, à une distance qui dépend de la longueur d'un mot.
+
+         RIEN D'AUTRE NE CHANGE, et c'est le point : les deux mènent déjà à la
+         même page, le cadre et le corps du bouton restent ceux de F966, le
+         bandeau tient toujours le bord (F980). Seul l'ordre bascule.
+
+         MÊME ORDRE DANS L'ESPACE CLIENT (`kantibat-abonnements`, la feuille et
+         les portes), changé le même jour : les deux surfaces venaient à peine
+         de se rejoindre, elles ne doivent pas se remettre à diverger sur le
+         coin qu'on regarde en premier. ---- */
+  .bandeau {
+    display: flex; align-items: center; justify-content: flex-start;
+    gap: 1rem 1.5rem; flex-wrap: wrap;
+    padding: 1.5rem 0 1.25rem;
+    border-bottom: 1px solid var(--filet);
+    margin-inline: calc(-1 * clamp(0rem, (100vw - 56rem) / 2, 100rem));
+  }
+  .marque { font-size: 1.15rem; letter-spacing: .01em; color: var(--encre); text-decoration: none; }
+  .marque .eclair { color: var(--graphite); margin-right: .12em; }
+  .marque strong { color: var(--cote); font-weight: 700; }
+
+  /* Choix de langue — repris à l'identique de l'accueil (voir `site/index.html`
+     et `site/langue.js`). Masqué par défaut, révélé par le script. */
+  .langues { display: flex; }
+  .langues[hidden] { display: none; }
+  .langue {
+    font-family: var(--releve); font-size: .86rem; letter-spacing: .06em;
+    background: transparent; border: 1px solid var(--filet); border-radius: 5px;
+    color: var(--graphite); padding: .3rem .5rem; cursor: pointer;
+    transition: color .15s ease, border-color .15s ease;
+  }
+  .langue:hover { color: var(--encre); border-color: var(--filet-fort); }
+  @media (max-width: 30rem) {
+    .langue { min-height: 44px; }
+  }
+  /* ---- LE BOUTON DE RETOUR (F966) ----
+         Demandé par l'Éditeur le 2026-08-22, deux captures comparées : celle du
+         site, où « ← ACCUEIL » sortait en 0,7 rem gris, capitales espacées, à
+         l'autre bout du bandeau — et celle de l'espace client
+         (`api.kantibat.com/connexion`), où le retour est un vrai bouton bordé,
+         à GAUCHE, sous la marque. « Pourquoi le bouton retour est différent ? »
+
+         Il n'y avait aucune raison, et le petit était le mauvais : la sortie
+         d'une page de fond est le geste qu'on cherche quand on a fini de lire,
+         et il était rendu à la taille d'une mention légale, du côté où l'œil ne
+         va pas en français.
+
+         ⚠️ LA PAGE MODÈLE VIT DANS UN AUTRE DÉPÔT (`kantibat-abonnements`) :
+         c'est cette forme-ci qui la rejoint, l'inverse n'est pas possible d'ici.
+         Ce qui est repris est ce qui se voit — cadre, taille de corps, place à
+         gauche —, pas le libellé : « Le site kantibat.com » nomme un domaine
+         qu'on quitte, ce qui n'a pas de sens à l'intérieur du site.
+
+         La flèche est DÉCORATIVE (`aria-hidden`) : un lecteur d'écran annonce
+         « Accueil », et non « flèche vers la gauche Accueil ». ---- */
+  .retour-accueil {
+    display: inline-flex; align-items: center; gap: .45rem;
+    padding: .42rem .85rem;
+    background: var(--surface);
+    border: 1px solid var(--filet-fort);
+    border-radius: .35rem;
+    color: var(--encre); text-decoration: none;
+    font-size: .92rem; font-weight: 600;
+    white-space: nowrap;
+  }
+  .retour-accueil:hover { border-color: var(--cote); color: var(--cote); }
+  .retour-accueil .fleche { line-height: 1; opacity: .8; }
+
+  .entete { padding: clamp(2.6rem, 7vw, 4rem) 0 clamp(1.6rem, 4vw, 2.4rem); }
+  .surtitre {
+    font-family: var(--releve);
+    font-size: .72rem; letter-spacing: .16em; text-transform: uppercase;
+    color: var(--graphite);
+    margin: 0 0 1.1rem;
+  }
+  h1 {
+    font-family: var(--titre);
+    font-weight: 700;
+    font-size: clamp(2.1rem, 5.5vw, 3.4rem);
+    line-height: 1.02; letter-spacing: -.005em;
+    margin: 0; max-width: 20ch;
+  }
+  .chapo {
+    font-size: clamp(1.02rem, 2.2vw, 1.15rem);
+    color: #33312e;
+    margin: 1.5rem 0 0;
+  }
+
+  .corps { padding-bottom: 1rem; }
+  .bloc { padding: clamp(2rem, 4vw, 2.8rem) 0 0; }
+  .bloc h2 {
+    font-family: var(--titre);
+    font-weight: 600;
+    font-size: clamp(1.45rem, 3.2vw, 1.85rem);
+    line-height: 1.14; letter-spacing: .005em;
+    margin: 0 0 .9rem;
+    padding-top: 1.6rem;
+    border-top: 1px solid var(--filet);
+  }
+  .bloc h3 {
+    font-family: var(--titre);
+    font-weight: 600;
+    font-size: 1.12rem; letter-spacing: .005em;
+    margin: 1.8rem 0 .4rem;
+  }
+  .bloc p { margin: 0 0 1rem; }
+  .bloc ul { margin: 0 0 1rem; padding-left: 1.2rem; }
+  .bloc li { margin-bottom: .55rem; }
+  .bloc li::marker { color: var(--cote); }
+  .bloc strong { font-weight: 600; }
+  .bloc a { color: var(--cote); text-decoration-color: var(--filet-fort); text-underline-offset: 3px; }
+  .bloc a:hover { text-decoration-color: var(--cote); }
+  a:focus-visible { outline: 2px solid var(--cote); outline-offset: 3px; }
+
+  code, .releve { font-family: var(--releve); font-size: .88em; }
+  code { background: var(--papier); border: 1px solid var(--filet); border-radius: 4px; padding: .08em .32em; }
+  /* Les commandes sont données pour être COPIÉES : elles débordent plutôt
+     qu'elles ne se replient, un chemin Windows coupé au milieu se recolle
+     faux. */
+  pre {
+    font-family: var(--releve); font-size: .82rem; line-height: 1.7;
+    background: var(--papier); border: 1px solid var(--filet); border-left: 3px solid var(--cote);
+    border-radius: 8px; padding: .9rem 1.1rem; margin: 0 0 1rem;
+    overflow-x: auto;
+  }
+  pre code { background: none; border: none; padding: 0; font-size: 1em; }
+
+  .encart {
+    background: var(--papier);
+    border: 1px solid var(--filet);
+    border-left: 3px solid var(--cote);
+    border-radius: 8px;
+    padding: 1.1rem 1.25rem;
+    margin: 0 0 1rem;
+  }
+  .encart p:last-child { margin-bottom: 0; }
+  .encart .intitule-encart {
+    display: block; margin-bottom: .45rem;
+    font-family: var(--releve);
+    font-size: .66rem; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--cote);
+  }
+
+  .tableau { overflow-x: auto; margin: 1rem 0; }
+  .tableau table { border-collapse: collapse; width: 100%; font-size: .93rem; }
+  .tableau th, .tableau td {
+    border: 1px solid var(--filet); padding: .55rem .7rem; text-align: left;
+    vertical-align: top;
+  }
+  .tableau th { background: var(--papier); font-weight: 600; }
+  .tableau code { background: none; border: none; padding: 0; }
+
+  /* ══ LE TABLEAU DE CONFIGURATION — MÊME HABIT SUR LES QUATRE PAGES (F1571) ══
+     Demandé par l'Éditeur le 2026-09-27, sur deux captures de `/installer/` :
+     « on peut pas faire mieux comme tableau ? ». Cinq défauts, tous de
+     présentation, aucun de contenu :
+     - les colonnes sautaient d'un tableau à l'autre (la colonne du palier le plus haut à 622 px
+       sous Windows, vers 780 sous macOS et Linux) : trois tableaux empilés qui
+       ne tombent pas d'aplomb se lisent comme trois documents. D'où
+       `table-layout: fixed` et une première colonne à largeur fixe ;
+     - la colonne qui fait changer de machine, le palier le plus haut, ne se signalait
+       que par un « 16 Go » en gras. Elle porte maintenant un fond et un
+       filet, et ce qu'elle CHANGE passe à la couleur de la cote ;
+     - « Minimum » et « Recommandé sans IA » se répètent sur quatre lignes sur
+       six : une case identique à sa voisine de gauche s'efface (`pareil`),
+       et l'écran de 2560 × 1440 ressort comme la vraie différence ;
+     - la prose (Tahoe, Ubuntu, la carte graphique) pesait comme un chiffre :
+       elle descend d'un cran (`prose`) ;
+     - trois tableaux pour une question qui n'en demande qu'un — ce que règle
+       le sélecteur de système, plus bas, sur les pages qui les empilent.
+
+     AUCUNE CELLULE NE BOUGE : ni texte, ni `colspan`, ni ordre des lignes.
+     `site-config-requise-recopiee.test.ts` compare toujours les copies à
+     `/documentation`, la page OPPOSABLE ; ce bloc ne pose que des classes, et
+     `site-config-requise-habit.test.ts` tient qu'elles disent vrai — une case
+     `pareil` qui ne répète plus sa voisine, après un chiffre corrigé, serait
+     un chiffre grisé à tort.
+
+     RECOPIÉ À L'IDENTIQUE sur `/installer/`, `/tarifs/`, `/documentation/` et
+     `/deploiement-entreprise/` (pas de feuille partagée, LISEZMOI « Les pages
+     de fond ») : le même test compare les quatre copies. Les couleurs passent
+     par des jetons avec repli, parce que les quatre pages n'en déclarent pas
+     le même jeu. Les propriétés sont LOGIQUES (`inline-start`) : la page
+     arabe se lit de droite à gauche, et son filet doit suivre. */
+  .config-poste table { table-layout: fixed; min-width: 34rem; }
+  .config-poste thead th { white-space: normal; vertical-align: bottom; }
+  .config-poste thead th:first-child { width: 19%; }
+  .config-poste caption {
+    caption-side: top; text-align: start; padding-bottom: .5rem;
+    font-family: var(--releve); font-size: .68rem;
+    letter-spacing: .13em; text-transform: uppercase; color: var(--graphite);
+  }
+  .config-poste td { font-variant-numeric: tabular-nums; }
+  .config-poste tbody td:first-child { color: var(--graphite); }
+  .config-poste td.pareil { color: var(--muet, #7c818a); }
+  .config-poste td.prose { color: var(--graphite); font-size: .86rem; line-height: 1.5; }
+  .config-poste td.prose strong { color: var(--encre); }
+
+  /* Le sélecteur de système, sur les pages qui EMPILENT les trois tableaux
+     (`/installer/`, `/tarifs/`). Il naît `hidden` et c'est son script qui le
+     montre : sans script, les trois tableaux restent affichés l'un sous
+     l'autre, comme avant, et rien n'est caché. Même pastille que le
+     sélecteur « Individuel · Entreprise · École » de `/tarifs/`. */
+  .config-systemes {
+    display: inline-flex; flex-wrap: wrap; gap: .2rem; margin: .4rem 0 .2rem;
+    background: var(--papier); border: 1px solid var(--filet-fort, var(--filet));
+    border-radius: 999px; padding: .25rem;
+  }
+  .config-systemes[hidden] { display: none; }
+  .config-systemes button {
+    font: inherit; font-weight: 600; color: var(--graphite); cursor: pointer;
+    background: none; border: 0; border-radius: 999px; padding: .45rem 1.25rem;
+  }
+  .config-systemes button:hover { color: var(--encre); }
+  .config-systemes button[aria-selected="true"] {
+    background: var(--surface, #fff); color: var(--encre);
+    box-shadow: 0 0 0 1px var(--filet-fort, var(--filet));
+  }
+  .config-systemes button:focus-visible { outline: 2px solid var(--cote); outline-offset: 2px; }
+  /* Un tableau masqué reste un frère : sans cette ligne, l'écart posé entre
+     deux tableaux empilés s'appliquerait au seul tableau montré. */
+  .config-systemes:not([hidden]) ~ .tableau.config-poste { margin-top: .9rem; }
+  /* SUR TÉLÉPHONE, LE LIBELLÉ MONTE AU-DESSUS DE SA LIGNE (F1571). Demandé le
+     2026-09-27 sur la capture à 390 px : le tableau défilait de côté, et la
+     colonne du palier le plus haut — celle qui fait changer de machine — restait
+     HORS de l'écran tant qu'on ne faisait pas glisser. Choisie sur maquette
+     contre la fiche par ligne (deux fois plus longue, trois libellés de plus à
+     traduire) et le palier unique (on ne compare plus) : c'est la seule qui
+     garde la comparaison entière sur 360 px, sans toucher au HTML. Chaque ligne
+     devient une grille de trois colonnes, et son libellé en occupe toute la
+     largeur au-dessus ; les fusions se lisent sur les `colspan` existants.
+     Les filets se reposent à plat : hors du modèle de tableau, les cadres de
+     `/tarifs/` et de `/documentation/` se doubleraient. */
+  @media (max-width: 36rem) {
+    .config-poste table, .config-poste caption, .config-poste thead,
+    .config-poste tbody, .config-poste th, .config-poste td { display: block; }
+    .config-poste table { min-width: 0; }
+    .config-poste tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .config-poste thead th:first-child { display: none; }
+    .config-poste th, .config-poste td {
+      border: 0; border-bottom: 1px solid var(--filet-doux, var(--filet));
+      padding: .4rem .45rem .55rem;
+    }
+    .config-poste tbody td:first-child {
+      grid-column: 1 / -1; border-bottom: 0; padding-bottom: .1rem; font-size: .78rem;
+    }
+    .config-poste td[colspan="2"] { grid-column: span 2; }
+    .config-poste td[colspan="3"] { grid-column: 1 / -1; }
+  }
+  /* ══ fin du tableau de configuration ══ */
+
+  .suite {
+    margin: clamp(2.4rem, 5vw, 3.2rem) 0 0;
+    padding-top: 1.6rem;
+    border-top: 1px solid var(--filet);
+  }
+  .suite p { margin: 0 0 .6rem; }
+
+  .pied {
+    max-width: 48rem; margin: 0 auto;
+    padding: 0 clamp(1.25rem, 4vw, 2rem) 3rem;
+    font-family: var(--releve);
+    font-size: .66rem; letter-spacing: .06em;
+    color: var(--graphite);
+    text-align: center; line-height: 1.9;
+  }
+  .pied a { color: inherit; text-decoration-color: var(--filet-fort); text-underline-offset: 3px; }
+  .pied a:hover { color: var(--encre); text-decoration-color: currentColor; }
+
+  @media (max-width: 40rem) {
+    body { font-size: 16px; }
+  }
+
+  /* Le lien vers l'autre langue, sous le titre. DISCRET, comme sur
+     `/nouveautes/` (F2189) : une ligne en petit, grise, soulignée au survol —
+     la page parle d'abord de son sujet, pas de sa traduction. */
+  .autre-langue {
+    font-size: .85rem;
+    margin: .7rem 0 0;
+  }
+  .autre-langue a {
+    color: var(--graphite);
+    text-decoration-color: var(--filet-fort); text-underline-offset: 3px;
+  }
+  .autre-langue a:hover { color: var(--cote); text-decoration-color: var(--cote); }
+</style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://kantibat.com/documentation/#article",
+      "url": "https://kantibat.com/documentation/",
+      "headline": "Configuration requise, formats pris en charge et limites connues",
+      "description": "Configuration minimale et recommandée de Kantibat sous Windows, Linux et macOS ; formats de plans lus et exportés ; limites connues du produit.",
+      "inLanguage": "fr-FR",
+      "isPartOf": { "@id": "https://kantibat.com/#site" },
+      "author": { "@id": "https://kantibat.com/#editeur" },
+      "publisher": { "@id": "https://kantibat.com/#editeur" },
+      "about": { "@id": "https://kantibat.com/#logiciel" },
+      "dateModified": "2026-11-27",
+      "articleSection": [
+        "Ce que cette page engage",
+        "Configuration requise — Windows",
+        "Configuration requise — Linux",
+        "Configuration requise — macOS",
+        "Formats pris en charge",
+        "Limites connues"
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://kantibat.com/#editeur",
+      "name": "Kantibat",
+      "legalName": "KANTIBAT SAS",
+      "email": "contact@kantibat.com",
+      "url": "https://kantibat.com/",
+      "founder": { "@id": "https://kantibat.com/#auteur" },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "147 boulevard Henri Sellier",
+        "postalCode": "92150",
+        "addressLocality": "Suresnes",
+        "addressCountry": "FR"
+      },
+      "identifier": [
+        { "@type": "PropertyValue", "name": "SIREN", "value": "108512070" },
+        { "@type": "PropertyValue", "name": "RCS", "value": "Nanterre 108 512 070" },
+        { "@type": "PropertyValue", "name": "EUID", "value": "FR9201.108512070" }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://kantibat.com/#auteur",
+      "name": "Jérôme Mougin",
+      "url": "https://kantibat.com/"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<!-- ══ LE SOCLE — LA SIGNATURE DE LA PORTE DU CLIENT, SUR TOUTES LES PAGES (F980) ══
+     Demandé par l'Éditeur le 2026-08-22, deux captures comparées : cette
+     page-ci, blanche, contre `api.kantibat.com/connexion`, qui porte le
+     dégradé papier et le filigrane du métré. « Pourquoi je n'ai pas le thème
+     Kantibat comme en PJ2 ? »
+
+     La réponse était : parce qu'il n'existait que sur `/tarifs/`. Il y avait
+     été porté au motif que c'est « la seule page du site où l'on engage de
+     l'argent » — vrai le jour où on l'a écrit, faux depuis : la page
+     d'installation est celle où l'on télécharge un exécutable que Windows va
+     signaler, et « la page a-t-elle l'air vraie » y pèse au moins autant.
+
+     RIEN N'EST CHARGÉ, et c'est la moitié de l'intérêt : le dégradé sort des
+     jetons, le filigrane est un tracé écrit dans le document. Aucune requête
+     ne part vers un tiers. ══ -->
+<div class="socle">
+  <svg class="filigrane" viewBox="0 0 320 240" fill="none"
+    stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
+    <path d="M40 200V70l70-38 70 38v130"/>
+    <path d="M110 200v-56h44v56"/>
+    <path d="M180 200V108h100v92"/>
+    <path d="M204 132h24v24h-24zM248 132h20v24h-20zM204 168h24v20h-24z"/>
+    <path d="M62 96h34v30H62z"/>
+    <path d="M20 214h280" stroke-dasharray="1 7"/>
+    <path d="M40 224v10M180 224v10M40 229h140" stroke-width="1.4"/>
+    <path d="M36 226l4 3-4 3M184 226l-4 3 4 3" stroke-width="1.4"/>
+    <path d="M306 108v92M301 108h10M301 200h10" stroke-width="1.4"/>
+  </svg>
+<div class="feuille">
+
+  <header class="bandeau">
+    <a class="retour-accueil" href="/" data-t="retourAccueil" data-t-html="1"><span class="fleche" aria-hidden="true">←</span> Accueil</a>
+    <a class="marque" href="/"><span class="eclair" aria-hidden="true">⌁</span> Kanti<strong>bat</strong></a>
+    <span class="langues" hidden>
+      <select id="langue" class="langue" data-t-aria="languesAria" aria-label="Choix de la langue">
+        <option value="fr">Français</option>
+        <option value="en">English</option>
+        <option value="de">Deutsch</option>
+        <option value="es">Español</option>
+        <option value="vi">Tiếng Việt</option>
+        <option value="zh">中文</option>
+        <option value="ko">한국어</option>
+        <option value="ar">العربية</option>
+      </select>
+    </span>
+  </header>
+
+  <div class="entete">
+    <p class="surtitre" data-t="surtitre">Documentation — configuration, formats, limites</p>
+    <h1 data-t="titre">Configuration requise, formats et limites connues</h1>
+    <p class="autre-langue"><a href="/en/documentation/" lang="en" hreflang="en">Read in English</a></p>
+    <p class="chapo" data-t="chapo">C'est la page que désignent les conditions générales de vente. Elle dit quelle machine il faut, ce que Kantibat sait ouvrir et exporter, et ce qu'il ne sait pas faire. Page mise à jour le 25 novembre 2026.</p>
+  </div>
+</div>
+</div>
+
+<div class="feuille">
+<main class="corps">
+
+    <section class="bloc">
+      <h2 data-t="engageTitre">Ce que cette page engage</h2>
+      <p data-t="engage1" data-t-html="1">Les conditions générales de vente renvoient ici pour trois choses : la <strong>configuration requise</strong>, les <strong>formats pris en charge</strong> et les <strong>limites connues</strong>. Ce qui y figure est donc opposable — c'est la description du produit sur laquelle on s'engage, pas un argumentaire.</p>
+      <p data-t="engage2" data-t-html="1">Elle est <strong>datée</strong>, et c'est volontaire. Un produit qui bouge périme sa fiche technique ; une page sans date laisse croire le contraire. La date en tête est celle de la dernière relecture, pas celle du dernier changement de style.</p>
+      <p data-t="engage3">Un chiffre qui manque ici vaut mieux qu'un chiffre inventé : ce qui n'a pas été éprouvé est écrit comme tel, nommément.</p>
+    </section>
+
+    <section class="bloc" id="windows">
+      <h2 data-t="winTitre">Configuration requise — Windows</h2>
+      <p data-t="winIntro" data-t-html="1">Windows 64 bits est la <strong>plateforme de référence</strong> : c'est celle sur laquelle le produit est construit et éprouvé en premier, et son installateur est signé d'un certificat délivré par Microsoft. macOS reçoit lui aussi un paquet signé et une mise à jour automatique&nbsp;; Linux, ni l'un ni l'autre. Kantibat est une application Electron qui rend du PDF : elle est <strong>légère</strong>. Ce qui fait monter la mémoire, ce sont les plans ouverts en onglets et la définition des A0, jamais le moteur de comptage — il est déterministe et il tient dans le processeur.</p>
+      <div class="tableau config-poste">
+        <table>
+          <caption class="releve" data-t="winCaption" style="caption-side: top; text-align: left; padding-bottom: .5rem; color: var(--graphite); font-size: .68rem; letter-spacing: .13em; text-transform: uppercase;">Poste utilisateur — Windows</caption>
+          <thead>
+            <tr><th></th><th data-t="colMini">Minimum</th><th data-t="colReco">Recommandé</th></tr>
+          </thead>
+          <tbody>
+            <tr><td data-t="winSysteme">Système</td><td>Windows 10 ou 11, 64 bits</td><td>Windows 11, 64 bits</td></tr>
+            <tr><td data-t="winProcesseur">Processeur</td><td data-t="win4coeurs1">x64, 4 cœurs</td><td class="pareil" data-t="win4coeurs2">x64, 4 cœurs</td></tr>
+            <tr><td data-t="winMemoire">Mémoire vive</td><td>8 Go</td><td class="pareil">8 Go</td></tr>
+            <tr><td data-t="winDisque">Disque</td><td>SSD, ~2 Go</td><td class="pareil">SSD, ~2 Go</td></tr>
+            <tr><td data-t="winEcran">Écran</td><td>1920 × 1080</td><td>2560 × 1440</td></tr>
+            <tr><td data-t="winCarteGraphique">Carte graphique</td><td class="prose" colspan="2" data-t="winAucuneCarte">Aucune carte dédiée n'est nécessaire</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p data-t="win2" data-t-html="1"><strong>Rien d'autre n'est à installer au préalable</strong> : ni Node.js, ni moteur de base de données, ni visionneuse tierce, ni licence de CAO. Le convertisseur DWG est livré dans le paquet.</p>
+      <p data-t="win3" data-t-html="1"><strong>« x64 » désigne les processeurs Intel comme AMD</strong> : il n'y a aucune restriction de marque, et un parc de Core i5 ou i7 est la cible normale du produit. Ce qui n'existe pas, c'est un paquet <strong>Windows sur ARM</strong>.</p>
+      <p data-t="win4" data-t-html="1"><strong>L'écran compte plus que le processeur.</strong> On travaille sur des A0 réduits : un poste de 1920 × 1080 fonctionne, un 2560 × 1440 évite de zoomer en permanence. C'est une appréciation d'usage, pas un prérequis technique.</p>
+      <p data-t="win5" data-t-html="1">Les données du poste — plans, mesures, projets — vivent sous <code>%APPDATA%\Kantibat</code>. Une désinstallation ne les efface pas.</p>
+    </section>
+
+    <section class="bloc" id="linux">
+      <h2 data-t="linuxTitre">Configuration requise — Linux</h2>
+      <p data-t="linuxIntro" data-t-html="1">Kantibat est publié pour <strong>Linux x64</strong> sous trois formes : un <strong>dépôt APT signé en OpenPGP</strong> — la voie que nous éprouvons —, le paquet <code>.deb</code> seul, et une archive à décompresser. C'est <strong>le même produit</strong> que sous Windows — même moteur de comptage, mêmes formats, mêmes exports ; ce qui change est la forme de livraison, et ce qu'elle apporte de mise à jour. Les fichiers, leurs empreintes et les commandes sont sur la <a href="/installer/#linux">page d'installation</a>, le dépôt sous <a href="/installer/#depot-apt">Le dépôt Kantibat</a>.</p>
+      <div class="tableau config-poste">
+        <table>
+          <caption class="releve" data-t="linuxCaption" style="caption-side: top; text-align: left; padding-bottom: .5rem; color: var(--graphite); font-size: .68rem; letter-spacing: .13em; text-transform: uppercase;">Poste utilisateur — Linux</caption>
+          <thead>
+            <tr><th></th><th data-t="colMini2">Minimum</th><th data-t="colReco2">Recommandé</th></tr>
+          </thead>
+          <tbody>
+            <tr><td data-t="linuxArchitecture">Architecture</td><td colspan="2">x86-64</td></tr>
+            <tr><td data-t="linuxDistribution">Distribution</td><td class="prose" colspan="2" data-t="linuxDistributionValeur" data-t-html="1">Éprouvée sur <strong>Ubuntu 26.04 LTS</strong>. Toute distribution capable d'installer les dépendances ci-dessous devrait convenir ; nous ne l'avons pas vérifié ailleurs, et nous ne l'écrirons pas avant de l'avoir fait.</td></tr>
+            <tr><td data-t="linuxProcesseur">Processeur</td><td data-t="win4coeurs3">x64, 4 cœurs</td><td class="pareil" data-t="win4coeurs4">x64, 4 cœurs</td></tr>
+            <tr><td data-t="linuxMemoire">Mémoire vive</td><td>8 Go</td><td class="pareil">8 Go</td></tr>
+            <tr><td data-t="linuxDisque">Disque</td><td>SSD, ~450 Mo installé</td><td class="pareil">SSD, ~450 Mo installé</td></tr>
+            <tr><td data-t="linuxEcran">Écran</td><td>1920 × 1080</td><td>2560 × 1440</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p data-t="linux1" data-t-html="1"><strong>Le plancher matériel est celui de Windows</strong>, et pour une raison simple : c'est le même programme qui tourne. Seul l'encombrement disque diffère un peu — l'application occupe environ <strong>445 Mo</strong> une fois posée — c'est la taille relevée sur le paquet <code>.deb</code> construit, pas un ordre de grandeur.</p>
+      <p data-t="linux2">Le paquet <code>.deb</code> déclare ses dépendances ; un gestionnaire de paquets les installe seul :</p>
+      <pre><code>libgtk-3-0  libnotify4  libnss3  libatspi2.0-0
+libdrm2  libgbm1  libxcb-dri3-0  libgomp1
+xdg-utils
+</code></pre>
+      <p data-t="linux3" data-t-html="1"><code>libgomp1</code> mérite un mot : <strong>OpenMP vient de votre distribution</strong>, il n'est pas redistribué dans le paquet. C'est la seule dépendance qui touche le moteur de calcul, et c'est délibéré — embarquer une bibliothèque système est le meilleur moyen d'en avoir deux versions qui se contredisent.</p>
+      <p data-t="linux4" data-t-html="1">Le paquet réclame en outre <strong>l'un</strong> des utilitaires de corbeille du bureau (<code>kde-cli-tools</code>, <code>trash-cli</code>, <code>libglib2.0-bin</code> ou équivalent) : n'importe quel environnement de bureau complet en fournit un.</p>
+      <p data-t="linux5" data-t-html="1"><strong>La mise à jour dépend de la voie prise, et c'est la seule chose qui les sépare vraiment.</strong> Par le <strong>dépôt APT</strong>, le paquet déclare son origine au mécanisme de mises à jour sans intervention du système (<code>unattended-upgrades</code>) : les versions suivantes s'installent seules, comme sous Windows, et un <code>rm</code> sur <code>/etc/apt/apt.conf.d/52kantibat-auto</code> reprend la main. L'index du dépôt étant signé en OpenPGP et portant l'empreinte de chaque paquet, <code>apt</code> refuse tout fichier qui n'y correspond pas — il n'y a plus rien à vérifier à la main.</p>
+      <p data-t="linux6" data-t-html="1"><strong>Le paquet <code>.deb</code> pris à la main et l'archive, eux, ne se mettent jamais à jour</strong>, et ne portent aucune signature d'éditeur : c'est l'empreinte SHA-256 publiée à côté du fichier qui en tient lieu, encore faut-il la comparer. Un poste installé ainsi reste à la version qu'on lui a donnée — l'application ne cherche rien et n'invite jamais à redémarrer. Le service de mise à jour intégré, lui, ne dessert que Windows et macOS.</p>
+    </section>
+
+    <section class="bloc" id="macos">
+      <h2 data-t="macTitre">Configuration requise — macOS</h2>
+      <p data-t="macIntro" data-t-html="1">Un paquet <strong>macOS</strong> est publié, sous deux formes : une image disque <code>.dmg</code> et une archive <code>.zip</code> pour les postes gérés. Le paquet Mac est en version 0.6.15 (Apple Silicon) ; la Version 1 pour Mac est à venir. C'est <strong>le même produit</strong> que sous Windows — même moteur de comptage, mêmes formats, mêmes exports. L'application est <strong>signée d'un certificat Developer ID et notarisée par Apple</strong>, et elle <strong>se met à jour toute seule</strong>, comme sous Windows. Les deux fichiers, leurs empreintes et la marche à suivre sont sur la <a href="/installer/#macos">page d'installation</a>.</p>
+      <p data-t="macIntel" data-t-html="1"><strong>Les Mac à processeur Intel ne sont pas servis.</strong> Le paquet est construit pour <strong>Apple Silicon</strong> — puces M1 et suivantes — et il n'existe ni version universelle, ni exécution sous Rosetta prise en charge. C'est une limite de périmètre, écrite ici plutôt que découverte au téléchargement.</p>
+      <div class="tableau config-poste">
+        <table>
+          <caption class="releve" data-t="macCaption" style="caption-side: top; text-align: left; padding-bottom: .5rem; color: var(--graphite); font-size: .68rem; letter-spacing: .13em; text-transform: uppercase;">Poste utilisateur — macOS</caption>
+          <thead>
+            <tr><th></th><th data-t="colMini3">Minimum</th><th data-t="colReco3">Recommandé</th></tr>
+          </thead>
+          <tbody>
+            <tr><td data-t="macArchitecture">Architecture</td><td colspan="2">Apple Silicon</td></tr>
+            <tr><td data-t="macSysteme">Système</td><td class="prose" colspan="2" data-t="macSystemeValeur" data-t-html="1">Paquet Mac 0.6.15 éprouvé sur <strong>macOS 26 (Tahoe)</strong>, sur un M1 comme sur un M3 Pro. Les versions antérieures devraient convenir ; nous ne l'avons pas vérifié, et nous ne l'écrirons pas avant de l'avoir fait.</td></tr>
+            <tr><td data-t="macProcesseur">Processeur</td><td colspan="2">M1, 8 cœurs</td></tr>
+            <tr><td data-t="macMemoire">Mémoire vive</td><td>8 Go</td><td class="pareil">8 Go</td></tr>
+            <tr><td data-t="macDisque">Disque</td><td>SSD, ~500 Mo installé</td><td class="pareil">SSD, ~500 Mo installé</td></tr>
+            <tr><td data-t="macEcran">Écran</td><td>1920 × 1080</td><td>2560 × 1440</td></tr>
+            <tr><td data-t="macCarteGraphique">Carte graphique</td><td class="prose" colspan="2" data-t="macCarteGraphiqueValeur">Celle de la puce, et il n'y a rien à ajouter.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p data-t="mac1" data-t-html="1"><strong>Le plancher mémoire est celui de Windows et de Linux</strong> : c'est le même programme qui tourne. Ce qui change est plus court à dire qu'à lire — <strong>une puce d'entrée de gamme suffit</strong>.</p>
+      <p data-t="mac3" data-t-html="1"><strong>L'encombrement disque est arrondi vers le haut, et il faut le savoir arrondi.</strong> L'image disque pèse 174 Mo et se jette après installation ; l'application posée dans <code>Applications</code> est du même ordre que sous Linux, où <strong>445 Mo</strong> ont été relevés sur le paquet construit. Nous n'avons pas mesuré ce chiffre au mégaoctet près sur un Mac, et la colonne le dit à ~500 Mo plutôt qu'à un chiffre exact qui n'aurait pas été pris.</p>
+      <p data-t="mac4" data-t-html="1"><strong>La version du Mac peut être en retard sur celle de Windows.</strong> Le paquet ne se construit pas sur la même machine : il exige un Mac, loué à la journée, et il ne suit donc pas nécessairement chaque publication. Le numéro écrit sur le bouton de téléchargement est toujours celui du fichier qu'il sert.</p>
+      <p data-t="mac5" data-t-html="1">Les données du poste — plans, mesures, projets — vivent sous <code>~/Library/Application Support/Kantibat</code>. Désinstaller l'application ne les efface pas.</p>
+      <p data-t="mac6" data-t-html="1">Il n'existe pas de version <strong>iOS ou iPadOS</strong>.</p>
+    </section>
+
+    <section class="bloc" id="formats">
+      <h2 data-t="formatsTitre">Formats pris en charge</h2>
+      <h3 data-t="formatsOuvreTitre">Ce que Kantibat ouvre</h3>
+      <div class="tableau">
+        <table>
+          <caption class="releve" data-t="formatsEntreeCaption" style="caption-side: top; text-align: left; padding-bottom: .5rem; color: var(--graphite); font-size: .68rem; letter-spacing: .13em; text-transform: uppercase;">Plans en entrée</caption>
+          <thead>
+            <tr><th data-t="colFormat1">Format</th><th data-t="colPortee">Portée</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>PDF</strong></td><td data-t="formatPdf">Vectoriel comme scanné. Un plan scanné reste mesurable et pointable ; c'est la lecture automatique de la légende qui s'y dégrade — voir les limites.</td></tr>
+            <tr><td><strong>DXF</strong></td><td data-t="formatDxf">Lu directement.</td></tr>
+            <tr><td><strong>DWG</strong></td><td data-t="formatDwg" data-t-html="1">Des <strong>versions 2000 aux millésimes 2026</strong>, par le moteur de lecture intégré, quel que soit le logiciel qui l'a enregistré. Ni logiciel de CAO, ni licence, ni convertisseur tiers à installer.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p data-t="formats1" data-t-html="1">Le format de fichier DWG n'a pas changé depuis 2018 : un plan enregistré avec une version récente s'ouvre comme un ancien. Seuls les formats <strong>antérieurs à 2000 — R13 et R14</strong> — restent hors de portée du moteur intégré ; un export DXF les ramène.</p>
+      <p data-t="formats2" data-t-html="1">Plusieurs plans s'ouvrent à la fois, en onglets, et les calques du fichier d'origine s'allument ou s'éteignent à volonté : <strong>seul l'affichage change, le fichier reçu n'est jamais modifié</strong>.</p>
+
+      <h3 data-t="formatsExporteTitre">Ce que Kantibat exporte</h3>
+      <div class="tableau">
+        <table>
+          <caption class="releve" data-t="formatsSortiesCaption" style="caption-side: top; text-align: left; padding-bottom: .5rem; color: var(--graphite); font-size: .68rem; letter-spacing: .13em; text-transform: uppercase;">Sorties</caption>
+          <thead>
+            <tr><th data-t="colFormat2">Format</th><th data-t="colContenu">Contenu</th></tr>
+          </thead>
+          <tbody>
+            <tr><td data-t="sortiePdfIntitule" data-t-html="1"><strong>PDF annoté</strong></td><td data-t="sortiePdfValeur">Vos annotations sur un calque distinct, avec un cartouche rappelant le chantier, le plan, l'échelle et la date. Le plan d'origine reste intact.</td></tr>
+            <tr><td><strong>CSV</strong></td><td data-t="sortieCsvValeur">Le relevé des comptages et des mesures, pour reprise dans n'importe quel tableur.</td></tr>
+            <tr><td data-t="sortieExcelIntitule" data-t-html="1"><strong>Classeur Excel</strong></td><td data-t="sortieExcelValeur">Le quantitatif croisé : une colonne par plan, regroupées par étage, prêt à confronter au DPGF.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p data-t="formats3" data-t-html="1"><strong>Ouvrir un plan, l'annoter et en exporter un PDF annoté ne demande ni compte, ni connexion, ni licence</strong> — ni maintenant, ni plus tard. Mesurer, caler l'échelle, compter les symboles et exporter le quantitatif demandent un compte, puis une licence à l'issue de l'essai.</p>
+    </section>
+
+    <section class="bloc" id="limites">
+      <h2 data-t="limitesTitre">Limites connues</h2>
+      <p data-t="limitesIntro">Écrites pour être lues avant d'acheter, pas découvertes en cours de dossier.</p>
+      <ul>
+        <li data-t="limite1" data-t-html="1"><strong>Aucun paquet iOS ou iPadOS</strong>, aucun paquet <strong>Windows sur ARM</strong>, et <strong>aucun Mac Intel</strong> — macOS n'est servi que sur Apple Silicon. Windows x64 est la plateforme de référence ; macOS suit, à une version parfois en retard ; Linux x64 suit également.</li>
+        <li data-t="limite2" data-t-html="1"><strong>Windows avertit deux fois à la première installation, et le certificat n'y peut rien.</strong> L'installateur est signé d'un certificat délivré par Microsoft au nom de KANTIBAT SAS, et publié sur le canal public avec son empreinte SHA-256. Mais Windows juge aussi la <strong>réputation</strong> — le nombre de postes qui ont déjà installé un logiciel portant ce certificat —, et un certificat récent n'en a aucune : « Windows a protégé votre ordinateur » s'affiche donc, et s'effacera de lui-même à mesure que le produit circule. La <a href="/installer/">page d'installation</a> montre les deux écrans et ce qu'il faut y lire.</li>
+        <li data-t="limite3" data-t-html="1"><strong>Le métré n'invente jamais une quantité.</strong> Un chiffre vient d'une mesure sur le plan, d'un pointage ou d'une correspondance de symbole — sinon il est marqué « à métrer ». C'est une limite assumée : Kantibat ne comblera pas un plan illisible à votre place.</li>
+        <li data-t="limite5" data-t-html="1"><strong>Sur un plan scanné, la lecture automatique de la légende reste vide</strong> s'il n'y a pas de texte à lire — rien n'est deviné. Le pointage manuel et le comptage par gabarit restent utilisables, et c'est ainsi qu'on travaille un scan.</li>
+        <li data-t="limite6" data-t-html="1"><strong>Un abonnement couvre un poste actif à la fois.</strong> Se connecter depuis une nouvelle machine libère la précédente ; il n'y a pas d'usage simultané sur 2 postes avec un seul abonnement.</li>
+        <li data-t="limite7" data-t-html="1"><strong>Pas de console d'administration, pas de SAML ni de provisionnement automatique des comptes.</strong> Ce qui se pilote sur un parc se pilote par stratégie de groupe — voir la page de déploiement.</li>
+        <li data-t="limite8" data-t-html="1"><strong>Les données restent sur le poste.</strong> C'est un choix, et il a une contrepartie : aucune synchronisation entre machines, aucune reprise automatique d'un dossier commencé ailleurs. La sauvegarde automatique écrit dans un dossier que vous choisissez.</li>
+      </ul>
+      <p data-t="limitesConclusion">Cette liste est tenue à jour avec le produit. Une limite qui disparaît sort d'ici le jour où elle disparaît réellement, pas le jour où elle est prévue.</p>
+    </section>
+
+    <div class="suite">
+      <p data-t="suite1" data-t-html="1"><strong>Une question que cette page ne tranche pas ?</strong> <code>contact@kantibat.com</code></p>
+      <p data-t="suite2" data-t-html="1">Pour installer sur plusieurs postes gérés — paquet MSI, Intune, contrôle d'application, sauvegarde de parc : <a href="/deploiement-entreprise/">déployer sur un parc géré</a>.</p>
+      <p data-t="suite3" data-t-html="1">Pour comprendre ce que fait le logiciel plutôt que ce qu'il demande : <a href="/metre-sur-plan-pdf/">le métré sur plan PDF, comment ça marche</a>.</p>
+      <p data-t="suite4" data-t-html="1">Pour confier le métré à une IA qui lance la ligne de commande sur votre poste : <a href="/piloter-avec-une-ia/">piloter Kantibat avec une IA</a>.</p>
+      <p data-t="suite5" data-t-html="1">Pas à pas : <a href="/cli/">la CLI de Kantibat</a>, et <a href="/mcp/">brancher Kantibat en MCP</a> sur une application d'IA.</p>
+    </div>
+
+  </main>
+
+</div>
+
+<footer class="pied" data-t="pied" data-t-html="1">
+  © 2026 Kantibat · Site hébergé par GitHub, Inc., San Francisco, États-Unis · Service et données hébergés par OVH SAS, 2 rue Kellermann, 59100 Roubaix, France · <a href="/tarifs/">Tarifs</a> · <a href="https://api.kantibat.com/connexion">Espace client</a> · <a href="/mentions-legales/">Mentions légales</a>
+</footer>
+
+<!-- La bulle de discussion. `defer` : elle ne retarde pas la page, et la
+     page reste entière sans elle. CHEMIN ABSOLU, et c'est ce qui compte ici :
+     depuis une page en dossier, `discussion.js` viserait
+     `/tarifs/discussion.js` — la bulle disparaîtrait sans une erreur, ni en
+     console ni ailleurs. Voir `site/discussion.js`. -->
+<script src="/discussion.js" defer></script>
+
+
+<!-- Le bandeau d'incident. Ce site est sur un autre hébergement que
+     `api.kantibat.com` : le jour où le serveur tombe, ces pages restent
+     debout tandis que chacun de leurs liens vers le serveur mène au vide.
+     Ce script le constate et le dit. `defer`, et la page reste entière sans
+     lui. Voir `site/sonde-api.js`. -->
+<script src="/sonde-api.js" defer></script>
+<script src="/audience.js" defer></script>
+<script src="/bandeau-v1.js" defer></script>
+<script src="/langue.js" defer></script>
+<script defer>
+(function () {
+  "use strict";
+  var TRADUCTIONS = {
+    en: {
+      retourAccueil: "<span class=\"fleche\" aria-hidden=\"true\">←</span> Home",
+      languesAria: "Language",
+      surtitre: "Documentation — requirements, formats, limits",
+      titre: "System requirements, formats and known limits",
+      chapo: "This is the page the terms of sale point to. It states which machine you need, what Kantibat can open and export, and what it cannot do. Page updated on 25 November 2026.",
+
+      engageTitre: "What this page commits to",
+      engage1: "The terms of sale point here for three things: <strong>system requirements</strong>, <strong>supported formats</strong> and <strong>known limits</strong>. What appears here is therefore binding — it is the product description we stand behind, not a sales pitch.",
+      engage2: "It is <strong>dated</strong>, deliberately. A product that keeps moving makes its own spec sheet go stale; an undated page hides that. The date at the top is that of the last review, not of the last style change.",
+      engage3: "A figure missing here is better than an invented one: whatever hasn’t been verified is written as such, by name.",
+
+      winTitre: "System requirements — Windows",
+      winIntro: "Windows 64-bit is the <strong>reference platform</strong>: it is the one the product is built and tested on first, and its installer is signed with a certificate issued by Microsoft. macOS also gets a signed package and automatic updates; Linux gets neither. Kantibat is an Electron application that renders PDF: it stays <strong>lightweight</strong>. What drives memory up is drawings opened in tabs and A0 resolution, never the counting engine — it is deterministic and runs entirely on the processor.",
+      winCaption: "User workstation — Windows",
+      colMini: "Minimum",
+      colReco: "Recommended",
+      winSysteme: "System",
+      winProcesseur: "Processor",
+      win4coeurs1: "x64, 4 cores",
+      win4coeurs2: "x64, 4 cores",
+      winMemoire: "RAM",
+      winDisque: "Storage",
+      winEcran: "Display",
+      winCarteGraphique: "Graphics card",
+      winAucuneCarte: "No dedicated card is needed",
+      win2: "<strong>Nothing else needs installing beforehand</strong>: no Node.js, no database engine, no third-party viewer, no CAD licence. The DWG converter ships inside the package.",
+      win3: "<strong>“x64” covers Intel processors as well as AMD</strong>: there is no brand restriction, and a fleet of Core i5 or i7 machines is the normal target for the product. What doesn’t exist is a <strong>Windows on ARM</strong> package.",
+      win4: "<strong>The display matters more than the processor.</strong> You work on reduced A0 sheets: a 1920 × 1080 machine works, a 2560 × 1440 one saves you from zooming constantly. That is a usage note, not a technical requirement.",
+      win5: "Machine data — drawings, measurements, projects — lives under <code>%APPDATA%\\Kantibat</code>. Uninstalling does not erase it.",
+
+
+      linuxTitre: "System requirements — Linux",
+      linuxIntro: "Kantibat is published for <strong>Linux x64</strong> in three forms: an <strong>OpenPGP-signed APT repository</strong> (the path we test), the standalone <code>.deb</code> package, and an archive to unpack. It is <strong>the same product</strong> as on Windows — same counting engine, same formats, same exports; what changes is the delivery form, and what it brings in terms of updates. The files, their checksums and the commands are on the <a href=\"/installer/#linux\">installation page</a>, the repository under <a href=\"/installer/#depot-apt\">The Kantibat repository</a>.",
+      linuxCaption: "User workstation — Linux",
+      colMini2: "Minimum",
+      colReco2: "Recommended",
+      linuxArchitecture: "Architecture",
+      linuxDistribution: "Distribution",
+      linuxDistributionValeur: "Tested on <strong>Ubuntu 26.04 LTS</strong>. Any distribution able to install the dependencies below should work; we have not verified that elsewhere, and will not write it down until we have.",
+      linuxProcesseur: "Processor",
+      win4coeurs3: "x64, 4 cores",
+      win4coeurs4: "x64, 4 cores",
+      linuxMemoire: "RAM",
+      linuxDisque: "Storage",
+      linuxEcran: "Display",
+      linux1: "<strong>The hardware floor is the same as Windows’</strong>, for a simple reason: it is the same program running. Only the disk footprint differs slightly — the application takes up around <strong>445 MB</strong> once installed — that is the size measured on the built <code>.deb</code> package, not a rough estimate.",
+      linux2: "The <code>.deb</code> package declares its dependencies; a package manager installs them automatically:",
+      linux3: "<code>libgomp1</code> deserves a note: <strong>OpenMP comes from your distribution</strong>, it is not bundled in the package. It is the only dependency that touches the calculation engine, and that is deliberate — bundling a system library is the surest way to end up with two contradicting versions.",
+      linux4: "The package also requires <strong>one</strong> of the desktop trash utilities (<code>kde-cli-tools</code>, <code>trash-cli</code>, <code>libglib2.0-bin</code> or equivalent): any full desktop environment provides one.",
+      linux5: "<strong>Updates depend on the path taken, and that is really the only thing that separates them.</strong> Through the <strong>APT repository</strong>, the package declares its origin to the unattended update mechanism (<code>unattended-upgrades</code>): later versions install themselves, as on Windows, and an <code>rm</code> on <code>/etc/apt/apt.conf.d/52kantibat-auto</code> takes back control. Because the repository index is OpenPGP-signed and carries each package’s checksum, <code>apt</code> refuses any file that does not match it — there is nothing left to check by hand.",
+      linux6: "<strong>The manually downloaded <code>.deb</code> package and the archive, on the other hand, never update themselves</strong>, and carry no publisher signature: the SHA-256 checksum published next to the file stands in for one, and you still have to compare it yourself. A machine installed this way stays on the version it was given — the application checks for nothing and never prompts a restart. The built-in update service, for its part, only serves Windows and macOS.",
+
+      macTitre: "System requirements — macOS",
+      macIntro: "A <strong>macOS</strong> package is published, in two forms: a <code>.dmg</code> disk image and a <code>.zip</code> archive for managed machines. The Mac package is version 0.6.15 (Apple Silicon); Version 1 for Mac is yet to come. It is <strong>the same product</strong> as on Windows — same counting engine, same formats, same exports. The application is <strong>signed with a Developer ID certificate and notarised by Apple</strong>, and it <strong>updates itself</strong>, just like on Windows. Both files, their checksums and the steps to follow are on the <a href=\"/installer/#macos\">installation page</a>.",
+      macIntel: "<strong>Intel-based Macs are not supported.</strong> The package is built for <strong>Apple Silicon</strong> — M1 chips and later — and there is neither a universal build nor supported execution under Rosetta. This is a scope limit, written here rather than discovered at download time.",
+      macCaption: "User workstation — macOS",
+      colMini3: "Minimum",
+      colReco3: "Recommended",
+      macArchitecture: "Architecture",
+      macSysteme: "System",
+      macSystemeValeur: "Mac package 0.6.15 tested on <strong>macOS 26 (Tahoe)</strong>, on an M1 as well as an M3 Pro. Earlier versions should work; we have not verified that, and will not write it down until we have.",
+      macProcesseur: "Processor",
+      macMemoire: "RAM",
+      macDisque: "Storage",
+      macEcran: "Display",
+      macCarteGraphique: "Graphics",
+      macCarteGraphiqueValeur: "The chip’s own, and there is nothing to add.",
+      mac1: "<strong>The memory floor is the same as Windows and Linux</strong>: it is the same program running. What changes is shorter to say than to read — <strong>an entry-level chip is enough</strong>.",
+      mac3: "<strong>The disk footprint is rounded up, and it should be read as such.</strong> The disk image weighs 174 MB and is discarded after installation; the application once placed in <code>Applications</code> is roughly the same size as on Linux, where <strong>445 MB</strong> were measured on the built package. We have not measured this figure to the megabyte on a Mac, and the column states it as ~500 MB rather than an exact figure that was never actually taken.",
+      mac4: "<strong>The Mac version can lag behind the Windows one.</strong> The package is not built on the same machine: it requires a Mac, rented by the day, so it does not necessarily follow every release. The number shown on the download button is always that of the file it serves.",
+      mac5: "Machine data — drawings, measurements, projects — lives under <code>~/Library/Application Support/Kantibat</code>. Uninstalling the application does not erase it.",
+      mac6: "There is no <strong>iOS or iPadOS</strong> version.",
+
+      formatsTitre: "Supported formats",
+      formatsOuvreTitre: "What Kantibat opens",
+      formatsEntreeCaption: "Input drawings",
+      colFormat1: "Format",
+      colPortee: "Coverage",
+      formatPdf: "Vector as well as scanned. A scanned drawing stays measurable and clickable; what degrades is the automatic legend reading — see the limits below.",
+      formatDxf: "Read directly.",
+      formatDwg: "From <strong>version 2000 to the 2026 release</strong>, by the built-in reading engine, whichever software saved it. No CAD software, no licence, no third-party converter to install.",
+      formats1: "The DWG file format has not changed since 2018: a drawing saved with a recent version opens just like an old one. Only formats <strong>predating 2000 — R13 and R14</strong> — stay out of the built-in engine’s reach; a DXF export brings them back.",
+      formats2: "Several drawings open at once, in tabs, and the original file’s layers can be switched on or off at will: <strong>only the display changes, the received file is never modified</strong>.",
+      formatsExporteTitre: "What Kantibat exports",
+      formatsSortiesCaption: "Outputs",
+      colFormat2: "Format",
+      colContenu: "Content",
+      sortiePdfIntitule: "<strong>Annotated PDF</strong>",
+      sortiePdfValeur: "Your annotations on a separate layer, with a title block reminding you of the site, drawing, scale and date. The original drawing stays intact.",
+      sortieCsvValeur: "The record of counts and measurements, for reuse in any spreadsheet.",
+      sortieExcelIntitule: "<strong>Excel workbook</strong>",
+      sortieExcelValeur: "The cross-referenced quantities: one column per drawing, grouped by floor, ready to check against the bill of quantities.",
+      formats3: "<strong>Opening a drawing, annotating it and exporting an annotated PDF needs no account, no sign-in, no licence</strong> — not now, not later. Measuring, calibrating the scale, counting symbols and exporting the quantities need an account, then a licence once the trial ends.",
+
+      limitesTitre: "Known limits",
+      limitesIntro: "Written to be read before buying, not discovered mid-project.",
+      limite1: "<strong>No iOS or iPadOS package</strong>, no <strong>Windows on ARM</strong> package, and <strong>no Intel Mac</strong> — macOS is only served on Apple Silicon. Windows x64 is the reference platform; macOS follows, sometimes a version behind; Linux x64 follows as well.",
+      limite2: "<strong>Windows warns twice on first install, and the certificate cannot help that.</strong> The installer is signed with a certificate issued by Microsoft in the name of KANTIBAT SAS, and published on the public channel with its SHA-256 checksum. But Windows also judges <strong>reputation</strong> — the number of machines that have already installed software carrying that certificate —, and a recent certificate has none: “Windows protected your PC” shows up as a result, and will fade on its own as the product spreads. The <a href=\"/installer/\">installation page</a> shows both screens and what to make of them.",
+      limite3: "<strong>The takeoff never invents a quantity.</strong> A number comes from a measurement on the drawing, a manual mark, or a symbol match — otherwise it is flagged “to be measured”. This is a deliberate limit: Kantibat will not fill in an unreadable drawing on your behalf.",
+      limite5: "<strong>On a scanned drawing, automatic legend reading stays empty</strong> if there is no text to read — nothing is guessed. Manual marking and template-based counting remain usable, and that is how a scan is worked.",
+      limite6: "<strong>A subscription covers one active machine at a time.</strong> Signing in from a new machine releases the previous one; there is no simultaneous use on 2 machines with a single subscription.",
+      limite7: "<strong>No admin console, no SAML, no automatic account provisioning.</strong> Whatever needs managing across a fleet is managed through Group Policy — see the deployment page.",
+      limite8: "<strong>Data stays on the machine.</strong> That is a deliberate choice, and it has a trade-off: no synchronisation between machines, no automatic resume of a project started elsewhere. Automatic backup writes to a folder you choose.",
+      limitesConclusion: "This list is kept up to date with the product. A limit that disappears comes off this page the day it actually disappears, not the day it is scheduled to.",
+
+      suite1: "<strong>A question this page does not settle?</strong> <code>contact@kantibat.com</code>",
+      suite2: "To install on several managed machines — MSI package, Intune, application control, fleet backup: <a href=\"/deploiement-entreprise/\">deploying across a managed fleet</a>.",
+      suite3: "To understand what the software does rather than what it asks for: <a href=\"/metre-sur-plan-pdf/\">the takeoff on PDF drawings, how it works</a>.",
+      suite4: "To hand the takeoff to an AI that runs the command line on your computer: <a href=\"/piloter-avec-une-ia/\">driving Kantibat with an AI</a> (page in French).",
+      suite5: "Step by step: <a href=\"/cli/\">the Kantibat CLI</a>, and <a href=\"/mcp/\">connecting Kantibat over MCP</a> to an AI application.",
+
+      pied: "© 2026 Kantibat · Website hosted by GitHub, Inc., San Francisco, USA · Service and data hosted by OVH SAS, 2 rue Kellermann, 59100 Roubaix, France · <a href=\"/tarifs/\">Pricing</a> · <a href=\"https://api.kantibat.com/connexion\">Client area</a> (in French) · <a href=\"/mentions-legales/\">Legal notice</a>"
+    },
+    de: {
+      retourAccueil: "<span class=\"fleche\" aria-hidden=\"true\">←</span> Startseite",
+      languesAria: "Sprache",
+      surtitre: "Dokumentation — Systemvoraussetzungen, Formate, Grenzen",
+      titre: "Systemvoraussetzungen, Formate und bekannte Grenzen",
+      chapo: "Auf diese Seite verweisen die Allgemeinen Geschäftsbedingungen. Sie nennt, welchen Rechner Sie brauchen, was Kantibat öffnen und exportieren kann und was nicht. Seite aktualisiert am 25. November 2026.",
+
+      engageTitre: "Was diese Seite verbindlich macht",
+      engage1: "Die Allgemeinen Geschäftsbedingungen verweisen hierher für drei Dinge: die <strong>Systemvoraussetzungen</strong>, die <strong>unterstützten Formate</strong> und die <strong>bekannten Grenzen</strong>. Was hier steht, ist also verbindlich — es ist die Produktbeschreibung, zu der wir stehen, kein Werbetext.",
+      engage2: "Sie ist <strong>datiert</strong>, und das ist Absicht. Ein Produkt, das sich weiterentwickelt, lässt sein eigenes Datenblatt veralten; eine undatierte Seite verschleiert das. Das Datum oben ist das der letzten Durchsicht, nicht das der letzten Layoutänderung.",
+      engage3: "Eine hier fehlende Zahl ist besser als eine erfundene: Was nicht geprüft wurde, steht ausdrücklich als solches da.",
+
+      winTitre: "Systemvoraussetzungen — Windows",
+      winIntro: "Windows 64-Bit ist die <strong>Referenzplattform</strong>: Auf ihr wird das Produkt zuerst gebaut und getestet, und der Installer ist mit einem von Microsoft ausgestellten Zertifikat signiert. Auch macOS erhält ein signiertes Paket und automatische Updates; Linux weder das eine noch das andere. Kantibat ist eine Electron-Anwendung, die PDF darstellt: sie bleibt <strong>leichtgewichtig</strong>. Was den Speicherbedarf treibt, sind in Tabs geöffnete Pläne und die A0-Auflösung, niemals die Zählengine — sie ist deterministisch und läuft vollständig im Prozessor.",
+      winCaption: "Arbeitsplatzrechner — Windows",
+      colMini: "Minimum",
+      colReco: "Empfohlen",
+      winSysteme: "System",
+      winProcesseur: "Prozessor",
+      win4coeurs1: "x64, 4 Kerne",
+      win4coeurs2: "x64, 4 Kerne",
+      winMemoire: "Arbeitsspeicher",
+      winDisque: "Speicherplatz",
+      winEcran: "Bildschirm",
+      winCarteGraphique: "Grafikkarte",
+      winAucuneCarte: "Keine dedizierte Karte nötig",
+      win2: "<strong>Nichts anderes muss vorher installiert werden</strong>: weder Node.js, noch eine Datenbank-Engine, noch ein Drittanbieter-Viewer, noch eine CAD-Lizenz. Der DWG-Konverter ist im Paket enthalten.",
+      win3: "<strong>„x64“ bezeichnet sowohl Intel- als auch AMD-Prozessoren</strong>: Es gibt keine Markeneinschränkung, und ein Bestand aus Core i5 oder i7 ist das normale Ziel des Produkts. Was es nicht gibt, ist ein Paket für <strong>Windows auf ARM</strong>.",
+      win4: "<strong>Der Bildschirm zählt mehr als der Prozessor.</strong> Man arbeitet an verkleinerten A0-Plänen: Ein Rechner mit 1920 × 1080 funktioniert, einer mit 2560 × 1440 erspart ständiges Zoomen. Das ist ein Hinweis zur Nutzung, keine technische Voraussetzung.",
+      win5: "Die Daten des Arbeitsplatzes — Pläne, Messungen, Projekte — liegen unter <code>%APPDATA%\\Kantibat</code>. Eine Deinstallation löscht sie nicht.",
+
+
+      linuxTitre: "Systemvoraussetzungen — Linux",
+      linuxIntro: "Kantibat wird für <strong>Linux x64</strong> in drei Formen veröffentlicht: einem <strong>OpenPGP-signierten APT-Repository</strong> — dem von uns getesteten Weg —, dem einzelnen <code>.deb</code>-Paket und einem zu entpackenden Archiv. Es ist <strong>dasselbe Produkt</strong> wie unter Windows — dieselbe Zählengine, dieselben Formate, dieselben Exporte; was sich ändert, ist die Lieferform und was sie an Updates mitbringt. Die Dateien, ihre Prüfsummen und die Befehle stehen auf der <a href=\"/installer/#linux\">Installationsseite</a>, das Repository unter <a href=\"/installer/#depot-apt\">Das Kantibat-Repository</a>.",
+      linuxCaption: "Arbeitsplatzrechner — Linux",
+      colMini2: "Minimum",
+      colReco2: "Empfohlen",
+      linuxArchitecture: "Architektur",
+      linuxDistribution: "Distribution",
+      linuxDistributionValeur: "Getestet auf <strong>Ubuntu 26.04 LTS</strong>. Jede Distribution, die die unten genannten Abhängigkeiten installieren kann, sollte funktionieren; wir haben das anderswo nicht geprüft und schreiben es nicht, bevor wir es getan haben.",
+      linuxProcesseur: "Prozessor",
+      win4coeurs3: "x64, 4 Kerne",
+      win4coeurs4: "x64, 4 Kerne",
+      linuxMemoire: "Arbeitsspeicher",
+      linuxDisque: "Speicherplatz",
+      linuxEcran: "Bildschirm",
+      linux1: "<strong>Die Hardware-Untergrenze ist dieselbe wie unter Windows</strong>, aus einem einfachen Grund: Es läuft dasselbe Programm. Nur der Speicherbedarf auf der Platte weicht etwas ab — die Anwendung belegt installiert rund <strong>445 MB</strong> — das ist die am gebauten <code>.deb</code>-Paket gemessene Größe, keine grobe Schätzung.",
+      linux2: "Das <code>.deb</code>-Paket deklariert seine Abhängigkeiten; ein Paketmanager installiert sie von selbst:",
+      linux3: "<code>libgomp1</code> verdient ein Wort: <strong>OpenMP stammt aus Ihrer Distribution</strong>, es wird nicht im Paket mitgeliefert. Es ist die einzige Abhängigkeit, die die Rechen-Engine betrifft, und das ist Absicht — eine Systembibliothek mitzuliefern ist der sicherste Weg, zwei sich widersprechende Versionen zu bekommen.",
+      linux4: "Das Paket verlangt außerdem <strong>eines</strong> der Papierkorb-Werkzeuge des Desktops (<code>kde-cli-tools</code>, <code>trash-cli</code>, <code>libglib2.0-bin</code> oder gleichwertig): Jede vollständige Desktop-Umgebung liefert eines.",
+      linux5: "<strong>Die Aktualisierung hängt vom gewählten Weg ab, und das ist eigentlich das Einzige, was sie wirklich trennt.</strong> Über das <strong>APT-Repository</strong> meldet das Paket seine Herkunft dem unbeaufsichtigten Update-Mechanismus (<code>unattended-upgrades</code>): Nachfolgende Versionen installieren sich von selbst, wie unter Windows, und ein <code>rm</code> auf <code>/etc/apt/apt.conf.d/52kantibat-auto</code> nimmt die Kontrolle zurück. Da der Repository-Index OpenPGP-signiert ist und die Prüfsumme jedes Pakets trägt, weist <code>apt</code> jede nicht passende Datei zurück — von Hand ist nichts mehr zu prüfen.",
+      linux6: "<strong>Das manuell heruntergeladene <code>.deb</code>-Paket und das Archiv dagegen aktualisieren sich nie von selbst</strong> und tragen keine Herausgebersignatur: Die neben der Datei veröffentlichte SHA-256-Prüfsumme steht dafür, man muss sie aber selbst vergleichen. Ein so installierter Rechner bleibt auf der ihm gegebenen Version — die Anwendung sucht nichts und fordert nie zum Neustart auf. Der eingebaute Update-Dienst wiederum bedient nur Windows und macOS.",
+
+      macTitre: "Systemvoraussetzungen — macOS",
+      macIntro: "Ein <strong>macOS</strong>-Paket wird veröffentlicht, in zwei Formen: ein <code>.dmg</code>-Disk-Image und ein <code>.zip</code>-Archiv für verwaltete Rechner. Das Mac-Paket liegt in Version 0.6.15 vor (Apple Silicon); die Version 1 für den Mac steht noch aus. Es ist <strong>dasselbe Produkt</strong> wie unter Windows — dieselbe Zählengine, dieselben Formate, dieselben Exporte. Die Anwendung ist <strong>mit einem Developer-ID-Zertifikat signiert und von Apple notariell beglaubigt</strong>, und sie <strong>aktualisiert sich von selbst</strong>, genau wie unter Windows. Beide Dateien, ihre Prüfsummen und die Vorgehensweise stehen auf der <a href=\"/installer/#macos\">Installationsseite</a>.",
+      macIntel: "<strong>Intel-Macs werden nicht bedient.</strong> Das Paket ist für <strong>Apple Silicon</strong> gebaut — M1-Chips und neuer —, es gibt weder eine Universalversion noch unterstützte Ausführung unter Rosetta. Das ist eine Grenze des Umfangs, hier festgehalten statt beim Download entdeckt.",
+      macCaption: "Arbeitsplatzrechner — macOS",
+      colMini3: "Minimum",
+      colReco3: "Empfohlen",
+      macArchitecture: "Architektur",
+      macSysteme: "System",
+      macSystemeValeur: "Mac-Paket 0.6.15 getestet auf <strong>macOS 26 (Tahoe)</strong>, auf einem M1 wie auf einem M3 Pro. Frühere Versionen sollten funktionieren; wir haben das nicht geprüft und schreiben es nicht, bevor wir es getan haben.",
+      macProcesseur: "Prozessor",
+      macMemoire: "Arbeitsspeicher",
+      macDisque: "Speicherplatz",
+      macEcran: "Bildschirm",
+      macCarteGraphique: "Grafik",
+      macCarteGraphiqueValeur: "Die des Chips, und es gibt nichts hinzuzufügen.",
+      mac1: "<strong>Die Speicheruntergrenze ist dieselbe wie unter Windows und Linux</strong>: Es läuft dasselbe Programm. Was sich ändert, ist schneller gesagt als gelesen — <strong>ein Einstiegschip genügt</strong>.",
+      mac3: "<strong>Der Speicherbedarf auf der Platte ist aufgerundet, und das sollte man wissen.</strong> Das Disk-Image wiegt 174 MB und wird nach der Installation verworfen; die in <code>Programme</code> abgelegte Anwendung liegt größenordnungsmäßig wie unter Linux, wo <strong>445 MB</strong> am gebauten Paket gemessen wurden. Wir haben diese Zahl auf einem Mac nicht auf das Megabyte genau gemessen, und die Spalte nennt sie mit ~500 MB statt mit einer genauen Zahl, die es nie gegeben hat.",
+      mac4: "<strong>Die Mac-Version kann hinter der Windows-Version zurückliegen.</strong> Das Paket wird nicht auf derselben Maschine gebaut: Es braucht einen tageweise gemieteten Mac und folgt deshalb nicht zwangsläufig jeder Veröffentlichung. Die Nummer auf der Download-Schaltfläche ist immer die der Datei, die sie ausliefert.",
+      mac5: "Die Daten des Arbeitsplatzes — Pläne, Messungen, Projekte — liegen unter <code>~/Library/Application Support/Kantibat</code>. Das Deinstallieren der Anwendung löscht sie nicht.",
+      mac6: "Es gibt keine <strong>iOS- oder iPadOS</strong>-Version.",
+
+      formatsTitre: "Unterstützte Formate",
+      formatsOuvreTitre: "Was Kantibat öffnet",
+      formatsEntreeCaption: "Eingangspläne",
+      colFormat1: "Format",
+      colPortee: "Umfang",
+      formatPdf: "Vektoriell wie gescannt. Ein gescannter Plan bleibt messbar und anklickbar; was sich verschlechtert, ist das automatische Lesen der Legende — siehe die Grenzen.",
+      formatDxf: "Direkt gelesen.",
+      formatDwg: "Von <strong>Version 2000 bis zum Jahrgang 2026</strong>, durch die eingebaute Lese-Engine, gleich mit welcher Software gespeichert. Weder CAD-Software noch Lizenz noch Drittanbieter-Konverter zu installieren.",
+      formats1: "Das DWG-Dateiformat hat sich seit 2018 nicht geändert: Ein mit einer neueren Version gespeicherter Plan öffnet sich wie ein alter. Nur Formate <strong>vor 2000 — R13 und R14</strong> — bleiben außerhalb der Reichweite der eingebauten Engine; ein DXF-Export bringt sie zurück.",
+      formats2: "Mehrere Pläne öffnen sich gleichzeitig, in Tabs, und die Layer der Ursprungsdatei lassen sich nach Belieben ein- oder ausschalten: <strong>Nur die Anzeige ändert sich, die empfangene Datei wird nie verändert</strong>.",
+      formatsExporteTitre: "Was Kantibat exportiert",
+      formatsSortiesCaption: "Ausgaben",
+      colFormat2: "Format",
+      colContenu: "Inhalt",
+      sortiePdfIntitule: "<strong>Kommentiertes PDF</strong>",
+      sortiePdfValeur: "Ihre Anmerkungen auf einer separaten Ebene, mit einem Schriftfeld, das Baustelle, Plan, Maßstab und Datum nennt. Der ursprüngliche Plan bleibt unverändert.",
+      sortieCsvValeur: "Die Aufstellung der Zählungen und Messungen, zur Weiterverarbeitung in jeder Tabellenkalkulation.",
+      sortieExcelIntitule: "<strong>Excel-Arbeitsmappe</strong>",
+      sortieExcelValeur: "Die zusammengeführten Mengen: eine Spalte je Plan, nach Geschoss gruppiert, bereit zum Abgleich mit dem Leistungsverzeichnis.",
+      formats3: "<strong>Einen Plan zu öffnen, zu kommentieren und als kommentiertes PDF zu exportieren, erfordert weder Konto noch Anmeldung noch Lizenz</strong> — weder jetzt noch später. Messen, den Maßstab kalibrieren, Symbole zählen und die Mengen exportieren erfordert ein Konto, dann nach der Testphase eine Lizenz.",
+
+      limitesTitre: "Bekannte Grenzen",
+      limitesIntro: "Geschrieben, um vor dem Kauf gelesen zu werden, nicht mitten im Projekt entdeckt zu werden.",
+      limite1: "<strong>Kein iOS- oder iPadOS-Paket</strong>, kein Paket für <strong>Windows auf ARM</strong>, und <strong>kein Intel-Mac</strong> — macOS wird nur auf Apple Silicon bedient. Windows x64 ist die Referenzplattform; macOS folgt, manchmal eine Version im Rückstand; Linux x64 folgt ebenfalls.",
+      limite2: "<strong>Windows warnt bei der ersten Installation zweimal, und das Zertifikat kann daran nichts ändern.</strong> Der Installer ist mit einem von Microsoft im Namen der KANTIBAT SAS ausgestellten Zertifikat signiert und auf dem öffentlichen Kanal mit seiner SHA-256-Prüfsumme veröffentlicht. Windows beurteilt aber auch die <strong>Reputation</strong> — die Zahl der Rechner, die bereits eine Software mit diesem Zertifikat installiert haben —, und ein neues Zertifikat hat keine: „Windows hat Ihren Computer geschützt“ erscheint deshalb und wird von selbst verschwinden, je mehr das Produkt sich verbreitet. Die <a href=\"/installer/\">Installationsseite</a> zeigt beide Bildschirme und wie man sie liest.",
+      limite3: "<strong>Die Mengenermittlung erfindet nie eine Menge.</strong> Eine Zahl stammt aus einer Messung am Plan, einer manuellen Markierung oder einem Symbolabgleich — sonst ist sie als „noch zu ermitteln“ markiert. Das ist eine bewusste Grenze: Kantibat füllt keinen unlesbaren Plan an Ihrer Stelle aus.",
+      limite5: "<strong>Bei einem gescannten Plan bleibt das automatische Lesen der Legende leer</strong>, wenn kein Text zu lesen ist — nichts wird geraten. Manuelle Markierung und Zählung per Vorlage bleiben nutzbar, und so arbeitet man mit einem Scan.",
+      limite6: "<strong>Ein Abonnement deckt jeweils einen aktiven Arbeitsplatz ab.</strong> Die Anmeldung von einem neuen Rechner aus gibt den vorherigen frei; eine gleichzeitige Nutzung auf 2 Rechnern mit einem einzigen Abonnement gibt es nicht.",
+      limite7: "<strong>Keine Verwaltungskonsole, kein SAML, keine automatische Kontobereitstellung.</strong> Was sich auf einem Rechnerpark steuern lässt, wird per Gruppenrichtlinie gesteuert — siehe die Seite zur Bereitstellung.",
+      limite8: "<strong>Die Daten bleiben auf dem Rechner.</strong> Das ist eine bewusste Entscheidung mit einer Kehrseite: keine Synchronisierung zwischen Rechnern, keine automatische Fortsetzung eines anderswo begonnenen Projekts. Die automatische Sicherung schreibt in einen von Ihnen gewählten Ordner.",
+      limitesConclusion: "Diese Liste wird mit dem Produkt aktuell gehalten. Eine Grenze, die wegfällt, verschwindet an dem Tag, an dem sie wirklich wegfällt, nicht an dem Tag, an dem es geplant ist.",
+
+      suite1: "<strong>Eine Frage, die diese Seite nicht klärt?</strong> <code>contact@kantibat.com</code>",
+      suite2: "Für die Installation auf mehreren verwalteten Rechnern — MSI-Paket, Intune, Anwendungskontrolle, Sicherung des Rechnerparks: <a href=\"/deploiement-entreprise/\">die Bereitstellung auf einer verwalteten Flotte</a>.",
+      suite3: "Um zu verstehen, was die Software tut, statt was sie verlangt: <a href=\"/metre-sur-plan-pdf/\">die Mengenermittlung auf PDF-Plänen, so funktioniert sie</a>.",
+      suite4: "Um die Mengenermittlung einer KI zu übertragen, die die Befehlszeile auf Ihrem Rechner ausführt: <a href=\"/piloter-avec-une-ia/\">Kantibat mit einer KI steuern</a> (Seite auf Französisch).",
+      suite5: "Schritt für Schritt: <a href=\"/cli/\">die CLI von Kantibat</a> und <a href=\"/mcp/\">Kantibat per MCP</a> an eine KI-Anwendung anbinden.",
+
+      pied: "© 2026 Kantibat · Website gehostet von GitHub, Inc., San Francisco, USA · Dienst und Daten gehostet von OVH SAS, 2 rue Kellermann, 59100 Roubaix, Frankreich · <a href=\"/tarifs/\">Preise</a> (auf Französisch) · <a href=\"https://api.kantibat.com/connexion\">Kundenbereich</a> (auf Französisch) · <a href=\"/mentions-legales/\">Impressum</a> (auf Französisch)"
+    },
+    es: {
+      retourAccueil: "<span class=\"fleche\" aria-hidden=\"true\">←</span> Inicio",
+      languesAria: "Idioma",
+      surtitre: "Documentación — requisitos, formatos, límites",
+      titre: "Requisitos del sistema, formatos y límites conocidos",
+      chapo: "Es la página a la que remiten las condiciones generales de venta. Indica qué equipo se necesita, qué puede abrir y exportar Kantibat, y qué no sabe hacer. Página actualizada el 25 de noviembre de 2026.",
+
+      engageTitre: "Lo que compromete esta página",
+      engage1: "Las condiciones generales de venta remiten aquí por tres cosas: los <strong>requisitos del sistema</strong>, los <strong>formatos admitidos</strong> y los <strong>límites conocidos</strong>. Lo que figura aquí es, por tanto, vinculante: es la descripción del producto que asumimos, no un argumento comercial.",
+      engage2: "Está <strong>fechada</strong>, y es deliberado. Un producto que evoluciona hace que su propia ficha técnica quede obsoleta; una página sin fecha oculta eso. La fecha del encabezado es la de la última revisión, no la del último cambio de estilo.",
+      engage3: "Una cifra que falta aquí vale más que una inventada: lo que no se ha comprobado se escribe como tal, expresamente.",
+
+      winTitre: "Requisitos del sistema — Windows",
+      winIntro: "Windows de 64 bits es la <strong>plataforma de referencia</strong>: es aquella en la que el producto se construye y se prueba primero, y su instalador está firmado con un certificado emitido por Microsoft. macOS también recibe un paquete firmado y actualización automática; Linux, ninguna de las dos cosas. Kantibat es una aplicación Electron que renderiza PDF: es <strong>ligera</strong>. Lo que hace subir la memoria son los planos abiertos en pestañas y la resolución de los A0, nunca el motor de conteo — es determinista y se ejecuta enteramente en el procesador.",
+      winCaption: "Equipo del usuario — Windows",
+      colMini: "Mínimo",
+      colReco: "Recomendado",
+      winSysteme: "Sistema",
+      winProcesseur: "Procesador",
+      win4coeurs1: "x64, 4 núcleos",
+      win4coeurs2: "x64, 4 núcleos",
+      winMemoire: "Memoria RAM",
+      winDisque: "Disco",
+      winEcran: "Pantalla",
+      winCarteGraphique: "Tarjeta gráfica",
+      winAucuneCarte: "No hace falta ninguna tarjeta dedicada",
+      win2: "<strong>No hay nada más que instalar de antemano</strong>: ni Node.js, ni motor de base de datos, ni visor de terceros, ni licencia CAD. El conversor DWG viene incluido en el paquete.",
+      win3: "<strong>«x64» designa tanto los procesadores Intel como AMD</strong>: no hay ninguna restricción de marca, y un parque de Core i5 o i7 es el objetivo normal del producto. Lo que no existe es un paquete para <strong>Windows en ARM</strong>.",
+      win4: "<strong>La pantalla cuenta más que el procesador.</strong> Se trabaja sobre A0 reducidos: un equipo de 1920 × 1080 funciona, uno de 2560 × 1440 evita tener que hacer zoom constantemente. Es una apreciación de uso, no un requisito técnico.",
+      win5: "Los datos del equipo — planos, mediciones, proyectos — residen en <code>%APPDATA%\\Kantibat</code>. Una desinstalación no los borra.",
+
+
+      linuxTitre: "Requisitos del sistema — Linux",
+      linuxIntro: "Kantibat se publica para <strong>Linux x64</strong> en tres formas: un <strong>repositorio APT firmado en OpenPGP</strong> — la vía que probamos —, el paquete <code>.deb</code> por separado, y un archivo para descomprimir. Es <strong>el mismo producto</strong> que en Windows — mismo motor de conteo, mismos formatos, mismas exportaciones; lo que cambia es la forma de entrega, y lo que aporta en materia de actualización. Los archivos, sus sumas de comprobación y los comandos están en la <a href=\"/installer/#linux\">página de instalación</a>, el repositorio en <a href=\"/installer/#depot-apt\">El repositorio Kantibat</a>.",
+      linuxCaption: "Equipo del usuario — Linux",
+      colMini2: "Mínimo",
+      colReco2: "Recomendado",
+      linuxArchitecture: "Arquitectura",
+      linuxDistribution: "Distribución",
+      linuxDistributionValeur: "Probada en <strong>Ubuntu 26.04 LTS</strong>. Cualquier distribución capaz de instalar las dependencias siguientes debería funcionar; no lo hemos comprobado en otra parte, y no lo escribiremos hasta haberlo hecho.",
+      linuxProcesseur: "Procesador",
+      win4coeurs3: "x64, 4 núcleos",
+      win4coeurs4: "x64, 4 núcleos",
+      linuxMemoire: "Memoria RAM",
+      linuxDisque: "Disco",
+      linuxEcran: "Pantalla",
+      linux1: "<strong>El mínimo de hardware es el mismo que en Windows</strong>, por una razón sencilla: es el mismo programa el que se ejecuta. Solo la ocupación en disco difiere un poco — la aplicación ocupa alrededor de <strong>445 MB</strong> una vez instalada — esa es la medida tomada sobre el paquete <code>.deb</code> construido, no una estimación aproximada.",
+      linux2: "El paquete <code>.deb</code> declara sus dependencias; un gestor de paquetes las instala solo:",
+      linux3: "<code>libgomp1</code> merece una aclaración: <strong>OpenMP procede de su distribución</strong>, no se redistribuye en el paquete. Es la única dependencia que afecta al motor de cálculo, y es deliberado — incluir una biblioteca del sistema es la mejor manera de acabar con dos versiones que se contradicen.",
+      linux4: "El paquete requiere además <strong>uno</strong> de los utilitarios de papelera del escritorio (<code>kde-cli-tools</code>, <code>trash-cli</code>, <code>libglib2.0-bin</code> o equivalente): cualquier entorno de escritorio completo proporciona uno.",
+      linux5: "<strong>La actualización depende de la vía elegida, y eso es en realidad lo único que las separa.</strong> Por el <strong>repositorio APT</strong>, el paquete declara su origen al mecanismo de actualizaciones desatendidas (<code>unattended-upgrades</code>): las versiones siguientes se instalan solas, como en Windows, y un <code>rm</code> sobre <code>/etc/apt/apt.conf.d/52kantibat-auto</code> recupera el control. Al estar el índice del repositorio firmado en OpenPGP y llevar la suma de comprobación de cada paquete, <code>apt</code> rechaza cualquier archivo que no coincida — ya no queda nada que comprobar a mano.",
+      linux6: "<strong>El paquete <code>.deb</code> descargado a mano y el archivo, en cambio, nunca se actualizan solos</strong>, y no llevan ninguna firma de editor: la suma SHA-256 publicada junto al archivo hace ese papel, aunque haya que compararla uno mismo. Un equipo instalado así se queda en la versión que se le dio — la aplicación no busca nada y nunca invita a reiniciar. El servicio de actualización integrado, por su parte, solo atiende a Windows y macOS.",
+
+      macTitre: "Requisitos del sistema — macOS",
+      macIntro: "Se publica un paquete <strong>macOS</strong>, en dos formas: una imagen de disco <code>.dmg</code> y un archivo <code>.zip</code> para equipos gestionados. El paquete para Mac está en la versión 0.6.15 (Apple Silicon); la Versión 1 para Mac está por llegar. Es <strong>el mismo producto</strong> que en Windows — mismo motor de conteo, mismos formatos, mismas exportaciones. La aplicación está <strong>firmada con un certificado Developer ID y notarizada por Apple</strong>, y <strong>se actualiza sola</strong>, igual que en Windows. Ambos archivos, sus sumas de comprobación y los pasos a seguir están en la <a href=\"/installer/#macos\">página de instalación</a>.",
+      macIntel: "<strong>Los Mac con procesador Intel no están atendidos.</strong> El paquete está construido para <strong>Apple Silicon</strong> — chips M1 y posteriores —, y no existe ni versión universal ni ejecución compatible bajo Rosetta. Es un límite de alcance, escrito aquí en vez de descubierto al descargar.",
+      macCaption: "Equipo del usuario — macOS",
+      colMini3: "Mínimo",
+      colReco3: "Recomendado",
+      macArchitecture: "Arquitectura",
+      macSysteme: "Sistema",
+      macSystemeValeur: "Paquete para Mac 0.6.15 probado en <strong>macOS 26 (Tahoe)</strong>, tanto en un M1 como en un M3 Pro. Las versiones anteriores deberían funcionar; no lo hemos comprobado, y no lo escribiremos hasta haberlo hecho.",
+      macProcesseur: "Procesador",
+      macMemoire: "Memoria RAM",
+      macDisque: "Disco",
+      macEcran: "Pantalla",
+      macCarteGraphique: "Gráfica",
+      macCarteGraphiqueValeur: "La del propio chip, y no hay nada que añadir.",
+      mac1: "<strong>El mínimo de memoria es el mismo que en Windows y Linux</strong>: es el mismo programa el que se ejecuta. Lo que cambia es más corto de decir que de leer — <strong>un chip de gama de entrada basta</strong>.",
+      mac3: "<strong>La ocupación en disco está redondeada al alza, y hay que saberlo redondeado.</strong> La imagen de disco pesa 174 MB y se descarta tras la instalación; la aplicación una vez colocada en <code>Aplicaciones</code> es del mismo orden que en Linux, donde se midieron <strong>445 MB</strong> sobre el paquete construido. No hemos medido esta cifra al megabyte exacto en un Mac, y la columna la indica en ~500 MB en lugar de una cifra exacta que nunca se ha llegado a tomar.",
+      mac4: "<strong>La versión de Mac puede ir por detrás de la de Windows.</strong> El paquete no se construye en la misma máquina: requiere un Mac, alquilado por día, y por tanto no sigue necesariamente cada publicación. El número que aparece en el botón de descarga es siempre el del archivo que sirve.",
+      mac5: "Los datos del equipo — planos, mediciones, proyectos — residen en <code>~/Library/Application Support/Kantibat</code>. Desinstalar la aplicación no los borra.",
+      mac6: "No existe versión para <strong>iOS o iPadOS</strong>.",
+
+      formatsTitre: "Formatos admitidos",
+      formatsOuvreTitre: "Lo que Kantibat abre",
+      formatsEntreeCaption: "Planos de entrada",
+      colFormat1: "Formato",
+      colPortee: "Alcance",
+      formatPdf: "Vectorial y también escaneado. Un plano escaneado sigue siendo medible y señalable; lo que se degrada es la lectura automática de la leyenda — véanse los límites.",
+      formatDxf: "Se lee directamente.",
+      formatDwg: "Desde la <strong>versión 2000 hasta la de 2026</strong>, mediante el motor de lectura integrado, sea cual sea el programa que lo guardó. Sin software CAD, sin licencia y sin convertidor de terceros que instalar.",
+      formats1: "El formato de archivo DWG no ha cambiado desde 2018: un plano guardado con una versión reciente se abre igual que uno antiguo. Solo los formatos <strong>anteriores a 2000 — R13 y R14</strong> — quedan fuera del alcance del motor integrado; una exportación a DXF los recupera.",
+      formats2: "Varios planos se abren a la vez, en pestañas, y las capas del archivo original se encienden o apagan a voluntad: <strong>solo cambia la visualización, el archivo recibido nunca se modifica</strong>.",
+      formatsExporteTitre: "Lo que Kantibat exporta",
+      formatsSortiesCaption: "Salidas",
+      colFormat2: "Formato",
+      colContenu: "Contenido",
+      sortiePdfIntitule: "<strong>PDF anotado</strong>",
+      sortiePdfValeur: "Sus anotaciones en una capa aparte, con un cajetín que recuerda la obra, el plano, la escala y la fecha. El plano original permanece intacto.",
+      sortieCsvValeur: "El registro de los conteos y las mediciones, para reutilizar en cualquier hoja de cálculo.",
+      sortieExcelIntitule: "<strong>Libro de Excel</strong>",
+      sortieExcelValeur: "La medición cruzada: una columna por plano, agrupadas por planta, lista para confrontar con el presupuesto.",
+      formats3: "<strong>Abrir un plano, anotarlo y exportar un PDF anotado no requiere cuenta, ni conexión, ni licencia</strong> — ni ahora ni más adelante. Medir, calibrar la escala, contar los símbolos y exportar la medición requieren una cuenta, y después una licencia al terminar la prueba.",
+
+      limitesTitre: "Límites conocidos",
+      limitesIntro: "Escritos para leerse antes de comprar, no para descubrirse a mitad de un proyecto.",
+      limite1: "<strong>Ningún paquete para iOS o iPadOS</strong>, ningún paquete para <strong>Windows en ARM</strong>, y <strong>ningún Mac Intel</strong> — macOS solo está disponible en Apple Silicon. Windows x64 es la plataforma de referencia; macOS le sigue, a veces con una versión de retraso; Linux x64 también le sigue.",
+      limite2: "<strong>Windows avisa dos veces en la primera instalación, y el certificado no puede evitarlo.</strong> El instalador está firmado con un certificado emitido por Microsoft a nombre de KANTIBAT SAS, y publicado en el canal público con su suma SHA-256. Pero Windows también juzga la <strong>reputación</strong> — el número de equipos que ya han instalado un software con ese certificado —, y un certificado reciente no tiene ninguna: por eso aparece «Windows protegió su equipo», y se irá desvaneciendo por sí solo a medida que el producto se difunda. La <a href=\"/installer/\">página de instalación</a> muestra ambas pantallas y lo que hay que leer en ellas.",
+      limite3: "<strong>La medición nunca inventa una cantidad.</strong> Una cifra procede de una medición sobre el plano, de una marca manual o de una coincidencia de símbolo — si no, se marca como «por medir». Es un límite asumido: Kantibat no completará un plano ilegible en su lugar.",
+      limite5: "<strong>En un plano escaneado, la lectura automática de la leyenda permanece vacía</strong> si no hay texto que leer — no se adivina nada. El marcado manual y el conteo por plantilla siguen siendo utilizables, y así es como se trabaja un escaneado.",
+      limite6: "<strong>Una suscripción cubre un equipo activo a la vez.</strong> Iniciar sesión desde una máquina nueva libera la anterior; no hay uso simultáneo en 2 equipos con una sola suscripción.",
+      limite7: "<strong>Sin consola de administración, sin SAML ni aprovisionamiento automático de cuentas.</strong> Lo que se gestiona en un parque de equipos se gestiona mediante directiva de grupo — véase la página de despliegue.",
+      limite8: "<strong>Los datos permanecen en el equipo.</strong> Es una elección, y tiene una contrapartida: ninguna sincronización entre máquinas, ninguna reanudación automática de un proyecto iniciado en otro sitio. La copia de seguridad automática escribe en una carpeta que usted elige.",
+      limitesConclusion: "Esta lista se mantiene al día con el producto. Un límite que desaparece sale de aquí el día en que realmente desaparece, no el día en que está previsto.",
+
+      suite1: "<strong>¿Una pregunta que esta página no resuelve?</strong> <code>contact@kantibat.com</code>",
+      suite2: "Para instalar en varios equipos gestionados — paquete MSI, Intune, control de aplicaciones, copia de seguridad del parque: <a href=\"/deploiement-entreprise/\">el despliegue en un parque de equipos gestionado</a>.",
+      suite3: "Para entender lo que hace el software más que lo que pide: <a href=\"/metre-sur-plan-pdf/\">la medición sobre planos PDF, cómo funciona</a>.",
+      suite4: "Para confiar la medición a una IA que ejecuta la línea de comandos en su equipo: <a href=\"/piloter-avec-une-ia/\">pilotar Kantibat con una IA</a> (página en francés).",
+      suite5: "Paso a paso: <a href=\"/cli/\">la CLI de Kantibat</a>, y <a href=\"/mcp/\">conectar Kantibat por MCP</a> a una aplicación de IA.",
+
+      pied: "© 2026 Kantibat · Sitio alojado por GitHub, Inc., San Francisco, EE. UU. · Servicio y datos alojados por OVH SAS, 2 rue Kellermann, 59100 Roubaix, Francia · <a href=\"/tarifs/\">Tarifas</a> (en francés) · <a href=\"https://api.kantibat.com/connexion\">Área de cliente</a> (en francés) · <a href=\"/mentions-legales/\">Aviso legal</a> (en francés)"
+    },
+    vi: {
+      retourAccueil: "<span class=\"fleche\" aria-hidden=\"true\">←</span> Trang chủ",
+      languesAria: "Ngôn ngữ",
+      surtitre: "Tài liệu — cấu hình, định dạng, giới hạn",
+      titre: "Cấu hình yêu cầu, định dạng và giới hạn đã biết",
+      chapo: "Đây là trang mà điều khoản bán hàng dẫn tới. Trang nêu rõ cần máy nào, Kantibat mở và xuất được gì, và không làm được gì. Trang cập nhật ngày 25 tháng 11 năm 2026.",
+
+      engageTitre: "Cam kết của trang này",
+      engage1: "Điều khoản bán hàng dẫn về đây cho ba việc: <strong>cấu hình yêu cầu</strong>, <strong>định dạng hỗ trợ</strong> và <strong>giới hạn đã biết</strong>. Vì vậy những gì ghi ở đây có giá trị ràng buộc — đó là mô tả sản phẩm mà chúng tôi cam kết, không phải lời quảng cáo.",
+      engage2: "Trang có <strong>ghi ngày</strong>, và đó là chủ ý. Một sản phẩm luôn thay đổi sẽ khiến thông số kỹ thuật của chính nó lỗi thời; một trang không ghi ngày khiến người đọc nghĩ khác. Ngày ở đầu trang là ngày rà soát gần nhất, không phải ngày thay đổi giao diện gần nhất.",
+      engage3: "Một con số bị thiếu ở đây vẫn tốt hơn một con số bịa ra: điều chưa được kiểm chứng thì được ghi rõ là như vậy, đích danh.",
+
+      winTitre: "Cấu hình yêu cầu — Windows",
+      winIntro: "Windows 64-bit là <strong>nền tảng tham chiếu</strong>: đây là nền tảng mà sản phẩm được xây dựng và thử nghiệm đầu tiên, và bộ cài của nó được ký bằng chứng chỉ do Microsoft cấp. macOS cũng nhận được gói đã ký và cập nhật tự động; Linux thì không có cả hai. Kantibat là ứng dụng Electron hiển thị PDF: ứng dụng khá <strong>nhẹ</strong>. Thứ làm tăng bộ nhớ là các bản vẽ mở trong nhiều thẻ và độ phân giải khổ A0, không bao giờ là bộ đếm — nó xác định (deterministic) và chạy hoàn toàn trên bộ xử lý.",
+      winCaption: "Máy người dùng — Windows",
+      colMini: "Tối thiểu",
+      colReco: "Khuyến nghị",
+      winSysteme: "Hệ điều hành",
+      winProcesseur: "Bộ xử lý",
+      win4coeurs1: "x64, 4 lõi",
+      win4coeurs2: "x64, 4 lõi",
+      winMemoire: "RAM",
+      winDisque: "Ổ đĩa",
+      winEcran: "Màn hình",
+      winCarteGraphique: "Card đồ họa",
+      winAucuneCarte: "Không cần card rời",
+      win2: "<strong>Không cần cài thêm gì khác trước đó</strong>: không Node.js, không phần mềm cơ sở dữ liệu, không trình xem của bên thứ ba, không bản quyền CAD. Bộ chuyển đổi DWG đã có sẵn trong gói cài.",
+      win3: "<strong>“x64” chỉ cả bộ xử lý Intel lẫn AMD</strong>: không có hạn chế về hãng, và một dàn máy dùng Core i5 hay i7 là mục tiêu bình thường của sản phẩm. Thứ không tồn tại là gói cho <strong>Windows trên ARM</strong>.",
+      win4: "<strong>Màn hình quan trọng hơn bộ xử lý.</strong> Người dùng làm việc trên các bản vẽ khổ A0 đã thu nhỏ: máy 1920 × 1080 vẫn chạy được, máy 2560 × 1440 giúp đỡ phải phóng to liên tục. Đây là ghi chú về trải nghiệm sử dụng, không phải yêu cầu kỹ thuật bắt buộc.",
+      win5: "Dữ liệu của máy — bản vẽ, số đo, dự án — nằm trong <code>%APPDATA%\\Kantibat</code>. Gỡ cài đặt không xóa chúng.",
+
+
+      linuxTitre: "Cấu hình yêu cầu — Linux",
+      linuxIntro: "Kantibat được phát hành cho <strong>Linux x64</strong> dưới ba hình thức: một <strong>kho APT ký bằng OpenPGP</strong> — con đường chúng tôi kiểm thử —, gói <code>.deb</code> riêng lẻ, và một tệp lưu trữ để giải nén. Đây là <strong>cùng một sản phẩm</strong> như trên Windows — cùng bộ đếm, cùng định dạng, cùng kiểu xuất; thứ thay đổi là hình thức phân phối, và những gì nó mang lại về cập nhật. Các tệp, mã băm của chúng và các lệnh có trên <a href=\"/installer/#linux\">trang cài đặt</a>, kho lưu trữ ở mục <a href=\"/installer/#depot-apt\">Kho Kantibat</a>.",
+      linuxCaption: "Máy người dùng — Linux",
+      colMini2: "Tối thiểu",
+      colReco2: "Khuyến nghị",
+      linuxArchitecture: "Kiến trúc",
+      linuxDistribution: "Bản phân phối",
+      linuxDistributionValeur: "Đã thử nghiệm trên <strong>Ubuntu 26.04 LTS</strong>. Mọi bản phân phối có thể cài các phụ thuộc bên dưới đều có thể phù hợp; chúng tôi chưa kiểm chứng ở nơi khác, và sẽ không viết điều đó ra cho đến khi đã làm.",
+      linuxProcesseur: "Bộ xử lý",
+      win4coeurs3: "x64, 4 lõi",
+      win4coeurs4: "x64, 4 lõi",
+      linuxMemoire: "RAM",
+      linuxDisque: "Ổ đĩa",
+      linuxEcran: "Màn hình",
+      linux1: "<strong>Ngưỡng phần cứng giống như trên Windows</strong>, vì một lý do đơn giản: cùng một chương trình đang chạy. Chỉ dung lượng ổ đĩa hơi khác — ứng dụng chiếm khoảng <strong>445 MB</strong> sau khi cài — đó là kích thước đo được trên gói <code>.deb</code> đã xây dựng, không phải con số ước lượng.",
+      linux2: "Gói <code>.deb</code> khai báo các phụ thuộc của nó; một trình quản lý gói sẽ tự cài chúng:",
+      linux3: "<code>libgomp1</code> đáng được nói riêng: <strong>OpenMP đến từ bản phân phối của bạn</strong>, không được đóng gói lại trong gói cài. Đây là phụ thuộc duy nhất liên quan đến bộ máy tính toán, và đó là chủ ý — đóng gói kèm một thư viện hệ thống là cách chắc chắn nhất để có hai phiên bản mâu thuẫn nhau.",
+      linux4: "Gói cài còn yêu cầu <strong>một</strong> trong số các tiện ích thùng rác của desktop (<code>kde-cli-tools</code>, <code>trash-cli</code>, <code>libglib2.0-bin</code> hoặc tương đương): bất kỳ môi trường desktop đầy đủ nào cũng cung cấp một cái.",
+      linux5: "<strong>Việc cập nhật phụ thuộc vào con đường đã chọn, và đó thực sự là điều duy nhất phân biệt chúng.</strong> Qua <strong>kho APT</strong>, gói cài khai báo nguồn gốc của nó cho cơ chế cập nhật không cần can thiệp (<code>unattended-upgrades</code>): các phiên bản sau tự cài đặt, như trên Windows, và lệnh <code>rm</code> trên <code>/etc/apt/apt.conf.d/52kantibat-auto</code> lấy lại quyền kiểm soát. Vì chỉ mục của kho được ký bằng OpenPGP và mang mã băm của từng gói, <code>apt</code> từ chối mọi tệp không khớp — không còn gì phải kiểm tra bằng tay.",
+      linux6: "<strong>Ngược lại, gói <code>.deb</code> tải thủ công và tệp lưu trữ không bao giờ tự cập nhật</strong>, và không mang chữ ký của nhà phát hành: mã băm SHA-256 công bố cạnh tệp đóng vai trò đó, nhưng vẫn phải tự so sánh. Một máy cài theo cách này giữ nguyên phiên bản đã được cấp — ứng dụng không tự tìm kiếm gì và không bao giờ mời khởi động lại. Còn dịch vụ cập nhật tích hợp thì chỉ phục vụ Windows và macOS.",
+
+      macTitre: "Cấu hình yêu cầu — macOS",
+      macIntro: "Một gói <strong>macOS</strong> được phát hành, dưới hai hình thức: một ảnh đĩa <code>.dmg</code> và một tệp lưu trữ <code>.zip</code> cho máy được quản lý. Gói cho Mac là phiên bản 0.6.15 (Apple Silicon); Phiên bản 1 cho Mac sẽ ra mắt sau. Đây là <strong>cùng một sản phẩm</strong> như trên Windows — cùng bộ đếm, cùng định dạng, cùng kiểu xuất. Ứng dụng được <strong>ký bằng chứng chỉ Developer ID và được Apple công chứng (notarize)</strong>, và <strong>tự cập nhật</strong>, giống như trên Windows. Cả hai tệp, mã băm của chúng và các bước thực hiện có trên <a href=\"/installer/#macos\">trang cài đặt</a>.",
+      macIntel: "<strong>Mac dùng bộ xử lý Intel không được hỗ trợ.</strong> Gói cài được xây dựng cho <strong>Apple Silicon</strong> — chip M1 trở lên — và không có bản universal cũng như không hỗ trợ chạy qua Rosetta. Đây là giới hạn phạm vi, được ghi rõ ở đây thay vì để người dùng phát hiện khi tải về.",
+      macCaption: "Máy người dùng — macOS",
+      colMini3: "Tối thiểu",
+      colReco3: "Khuyến nghị",
+      macArchitecture: "Kiến trúc",
+      macSysteme: "Hệ điều hành",
+      macSystemeValeur: "Gói cho Mac phiên bản 0.6.15 đã thử nghiệm trên <strong>macOS 26 (Tahoe)</strong>, cả trên M1 lẫn M3 Pro. Các phiên bản cũ hơn có thể vẫn phù hợp; chúng tôi chưa kiểm chứng, và sẽ không viết điều đó ra cho đến khi đã làm.",
+      macProcesseur: "Bộ xử lý",
+      macMemoire: "RAM",
+      macDisque: "Ổ đĩa",
+      macEcran: "Màn hình",
+      macCarteGraphique: "Đồ họa",
+      macCarteGraphiqueValeur: "Là bộ đồ họa của chính con chip, không cần thêm gì.",
+      mac1: "<strong>Ngưỡng bộ nhớ giống như trên Windows và Linux</strong>: cùng một chương trình đang chạy. Điều thay đổi thì nói ngắn hơn đọc — <strong>một chip phổ thông là đủ</strong>.",
+      mac3: "<strong>Dung lượng ổ đĩa được làm tròn lên, và cần hiểu đó là con số đã làm tròn.</strong> Ảnh đĩa nặng 174 MB và bị loại bỏ sau khi cài; ứng dụng khi đã đặt trong <code>Applications</code> có kích thước tương đương trên Linux, nơi đo được <strong>445 MB</strong> trên gói đã xây dựng. Chúng tôi chưa đo con số này chính xác đến từng megabyte trên Mac, và cột ghi khoảng ~500 MB thay vì một con số chính xác chưa từng được lấy.",
+      mac4: "<strong>Phiên bản Mac có thể chậm hơn phiên bản Windows.</strong> Gói cài không được xây dựng trên cùng một máy: nó cần một máy Mac, thuê theo ngày, nên không nhất thiết theo kịp mọi lần phát hành. Số phiên bản ghi trên nút tải xuống luôn là số của tệp đang được phục vụ.",
+      mac5: "Dữ liệu của máy — bản vẽ, số đo, dự án — nằm trong <code>~/Library/Application Support/Kantibat</code>. Gỡ cài đặt ứng dụng không xóa chúng.",
+      mac6: "Không có phiên bản cho <strong>iOS hay iPadOS</strong>.",
+
+      formatsTitre: "Định dạng hỗ trợ",
+      formatsOuvreTitre: "Những gì Kantibat mở được",
+      formatsEntreeCaption: "Bản vẽ đầu vào",
+      colFormat1: "Định dạng",
+      colPortee: "Phạm vi",
+      formatPdf: "Vector cũng như bản quét. Một bản vẽ quét vẫn đo được và chỉ điểm được; thứ giảm chất lượng là việc tự động đọc bảng chú giải — xem phần giới hạn.",
+      formatDxf: "Đọc trực tiếp.",
+      formatDwg: "Từ <strong>phiên bản 2000 đến phiên bản 2026</strong>, bằng bộ đọc tích hợp, bất kể phần mềm nào đã lưu tệp. Không cần phần mềm CAD, không cần bản quyền, không cần trình chuyển đổi của bên thứ ba.",
+      formats1: "Định dạng tệp DWG không thay đổi từ năm 2018: một bản vẽ lưu bằng phiên bản gần đây mở giống hệt một bản vẽ cũ. Chỉ những định dạng <strong>trước năm 2000 — R13 và R14</strong> — nằm ngoài khả năng của bộ đọc tích hợp; xuất sang DXF sẽ đưa chúng trở lại.",
+      formats2: "Nhiều bản vẽ mở cùng lúc, trong các thẻ, và các lớp (layer) của tệp gốc có thể bật hay tắt tùy ý: <strong>chỉ hiển thị thay đổi, tệp nhận được không bao giờ bị chỉnh sửa</strong>.",
+      formatsExporteTitre: "Những gì Kantibat xuất ra",
+      formatsSortiesCaption: "Đầu ra",
+      colFormat2: "Định dạng",
+      colContenu: "Nội dung",
+      sortiePdfIntitule: "<strong>PDF đã chú thích</strong>",
+      sortiePdfValeur: "Các ghi chú của bạn trên một lớp riêng, kèm khung tên nhắc lại công trình, bản vẽ, tỷ lệ và ngày tháng. Bản vẽ gốc vẫn nguyên vẹn.",
+      sortieCsvValeur: "Bảng ghi các số đếm và số đo, để dùng lại trong bất kỳ bảng tính nào.",
+      sortieExcelIntitule: "<strong>Sổ tính Excel</strong>",
+      sortieExcelValeur: "Bảng khối lượng tổng hợp: một cột cho mỗi bản vẽ, nhóm theo tầng, sẵn sàng đối chiếu với dự toán.",
+      formats3: "<strong>Mở một bản vẽ, ghi chú và xuất PDF đã chú thích không cần tài khoản, không cần đăng nhập, không cần bản quyền</strong> — kể cả bây giờ lẫn sau này. Đo đạc, hiệu chỉnh tỷ lệ, đếm ký hiệu và xuất khối lượng thì cần tài khoản, rồi cần bản quyền khi hết thời gian dùng thử.",
+
+      limitesTitre: "Giới hạn đã biết",
+      limitesIntro: "Được viết ra để đọc trước khi mua, không phải để phát hiện giữa chừng dự án.",
+      limite1: "<strong>Không có gói cho iOS hay iPadOS</strong>, không có gói cho <strong>Windows trên ARM</strong>, và <strong>không hỗ trợ Mac Intel</strong> — macOS chỉ được phục vụ trên Apple Silicon. Windows x64 là nền tảng tham chiếu; macOS theo sau, đôi khi chậm một phiên bản; Linux x64 cũng theo sau.",
+      limite2: "<strong>Windows cảnh báo hai lần khi cài lần đầu, và chứng chỉ không giúp gì được.</strong> Bộ cài được ký bằng chứng chỉ do Microsoft cấp cho KANTIBAT SAS, và được công bố trên kênh công khai kèm mã băm SHA-256. Nhưng Windows còn đánh giá cả <strong>uy tín</strong> — số máy đã từng cài phần mềm mang chứng chỉ này —, và một chứng chỉ mới thì chưa có uy tín nào: dòng “Windows đã bảo vệ máy tính của bạn” hiện ra vì thế, và sẽ tự biến mất khi sản phẩm được cài đặt rộng rãi hơn. <a href=\"/installer/\">Trang cài đặt</a> chỉ ra cả hai màn hình đó và cách hiểu chúng.",
+      limite3: "<strong>Bảng khối lượng không bao giờ tự bịa ra một con số.</strong> Một con số đến từ một phép đo trên bản vẽ, một điểm đánh dấu, hoặc một sự khớp ký hiệu — nếu không, nó được đánh dấu “cần đo”. Đây là giới hạn có chủ đích: Kantibat sẽ không tự điền vào một bản vẽ khó đọc thay cho bạn.",
+      limite5: "<strong>Trên một bản vẽ quét, việc tự động đọc bảng chú giải vẫn để trống</strong> nếu không có chữ để đọc — không có gì bị đoán mò. Đánh dấu thủ công và đếm theo mẫu vẫn dùng được, và đó là cách người ta làm việc với bản quét.",
+      limite6: "<strong>Một gói thuê bao chỉ bao phủ một máy đang hoạt động tại một thời điểm.</strong> Đăng nhập từ một máy mới sẽ giải phóng máy trước đó; không có việc sử dụng đồng thời trên 2 máy với một gói thuê bao duy nhất.",
+      limite7: "<strong>Không có bảng điều khiển quản trị, không SAML, không tự động cấp phát tài khoản.</strong> Những gì cần quản lý trên một hệ thống nhiều máy được quản lý bằng chính sách nhóm (Group Policy) — xem trang triển khai.",
+      limite8: "<strong>Dữ liệu ở lại trên máy.</strong> Đây là một lựa chọn có đánh đổi: không đồng bộ giữa các máy, không tự động tiếp tục một dự án bắt đầu ở nơi khác. Sao lưu tự động ghi vào một thư mục do bạn chọn.",
+      limitesConclusion: "Danh sách này được cập nhật cùng với sản phẩm. Một giới hạn biến mất sẽ được gỡ khỏi đây vào đúng ngày nó thực sự biến mất, không phải vào ngày dự kiến.",
+
+      suite1: "<strong>Một câu hỏi mà trang này chưa trả lời?</strong> <code>contact@kantibat.com</code>",
+      suite2: "Để cài đặt trên nhiều máy được quản lý — gói MSI, Intune, kiểm soát ứng dụng, sao lưu hệ thống máy: <a href=\"/deploiement-entreprise/\">triển khai trên hệ thống máy được quản lý</a>.",
+      suite3: "Để hiểu phần mềm làm gì thay vì nó yêu cầu gì: <a href=\"/metre-sur-plan-pdf/\">tiên lượng trên bản vẽ PDF, cách hoạt động</a>.",
+      suite4: "Để giao việc tiên lượng cho một AI chạy dòng lệnh trên máy của bạn: <a href=\"/piloter-avec-une-ia/\">điều khiển Kantibat bằng AI</a> (trang bằng tiếng Pháp).",
+      suite5: "Từng bước: <a href=\"/cli/\">CLI của Kantibat</a>, và <a href=\"/mcp/\">kết nối Kantibat qua MCP</a> với một ứng dụng AI.",
+
+      pied: "© 2026 Kantibat · Trang web được lưu trữ bởi GitHub, Inc., San Francisco, Hoa Kỳ · Dịch vụ và dữ liệu được lưu trữ bởi OVH SAS, 2 rue Kellermann, 59100 Roubaix, Pháp · <a href=\"/tarifs/\">Bảng giá</a> (tiếng Pháp) · <a href=\"https://api.kantibat.com/connexion\">Khu vực khách hàng</a> (tiếng Pháp) · <a href=\"/mentions-legales/\">Thông tin pháp lý</a> (tiếng Pháp)"
+    },
+    zh: {
+      retourAccueil: "<span class=\"fleche\" aria-hidden=\"true\">←</span> 首页",
+      languesAria: "语言",
+      surtitre: "文档 — 配置要求、格式、已知限制",
+      titre: "配置要求、支持格式与已知限制",
+      chapo: "本页是销售条款所指向的页面，说明需要什么样的电脑、Kantibat 能打开和导出什么，以及做不到什么。页面更新于 2026 年 11 月 25 日。",
+
+      engageTitre: "本页承诺的内容",
+      engage1: "销售条款为三件事指向本页：<strong>配置要求</strong>、<strong>支持的格式</strong>和<strong>已知限制</strong>。因此这里所写具有约束力——这是我们所信守的产品描述，而非宣传说辞。",
+      engage2: "本页<strong>标注了日期</strong>，这是有意为之。不断演进的产品会让自己的技术说明书过时；没有日期的页面会让人误以为并非如此。页首的日期是最近一次审校的日期，而不是最近一次样式改动的日期。",
+      engage3: "此处缺失的数字胜过编造的数字：未经验证的内容会被明确标注为未经验证。",
+
+      winTitre: "配置要求 — Windows",
+      winIntro: "64 位 Windows 是<strong>参考平台</strong>：产品在其上首先构建和测试，安装程序由微软签发的证书签名。macOS 同样获得签名的安装包和自动更新；Linux 两者都没有。Kantibat 是一个渲染 PDF 的 Electron 应用：它相当<strong>轻量</strong>。真正拉高内存占用的是以标签页方式打开的多张图纸和 A0 分辨率，从来不是计数引擎——它是确定性的，完全在处理器上运行。",
+      winCaption: "用户设备 — Windows",
+      colMini: "最低配置",
+      colReco: "推荐",
+      winSysteme: "系统",
+      winProcesseur: "处理器",
+      win4coeurs1: "x64，4 核",
+      win4coeurs2: "x64，4 核",
+      winMemoire: "内存",
+      winDisque: "磁盘",
+      winEcran: "显示器",
+      winCarteGraphique: "显卡",
+      winAucuneCarte: "无需独立显卡",
+      win2: "<strong>无需预先安装其他任何东西</strong>：既不需要 Node.js，也不需要数据库引擎、第三方查看器或 CAD 授权。DWG 转换器已内置在安装包中。",
+      win3: "<strong>“x64” 既指 Intel 处理器，也指 AMD 处理器</strong>：没有品牌限制，配备 Core i5 或 i7 的电脑群是该产品的正常适用对象。不存在的是 <strong>ARM 版 Windows</strong> 的安装包。",
+      win4: "<strong>显示器比处理器更重要。</strong> 工作对象是缩小显示的 A0 图纸：1920 × 1080 的设备可以运行，2560 × 1440 的设备则免去了不停缩放的麻烦。这是使用体验上的建议，而非技术上的强制要求。",
+      win5: "设备上的数据——图纸、测量结果、项目——存放于 <code>%APPDATA%\\Kantibat</code>。卸载不会删除它们。",
+
+
+      linuxTitre: "配置要求 — Linux",
+      linuxIntro: "Kantibat 面向 <strong>Linux x64</strong> 发布三种形式：一个经 <strong>OpenPGP 签名的 APT 仓库</strong>——我们主要测试的路径——、单独的 <code>.deb</code> 安装包，以及一个待解压的压缩包。这是与 Windows <strong>完全相同的产品</strong>——同样的计数引擎、同样的格式、同样的导出；变化的只是交付形式，以及它在更新方面带来的差异。相关文件、校验和以及命令见<a href=\"/installer/#linux\">安装页面</a>，仓库说明见<a href=\"/installer/#depot-apt\">Kantibat 仓库</a>一节。",
+      linuxCaption: "用户设备 — Linux",
+      colMini2: "最低配置",
+      colReco2: "推荐",
+      linuxArchitecture: "架构",
+      linuxDistribution: "发行版",
+      linuxDistributionValeur: "已在 <strong>Ubuntu 26.04 LTS</strong> 上测试。任何能够安装下列依赖项的发行版理论上都适用；我们尚未在其他发行版上验证过，在验证之前不会这样写。",
+      linuxProcesseur: "处理器",
+      win4coeurs3: "x64，4 核",
+      win4coeurs4: "x64，4 核",
+      linuxMemoire: "内存",
+      linuxDisque: "磁盘",
+      linuxEcran: "显示器",
+      linux1: "<strong>硬件底线与 Windows 相同</strong>，原因很简单：运行的是同一个程序。唯一略有差异的是磁盘占用——安装后应用大约占用 <strong>445 MB</strong>——这是在构建出的 <code>.deb</code> 安装包上实测的大小，而非粗略估计。",
+      linux2: "<code>.deb</code> 安装包声明了自身的依赖项；包管理器会自行安装它们：",
+      linux3: "<code>libgomp1</code> 值得一提：<strong>OpenMP 来自您的发行版本身</strong>，并未随安装包一起分发。这是唯一涉及计算引擎的依赖项，而这是有意为之——随包分发系统库最容易导致出现两个相互冲突的版本。",
+      linux4: "安装包还需要桌面回收站工具中的<strong>任意一款</strong>（<code>kde-cli-tools</code>、<code>trash-cli</code>、<code>libglib2.0-bin</code> 或同类工具）：任何完整的桌面环境都会自带其中一款。",
+      linux5: "<strong>更新方式取决于所选路径，而这实际上是二者之间唯一的区别。</strong> 通过 <strong>APT 仓库</strong>安装时，安装包会向无人值守更新机制（<code>unattended-upgrades</code>）声明来源：后续版本会像在 Windows 上一样自动安装，而在 <code>/etc/apt/apt.conf.d/52kantibat-auto</code> 上执行 <code>rm</code> 可以重新取得控制权。由于仓库索引经过 OpenPGP 签名并携带每个安装包的校验和，<code>apt</code> 会拒绝任何不匹配的文件——不再需要手动核实任何内容。",
+      linux6: "<strong>相反，手动下载的 <code>.deb</code> 安装包和压缩包从不会自动更新</strong>，也不携带发行者签名：与文件一同发布的 SHA-256 校验和代行其职，但仍需自行比对。以这种方式安装的设备会停留在获得的那个版本上——应用程序不会主动查询，也从不提示重启。内置更新服务本身则只服务于 Windows 和 macOS。",
+
+      macTitre: "配置要求 — macOS",
+      macIntro: "系统发布了 <strong>macOS</strong> 安装包，提供两种形式：一个 <code>.dmg</code> 磁盘映像和一个供受管理设备使用的 <code>.zip</code> 压缩包。Mac 软件包为版本 0.6.15（Apple Silicon）；Mac 版第 1 版有待推出。 这是与 Windows <strong>完全相同的产品</strong>——同样的计数引擎、同样的格式、同样的导出。应用程序经过<strong>开发者 ID 证书签名并由苹果公证</strong>，并且会<strong>自动更新</strong>，与 Windows 上一样。两个文件、其校验和以及操作步骤都在<a href=\"/installer/#macos\">安装页面</a>上。",
+      macIntel: "<strong>不支持 Intel 处理器的 Mac。</strong> 安装包是为 <strong>Apple Silicon</strong>——M1 及后续芯片——构建的，既没有通用版本，也不支持通过 Rosetta 运行。这是一项范围限制，写在这里，而不是留给用户在下载时才发现。",
+      macCaption: "用户设备 — macOS",
+      colMini3: "最低配置",
+      colReco3: "推荐",
+      macArchitecture: "架构",
+      macSysteme: "系统",
+      macSystemeValeur: "Mac 软件包版本 0.6.15 已在 <strong>macOS 26（Tahoe）</strong>上测试，M1 与 M3 Pro 均已验证。更早版本理论上也适用；我们尚未验证过，在验证之前不会这样写。",
+      macProcesseur: "处理器",
+      macMemoire: "内存",
+      macDisque: "磁盘",
+      macEcran: "显示器",
+      macCarteGraphique: "显卡",
+      macCarteGraphiqueValeur: "即芯片自带的显卡，无需另外添加。",
+      mac1: "<strong>内存底线与 Windows 和 Linux 相同</strong>：运行的是同一个程序。变化之处说起来比读起来更简单——<strong>入门级芯片即可胜任</strong>。",
+      mac3: "<strong>磁盘占用是向上取整的，理解时也应作此看待。</strong> 磁盘映像大小为 174 MB，安装后即被丢弃；安装到 <code>应用程序</code> 文件夹后的应用大小与 Linux 上大致相当，在 Linux 上实测的构建安装包为 <strong>445 MB</strong>。我们尚未在 Mac 上精确到兆字节地测量过这个数字，该列因此以约 500 MB 表示，而非一个从未实际测得的精确数字。",
+      mac4: "<strong>Mac 版本可能落后于 Windows 版本。</strong> 安装包并非在同一台机器上构建：它需要一台按天租用的 Mac，因此并不一定跟上每一次发布。下载按钮上显示的版本号始终对应它所提供的文件。",
+      mac5: "设备上的数据——图纸、测量结果、项目——存放于 <code>~/Library/Application Support/Kantibat</code>。卸载应用程序不会删除它们。",
+      mac6: "不存在 <strong>iOS 或 iPadOS</strong> 版本。",
+
+      formatsTitre: "支持的格式",
+      formatsOuvreTitre: "Kantibat 能打开的内容",
+      formatsEntreeCaption: "输入图纸",
+      colFormat1: "格式",
+      colPortee: "覆盖范围",
+      formatPdf: "矢量图和扫描件均可。扫描图纸依然可测量、可点选；退化的是图例的自动识读——参见限制部分。",
+      formatDxf: "可直接读取。",
+      formatDwg: "从 <strong>2000 版到 2026 版</strong>均可，通过内置读取引擎处理，无论由哪个软件保存均可。无需 CAD 软件、无需授权、无需安装第三方转换器。",
+      formats1: "DWG 文件格式自 2018 年起未再变化：用较新版本保存的图纸打开方式与旧图纸相同。只有<strong>2000 年之前——R13 与 R14</strong>——的格式超出了内置引擎的读取能力；导出为 DXF 即可找回它们。",
+      formats2: "多张图纸可同时以标签页形式打开，原始文件的图层可随意开启或关闭：<strong>只有显示效果会改变，接收到的文件本身从不被修改</strong>。",
+      formatsExporteTitre: "Kantibat 能导出的内容",
+      formatsSortiesCaption: "输出",
+      colFormat2: "格式",
+      colContenu: "内容",
+      sortiePdfIntitule: "<strong>已批注 PDF</strong>",
+      sortiePdfValeur: "您的批注位于独立图层，并附带一个标题栏，注明工地、图纸、比例和日期。原始图纸保持完整不变。",
+      sortieCsvValeur: "统计与测量结果的记录，可导入任何电子表格软件重新使用。",
+      sortieExcelIntitule: "<strong>Excel 工作簿</strong>",
+      sortieExcelValeur: "汇总后的工程量：每张图纸一列，按楼层分组，可直接与工程量清单（DPGF）核对。",
+      formats3: "<strong>打开一张图纸、添加批注并导出已批注 PDF，不需要账户、不需要登录、不需要授权</strong>——无论现在还是以后都是如此。而测量、校准比例、清点符号数量并导出工程量，则需要账户，试用期结束后还需要授权。",
+
+      limitesTitre: "已知限制",
+      limitesIntro: "写在这里是为了在购买前阅读，而不是在项目进行到一半时才发现。",
+      limite1: "<strong>没有 iOS 或 iPadOS 安装包</strong>，没有 <strong>ARM 版 Windows</strong> 安装包，也<strong>不支持 Intel 版 Mac</strong>——macOS 仅在 Apple Silicon 上提供服务。Windows x64 是参考平台；macOS 随后跟进，有时会落后一个版本；Linux x64 同样随后跟进。",
+      limite2: "<strong>Windows 在首次安装时会出现两次警告，证书对此无能为力。</strong> 安装程序使用微软签发给 KANTIBAT SAS 的证书签名，并在公开渠道发布其 SHA-256 校验和。但 Windows 还会评估<strong>信誉度</strong>——即已经安装过携带该证书的软件的设备数量——而一个较新的证书还没有任何信誉度：于是“Windows 已保护你的电脑”这类提示会出现，并会随着产品的普及而自行消失。<a href=\"/installer/\">安装页面</a>展示了这两个界面以及应如何理解它们。",
+      limite3: "<strong>工程量从不凭空捏造数字。</strong> 每个数字都来自图纸上的一次测量、一次手动标记或一次符号匹配——否则会被标记为“待测量”。这是一项有意为之的限制：Kantibat 不会替您补全一张无法识读的图纸。",
+      limite5: "<strong>在扫描图纸上，如果没有可识读的文字，图例的自动识读结果将保持为空</strong>——不会凭空猜测。手动标记和按模板计数依然可用，这也是处理扫描件的通常方式。",
+      limite6: "<strong>一份订阅同一时间只覆盖一台在用设备。</strong> 从新设备登录会释放此前的设备；同一份订阅不支持在两台设备上同时使用。",
+      limite7: "<strong>没有管理控制台，没有 SAML，也没有自动账户预配置。</strong> 需要在整个设备群组层面管理的内容通过组策略来管理——详见部署页面。",
+      limite8: "<strong>数据留在本机。</strong> 这是一项有意为之的选择，也有其代价：设备之间没有同步，在别处开始的项目也不会自动续接。自动备份会写入您自行选择的文件夹。",
+      limitesConclusion: "此列表会随产品同步更新。一项限制消失时，会在它真正消失的当天从此处删除，而不是在计划消失的那一天。",
+
+      suite1: "<strong>本页没有解答的问题？</strong> <code>contact@kantibat.com</code>",
+      suite2: "要在多台受管理设备上安装——MSI 安装包、Intune、应用程序控制、设备群组备份：参见<a href=\"/deploiement-entreprise/\">在受管理的设备群组中部署</a>。",
+      suite3: "要理解软件实际做什么，而不只是它要求什么：参见<a href=\"/metre-sur-plan-pdf/\">PDF 图纸工程量核算是如何运作的</a>。",
+      suite4: "若要把工程量核算交给在您电脑上运行命令行的 AI：参见<a href=\"/piloter-avec-une-ia/\">用 AI 驱动 Kantibat</a>（法语页面）。",
+      suite5: "分步说明：<a href=\"/cli/\">Kantibat 的 CLI</a>，以及<a href=\"/mcp/\">通过 MCP 把 Kantibat 连接到 AI 应用</a>。",
+
+      pied: "© 2026 Kantibat · 网站由 GitHub, Inc. 托管（美国旧金山） · 服务与数据由 OVH SAS 托管，2 rue Kellermann, 59100 Roubaix, 法国 · <a href=\"/tarifs/\">价格</a>（法语）· <a href=\"https://api.kantibat.com/connexion\">客户专区</a>（法语）· <a href=\"/mentions-legales/\">法律声明</a>（法语）"
+    },
+    ko: {
+      retourAccueil: "<span class=\"fleche\" aria-hidden=\"true\">←</span> 홈",
+      languesAria: "언어",
+      surtitre: "문서 — 사양, 형식, 한계",
+      titre: "시스템 요구 사항, 지원 형식과 알려진 한계",
+      chapo: "판매 약관이 가리키는 페이지입니다. 어떤 기기가 필요한지, Kantibat이 무엇을 열고 내보낼 수 있는지, 무엇을 할 수 없는지를 알려 줍니다. 2026년 11월 25일에 업데이트되었습니다.",
+
+      engageTitre: "이 페이지가 보장하는 것",
+      engage1: "판매 약관은 세 가지 이유로 이 페이지를 가리킵니다: <strong>시스템 요구 사항</strong>, <strong>지원 형식</strong>, <strong>알려진 한계</strong>. 따라서 여기 적힌 내용은 구속력이 있습니다 — 이는 판매 문구가 아니라 우리가 책임지는 제품 설명입니다.",
+      engage2: "이 페이지는 <strong>날짜가 표시</strong>되어 있으며, 이는 의도적입니다. 계속 변화하는 제품은 자체 사양서를 낡게 만듭니다; 날짜가 없는 페이지는 그 사실을 감춥니다. 상단의 날짜는 마지막 검토일이지, 마지막 디자인 변경일이 아닙니다.",
+      engage3: "여기서 빠진 수치는 지어낸 수치보다 낫습니다: 검증되지 않은 내용은 그렇게 명시되어 있습니다.",
+
+      winTitre: "시스템 요구 사항 — Windows",
+      winIntro: "64비트 Windows는 <strong>기준 플랫폼</strong>입니다: 제품이 처음 빌드되고 테스트되는 플랫폼이며, 설치 프로그램은 Microsoft가 발급한 인증서로 서명되어 있습니다. macOS 역시 서명된 패키지와 자동 업데이트를 받지만, Linux는 둘 다 받지 않습니다. Kantibat은 PDF를 렌더링하는 Electron 애플리케이션입니다: <strong>가볍습니다</strong>. 메모리 사용량을 끌어올리는 것은 탭으로 열린 도면과 A0 해상도이지, 결코 계수 엔진이 아닙니다 — 이 엔진은 결정적(deterministic)이며 전적으로 프로세서에서 실행됩니다.",
+      winCaption: "사용자 기기 — Windows",
+      colMini: "최소",
+      colReco: "권장",
+      winSysteme: "시스템",
+      winProcesseur: "프로세서",
+      win4coeurs1: "x64, 4코어",
+      win4coeurs2: "x64, 4코어",
+      winMemoire: "RAM",
+      winDisque: "저장 공간",
+      winEcran: "디스플레이",
+      winCarteGraphique: "그래픽 카드",
+      winAucuneCarte: "전용 그래픽 카드가 필요하지 않음",
+      win2: "<strong>사전에 따로 설치할 것이 없습니다</strong>: Node.js도, 데이터베이스 엔진도, 타사 뷰어도, CAD 라이선스도 필요 없습니다. DWG 변환기는 패키지 안에 포함되어 있습니다.",
+      win3: "<strong>“x64”는 Intel과 AMD 프로세서를 모두 가리킵니다</strong>: 브랜드 제한이 전혀 없으며, Core i5나 i7로 구성된 기기군이 이 제품의 일반적인 대상입니다. 존재하지 않는 것은 <strong>ARM용 Windows</strong> 패키지입니다.",
+      win4: "<strong>디스플레이가 프로세서보다 중요합니다.</strong> 축소된 A0 도면으로 작업합니다: 1920 × 1080 기기도 작동하지만, 2560 × 1440 기기는 계속 확대할 필요가 없게 해 줍니다. 이는 사용상의 참고 사항이지, 기술적 요구 사항은 아닙니다.",
+      win5: "기기 데이터 — 도면, 측정값, 프로젝트 — 는 <code>%APPDATA%\\Kantibat</code>에 저장됩니다. 제거해도 삭제되지 않습니다.",
+
+
+      linuxTitre: "시스템 요구 사항 — Linux",
+      linuxIntro: "Kantibat은 <strong>Linux x64</strong>용으로 세 가지 형태로 배포됩니다: <strong>OpenPGP로 서명된 APT 저장소</strong> — 저희가 주로 테스트하는 경로 —, 단독 <code>.deb</code> 패키지, 그리고 압축을 풀어야 하는 아카이브입니다. Windows와 <strong>동일한 제품</strong>입니다 — 같은 계수 엔진, 같은 형식, 같은 내보내기; 달라지는 것은 배포 형태와 그에 따른 업데이트 방식뿐입니다. 파일과 체크섬, 명령어는 <a href=\"/installer/#linux\">설치 페이지</a>에, 저장소는 <a href=\"/installer/#depot-apt\">Kantibat 저장소</a> 항목에 있습니다.",
+      linuxCaption: "사용자 기기 — Linux",
+      colMini2: "최소",
+      colReco2: "권장",
+      linuxArchitecture: "아키텍처",
+      linuxDistribution: "배포판",
+      linuxDistributionValeur: "<strong>Ubuntu 26.04 LTS</strong>에서 테스트되었습니다. 아래 종속성을 설치할 수 있는 배포판이라면 대체로 작동할 것입니다; 다른 배포판에서는 아직 검증하지 않았으며, 검증하기 전까지는 그렇게 적지 않습니다.",
+      linuxProcesseur: "프로세서",
+      win4coeurs3: "x64, 4코어",
+      win4coeurs4: "x64, 4코어",
+      linuxMemoire: "RAM",
+      linuxDisque: "저장 공간",
+      linuxEcran: "디스플레이",
+      linux1: "<strong>하드웨어 최저 기준은 Windows와 동일합니다</strong>, 이유는 간단합니다: 실행되는 프로그램이 같기 때문입니다. 디스크 용량만 조금 다를 뿐입니다 — 설치 후 애플리케이션은 약 <strong>445MB</strong>를 차지합니다 — 이는 빌드된 <code>.deb</code> 패키지에서 실측한 크기이지, 대략적인 추정치가 아닙니다.",
+      linux2: "<code>.deb</code> 패키지는 자신의 종속성을 선언하며, 패키지 관리자가 스스로 이를 설치합니다:",
+      linux3: "<code>libgomp1</code>은 언급할 가치가 있습니다: <strong>OpenMP는 사용 중인 배포판에서 제공</strong>되며, 패키지에 함께 배포되지 않습니다. 이는 계산 엔진과 관련된 유일한 종속성이며, 이는 의도적입니다 — 시스템 라이브러리를 함께 배포하는 것은 서로 모순되는 두 버전을 갖게 되는 가장 확실한 방법이기 때문입니다.",
+      linux4: "패키지는 또한 데스크톱 휴지통 유틸리티 중 <strong>하나</strong>를 필요로 합니다(<code>kde-cli-tools</code>, <code>trash-cli</code>, <code>libglib2.0-bin</code> 또는 그에 준하는 것): 완전한 데스크톱 환경이라면 어느 것이든 하나쯤 제공합니다.",
+      linux5: "<strong>업데이트 방식은 선택한 경로에 따라 달라지며, 사실상 두 경로를 가르는 유일한 차이입니다.</strong> <strong>APT 저장소</strong>를 통해 설치하면, 패키지는 자동 업데이트 메커니즘(<code>unattended-upgrades</code>)에 출처를 알려 줍니다: 이후 버전은 Windows에서처럼 스스로 설치되며, <code>/etc/apt/apt.conf.d/52kantibat-auto</code>에 대해 <code>rm</code>을 실행하면 제어권을 되찾을 수 있습니다. 저장소 색인이 OpenPGP로 서명되어 있고 각 패키지의 체크섬을 담고 있으므로, <code>apt</code>는 일치하지 않는 파일을 모두 거부합니다 — 이제 수동으로 확인할 것이 없습니다.",
+      linux6: "<strong>반면 수동으로 내려받은 <code>.deb</code> 패키지와 아카이브는 스스로 업데이트되는 일이 없으며</strong>, 게시자 서명도 없습니다: 파일과 함께 게시된 SHA-256 체크섬이 그 역할을 대신하지만, 직접 비교해야 합니다. 이런 방식으로 설치된 기기는 주어진 버전 그대로 유지됩니다 — 애플리케이션은 아무것도 조회하지 않으며 재시작을 요청하는 일도 없습니다. 내장 업데이트 서비스는 Windows와 macOS만 지원합니다.",
+
+      macTitre: "시스템 요구 사항 — macOS",
+      macIntro: "<strong>macOS</strong> 패키지는 두 가지 형태로 배포됩니다: <code>.dmg</code> 디스크 이미지와, 관리형 기기를 위한 <code>.zip</code> 아카이브입니다. Mac용 패키지는 버전 0.6.15(Apple Silicon)입니다. Mac용 버전 1은 추후 출시됩니다. Windows와 <strong>동일한 제품</strong>입니다 — 같은 계수 엔진, 같은 형식, 같은 내보내기. 애플리케이션은 <strong>Developer ID 인증서로 서명되고 Apple의 공증을 받았으며</strong>, Windows와 마찬가지로 <strong>스스로 업데이트</strong>됩니다. 두 파일과 체크섬, 진행 방법은 <a href=\"/installer/#macos\">설치 페이지</a>에 있습니다.",
+      macIntel: "<strong>Intel 기반 Mac은 지원되지 않습니다.</strong> 패키지는 <strong>Apple Silicon</strong> — M1 이후 칩 — 용으로 빌드되었으며, 유니버설 빌드도, Rosetta를 통한 지원되는 실행도 없습니다. 이는 범위상의 한계이며, 다운로드 시점에 발견되는 대신 여기에 명시되어 있습니다.",
+      macCaption: "사용자 기기 — macOS",
+      colMini3: "최소",
+      colReco3: "권장",
+      macArchitecture: "아키텍처",
+      macSysteme: "시스템",
+      macSystemeValeur: "Mac 패키지 버전 0.6.15는 <strong>macOS 26 (Tahoe)</strong>에서 M1과 M3 Pro 모두 테스트되었습니다. 이전 버전도 작동할 것으로 예상되지만, 아직 검증하지 않았으며, 검증하기 전까지는 그렇게 적지 않습니다.",
+      macProcesseur: "프로세서",
+      macMemoire: "RAM",
+      macDisque: "저장 공간",
+      macEcran: "디스플레이",
+      macCarteGraphique: "그래픽",
+      macCarteGraphiqueValeur: "칩 자체의 그래픽이며, 추가할 것이 없습니다.",
+      mac1: "<strong>메모리 최저 기준은 Windows 및 Linux와 동일합니다</strong>: 실행되는 프로그램이 같기 때문입니다. 달라지는 점은 읽는 것보다 말하는 편이 더 짧습니다 — <strong>보급형 칩이면 충분합니다</strong>.",
+      mac3: "<strong>디스크 용량은 올림 처리된 값이며, 이를 감안해 읽어야 합니다.</strong> 디스크 이미지는 174MB이며 설치 후에는 삭제됩니다; <code>Applications</code>에 설치된 애플리케이션은 Linux와 대체로 비슷한 크기로, Linux에서는 빌드된 패키지에서 <strong>445MB</strong>가 실측되었습니다. Mac에서는 이 수치를 메가바이트 단위까지 정확히 측정하지 않았으며, 이 열에는 실제로 측정된 적 없는 정확한 수치 대신 약 500MB로 표시됩니다.",
+      mac4: "<strong>Mac 버전은 Windows 버전보다 뒤처질 수 있습니다.</strong> 패키지는 같은 기기에서 빌드되지 않습니다: 하루 단위로 대여한 Mac이 필요하므로, 모든 출시를 반드시 따라가지는 않습니다. 다운로드 버튼에 표시된 번호는 항상 실제로 제공되는 파일의 버전입니다.",
+      mac5: "기기 데이터 — 도면, 측정값, 프로젝트 — 는 <code>~/Library/Application Support/Kantibat</code>에 저장됩니다. 애플리케이션을 제거해도 삭제되지 않습니다.",
+      mac6: "<strong>iOS나 iPadOS</strong> 버전은 존재하지 않습니다.",
+
+      formatsTitre: "지원 형식",
+      formatsOuvreTitre: "Kantibat이 여는 형식",
+      formatsEntreeCaption: "입력 도면",
+      colFormat1: "형식",
+      colPortee: "범위",
+      formatPdf: "벡터와 스캔본 모두 지원합니다. 스캔된 도면도 측정과 지점 표시가 가능하지만, 성능이 저하되는 부분은 범례의 자동 인식입니다 — 아래 한계 항목을 참고하세요.",
+      formatDxf: "직접 읽습니다.",
+      formatDwg: "<strong>2000 버전부터 2026 버전까지</strong>, 어떤 소프트웨어로 저장했든 관계없이 내장 읽기 엔진으로 처리합니다. CAD 소프트웨어도, 라이선스도, 타사 변환기 설치도 필요 없습니다.",
+      formats1: "DWG 파일 형식은 2018년 이후 변경되지 않았습니다: 최신 버전으로 저장된 도면도 이전 도면과 똑같이 열립니다. <strong>2000년 이전 — R13과 R14</strong> 형식만 내장 엔진의 범위를 벗어나며, DXF로 내보내면 다시 사용할 수 있습니다.",
+      formats2: "여러 도면을 탭 형태로 동시에 열 수 있고, 원본 파일의 레이어를 원하는 대로 켜거나 끌 수 있습니다: <strong>화면 표시만 달라질 뿐, 받은 파일은 결코 수정되지 않습니다</strong>.",
+      formatsExporteTitre: "Kantibat이 내보내는 형식",
+      formatsSortiesCaption: "출력물",
+      colFormat2: "형식",
+      colContenu: "내용",
+      sortiePdfIntitule: "<strong>주석이 달린 PDF</strong>",
+      sortiePdfValeur: "현장, 도면, 축척, 날짜를 알려 주는 표제란과 함께, 별도 레이어에 담긴 주석입니다. 원본 도면은 그대로 유지됩니다.",
+      sortieCsvValeur: "계수와 측정값 기록으로, 어떤 스프레드시트에서도 재사용할 수 있습니다.",
+      sortieExcelIntitule: "<strong>Excel 통합 문서</strong>",
+      sortieExcelValeur: "교차 집계된 물량: 도면별로 열이 나뉘고 층별로 그룹화되어, 물량 명세서와 바로 대조할 수 있습니다.",
+      formats3: "<strong>도면을 열고, 주석을 달고, 주석이 달린 PDF로 내보내는 데에는 계정도, 로그인도, 라이선스도 필요하지 않습니다</strong> — 지금도, 나중에도 마찬가지입니다. 측정하고, 축척을 보정하고, 기호를 세고, 물량을 내보내려면 계정이 필요하며, 체험 기간이 끝나면 라이선스가 필요합니다.",
+
+      limitesTitre: "알려진 한계",
+      limitesIntro: "구매 전에 읽으라고 적힌 것이지, 작업 도중에 발견하라고 적힌 것이 아닙니다.",
+      limite1: "<strong>iOS나 iPadOS용 패키지가 없고</strong>, <strong>ARM용 Windows</strong> 패키지도 없으며, <strong>Intel Mac도 지원되지 않습니다</strong> — macOS는 Apple Silicon에서만 제공됩니다. Windows x64가 기준 플랫폼이며, macOS는 때로 한 버전 뒤처진 채로 뒤따르고, Linux x64 역시 뒤따릅니다.",
+      limite2: "<strong>Windows는 최초 설치 시 두 번 경고하며, 인증서로는 이를 막을 수 없습니다.</strong> 설치 프로그램은 KANTIBAT SAS 명의로 Microsoft가 발급한 인증서로 서명되어 있고, SHA-256 체크섬과 함께 공개 채널에 게시됩니다. 하지만 Windows는 <strong>평판</strong>도 함께 평가합니다 — 해당 인증서를 가진 소프트웨어를 이미 설치한 기기 수 — 그리고 최근 발급된 인증서는 아직 평판이 없습니다: 그래서 “Windows가 PC를 보호했습니다”라는 문구가 나타나며, 제품이 널리 퍼질수록 저절로 사라집니다. <a href=\"/installer/\">설치 페이지</a>에 두 화면과 그 의미가 나와 있습니다.",
+      limite3: "<strong>물량 산출은 결코 수치를 지어내지 않습니다.</strong> 숫자는 도면상의 측정, 수동 표시, 또는 기호 매칭에서 나옵니다 — 그렇지 않으면 “산출 필요”로 표시됩니다. 이는 의도된 한계입니다: Kantibat은 판독 불가능한 도면을 대신 채워 넣지 않습니다.",
+      limite5: "<strong>스캔된 도면에서는 읽을 텍스트가 없으면 범례의 자동 인식 결과가 비어 있습니다</strong> — 아무것도 추측하지 않습니다. 수동 표시와 템플릿 기반 계수는 여전히 사용할 수 있으며, 스캔본을 다룰 때는 이 방식이 기본입니다.",
+      limite6: "<strong>구독은 한 번에 한 대의 활성 기기만 지원합니다.</strong> 새 기기에서 로그인하면 이전 기기의 사용 권한이 해제됩니다; 하나의 구독으로 두 대의 기기를 동시에 사용할 수는 없습니다.",
+      limite7: "<strong>관리 콘솔도, SAML도, 계정 자동 프로비저닝도 없습니다.</strong> 여러 기기 환경에서 관리해야 하는 사항은 그룹 정책으로 관리합니다 — 배포 페이지를 참고하세요.",
+      limite8: "<strong>데이터는 기기에 남습니다.</strong> 이는 의도된 선택이며, 그에 따른 대가도 있습니다: 기기 간 동기화가 없고, 다른 곳에서 시작한 프로젝트를 자동으로 이어받지도 않습니다. 자동 백업은 사용자가 선택한 폴더에 기록됩니다.",
+      limitesConclusion: "이 목록은 제품과 함께 최신 상태로 유지됩니다. 한계가 사라지면, 실제로 사라진 날에 이 목록에서 빠지지, 사라질 예정인 날에 빠지지 않습니다.",
+
+      suite1: "<strong>이 페이지에서 해결되지 않은 질문이 있나요?</strong> <code>contact@kantibat.com</code>",
+      suite2: "여러 대의 관리형 기기에 설치하려면 — MSI 패키지, Intune, 애플리케이션 제어, 기기군 백업: <a href=\"/deploiement-entreprise/\">관리형 기기 환경에 배포하기</a>를 참고하세요.",
+      suite3: "소프트웨어가 요구하는 것이 아니라 실제로 무엇을 하는지 이해하려면: <a href=\"/metre-sur-plan-pdf/\">PDF 도면 물량 산출, 작동 방식</a>을 참고하세요.",
+      suite4: "내 컴퓨터에서 명령줄을 실행하는 AI에게 물량 산출을 맡기려면: <a href=\"/piloter-avec-une-ia/\">AI로 Kantibat 다루기</a>(프랑스어 페이지)를 참고하세요.",
+      suite5: "단계별 안내: <a href=\"/cli/\">Kantibat CLI</a>, 그리고 AI 애플리케이션에 <a href=\"/mcp/\">MCP로 Kantibat 연결하기</a>.",
+
+      pied: "© 2026 Kantibat · 웹사이트: GitHub, Inc.(미국 샌프란시스코) 호스팅 · 서비스 및 데이터: OVH SAS 호스팅, 2 rue Kellermann, 59100 Roubaix, 프랑스 · <a href=\"/tarifs/\">요금</a>(프랑스어) · <a href=\"https://api.kantibat.com/connexion\">고객 센터</a>(프랑스어) · <a href=\"/mentions-legales/\">법적 고지</a>(프랑스어)"
+    },
+    ar: {
+      retourAccueil: "<span class=\"fleche\" aria-hidden=\"true\">←</span> الرئيسية",
+      languesAria: "اللغة",
+      surtitre: "التوثيق — المتطلبات، الصيغ، الحدود",
+      titre: "متطلبات النظام والصيغ المدعومة والحدود المعروفة",
+      chapo: "هذه هي الصفحة التي تحيل إليها شروط البيع العامة. تحدّد الجهاز اللازم، وما يستطيع Kantibat فتحه وتصديره، وما لا يستطيعه. آخر تحديث للصفحة في 25 نوفمبر 2026.",
+
+      engageTitre: "ما تلتزم به هذه الصفحة",
+      engage1: "تحيل شروط البيع العامة إلى هذه الصفحة لثلاثة أمور: <strong>متطلبات النظام</strong>، و<strong>الصيغ المدعومة</strong>، و<strong>الحدود المعروفة</strong>. لذلك فإن ما يرد هنا مُلزِم — إنه وصف المنتج الذي نلتزم به، لا خطاب ترويجي.",
+      engage2: "الصفحة <strong>مؤرَّخة</strong>، وذلك بشكل متعمّد. فالمنتج الذي يتطور باستمرار يجعل نشرته التقنية الخاصة به قديمة؛ وصفحة بلا تاريخ تُخفي ذلك. التاريخ في الأعلى هو تاريخ آخر مراجعة، لا تاريخ آخر تغيير في التصميم.",
+      engage3: "رقم مفقود هنا أفضل من رقم مُختلَق: فما لم يُتحقّق منه يُكتب على هذا النحو، صراحةً.",
+
+      winTitre: "متطلبات النظام — Windows",
+      winIntro: "يُعدّ Windows 64 بت <strong>المنصة المرجعية</strong>: فهي المنصة التي يُبنى المنتج ويُختبر عليها أولًا، وبرنامج التثبيت موقَّع بشهادة صادرة عن Microsoft. ويحصل macOS أيضًا على حزمة موقَّعة وتحديث تلقائي؛ أما Linux فلا يحصل على أي منهما. Kantibat تطبيق Electron يعرض ملفات PDF: وهو <strong>خفيف</strong>. وما يرفع استهلاك الذاكرة هو المخططات المفتوحة في تبويبات ودقة A0، وليس أبدًا محرك العدّ — فهو حتمي (deterministic) ويعمل بالكامل على المعالج.",
+      winCaption: "جهاز المستخدم — Windows",
+      colMini: "الحد الأدنى",
+      colReco: "موصى به",
+      winSysteme: "النظام",
+      winProcesseur: "المعالج",
+      win4coeurs1: "x64، 4 أنوية",
+      win4coeurs2: "x64، 4 أنوية",
+      winMemoire: "الذاكرة العشوائية",
+      winDisque: "التخزين",
+      winEcran: "الشاشة",
+      winCarteGraphique: "بطاقة الرسوميات",
+      winAucuneCarte: "لا حاجة إلى بطاقة مخصصة",
+      win2: "<strong>لا حاجة إلى تثبيت أي شيء آخر مسبقًا</strong>: لا Node.js، ولا محرك قاعدة بيانات، ولا عارض خارجي، ولا ترخيص CAD. يأتي محوّل DWG مدمجًا داخل الحزمة.",
+      win3: "<strong>يشير “x64” إلى معالجات Intel وAMD على حد سواء</strong>: لا يوجد أي قيد على العلامة التجارية، وأسطول من أجهزة Core i5 أو i7 هو الهدف الطبيعي للمنتج. ما لا وجود له هو حزمة <strong>Windows على ARM</strong>.",
+      win4: "<strong>الشاشة أهم من المعالج.</strong> يجري العمل على مخططات A0 مصغّرة: يعمل جهاز بدقة 1920 × 1080، بينما يوفّر جهاز بدقة 2560 × 1440 التكبير المستمر. هذه ملاحظة استخدامية، لا متطلب تقني.",
+      win5: "تُخزَّن بيانات الجهاز — المخططات والقياسات والمشاريع — تحت <code>%APPDATA%\\Kantibat</code>. إلغاء التثبيت لا يحذفها.",
+
+
+      linuxTitre: "متطلبات النظام — Linux",
+      linuxIntro: "يُنشَر Kantibat لـ<strong>Linux x64</strong> بثلاث صيغ: <strong>مستودع APT موقَّع بـOpenPGP</strong> — وهو المسار الذي نختبره —، وحزمة <code>.deb</code> منفردة، وأرشيف يُفكّ ضغطه. إنه <strong>نفس المنتج</strong> الموجود على Windows — نفس محرك العدّ، ونفس الصيغ، ونفس عمليات التصدير؛ وما يتغيّر هو شكل التسليم، وما يحمله من تحديثات. الملفات ومجاميع التدقيق الخاصة بها والأوامر موجودة في <a href=\"/installer/#linux\">صفحة التثبيت</a>، والمستودع في قسم <a href=\"/installer/#depot-apt\">مستودع Kantibat</a>.",
+      linuxCaption: "جهاز المستخدم — Linux",
+      colMini2: "الحد الأدنى",
+      colReco2: "موصى به",
+      linuxArchitecture: "المعمارية",
+      linuxDistribution: "التوزيعة",
+      linuxDistributionValeur: "اختُبِر على <strong>Ubuntu 26.04 LTS</strong>. أي توزيعة قادرة على تثبيت الاعتماديات أدناه من المفترض أن تعمل؛ لم نتحقق من ذلك في أماكن أخرى، ولن نكتب ذلك قبل أن نفعل.",
+      linuxProcesseur: "المعالج",
+      win4coeurs3: "x64، 4 أنوية",
+      win4coeurs4: "x64، 4 أنوية",
+      linuxMemoire: "الذاكرة العشوائية",
+      linuxDisque: "التخزين",
+      linuxEcran: "الشاشة",
+      linux1: "<strong>الحد الأدنى للعتاد هو نفسه على Windows</strong>، لسبب بسيط: نفس البرنامج هو الذي يعمل. الفرق الوحيد الطفيف هو المساحة على القرص — يشغل التطبيق نحو <strong>445 ميغابايت</strong> بعد التثبيت — وهذا هو الحجم المقاس على حزمة <code>.deb</code> المبنية فعليًا، لا تقدير تقريبي.",
+      linux2: "تُعلن حزمة <code>.deb</code> عن اعتمادياتها؛ ويقوم مدير الحزم بتثبيتها من تلقاء نفسه:",
+      linux3: "تستحق <code>libgomp1</code> كلمة توضيح: <strong>تأتي OpenMP من توزيعتكم نفسها</strong>، ولا تُعاد توزيعها داخل الحزمة. إنها الاعتمادية الوحيدة التي تمسّ محرك الحساب، وذلك متعمَّد — فتضمين مكتبة نظام هو أضمن طريقة للانتهاء بنسختين متناقضتين.",
+      linux4: "تتطلب الحزمة أيضًا <strong>واحدة</strong> من أدوات سلة المهملات الخاصة بسطح المكتب (<code>kde-cli-tools</code> أو <code>trash-cli</code> أو <code>libglib2.0-bin</code> أو ما يعادلها): توفّر أي بيئة سطح مكتب كاملة إحداها.",
+      linux5: "<strong>يعتمد التحديث على المسار المُتّبع، وهذا في الواقع هو الفرق الوحيد بينهما.</strong> عبر <strong>مستودع APT</strong>، تُعلن الحزمة عن أصلها لآلية التحديث التلقائي غير المراقَب (<code>unattended-upgrades</code>): تُثبَّت الإصدارات اللاحقة من تلقاء نفسها، كما في Windows، ويستعيد أمر <code>rm</code> على <code>/etc/apt/apt.conf.d/52kantibat-auto</code> زمام التحكم. ولأن فهرس المستودع موقَّع بـOpenPGP ويحمل مجموع التدقيق لكل حزمة، يرفض <code>apt</code> أي ملف لا يطابقه — فلم يعد هناك ما يُتحقّق منه يدويًا.",
+      linux6: "<strong>أما حزمة <code>.deb</code> المُنزَّلة يدويًا والأرشيف، فلا يتحدّثان أنفسهما أبدًا</strong>، ولا يحملان أي توقيع من الناشر: يقوم مجموع تدقيق SHA-256 المنشور بجانب الملف مقام ذلك، لكن يبقى عليكم مقارنته بأنفسكم. يبقى الجهاز المثبَّت بهذه الطريقة عند الإصدار الذي أُعطي له — لا يبحث التطبيق عن شيء ولا يطلب إعادة التشغيل أبدًا. أما خدمة التحديث المدمجة، فهي تخدم فقط Windows وmacOS.",
+
+      macTitre: "متطلبات النظام — macOS",
+      macIntro: "تُنشَر حزمة <strong>macOS</strong> بصيغتين: صورة قرص <code>.dmg</code> وأرشيف <code>.zip</code> للأجهزة المُدارة. حزمة Mac بالإصدار 0.6.15 (Apple Silicon)؛ الإصدار 1 لأجهزة Mac قادم. إنه <strong>نفس المنتج</strong> الموجود على Windows — نفس محرك العدّ، ونفس الصيغ، ونفس عمليات التصدير. التطبيق <strong>موقَّع بشهادة Developer ID وموثَّق من Apple (notarized)</strong>، و<strong>يحدّث نفسه تلقائيًا</strong>، تمامًا كما في Windows. كلا الملفين ومجاميع التدقيق الخاصة بهما وخطوات المتابعة موجودة في <a href=\"/installer/#macos\">صفحة التثبيت</a>.",
+      macIntel: "<strong>أجهزة Mac المزوَّدة بمعالج Intel غير مدعومة.</strong> بُنيت الحزمة لـ<strong>Apple Silicon</strong> — شرائح M1 وما بعدها — ولا وجود لا لنسخة عامة (universal) ولا لتشغيل مدعوم عبر Rosetta. هذا حدّ في النطاق، مكتوب هنا بدلًا من اكتشافه لحظة التنزيل.",
+      macCaption: "جهاز المستخدم — macOS",
+      colMini3: "الحد الأدنى",
+      colReco3: "موصى به",
+      macArchitecture: "المعمارية",
+      macSysteme: "النظام",
+      macSystemeValeur: "اختُبِرت حزمة Mac بالإصدار 0.6.15 على <strong>macOS 26 (Tahoe)</strong>، على كل من M1 وM3 Pro. من المفترض أن تعمل الإصدارات الأقدم؛ لم نتحقق من ذلك، ولن نكتب ذلك قبل أن نفعل.",
+      macProcesseur: "المعالج",
+      macMemoire: "الذاكرة العشوائية",
+      macDisque: "التخزين",
+      macEcran: "الشاشة",
+      macCarteGraphique: "الرسوميات",
+      macCarteGraphiqueValeur: "هي رسوميات الشريحة نفسها، ولا شيء يُضاف.",
+      mac1: "<strong>الحد الأدنى للذاكرة هو نفسه على Windows وLinux</strong>: نفس البرنامج هو الذي يعمل. ما يتغيّر أقصر في القول منه في القراءة — <strong>تكفي شريحة من الفئة الأساسية</strong>.",
+      mac3: "<strong>المساحة على القرص مُقرَّبة للأعلى، وينبغي قراءتها على هذا الأساس.</strong> يزن ملف صورة القرص 174 ميغابايت ويُتخلّص منه بعد التثبيت؛ والتطبيق بعد وضعه في <code>Applications</code> يقارب حجمه ما هو عليه على Linux، حيث قِيس <strong>445 ميغابايت</strong> على الحزمة المبنية فعليًا. لم نقِس هذا الرقم بدقة الميغابايت على جهاز Mac، ولذلك يذكره العمود بنحو 500 ميغابايت بدلًا من رقم دقيق لم يُقَس فعليًا قط.",
+      mac4: "<strong>قد يتأخر إصدار Mac عن إصدار Windows.</strong> لا تُبنى الحزمة على الجهاز نفسه: فهي تتطلب جهاز Mac مستأجَرًا باليوم، ولذلك لا تتبع بالضرورة كل إصدار جديد. الرقم المكتوب على زر التنزيل هو دائمًا رقم الملف الذي يقدّمه فعليًا.",
+      mac5: "تُخزَّن بيانات الجهاز — المخططات والقياسات والمشاريع — تحت <code>~/Library/Application Support/Kantibat</code>. إلغاء تثبيت التطبيق لا يحذفها.",
+      mac6: "لا وجود لإصدار <strong>iOS أو iPadOS</strong>.",
+
+      formatsTitre: "الصيغ المدعومة",
+      formatsOuvreTitre: "ما يفتحه Kantibat",
+      formatsEntreeCaption: "المخططات في المدخل",
+      colFormat1: "الصيغة",
+      colPortee: "النطاق",
+      formatPdf: "متجهية (vector) كما ممسوحة ضوئيًا. يبقى المخطط الممسوح ضوئيًا قابلًا للقياس والتأشير عليه؛ ما يتراجع هو القراءة التلقائية لمفتاح المخطط — انظر الحدود أدناه.",
+      formatDxf: "تُقرأ مباشرة.",
+      formatDwg: "من <strong>إصدار 2000 حتى إصدار 2026</strong>، عبر محرك القراءة المدمج، أيًا كان البرنامج الذي حفظه. لا برنامج CAD، ولا ترخيص، ولا محوّل خارجي يلزم تثبيته.",
+      formats1: "لم تتغيّر صيغة ملف DWG منذ 2018: يُفتح مخطط محفوظ بإصدار حديث تمامًا كما يُفتح مخطط قديم. الصيغ التي تسبق عام <strong>2000 — R13 وR14</strong> — وحدها تبقى خارج نطاق المحرك المدمج؛ ويعيدها التصدير إلى DXF.",
+      formats2: "تُفتح عدة مخططات في آن واحد، في تبويبات، ويمكن تشغيل طبقات الملف الأصلي أو إيقافها بحرية: <strong>يتغيّر العرض فقط، ولا يُعدَّل الملف المستلَم أبدًا</strong>.",
+      formatsExporteTitre: "ما يصدّره Kantibat",
+      formatsSortiesCaption: "المخرجات",
+      colFormat2: "الصيغة",
+      colContenu: "المحتوى",
+      sortiePdfIntitule: "<strong>PDF مُعلَّق عليه</strong>",
+      sortiePdfValeur: "تعليقاتكم على طبقة منفصلة، مع مخطط عنوان (title block) يذكّر بالموقع والمخطط والمقياس والتاريخ. يبقى المخطط الأصلي سليمًا.",
+      sortieCsvValeur: "سجل عمليات العدّ والقياسات، لإعادة استخدامه في أي جدول بيانات.",
+      sortieExcelIntitule: "<strong>مصنّف Excel</strong>",
+      sortieExcelValeur: "الكميات المتقاطعة: عمود لكل مخطط، مجمَّعة حسب الطابق، جاهزة للمقارنة بجدول الكميات.",
+      formats3: "<strong>فتح مخطط، والتعليق عليه، وتصديره كملف PDF معلَّق عليه لا يتطلب حسابًا ولا تسجيل دخول ولا ترخيصًا</strong> — لا الآن ولا لاحقًا. أما القياس، ومعايرة المقياس، وعدّ الرموز، وتصدير الكميات، فتتطلب حسابًا، ثم ترخيصًا بعد انتهاء فترة التجربة.",
+
+      limitesTitre: "الحدود المعروفة",
+      limitesIntro: "كُتبت لتُقرأ قبل الشراء، لا لتُكتشف في منتصف المشروع.",
+      limite1: "<strong>لا حزمة لـiOS أو iPadOS</strong>، ولا حزمة لـ<strong>Windows على ARM</strong>، و<strong>لا دعم لأجهزة Mac بمعالج Intel</strong> — لا يُقدَّم macOS إلا على Apple Silicon. Windows x64 هو المنصة المرجعية؛ ويتبعها macOS، أحيانًا بإصدار متأخر؛ ويتبعها Linux x64 أيضًا.",
+      limite2: "<strong>يحذّر Windows مرتين عند التثبيت الأول، ولا حيلة للشهادة في ذلك.</strong> برنامج التثبيت موقَّع بشهادة صادرة عن Microsoft باسم KANTIBAT SAS، ومنشورة على القناة العامة مع مجموع تدقيق SHA-256 الخاص بها. لكن Windows يحكم أيضًا على <strong>السمعة</strong> — عدد الأجهزة التي ثبّتت بالفعل برنامجًا يحمل هذه الشهادة —، وشهادة حديثة العهد ليس لها أي سمعة: لذلك تظهر عبارة “حمى Windows حاسوبك”، وستتلاشى من تلقاء نفسها مع انتشار المنتج أكثر. تعرض <a href=\"/installer/\">صفحة التثبيت</a> الشاشتين وما ينبغي فهمه منهما.",
+      limite3: "<strong>لا يختلق حصر الكميات كمية أبدًا.</strong> يأتي الرقم من قياس على المخطط، أو تأشير يدوي، أو مطابقة رمز — وإلا فيُعلَّم بـ“بحاجة إلى قياس”. هذا حدّ متعمَّد: لن يملأ Kantibat مخططًا غير مقروء نيابة عنكم.",
+      limite5: "<strong>على مخطط ممسوح ضوئيًا، تبقى القراءة التلقائية لمفتاح المخطط فارغة</strong> إن لم يكن هناك نص يُقرأ — فلا شيء يُخمَّن. يبقى التأشير اليدوي والعدّ بواسطة قالب قابلَين للاستخدام، وهكذا يُعمَل على مسح ضوئي.",
+      limite6: "<strong>يغطي الاشتراك جهازًا نشطًا واحدًا في المرة الواحدة.</strong> يؤدي تسجيل الدخول من جهاز جديد إلى تحرير الجهاز السابق؛ فلا استخدام متزامن على جهازين باشتراك واحد.",
+      limite7: "<strong>لا وحدة تحكم إدارية، ولا SAML، ولا توفير تلقائي للحسابات.</strong> ما يحتاج إلى إدارة على مستوى أسطول من الأجهزة يُدار عبر سياسة المجموعة (Group Policy) — انظر صفحة النشر.",
+      limite8: "<strong>تبقى البيانات على الجهاز.</strong> هذا خيار متعمَّد، وله مقابل: لا مزامنة بين الأجهزة، ولا استئناف تلقائي لمشروع بدأ في مكان آخر. تكتب النسخة الاحتياطية التلقائية في مجلد تختارونه.",
+      limitesConclusion: "تُحدَّث هذه القائمة باستمرار مع المنتج. أي حدّ يزول يخرج من هنا في اليوم الذي يزول فيه فعليًا، لا في اليوم المقرَّر لزواله.",
+
+      suite1: "<strong>سؤال لا تحسمه هذه الصفحة؟</strong> <code>contact@kantibat.com</code>",
+      suite2: "للتثبيت على عدة أجهزة مُدارة — حزمة MSI، وIntune، والتحكم في التطبيقات، والنسخ الاحتياطي لأسطول الأجهزة: <a href=\"/deploiement-entreprise/\">النشر على أسطول أجهزة مُدار</a>.",
+      suite3: "لفهم ما يفعله البرنامج بدلًا مما يطلبه: <a href=\"/metre-sur-plan-pdf/\">حصر الكميات على مخططات PDF، وكيف يعمل</a>.",
+      suite4: "لإسناد حصر الكميات إلى ذكاء اصطناعي يشغّل سطر الأوامر على جهازك: <a href=\"/piloter-avec-une-ia/\">قيادة Kantibat بذكاء اصطناعي</a> (صفحة بالفرنسية).",
+      suite5: "خطوة بخطوة: <a href=\"/cli/\">واجهة سطر الأوامر في Kantibat</a>، و<a href=\"/mcp/\">ربط Kantibat عبر MCP</a> بتطبيق ذكاء اصطناعي.",
+
+      pied: "© 2026 Kantibat · استضافة الموقع لدى GitHub, Inc.، سان فرانسيسكو، الولايات المتحدة · استضافة الخدمة والبيانات لدى OVH SAS، 2 rue Kellermann, 59100 Roubaix، فرنسا · <a href=\"/tarifs/\">الأسعار</a> (بالفرنسية) · <a href=\"https://api.kantibat.com/connexion\">مساحة العميل</a> (بالفرنسية) · <a href=\"/mentions-legales/\">إشعار قانوني</a> (بالفرنسية)"
+    }
+  };
+  var HORS_DOM = {};
+  function demarrer() { window.KantibatLangue.init(TRADUCTIONS, HORS_DOM); }
+  if (window.KantibatLangue) { demarrer(); }
+  else { document.addEventListener("DOMContentLoaded", demarrer); }
+})();
+</script>
+
+</body>
+</html>

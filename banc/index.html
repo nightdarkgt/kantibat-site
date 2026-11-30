@@ -1,0 +1,846 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.kantibat.com; media-src 'self' https://api.kantibat.com; font-src 'self'; frame-src 'none'; form-action 'self'; base-uri 'self'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script>try{if(window.top!==window.self){window.top.location=window.self.location}}catch(e){document.documentElement.style.display='none'}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Banc de comptage — Kantibat</title>
+<meta name="description" content="Le banc de comptage de Kantibat : la part des symboles que chaque version publiée compte exactement, mesurée sur les mêmes symboles.">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://kantibat.com/banc/">
+<link rel="alternate" hreflang="fr" href="https://kantibat.com/banc/">
+<link rel="alternate" hreflang="en" href="https://kantibat.com/en/counting-benchmark/">
+<link rel="alternate" hreflang="x-default" href="https://kantibat.com/banc/">
+<!-- Aperçu de partage : adresse ABSOLUE (T346). Un réseau qui reprend la page
+     ne sait pas de quel domaine elle vient, et un chemin relatif ne lui donne
+     aucune image. -->
+<meta property="og:title" content="Le banc de comptage de Kantibat">
+<meta property="og:description" content="La part des symboles que chaque version de Kantibat compte exactement.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kantibat.com/banc/">
+<meta property="og:site_name" content="Kantibat">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:image" content="https://kantibat.com/images/kantibat-512.png">
+<meta property="og:image:alt" content="Icône de Kantibat : un plan et sa ligne de cote entre deux points de mesure.">
+<meta name="twitter:image" content="https://kantibat.com/images/kantibat-512.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/images/kantibat-180.png">
+<style>
+  /* ──────────────────────────────────────────────────────────────────────
+     Page de fond — mêmes jetons que l'accueil, VOLONTAIREMENT recopiés.
+     Un fichier de style partagé serait une deuxième requête et une seconde
+     chance de déployer une page sans son habillage ; le bloc `:root`
+     ci-dessous est donc identique à celui d'`index.html`, et doit le rester
+     (voir LISEZMOI, « Les pages de fond »). Aucune ressource externe.
+     ────────────────────────────────────────────────────────────────────── */
+  /* ── Les polices, servies par le site lui-même ────────────────────────
+     Barlow (texte), Barlow Condensed (titres) et JetBrains Mono (relevés), sous
+     licence OFL — le texte des deux licences est déposé avec elles, dans
+     `polices/`.
+
+     DÉPOSÉES avec la page, jamais appelées chez Google : la règle « aucune
+     ressource externe » vaut aussi pour une police, et une requête vers
+     `fonts.gstatic.com` dirait à un tiers qui lit la page d'un produit dont
+     l'argument est que rien ne quitte le poste.
+
+     Deux sous-ensembles par graisse : `latin` sert le français, l'anglais,
+     l'allemand et l'espagnol, `vietnamese` le vietnamien. Le chinois, le coréen
+     et l'arabe retombent sur les polices du système, comme avant — aucune
+     police libre ne les couvre sans peser plusieurs mégaoctets, et les trois
+     familles n'en dessinent de toute façon pas les caractères.
+
+     `font-display: swap` : le texte s'affiche tout de suite dans la police de
+     repli, puis bascule. Un titre invisible le temps du chargement serait pire
+     qu'un titre qui change d'allure une fois.
+     ────────────────────────────────────────────────────────────────────── */
+  @font-face {
+    font-family: "Barlow"; font-style: normal; font-weight: 400; font-display: swap;
+    src: url("../polices/Barlow-400-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  @font-face {
+    font-family: "Barlow"; font-style: normal; font-weight: 400; font-display: swap;
+    src: url("../polices/Barlow-400-vietnamese.woff2") format("woff2");
+    unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+  }
+  @font-face {
+    font-family: "Barlow"; font-style: normal; font-weight: 600; font-display: swap;
+    src: url("../polices/Barlow-600-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  @font-face {
+    font-family: "Barlow"; font-style: normal; font-weight: 600; font-display: swap;
+    src: url("../polices/Barlow-600-vietnamese.woff2") format("woff2");
+    unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+  }
+  @font-face {
+    font-family: "Barlow"; font-style: normal; font-weight: 700; font-display: swap;
+    src: url("../polices/Barlow-700-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  @font-face {
+    font-family: "Barlow"; font-style: normal; font-weight: 700; font-display: swap;
+    src: url("../polices/Barlow-700-vietnamese.woff2") format("woff2");
+    unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+  }
+  @font-face {
+    font-family: "Barlow Condensed"; font-style: normal; font-weight: 700; font-display: swap;
+    src: url("../polices/BarlowCondensed-700-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  @font-face {
+    font-family: "Barlow Condensed"; font-style: normal; font-weight: 700; font-display: swap;
+    src: url("../polices/BarlowCondensed-700-vietnamese.woff2") format("woff2");
+    unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+  }
+  @font-face {
+    font-family: "JetBrains Mono"; font-style: normal; font-weight: 400; font-display: swap;
+    src: url("../polices/JetBrainsMono-400-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  @font-face {
+    font-family: "JetBrains Mono"; font-style: normal; font-weight: 400; font-display: swap;
+    src: url("../polices/JetBrainsMono-400-vietnamese.woff2") format("woff2");
+    unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+  }
+
+  :root {
+    color-scheme: light;
+    --surface: #ffffff;
+    --papier: #f4f2ed;
+    --encre: #16181c;
+    --graphite: #5f636b;
+    --filet: #e6e2d8;
+    --filet-fort: #dcd8cf;
+    /* L'ACTION est bleue. Le terracotta tenait ce rôle et le tenait mal : il
+       disait à la fois « voici le repère » et « cliquez ici ». Le bleu ne dit
+       qu'une chose, et le jaune de surligneur reprend le repérage — c'est le
+       stabilo du métreur, devenu signature plutôt qu'objet à remplacer. */
+    --cote: #1f4fd0;
+    --surligneur: #f7e05a;
+    --marine: #16181c;
+    --titre: "Barlow Condensed", "Bahnschrift", "DIN Alternate", "Arial Narrow", ui-sans-serif, system-ui, sans-serif;
+    --texte: "Barlow", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --releve: "JetBrains Mono", ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  /* ── LA RACINE SUIT LA FENÊTRE ────────────────────────────────────────
+     CE BLOC EST LE MÊME SUR LES DIX-NEUF PAGES, à la virgule près, et c'est
+     tout l'intérêt qu'il présente. Il a d'abord vécu sur l'accueil seul — et
+     sur ses deux versions de langue, qui en sont la copie tirée par
+     `scripts/site-langue.mjs` : l'accueil grandissait au-delà de 1 920 px
+     pendant que les seize PAGES DE DOCUMENT restaient figées à 17 px, si bien
+     qu'on passait de l'une à l'autre sur un grand écran et que le texte
+     fondait d'un cinquième. Le poser sur
+     `/installer` n'a fait que déplacer la marche d'un cran. Une échelle qui ne
+     vaut pas pour toutes les pages n'est pas une échelle, c'est un écart de
+     plus à retenir — `tests/unit/site-theme-partage.test.ts` le tient
+     désormais avec le reste du chrome.
+
+     `+ 5.4px` n'est pas un réglage à l'œil : c'est l'ordonnée qui fait passer
+     la droite par 16 px À 1 920 PX exactement. SOUS CETTE LARGEUR RIEN NE
+     BOUGE — tout écran d'ordinateur portable rend la page au pixel près comme
+     elle a été validée, et c'est la contrainte qui a dicté la pente, pas
+     l'inverse. Le plafond de 24 px est atteint à 3 380 px.
+
+     TOUT CE QUI EST EN `rem` SUIT, ET C'EST CE QU'ON ACHÈTE : la colonne de la
+     page, ses marges, son pied. Une largeur en `px` posée ici ne suivrait pas
+     et ferait diverger la page de sa propre colonne sur un grand écran ; il
+     n'y en a aucune, et il ne faut pas en introduire.
+
+     `vw` À LA RACINE SE PAIE, et il faut le savoir : les unités de fenêtre ne
+     suivent pas le zoom du navigateur. Le plancher en `px` est ce qui sauve le
+     critère WCAG 1.4.4 — il est atteint dès qu'on zoome, et le zoom reprend
+     alors la main entièrement.
+
+     Les points de rupture ne bougent PAS : une requête de média en `rem` se
+     calcule sur la racine INITIALE (16 px), jamais sur celle-ci. `40rem` vaut
+     donc toujours 640 px de fenêtre, et le repli du téléphone tombe où il
+     tombait. */
+  html {
+    -webkit-text-size-adjust: 100%;
+    font-size: clamp(16px, .55vw + 5.4px, 24px);
+  }
+  body {
+    margin: 0;
+    background: var(--surface);
+    color: var(--encre);
+    font-family: var(--texte);
+    /* 17px à la racine de 16 : le corps suit l'échelle au lieu d'être figé. */
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+
+  /* 44rem et non les 76rem de l'accueil : ici tout est du texte suivi, et une
+     ligne de 1200 px ne se lit pas — l'œil perd le début de la suivante. La
+     feuille est donc réglée sur la MESURE du texte, si bien que le bandeau, la
+     colonne, le cartouche et le pied s'alignent sur un seul bord. */
+  .feuille { max-width: 44rem; margin: 0 auto; padding: 0 clamp(1.25rem, 4vw, 2rem); }
+
+  /* ── Bandeau ─────────────────────────────────────────────────────────── */
+  /* ---- LE SOCLE (F980) — le fond et le filigrane de la porte du client.
+         Mêmes jetons, même tracé, même opacité que `api.kantibat.com` et que
+         `/tarifs/`, qui l'a porté le premier.
+         ⚠️ LA TEINTE SE COMPOSE À PARTIR DE `--cote` au lieu de réclamer un
+         jeton `--cote-doux` : le bloc `:root` de ces pages est une recopie
+         de celui de l'accueil (LISEZMOI, « Les pages de fond »), et y ajouter
+         une variable les ferait diverger de leur modèle. ---- */
+  .socle {
+    position: relative; overflow: hidden;
+    border-bottom: 1px solid var(--filet);
+    background:
+      radial-gradient(120% 90% at 8% 0%, color-mix(in srgb, var(--cote) 9%, #fff) 0%, transparent 62%),
+      linear-gradient(155deg, var(--papier) 0%, var(--surface) 100%);
+  }
+  /* Le filigrane est DERRIÈRE et ne prend jamais le clic : c'est un fond, pas
+     un dessin qu'on vient lire. Son voisin repasse donc en « relative », sans
+     quoi le texte glisserait dessous. */
+  .socle .filigrane {
+    position: absolute; right: -4%; bottom: -18%; width: 42%;
+    color: var(--cote); opacity: .13; pointer-events: none;
+  }
+  .socle > .feuille { position: relative; }
+  /* ---- LE BANDEAU TIENT LE BORD DE LA PAGE (F980) ----
+         Il vivait DANS la colonne de lecture (52 rem, centrée), si bien que sur
+         un écran large la marque et le retour flottaient au milieu du vide —
+         relevé par l'Éditeur le 2026-08-22, flèche tracée jusqu'au bord gauche.
+         Un retour « à gauche » ne veut pas dire « à gauche d'une colonne
+         centrée » : il veut dire au bord, là où la main va le chercher.
+
+         Le débordement vaut la moitié de (fenêtre − 56 rem), soit toujours
+         2 rem de MOINS que la marge libre réelle — ces 2 rem couvrent la barre
+         de défilement, que `100vw` compte et que la feuille ne voit pas. Nul
+         sous 56 rem de fenêtre : sur mobile, le bandeau reste dans sa colonne,
+         qui EST déjà la largeur de l'écran. ---- */
+  /* ---- LE RETOUR PASSE DEVANT LA MARQUE (2026-08-23) ----
+         Demandé par l'Éditeur : le bouton « ← Accueil » est le PREMIER objet du
+         bandeau, le logotype le second. Ce que ça répare tient au sens de
+         lecture — en français, l'œil et le pouce partent du coin haut-gauche,
+         et c'est là qu'on cherche la sortie d'une page de fond. La marque y
+         était assise, si bien que le geste le plus fréquent tombait DERRIÈRE le
+         logotype, à une distance qui dépend de la longueur d'un mot.
+
+         RIEN D'AUTRE NE CHANGE, et c'est le point : les deux mènent déjà à la
+         même page, le cadre et le corps du bouton restent ceux de F966, le
+         bandeau tient toujours le bord (F980). Seul l'ordre bascule.
+
+         MÊME ORDRE DANS L'ESPACE CLIENT (`kantibat-abonnements`, la feuille et
+         les portes), changé le même jour : les deux surfaces venaient à peine
+         de se rejoindre, elles ne doivent pas se remettre à diverger sur le
+         coin qu'on regarde en premier. ---- */
+  .bandeau {
+    display: flex; align-items: center; justify-content: flex-start;
+    gap: 1rem 1.5rem; flex-wrap: wrap;
+    padding: 1.5rem 0 1.25rem;
+    border-bottom: 1px solid var(--filet);
+    margin-inline: calc(-1 * clamp(0rem, (100vw - 56rem) / 2, 100rem));
+  }
+  .marque { font-size: 1.15rem; letter-spacing: .01em; color: var(--encre); text-decoration: none; }
+  .marque .eclair { color: var(--graphite); margin-right: .12em; }
+  .marque strong { color: var(--cote); font-weight: 700; }
+  /* Pas de sélecteur de langue ici : la version anglaise (`/news/`) est une
+     page à part, liée par `hreflang` plutôt que par un contrôle sur la
+     page — comme le reste du site hors accueil. Son adresse ne porte pas de
+     préfixe `/en/` : contrairement à l'accueil, elle n'a jamais été publiée
+     ni indexée, et un mot anglais dans l'adresse pèse pour le référencement
+     anglophone — ce que `/en/` ne dit à personne avant d'ouvrir la page. */
+  /* ---- LE BOUTON DE RETOUR (F966) ----
+         Demandé par l'Éditeur le 2026-08-22, deux captures comparées : celle du
+         site, où « ← ACCUEIL » sortait en 0,7 rem gris, capitales espacées, à
+         l'autre bout du bandeau — et celle de l'espace client
+         (`api.kantibat.com/connexion`), où le retour est un vrai bouton bordé,
+         à GAUCHE, sous la marque. « Pourquoi le bouton retour est différent ? »
+
+         Il n'y avait aucune raison, et le petit était le mauvais : la sortie
+         d'une page de fond est le geste qu'on cherche quand on a fini de lire,
+         et il était rendu à la taille d'une mention légale, du côté où l'œil ne
+         va pas en français.
+
+         ⚠️ LA PAGE MODÈLE VIT DANS UN AUTRE DÉPÔT (`kantibat-abonnements`) :
+         c'est cette forme-ci qui la rejoint, l'inverse n'est pas possible d'ici.
+         Ce qui est repris est ce qui se voit — cadre, taille de corps, place à
+         gauche —, pas le libellé : « Le site kantibat.com » nomme un domaine
+         qu'on quitte, ce qui n'a pas de sens à l'intérieur du site.
+
+         La flèche est DÉCORATIVE (`aria-hidden`) : un lecteur d'écran annonce
+         « Accueil », et non « flèche vers la gauche Accueil ». ---- */
+  .retour-accueil {
+    display: inline-flex; align-items: center; gap: .45rem;
+    padding: .42rem .85rem;
+    background: var(--surface);
+    border: 1px solid var(--filet-fort);
+    border-radius: .35rem;
+    color: var(--encre); text-decoration: none;
+    font-size: .92rem; font-weight: 600;
+    white-space: nowrap;
+  }
+  .retour-accueil:hover { border-color: var(--cote); color: var(--cote); }
+  .retour-accueil .fleche { line-height: 1; opacity: .8; }
+
+  /* ── Titre ───────────────────────────────────────────────────────────── */
+  .entete { padding: clamp(2.6rem, 7vw, 4rem) 0 clamp(1.6rem, 4vw, 2.4rem); }
+  .surtitre {
+    font-family: var(--releve);
+    font-size: .72rem; letter-spacing: .16em; text-transform: uppercase;
+    color: var(--graphite);
+    margin: 0 0 1.1rem;
+  }
+  h1 {
+    font-family: var(--titre);
+    font-weight: 700;
+    font-size: clamp(2.1rem, 5.5vw, 3.4rem);
+    line-height: 1.02; letter-spacing: -.005em;
+    margin: 0; max-width: 20ch;
+  }
+  .chapo {
+    font-size: clamp(1.02rem, 2.2vw, 1.15rem);
+    color: #33312e;
+    margin: 1.5rem 0 0;
+  }
+  /* F2319 — le lien vers l'autre langue, sous le titre (même geste que
+     `/nouveautes/`). DISCRET : une ligne en petit, grise, soulignée au survol —
+     la page parle d'abord de ses chiffres, pas de sa traduction. */
+  .autre-langue {
+    font-size: .85rem;
+    margin: .7rem 0 0;
+  }
+  .autre-langue a {
+    color: var(--graphite);
+    text-decoration-color: var(--filet-fort); text-underline-offset: 3px;
+  }
+  .autre-langue a:hover { color: var(--cote); text-decoration-color: var(--cote); }
+
+  /* ── Corps ───────────────────────────────────────────────────────────
+     Une seule colonne, sans largeur propre : c'est la feuille qui la borne,
+     et les filets de section courent donc exactement d'un bord à l'autre du
+     bandeau. Deux largeurs pour une même page en fabriqueraient deux. */
+  .corps { padding-bottom: 1rem; }
+  .bloc { padding: clamp(2rem, 4vw, 2.8rem) 0 0; }
+  .bloc h2 {
+    font-family: var(--titre);
+    font-weight: 600;
+    font-size: clamp(1.45rem, 3.2vw, 1.85rem);
+    line-height: 1.14; letter-spacing: .005em;
+    margin: 0 0 .9rem;
+    padding-top: 1.6rem;
+    border-top: 1px solid var(--filet);
+  }
+  .bloc h3 {
+    font-family: var(--titre);
+    font-weight: 600;
+    font-size: 1.12rem; letter-spacing: .005em;
+    margin: 1.8rem 0 .4rem;
+  }
+  .bloc p { margin: 0 0 1rem; }
+  .bloc ul { margin: 0 0 1rem; padding-left: 1.2rem; }
+  .bloc li { margin-bottom: .55rem; }
+  .bloc li::marker { color: var(--cote); }
+  .bloc strong { font-weight: 600; }
+  .bloc a { color: var(--cote); text-decoration-color: var(--filet-fort); text-underline-offset: 3px; }
+  .bloc a:hover { text-decoration-color: var(--cote); }
+  a:focus-visible { outline: 2px solid var(--cote); outline-offset: 3px; }
+
+  /* Encart : le papier chaud en surface SECONDE, un filet terracotta en
+     signal. Réservé à ce qui engage — jamais pour mettre en avant. */
+  .encart {
+    background: var(--papier);
+    border: 1px solid var(--filet);
+    border-left: 3px solid var(--cote);
+    border-radius: 8px;
+    padding: 1.1rem 1.25rem;
+    margin: 0 0 1rem;
+  }
+  .encart p:last-child { margin-bottom: 0; }
+  .encart .intitule-encart {
+    display: block; margin-bottom: .45rem;
+    font-family: var(--releve);
+    font-size: .66rem; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--cote);
+  }
+
+  /* ── Suite et cartouche ──────────────────────────────────────────────── */
+  .suite {
+    margin: clamp(2.4rem, 5vw, 3.2rem) 0 0;
+    padding-top: 1.6rem;
+    border-top: 1px solid var(--filet);
+  }
+  .suite p { margin: 0 0 .6rem; }
+  .cartouche {
+    border: 1px solid var(--filet);
+    background: var(--papier);
+    border-radius: 10px; overflow: hidden;
+    margin: clamp(2.6rem, 5vw, 3.5rem) 0 2.75rem;
+  }
+  .cartouche-titre {
+    font-family: var(--releve);
+    font-size: .68rem; letter-spacing: .16em; text-transform: uppercase;
+    color: var(--graphite);
+    padding: .7rem 1.1rem;
+    border-bottom: 1px solid var(--filet);
+    margin: 0;
+  }
+  .cartouche-grille { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .champ {
+    padding: .85rem 1.1rem;
+    border-right: 1px solid var(--filet);
+    border-bottom: 1px solid var(--filet);
+  }
+  .champ:last-child { border-right: none; }
+  .champ dt {
+    font-family: var(--releve);
+    font-size: .64rem; letter-spacing: .13em; text-transform: uppercase;
+    color: var(--graphite); margin-bottom: .3rem;
+  }
+  .champ dd { margin: 0; font-size: .92rem; }
+  .champ a { color: var(--encre); text-decoration-color: var(--filet-fort); text-underline-offset: 3px; }
+  .champ a:hover { text-decoration-color: var(--cote); }
+  .avertissement { padding: .9rem 1.1rem; margin: 0; font-size: .86rem; color: var(--graphite); max-width: 62ch; }
+
+  .pied {
+    max-width: 44rem; margin: 0 auto;
+    padding: 0 clamp(1.25rem, 4vw, 2rem) 3rem;
+    font-family: var(--releve);
+    font-size: .66rem; letter-spacing: .06em;
+    color: var(--graphite);
+    text-align: center; line-height: 1.9;
+  }
+
+  /* Le pied porte désormais UN lien, celui des mentions légales — obligatoire
+     et attendu à cet endroit précis. Il prend la couleur du pied plutôt que le
+     bleu d'action : ce n'est pas un appel, c'est une formalité qu'on doit
+     pouvoir trouver. Le soulignement discret suffit à le désigner. */
+  .pied a { color: inherit; text-decoration-color: var(--filet-fort); text-underline-offset: 3px; }
+  .pied a:hover { color: var(--encre); text-decoration-color: currentColor; }
+
+  @media (max-width: 62rem) {
+    .cartouche-grille { grid-template-columns: repeat(2, 1fr); }
+    .champ:nth-child(2n) { border-right: none; }
+  }
+  @media (max-width: 40rem) {
+    body { font-size: 16px; }
+    .cartouche-grille { grid-template-columns: 1fr; }
+    .champ { border-right: none; }
+  }
+</style>
+<style>
+  /* La zone ENGENDRÉE par `npm run site:banc` (F1735). Aucune couleur écrite :
+     tout passe par les jetons du bloc `:root`, recopié de l'accueil. */
+  .releve { font-family: var(--releve); font-size: .78rem; letter-spacing: .02em; color: var(--graphite); margin: -.3rem 0 1.4rem; }
+  /* Les repères faux d'abord (F2171) : ce que le produit promet de ne pas faire. */
+  .releve-reference { color: var(--encre); border-left: 3px solid var(--cote); padding-left: .6rem; }
+  .faux { margin: 0 0 1.2rem; }
+  .bloc .faux h3 { font-size: 1.05rem; margin: 0 0 .4rem; }
+  .faux-par-version { list-style: none; padding-left: 0; margin: 0; display: grid; gap: .3rem; }
+  .bloc .faux-par-version li { margin: 0; font-size: .95rem; font-variant-numeric: tabular-nums; }
+  .faux-version { font-family: var(--releve); font-size: .82rem; color: var(--graphite); display: inline-block; min-width: 3.6rem; }
+  .faux-compte { font-weight: 700; }
+  .faux-note { font-size: .95rem; }
+  .graphe { margin: 0 0 1.4rem; }
+  .graphe figcaption { font-size: .86rem; color: var(--graphite); margin-top: .5rem; }
+  .graphe-banc { width: 100%; height: auto; display: block; overflow: visible; }
+  /* Les traits gardent leur épaisseur à l'écran quelle que soit la largeur. */
+  .graphe-banc line, .graphe-banc path, .graphe-banc rect { vector-effect: non-scaling-stroke; }
+  .graphe-banc .grille { stroke: var(--filet); stroke-width: 1; }
+  .graphe-banc .grille-zero { stroke: var(--filet-fort); }
+  .graphe-banc .axe { font-family: var(--releve); font-size: 12px; fill: var(--graphite); }
+  .graphe-banc .version { font-family: var(--releve); font-size: 14px; fill: var(--graphite); }
+  .graphe-banc .version-derniere { fill: var(--encre); font-weight: 700; }
+  .graphe-banc .compte { font-family: var(--releve); font-size: 11px; fill: var(--graphite); }
+  /* Les colonnes (F1757) : la dernière version pleine, les précédentes en teinte claire. */
+  .graphe-banc .colonne { fill: color-mix(in srgb, var(--cote) 35%, var(--surface)); }
+  .graphe-banc .colonne-derniere { fill: var(--cote); }
+  .graphe-banc .moustache { fill: none; stroke: var(--encre); stroke-width: 1.5; }
+  .graphe-banc .moustache-dedans { stroke: var(--surface); }
+  /* Le halo couleur de surface détache le chiffre d'une graduation qui passerait dessous. */
+  .graphe-banc .valeur-colonne, .graphe-banc .valeur-fin { paint-order: stroke; stroke: var(--surface); stroke-width: 6px; stroke-linejoin: round; }
+  .graphe-banc .valeur-colonne { font-family: var(--titre); font-weight: 600; font-size: 22px; fill: var(--graphite); }
+  .graphe-banc .valeur-fin { font-family: var(--titre); font-weight: 700; font-size: 34px; fill: var(--encre); }
+  .graphe-banc .reference { stroke: var(--graphite); stroke-width: 1; stroke-dasharray: 4 4; }
+  .graphe-banc .fleche { fill: none; stroke: var(--cote); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  .graphe-banc .surligne { fill: var(--surligneur); }
+  .graphe-banc .ecart { font-family: var(--titre); font-weight: 700; font-size: 24px; fill: var(--encre); }
+  .graphe-banc .ecart-unite { font-family: var(--texte); font-size: 14px; fill: var(--graphite); }
+  /* Deux dessins du même graphique : l'un pour la colonne de lecture, l'autre
+     pour un téléphone. Celui qui ne sert pas sort aussi de l'arbre d'accessibilité. */
+  .graphe-etroit { display: none; }
+  @media (max-width: 40rem) {
+    .graphe-large { display: none; }
+    .graphe-etroit { display: block; }
+    .graphe-banc .valeur-fin { font-size: 26px; }
+    .graphe-banc .valeur-colonne { font-size: 17px; }
+    .graphe-banc .ecart { font-size: 19px; }
+    .graphe-banc .ecart-unite { font-size: 12px; }
+    .graphe-banc .compte { font-size: 10px; }
+  }
+  .methode li strong { color: var(--encre); }
+  .suite a { color: var(--cote); text-decoration-color: var(--filet-fort); text-underline-offset: 3px; }
+  .suite a:hover { text-decoration-color: var(--cote); }
+
+  /* ── Pédagogie des cas réels et pièges évités ──────────────────────── */
+  .cas-grille {
+    display: flex; flex-direction: column; gap: 1.6rem;
+    margin: 1.5rem 0 2rem;
+  }
+  .cas-carte {
+    background: var(--surface);
+    border: 1px solid var(--filet);
+    border-radius: 8px;
+    padding: 1.3rem 1.4rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,.03);
+  }
+  .cas-entete {
+    display: flex; align-items: baseline; justify-content: space-between;
+    gap: .75rem; flex-wrap: wrap; margin-bottom: .6rem;
+  }
+  .cas-titre {
+    font-family: var(--titre);
+    font-size: 1.35rem; font-weight: 600;
+    color: var(--encre); margin: 0;
+  }
+  .cas-badge {
+    font-family: var(--releve);
+    font-size: .68rem; letter-spacing: .08em; text-transform: uppercase;
+    padding: .2rem .55rem; border-radius: 4px; font-weight: 600;
+    background: color-mix(in srgb, var(--cote) 12%, var(--surface));
+    color: var(--cote);
+  }
+  .cas-badge-a-metrer {
+    background: color-mix(in srgb, var(--surligneur) 45%, var(--surface));
+    color: #855800;
+  }
+  .cas-schema {
+    background: var(--papier);
+    border: 1px solid var(--filet);
+    border-radius: 6px;
+    padding: 1rem .8rem;
+    margin: .9rem 0 1rem;
+    display: flex; justify-content: center; align-items: center;
+  }
+  .cas-svg { width: 100%; max-width: 32rem; height: auto; display: block; }
+  .cas-svg text { font-family: var(--releve); }
+  .cas-note { font-size: .95rem; color: #3a3d45; margin: 0; line-height: 1.55; }
+  .cas-note strong { color: var(--encre); }
+</style>
+<body>
+
+<!-- ══ LE SOCLE — LA SIGNATURE DE LA PORTE DU CLIENT, SUR TOUTES LES PAGES (F980) ══
+     Demandé par l'Éditeur le 2026-08-22, deux captures comparées : cette
+     page-ci, blanche, contre `api.kantibat.com/connexion`, qui porte le
+     dégradé papier et le filigrane du métré. « Pourquoi je n'ai pas le thème
+     Kantibat comme en PJ2 ? »
+
+     La réponse était : parce qu'il n'existait que sur `/tarifs/`. Il y avait
+     été porté au motif que c'est « la seule page du site où l'on engage de
+     l'argent » — vrai le jour où on l'a écrit, faux depuis : la page
+     d'installation est celle où l'on télécharge un exécutable que Windows va
+     signaler, et « la page a-t-elle l'air vraie » y pèse au moins autant.
+
+     RIEN N'EST CHARGÉ, et c'est la moitié de l'intérêt : le dégradé sort des
+     jetons, le filigrane est un tracé écrit dans le document. Aucune requête
+     ne part vers un tiers. ══ -->
+<div class="socle">
+  <svg class="filigrane" viewBox="0 0 320 240" fill="none"
+    stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
+    <path d="M40 200V70l70-38 70 38v130"/>
+    <path d="M110 200v-56h44v56"/>
+    <path d="M180 200V108h100v92"/>
+    <path d="M204 132h24v24h-24zM248 132h20v24h-20zM204 168h24v20h-24z"/>
+    <path d="M62 96h34v30H62z"/>
+    <path d="M20 214h280" stroke-dasharray="1 7"/>
+    <path d="M40 224v10M180 224v10M40 229h140" stroke-width="1.4"/>
+    <path d="M36 226l4 3-4 3M184 226l-4 3 4 3" stroke-width="1.4"/>
+    <path d="M306 108v92M301 108h10M301 200h10" stroke-width="1.4"/>
+  </svg>
+<div class="feuille">
+
+
+  <header class="bandeau">
+    <a class="retour-accueil" href="/"><span class="fleche" aria-hidden="true">←</span> Accueil</a>
+    <a class="marque" href="/"><span class="eclair" aria-hidden="true">⌁</span> Kanti<strong>bat</strong></a>
+  </header>
+
+  <div class="entete">
+    <p class="surtitre">Banc de comptage</p>
+    <h1>Le comptage, mesuré à chaque version</h1>
+    <p class="autre-langue"><a href="/en/counting-benchmark/" lang="en" hreflang="en">Read in English</a></p>
+    <p class="chapo">Kantibat compte les symboles d'un plan dans le cadre que vous tracez. Ce banc vérifie combien de ces comptages tombent juste — version publiée après version publiée, sur les mêmes symboles.</p>
+  </div>
+</div>
+</div>
+
+<div class="feuille">
+<main class="corps">
+<!-- DÉBUT BANC — engendré depuis config/banc-public.json par `npm run site:banc`.
+     NE RIEN ÉCRIRE ICI À LA MAIN : la prochaine génération l'effacerait. Les
+     chiffres viennent du banc (`banc-dossier.mjs --versions-publiees`) et sont
+     relus du Drive à chaque release (`npm run site:banc -- --recuperer`). -->
+    <section class="bloc mesure" id="corpus-1">
+      <h2>Sur un corpus de 1 105 plans</h2>
+      <p class="releve">Comparaison du 27 novembre 2026 · 565 symboles de la référence · versions 1.0.4 à 1.0.6, comptées sur les mêmes symboles</p>
+      <div class="faux">
+        <h3>Repères faux</h3>
+        <ul class="faux-par-version">
+        <li><span class="faux-version">1.0.4</span> <strong class="faux-compte">24 repères faux</strong> sur 6 931 posés · 99,7 % de repères justes</li>
+        <li><span class="faux-version">1.0.5</span> <strong class="faux-compte">18 repères faux</strong> sur 6 935 posés · 99,7 % de repères justes</li>
+        <li><span class="faux-version">1.0.6</span> <strong class="faux-compte">18 repères faux</strong> sur 6 935 posés · 99,7 % de repères justes</li>
+        </ul>
+      </div>
+      <figure class="graphe">
+        <svg class="graphe-banc colonnes graphe-large" viewBox="0 0 700 300" role="group" aria-label="Part des symboles comptés justes, par version publiée — 1.0.4 : 89,0 %, 1.0.5 : 89,2 %, 1.0.6 : 89,2 %"><line class="grille grille-zero" x1="60" y1="250" x2="640" y2="250"/><text class="axe" x="50" y="254" text-anchor="end">0 %</text><line class="grille" x1="60" y1="206.8" x2="640" y2="206.8"/><text class="axe" x="50" y="210.8" text-anchor="end">20 %</text><line class="grille" x1="60" y1="163.6" x2="640" y2="163.6"/><text class="axe" x="50" y="167.6" text-anchor="end">40 %</text><line class="grille" x1="60" y1="120.4" x2="640" y2="120.4"/><text class="axe" x="50" y="124.4" text-anchor="end">60 %</text><line class="grille" x1="60" y1="77.2" x2="640" y2="77.2"/><text class="axe" x="50" y="81.2" text-anchor="end">80 %</text><line class="grille" x1="60" y1="34" x2="640" y2="34"/><text class="axe" x="50" y="38" text-anchor="end">100 %</text><line class="reference" x1="205" y1="57.8" x2="593" y2="57.8"/><path class="fleche" d="M587,55.8V59.3M581,69.3L587,59.3L593,69.3"/><rect class="surligne" x="595" y="37.6" width="76" height="28" rx="3"/><text class="ecart" x="600" y="59.6">+0,2</text><text class="ecart-unite" x="600" y="81.6">point</text><g class="point" role="img" aria-label="1.0.4, 89,0 % comptés justes, 503 sur 565 symboles, fourchette 86,6 – 91,7 %"><rect class="colonne" x="95" y="57.8" width="110" height="192.2" rx="3"/><path class="moustache" d="M150,62.9V57.8M142,62.9H158"/><path class="moustache" d="M150,57.8V51.9M142,51.9H158"/><text class="valeur-colonne" x="150" y="41.9" text-anchor="middle">89,0 %</text><text class="version" x="150" y="272" text-anchor="middle">1.0.4</text><text class="compte" x="150" y="290" text-anchor="middle">503 sur 565</text></g><g class="point" role="img" aria-label="1.0.5, 89,2 % comptés justes, 504 sur 565 symboles, fourchette 86,8 – 91,8 %"><rect class="colonne" x="275" y="57.3" width="110" height="192.7" rx="3"/><path class="moustache" d="M330,62.5V57.3M322,62.5H338"/><path class="moustache" d="M330,57.3V51.7M322,51.7H338"/><text class="valeur-colonne" x="330" y="41.7" text-anchor="middle">89,2 %</text><text class="version" x="330" y="272" text-anchor="middle">1.0.5</text><text class="compte" x="330" y="290" text-anchor="middle">504 sur 565</text></g><g class="point" role="img" aria-label="1.0.6, 89,2 % comptés justes, 504 sur 565 symboles, fourchette 86,8 – 91,8 %"><rect class="colonne colonne-derniere" x="455" y="57.3" width="110" height="192.7" rx="3"/><path class="moustache moustache-dedans" d="M510,62.5V57.3M502,62.5H518"/><path class="moustache" d="M510,57.3V51.7M502,51.7H518"/><text class="valeur-fin" x="510" y="41.7" text-anchor="middle">89,2 %</text><text class="version version-derniere" x="510" y="272" text-anchor="middle">1.0.6</text><text class="compte" x="510" y="290" text-anchor="middle">504 sur 565</text></g></svg>
+        <svg class="graphe-banc colonnes graphe-etroit" viewBox="0 0 360 270" role="group" aria-label="Part des symboles comptés justes, par version publiée — 1.0.4 : 89,0 %, 1.0.5 : 89,2 %, 1.0.6 : 89,2 %"><line class="grille grille-zero" x1="40" y1="220" x2="326" y2="220"/><text class="axe" x="30" y="224" text-anchor="end">0 %</text><line class="grille" x1="40" y1="182.8" x2="326" y2="182.8"/><text class="axe" x="30" y="186.8" text-anchor="end">20 %</text><line class="grille" x1="40" y1="145.6" x2="326" y2="145.6"/><text class="axe" x="30" y="149.6" text-anchor="end">40 %</text><line class="grille" x1="40" y1="108.4" x2="326" y2="108.4"/><text class="axe" x="30" y="112.4" text-anchor="end">60 %</text><line class="grille" x1="40" y1="71.2" x2="326" y2="71.2"/><text class="axe" x="30" y="75.2" text-anchor="end">80 %</text><line class="grille" x1="40" y1="34" x2="326" y2="34"/><text class="axe" x="30" y="38" text-anchor="end">100 %</text><line class="reference" x1="106.4" y1="54.5" x2="290.4" y2="54.5"/><path class="fleche" d="M284.4,52.5V56.1M278.4,66.1L284.4,56.1L290.4,66.1"/><rect class="surligne" x="292.4" y="34.3" width="60" height="24" rx="3"/><text class="ecart" x="297.4" y="52.3">+0,2</text><text class="ecart-unite" x="297.4" y="72.3">point</text><g class="point" role="img" aria-label="1.0.4, 89,0 % comptés justes, 503 sur 565 symboles, fourchette 86,6 – 91,7 %"><rect class="colonne" x="55.6" y="54.5" width="50.8" height="165.5" rx="3"/><path class="moustache" d="M81,58.9V54.5M73,58.9H89"/><path class="moustache" d="M81,54.5V49.4M73,49.4H89"/><text class="valeur-colonne" x="81" y="39.4" text-anchor="middle">89,0 %</text><text class="version" x="81" y="242" text-anchor="middle">1.0.4</text><text class="compte" x="81" y="260" text-anchor="middle">503 sur 565</text></g><g class="point" role="img" aria-label="1.0.5, 89,2 % comptés justes, 504 sur 565 symboles, fourchette 86,8 – 91,8 %"><rect class="colonne" x="137.6" y="54.1" width="50.8" height="165.9" rx="3"/><path class="moustache" d="M163,58.6V54.1M155,58.6H171"/><path class="moustache" d="M163,54.1V49.3M155,49.3H171"/><text class="valeur-colonne" x="163" y="39.3" text-anchor="middle">89,2 %</text><text class="version" x="163" y="242" text-anchor="middle">1.0.5</text><text class="compte" x="163" y="260" text-anchor="middle">504 sur 565</text></g><g class="point" role="img" aria-label="1.0.6, 89,2 % comptés justes, 504 sur 565 symboles, fourchette 86,8 – 91,8 %"><rect class="colonne colonne-derniere" x="219.6" y="54.1" width="50.8" height="165.9" rx="3"/><path class="moustache moustache-dedans" d="M245,58.6V54.1M237,58.6H253"/><path class="moustache" d="M245,54.1V49.3M237,49.3H253"/><text class="valeur-fin" x="245" y="39.3" text-anchor="middle">89,2 %</text><text class="version version-derniere" x="245" y="242" text-anchor="middle">1.0.6</text><text class="compte" x="245" y="260" text-anchor="middle">504 sur 565</text></g></svg>
+        <figcaption>Part des symboles tirés que chaque version compte exactement. Le trait fin de chaque colonne donne la fourchette à 95 % : là où tomberait le chiffre sur un autre tirage des mêmes plans.</figcaption>
+      </figure>
+    </section>
+    <section class="bloc mesure" id="precedentes">
+      <h2>Comparaisons précédentes</h2>
+      <p class="releve">Chaque comparaison a son propre échantillon de symboles : deux comparaisons ne se mettent jamais sur le même axe.</p>
+    </section>
+    <section class="bloc mesure" id="corpus-2">
+      <h2>Sur un corpus de 1 105 plans</h2>
+      <p class="releve">Comparaison du 24 novembre 2026 · 565 symboles de la référence · versions 1.0.0 à 1.0.2, comptées sur les mêmes symboles</p>
+      <div class="faux">
+        <h3>Repères faux</h3>
+        <ul class="faux-par-version">
+        <li><span class="faux-version">1.0.0</span> <strong class="faux-compte">26 repères faux</strong> sur 6 931 posés · 99,6 % de repères justes</li>
+        <li><span class="faux-version">1.0.1</span> <strong class="faux-compte">26 repères faux</strong> sur 6 931 posés · 99,6 % de repères justes</li>
+        <li><span class="faux-version">1.0.2</span> <strong class="faux-compte">26 repères faux</strong> sur 6 931 posés · 99,6 % de repères justes</li>
+        </ul>
+      </div>
+      <figure class="graphe">
+        <svg class="graphe-banc colonnes graphe-large" viewBox="0 0 700 300" role="group" aria-label="Part des symboles comptés justes, par version publiée — 1.0.0 : 88,8 %, 1.0.1 : 88,8 %, 1.0.2 : 88,8 %"><line class="grille grille-zero" x1="60" y1="250" x2="640" y2="250"/><text class="axe" x="50" y="254" text-anchor="end">0 %</text><line class="grille" x1="60" y1="206.8" x2="640" y2="206.8"/><text class="axe" x="50" y="210.8" text-anchor="end">20 %</text><line class="grille" x1="60" y1="163.6" x2="640" y2="163.6"/><text class="axe" x="50" y="167.6" text-anchor="end">40 %</text><line class="grille" x1="60" y1="120.4" x2="640" y2="120.4"/><text class="axe" x="50" y="124.4" text-anchor="end">60 %</text><line class="grille" x1="60" y1="77.2" x2="640" y2="77.2"/><text class="axe" x="50" y="81.2" text-anchor="end">80 %</text><line class="grille" x1="60" y1="34" x2="640" y2="34"/><text class="axe" x="50" y="38" text-anchor="end">100 %</text><g class="point" role="img" aria-label="1.0.0, 88,8 % comptés justes, 502 sur 565 symboles, fourchette 86,5 – 91,5 %"><rect class="colonne" x="95" y="58.2" width="110" height="191.8" rx="3"/><path class="moustache" d="M150,63.2V58.2M142,63.2H158"/><path class="moustache" d="M150,58.2V52.4M142,52.4H158"/><text class="valeur-colonne" x="150" y="42.4" text-anchor="middle">88,8 %</text><text class="version" x="150" y="272" text-anchor="middle">1.0.0</text><text class="compte" x="150" y="290" text-anchor="middle">502 sur 565</text></g><g class="point" role="img" aria-label="1.0.1, 88,8 % comptés justes, 502 sur 565 symboles, fourchette 86,5 – 91,5 %"><rect class="colonne" x="275" y="58.2" width="110" height="191.8" rx="3"/><path class="moustache" d="M330,63.2V58.2M322,63.2H338"/><path class="moustache" d="M330,58.2V52.4M322,52.4H338"/><text class="valeur-colonne" x="330" y="42.4" text-anchor="middle">88,8 %</text><text class="version" x="330" y="272" text-anchor="middle">1.0.1</text><text class="compte" x="330" y="290" text-anchor="middle">502 sur 565</text></g><g class="point" role="img" aria-label="1.0.2, 88,8 % comptés justes, 502 sur 565 symboles, fourchette 86,5 – 91,5 %"><rect class="colonne colonne-derniere" x="455" y="58.2" width="110" height="191.8" rx="3"/><path class="moustache moustache-dedans" d="M510,63.2V58.2M502,63.2H518"/><path class="moustache" d="M510,58.2V52.4M502,52.4H518"/><text class="valeur-fin" x="510" y="42.4" text-anchor="middle">88,8 %</text><text class="version version-derniere" x="510" y="272" text-anchor="middle">1.0.2</text><text class="compte" x="510" y="290" text-anchor="middle">502 sur 565</text></g></svg>
+        <svg class="graphe-banc colonnes graphe-etroit" viewBox="0 0 360 270" role="group" aria-label="Part des symboles comptés justes, par version publiée — 1.0.0 : 88,8 %, 1.0.1 : 88,8 %, 1.0.2 : 88,8 %"><line class="grille grille-zero" x1="40" y1="220" x2="326" y2="220"/><text class="axe" x="30" y="224" text-anchor="end">0 %</text><line class="grille" x1="40" y1="182.8" x2="326" y2="182.8"/><text class="axe" x="30" y="186.8" text-anchor="end">20 %</text><line class="grille" x1="40" y1="145.6" x2="326" y2="145.6"/><text class="axe" x="30" y="149.6" text-anchor="end">40 %</text><line class="grille" x1="40" y1="108.4" x2="326" y2="108.4"/><text class="axe" x="30" y="112.4" text-anchor="end">60 %</text><line class="grille" x1="40" y1="71.2" x2="326" y2="71.2"/><text class="axe" x="30" y="75.2" text-anchor="end">80 %</text><line class="grille" x1="40" y1="34" x2="326" y2="34"/><text class="axe" x="30" y="38" text-anchor="end">100 %</text><g class="point" role="img" aria-label="1.0.0, 88,8 % comptés justes, 502 sur 565 symboles, fourchette 86,5 – 91,5 %"><rect class="colonne" x="55.6" y="54.8" width="50.8" height="165.2" rx="3"/><path class="moustache" d="M81,59.1V54.8M73,59.1H89"/><path class="moustache" d="M81,54.8V49.8M73,49.8H89"/><text class="valeur-colonne" x="81" y="39.8" text-anchor="middle">88,8 %</text><text class="version" x="81" y="242" text-anchor="middle">1.0.0</text><text class="compte" x="81" y="260" text-anchor="middle">502 sur 565</text></g><g class="point" role="img" aria-label="1.0.1, 88,8 % comptés justes, 502 sur 565 symboles, fourchette 86,5 – 91,5 %"><rect class="colonne" x="137.6" y="54.8" width="50.8" height="165.2" rx="3"/><path class="moustache" d="M163,59.1V54.8M155,59.1H171"/><path class="moustache" d="M163,54.8V49.8M155,49.8H171"/><text class="valeur-colonne" x="163" y="39.8" text-anchor="middle">88,8 %</text><text class="version" x="163" y="242" text-anchor="middle">1.0.1</text><text class="compte" x="163" y="260" text-anchor="middle">502 sur 565</text></g><g class="point" role="img" aria-label="1.0.2, 88,8 % comptés justes, 502 sur 565 symboles, fourchette 86,5 – 91,5 %"><rect class="colonne colonne-derniere" x="219.6" y="54.8" width="50.8" height="165.2" rx="3"/><path class="moustache moustache-dedans" d="M245,59.1V54.8M237,59.1H253"/><path class="moustache" d="M245,54.8V49.8M237,49.8H253"/><text class="valeur-fin" x="245" y="39.8" text-anchor="middle">88,8 %</text><text class="version version-derniere" x="245" y="242" text-anchor="middle">1.0.2</text><text class="compte" x="245" y="260" text-anchor="middle">502 sur 565</text></g></svg>
+        <figcaption>Part des symboles tirés que chaque version compte exactement. Le trait fin de chaque colonne donne la fourchette à 95 % : là où tomberait le chiffre sur un autre tirage des mêmes plans.</figcaption>
+      </figure>
+    </section>
+    <section class="bloc mesure" id="corpus-3">
+      <h2>Sur un corpus de 1 105 plans</h2>
+      <p class="releve">Comparaison du 22 novembre 2026 · 565 symboles de la référence · versions 0.6.53 à 0.6.55, comptées sur les mêmes symboles</p>
+      <div class="faux">
+        <h3>Repères faux</h3>
+        <ul class="faux-par-version">
+        <li><span class="faux-version">0.6.53</span> <strong class="faux-compte">26 repères faux</strong> sur 6 931 posés · 99,6 % de repères justes</li>
+        <li><span class="faux-version">0.6.54</span> <strong class="faux-compte">26 repères faux</strong> sur 6 931 posés · 99,6 % de repères justes</li>
+        <li><span class="faux-version">0.6.55</span> <strong class="faux-compte">26 repères faux</strong> sur 6 931 posés · 99,6 % de repères justes</li>
+        </ul>
+      </div>
+      <figure class="graphe">
+        <svg class="graphe-banc colonnes graphe-large" viewBox="0 0 700 300" role="group" aria-label="Part des symboles comptés justes, par version publiée — 0.6.53 : 88,8 %, 0.6.54 : 88,8 %, 0.6.55 : 88,8 %"><line class="grille grille-zero" x1="60" y1="250" x2="640" y2="250"/><text class="axe" x="50" y="254" text-anchor="end">0 %</text><line class="grille" x1="60" y1="206.8" x2="640" y2="206.8"/><text class="axe" x="50" y="210.8" text-anchor="end">20 %</text><line class="grille" x1="60" y1="163.6" x2="640" y2="163.6"/><text class="axe" x="50" y="167.6" text-anchor="end">40 %</text><line class="grille" x1="60" y1="120.4" x2="640" y2="120.4"/><text class="axe" x="50" y="124.4" text-anchor="end">60 %</text><line class="grille" x1="60" y1="77.2" x2="640" y2="77.2"/><text class="axe" x="50" y="81.2" text-anchor="end">80 %</text><line class="grille" x1="60" y1="34" x2="640" y2="34"/><text class="axe" x="50" y="38" text-anchor="end">100 %</text><g class="point" role="img" aria-label="0.6.53, 88,8 % comptés justes, 502 sur 565 symboles, fourchette 86,5 – 91,5 %"><rect class="colonne" x="95" y="58.2" width="110" height="191.8" rx="3"/><path class="moustache" d="M150,63.2V58.2M142,63.2H158"/><path class="moustache" d="M150,58.2V52.4M142,52.4H158"/><text class="valeur-colonne" x="150" y="42.4" text-anchor="middle">88,8 %</text><text class="version" x="150" y="272" text-anchor="middle">0.6.53</text><text class="compte" x="150" y="290" text-anchor="middle">502 sur 565</text></g><g class="point" role="img" aria-label="0.6.54, 88,8 % comptés justes, 502 sur 565 symboles, fourchette 86,5 – 91,5 %"><rect class="colonne" x="275" y="58.2" width="110" height="191.8" rx="3"/><path class="moustache" d="M330,63.2V58.2M322,63.2H338"/><path class="moustache" d="M330,58.2V52.4M322,52.4H338"/><text class="valeur-colonne" x="330" y="42.4" text-anchor="middle">88,8 %</text><text class="version" x="330" y="272" text-anchor="middle">0.6.54</text><text class="compte" x="330" y="290" text-anchor="middle">502 sur 565</text></g><g class="point" role="img" aria-label="0.6.55, 88,8 % comptés justes, 502 sur 565 symboles, fourchette 86,5 – 91,5 %"><rect class="colonne colonne-derniere" x="455" y="58.2" width="110" height="191.8" rx="3"/><path class="moustache moustache-dedans" d="M510,63.2V58.2M502,63.2H518"/><path class="moustache" d="M510,58.2V52.4M502,52.4H518"/><text class="valeur-fin" x="510" y="42.4" text-anchor="middle">88,8 %</text><text class="version version-derniere" x="510" y="272" text-anchor="middle">0.6.55</text><text class="compte" x="510" y="290" text-anchor="middle">502 sur 565</text></g></svg>
+        <svg class="graphe-banc colonnes graphe-etroit" viewBox="0 0 360 270" role="group" aria-label="Part des symboles comptés justes, par version publiée — 0.6.53 : 88,8 %, 0.6.54 : 88,8 %, 0.6.55 : 88,8 %"><line class="grille grille-zero" x1="40" y1="220" x2="326" y2="220"/><text class="axe" x="30" y="224" text-anchor="end">0 %</text><line class="grille" x1="40" y1="182.8" x2="326" y2="182.8"/><text class="axe" x="30" y="186.8" text-anchor="end">20 %</text><line class="grille" x1="40" y1="145.6" x2="326" y2="145.6"/><text class="axe" x="30" y="149.6" text-anchor="end">40 %</text><line class="grille" x1="40" y1="108.4" x2="326" y2="108.4"/><text class="axe" x="30" y="112.4" text-anchor="end">60 %</text><line class="grille" x1="40" y1="71.2" x2="326" y2="71.2"/><text class="axe" x="30" y="75.2" text-anchor="end">80 %</text><line class="grille" x1="40" y1="34" x2="326" y2="34"/><text class="axe" x="30" y="38" text-anchor="end">100 %</text><g class="point" role="img" aria-label="0.6.53, 88,8 % comptés justes, 502 sur 565 symboles, fourchette 86,5 – 91,5 %"><rect class="colonne" x="55.6" y="54.8" width="50.8" height="165.2" rx="3"/><path class="moustache" d="M81,59.1V54.8M73,59.1H89"/><path class="moustache" d="M81,54.8V49.8M73,49.8H89"/><text class="valeur-colonne" x="81" y="39.8" text-anchor="middle">88,8 %</text><text class="version" x="81" y="242" text-anchor="middle">0.6.53</text><text class="compte" x="81" y="260" text-anchor="middle">502 sur 565</text></g><g class="point" role="img" aria-label="0.6.54, 88,8 % comptés justes, 502 sur 565 symboles, fourchette 86,5 – 91,5 %"><rect class="colonne" x="137.6" y="54.8" width="50.8" height="165.2" rx="3"/><path class="moustache" d="M163,59.1V54.8M155,59.1H171"/><path class="moustache" d="M163,54.8V49.8M155,49.8H171"/><text class="valeur-colonne" x="163" y="39.8" text-anchor="middle">88,8 %</text><text class="version" x="163" y="242" text-anchor="middle">0.6.54</text><text class="compte" x="163" y="260" text-anchor="middle">502 sur 565</text></g><g class="point" role="img" aria-label="0.6.55, 88,8 % comptés justes, 502 sur 565 symboles, fourchette 86,5 – 91,5 %"><rect class="colonne colonne-derniere" x="219.6" y="54.8" width="50.8" height="165.2" rx="3"/><path class="moustache moustache-dedans" d="M245,59.1V54.8M237,59.1H253"/><path class="moustache" d="M245,54.8V49.8M237,49.8H253"/><text class="valeur-fin" x="245" y="39.8" text-anchor="middle">88,8 %</text><text class="version version-derniere" x="245" y="242" text-anchor="middle">0.6.55</text><text class="compte" x="245" y="260" text-anchor="middle">502 sur 565</text></g></svg>
+        <figcaption>Part des symboles tirés que chaque version compte exactement. Le trait fin de chaque colonne donne la fourchette à 95 % : là où tomberait le chiffre sur un autre tirage des mêmes plans.</figcaption>
+      </figure>
+    </section>
+    <section class="bloc mesure" id="corpus-4">
+      <h2>Sur un corpus de 1 105 plans</h2>
+      <p class="releve">Comparaison du 20 novembre 2026 · 565 symboles de la référence · versions 0.6.52 à 0.6.54, comptées sur les mêmes symboles</p>
+      <div class="faux">
+        <h3>Repères faux</h3>
+        <ul class="faux-par-version">
+        <li><span class="faux-version">0.6.52</span> <strong class="faux-compte">73 repères faux</strong> sur 6 962 posés · 99,0 % de repères justes</li>
+        <li><span class="faux-version">0.6.53</span> <strong class="faux-compte">42 repères faux</strong> sur 6 931 posés · 99,4 % de repères justes</li>
+        <li><span class="faux-version">0.6.54</span> <strong class="faux-compte">42 repères faux</strong> sur 6 931 posés · 99,4 % de repères justes</li>
+        </ul>
+      </div>
+      <figure class="graphe">
+        <svg class="graphe-banc colonnes graphe-large" viewBox="0 0 700 300" role="group" aria-label="Part des symboles comptés justes, par version publiée — 0.6.52 : 88,1 %, 0.6.53 : 88,5 %, 0.6.54 : 88,5 %"><line class="grille grille-zero" x1="60" y1="250" x2="640" y2="250"/><text class="axe" x="50" y="254" text-anchor="end">0 %</text><line class="grille" x1="60" y1="206.8" x2="640" y2="206.8"/><text class="axe" x="50" y="210.8" text-anchor="end">20 %</text><line class="grille" x1="60" y1="163.6" x2="640" y2="163.6"/><text class="axe" x="50" y="167.6" text-anchor="end">40 %</text><line class="grille" x1="60" y1="120.4" x2="640" y2="120.4"/><text class="axe" x="50" y="124.4" text-anchor="end">60 %</text><line class="grille" x1="60" y1="77.2" x2="640" y2="77.2"/><text class="axe" x="50" y="81.2" text-anchor="end">80 %</text><line class="grille" x1="60" y1="34" x2="640" y2="34"/><text class="axe" x="50" y="38" text-anchor="end">100 %</text><line class="reference" x1="205" y1="59.7" x2="593" y2="59.7"/><path class="fleche" d="M587,57.7V60.8M581,70.8L587,60.8L593,70.8"/><rect class="surligne" x="595" y="39.3" width="76" height="28" rx="3"/><text class="ecart" x="600" y="61.3">+0,4</text><text class="ecart-unite" x="600" y="83.3">point</text><g class="point" role="img" aria-label="0.6.52, 88,1 % comptés justes, 498 sur 565 symboles, fourchette 85,6 – 90,9 %"><rect class="colonne" x="95" y="59.7" width="110" height="190.3" rx="3"/><path class="moustache" d="M150,65.1V59.7M142,65.1H158"/><path class="moustache" d="M150,59.7V53.7M142,53.7H158"/><text class="valeur-colonne" x="150" y="43.7" text-anchor="middle">88,1 %</text><text class="version" x="150" y="272" text-anchor="middle">0.6.52</text><text class="compte" x="150" y="290" text-anchor="middle">498 sur 565</text></g><g class="point" role="img" aria-label="0.6.53, 88,5 % comptés justes, 500 sur 565 symboles, fourchette 86,0 – 91,2 %"><rect class="colonne" x="275" y="58.8" width="110" height="191.2" rx="3"/><path class="moustache" d="M330,64.2V58.8M322,64.2H338"/><path class="moustache" d="M330,58.8V53M322,53H338"/><text class="valeur-colonne" x="330" y="43" text-anchor="middle">88,5 %</text><text class="version" x="330" y="272" text-anchor="middle">0.6.53</text><text class="compte" x="330" y="290" text-anchor="middle">500 sur 565</text></g><g class="point" role="img" aria-label="0.6.54, 88,5 % comptés justes, 500 sur 565 symboles, fourchette 86,0 – 91,2 %"><rect class="colonne colonne-derniere" x="455" y="58.8" width="110" height="191.2" rx="3"/><path class="moustache moustache-dedans" d="M510,64.2V58.8M502,64.2H518"/><path class="moustache" d="M510,58.8V53M502,53H518"/><text class="valeur-fin" x="510" y="43" text-anchor="middle">88,5 %</text><text class="version version-derniere" x="510" y="272" text-anchor="middle">0.6.54</text><text class="compte" x="510" y="290" text-anchor="middle">500 sur 565</text></g></svg>
+        <svg class="graphe-banc colonnes graphe-etroit" viewBox="0 0 360 270" role="group" aria-label="Part des symboles comptés justes, par version publiée — 0.6.52 : 88,1 %, 0.6.53 : 88,5 %, 0.6.54 : 88,5 %"><line class="grille grille-zero" x1="40" y1="220" x2="326" y2="220"/><text class="axe" x="30" y="224" text-anchor="end">0 %</text><line class="grille" x1="40" y1="182.8" x2="326" y2="182.8"/><text class="axe" x="30" y="186.8" text-anchor="end">20 %</text><line class="grille" x1="40" y1="145.6" x2="326" y2="145.6"/><text class="axe" x="30" y="149.6" text-anchor="end">40 %</text><line class="grille" x1="40" y1="108.4" x2="326" y2="108.4"/><text class="axe" x="30" y="112.4" text-anchor="end">60 %</text><line class="grille" x1="40" y1="71.2" x2="326" y2="71.2"/><text class="axe" x="30" y="75.2" text-anchor="end">80 %</text><line class="grille" x1="40" y1="34" x2="326" y2="34"/><text class="axe" x="30" y="38" text-anchor="end">100 %</text><line class="reference" x1="106.4" y1="56.1" x2="290.4" y2="56.1"/><path class="fleche" d="M284.4,54.1V57.4M278.4,67.4L284.4,57.4L290.4,67.4"/><rect class="surligne" x="292.4" y="35.8" width="60" height="24" rx="3"/><text class="ecart" x="297.4" y="53.8">+0,4</text><text class="ecart-unite" x="297.4" y="73.8">point</text><g class="point" role="img" aria-label="0.6.52, 88,1 % comptés justes, 498 sur 565 symboles, fourchette 85,6 – 90,9 %"><rect class="colonne" x="55.6" y="56.1" width="50.8" height="163.9" rx="3"/><path class="moustache" d="M81,60.8V56.1M73,60.8H89"/><path class="moustache" d="M81,56.1V50.9M73,50.9H89"/><text class="valeur-colonne" x="81" y="40.9" text-anchor="middle">88,1 %</text><text class="version" x="81" y="242" text-anchor="middle">0.6.52</text><text class="compte" x="81" y="260" text-anchor="middle">498 sur 565</text></g><g class="point" role="img" aria-label="0.6.53, 88,5 % comptés justes, 500 sur 565 symboles, fourchette 86,0 – 91,2 %"><rect class="colonne" x="137.6" y="55.4" width="50.8" height="164.6" rx="3"/><path class="moustache" d="M163,60V55.4M155,60H171"/><path class="moustache" d="M163,55.4V50.4M155,50.4H171"/><text class="valeur-colonne" x="163" y="40.4" text-anchor="middle">88,5 %</text><text class="version" x="163" y="242" text-anchor="middle">0.6.53</text><text class="compte" x="163" y="260" text-anchor="middle">500 sur 565</text></g><g class="point" role="img" aria-label="0.6.54, 88,5 % comptés justes, 500 sur 565 symboles, fourchette 86,0 – 91,2 %"><rect class="colonne colonne-derniere" x="219.6" y="55.4" width="50.8" height="164.6" rx="3"/><path class="moustache moustache-dedans" d="M245,60V55.4M237,60H253"/><path class="moustache" d="M245,55.4V50.4M237,50.4H253"/><text class="valeur-fin" x="245" y="40.4" text-anchor="middle">88,5 %</text><text class="version version-derniere" x="245" y="242" text-anchor="middle">0.6.54</text><text class="compte" x="245" y="260" text-anchor="middle">500 sur 565</text></g></svg>
+        <figcaption>Part des symboles tirés que chaque version compte exactement. Le trait fin de chaque colonne donne la fourchette à 95 % : là où tomberait le chiffre sur un autre tirage des mêmes plans.</figcaption>
+      </figure>
+    </section>
+    <section class="bloc mesure" id="corpus-5">
+      <h2>Sur un corpus de 1 590 plans</h2>
+      <p class="releve">Comparaison du 1er novembre 2026 · 331 symboles de la référence · versions 0.6.35 à 0.6.37, comptées sur les mêmes symboles</p>
+      <p class="releve releve-reference">Autre référence (331 symboles sur 1 590 plans) : ces chiffres ne se comparent pas à ceux du dessus.</p>
+      <div class="faux">
+        <h3>Repères faux</h3>
+        <p class="faux-note">Aucun repère faux posé par ces versions sur ces symboles.</p>
+      </div>
+      <figure class="graphe">
+        <svg class="graphe-banc colonnes graphe-large" viewBox="0 0 700 300" role="group" aria-label="Part des symboles comptés justes, par version publiée — 0.6.35 : 98,8 %, 0.6.36 : 98,8 %, 0.6.37 : 98,8 %"><line class="grille grille-zero" x1="60" y1="250" x2="640" y2="250"/><text class="axe" x="50" y="254" text-anchor="end">0 %</text><line class="grille" x1="60" y1="206.8" x2="640" y2="206.8"/><text class="axe" x="50" y="210.8" text-anchor="end">20 %</text><line class="grille" x1="60" y1="163.6" x2="640" y2="163.6"/><text class="axe" x="50" y="167.6" text-anchor="end">40 %</text><line class="grille" x1="60" y1="120.4" x2="640" y2="120.4"/><text class="axe" x="50" y="124.4" text-anchor="end">60 %</text><line class="grille" x1="60" y1="77.2" x2="640" y2="77.2"/><text class="axe" x="50" y="81.2" text-anchor="end">80 %</text><line class="grille" x1="60" y1="34" x2="640" y2="34"/><text class="axe" x="50" y="38" text-anchor="end">100 %</text><g class="point" role="img" aria-label="0.6.35, 98,8 % comptés justes, 327 sur 331 symboles, fourchette 97,6 – 99,7 %"><rect class="colonne" x="95" y="36.6" width="110" height="213.4" rx="3"/><path class="moustache" d="M150,39.2V36.6M142,39.2H158"/><path class="moustache" d="M150,36.6V34.6M142,34.6H158"/><text class="valeur-colonne" x="150" y="24.6" text-anchor="middle">98,8 %</text><text class="version" x="150" y="272" text-anchor="middle">0.6.35</text><text class="compte" x="150" y="290" text-anchor="middle">327 sur 331</text></g><g class="point" role="img" aria-label="0.6.36, 98,8 % comptés justes, 327 sur 331 symboles, fourchette 97,6 – 99,7 %"><rect class="colonne" x="275" y="36.6" width="110" height="213.4" rx="3"/><path class="moustache" d="M330,39.2V36.6M322,39.2H338"/><path class="moustache" d="M330,36.6V34.6M322,34.6H338"/><text class="valeur-colonne" x="330" y="24.6" text-anchor="middle">98,8 %</text><text class="version" x="330" y="272" text-anchor="middle">0.6.36</text><text class="compte" x="330" y="290" text-anchor="middle">327 sur 331</text></g><g class="point" role="img" aria-label="0.6.37, 98,8 % comptés justes, 327 sur 331 symboles, fourchette 97,6 – 99,7 %"><rect class="colonne colonne-derniere" x="455" y="36.6" width="110" height="213.4" rx="3"/><path class="moustache moustache-dedans" d="M510,39.2V36.6M502,39.2H518"/><path class="moustache" d="M510,36.6V34.6M502,34.6H518"/><text class="valeur-fin" x="510" y="24.6" text-anchor="middle">98,8 %</text><text class="version version-derniere" x="510" y="272" text-anchor="middle">0.6.37</text><text class="compte" x="510" y="290" text-anchor="middle">327 sur 331</text></g></svg>
+        <svg class="graphe-banc colonnes graphe-etroit" viewBox="0 0 360 270" role="group" aria-label="Part des symboles comptés justes, par version publiée — 0.6.35 : 98,8 %, 0.6.36 : 98,8 %, 0.6.37 : 98,8 %"><line class="grille grille-zero" x1="40" y1="220" x2="326" y2="220"/><text class="axe" x="30" y="224" text-anchor="end">0 %</text><line class="grille" x1="40" y1="182.8" x2="326" y2="182.8"/><text class="axe" x="30" y="186.8" text-anchor="end">20 %</text><line class="grille" x1="40" y1="145.6" x2="326" y2="145.6"/><text class="axe" x="30" y="149.6" text-anchor="end">40 %</text><line class="grille" x1="40" y1="108.4" x2="326" y2="108.4"/><text class="axe" x="30" y="112.4" text-anchor="end">60 %</text><line class="grille" x1="40" y1="71.2" x2="326" y2="71.2"/><text class="axe" x="30" y="75.2" text-anchor="end">80 %</text><line class="grille" x1="40" y1="34" x2="326" y2="34"/><text class="axe" x="30" y="38" text-anchor="end">100 %</text><g class="point" role="img" aria-label="0.6.35, 98,8 % comptés justes, 327 sur 331 symboles, fourchette 97,6 – 99,7 %"><rect class="colonne" x="55.6" y="36.2" width="50.8" height="183.8" rx="3"/><path class="moustache" d="M81,38.5V36.2M73,38.5H89"/><path class="moustache" d="M81,36.2V34.6M73,34.6H89"/><text class="valeur-colonne" x="81" y="24.6" text-anchor="middle">98,8 %</text><text class="version" x="81" y="242" text-anchor="middle">0.6.35</text><text class="compte" x="81" y="260" text-anchor="middle">327 sur 331</text></g><g class="point" role="img" aria-label="0.6.36, 98,8 % comptés justes, 327 sur 331 symboles, fourchette 97,6 – 99,7 %"><rect class="colonne" x="137.6" y="36.2" width="50.8" height="183.8" rx="3"/><path class="moustache" d="M163,38.5V36.2M155,38.5H171"/><path class="moustache" d="M163,36.2V34.6M155,34.6H171"/><text class="valeur-colonne" x="163" y="24.6" text-anchor="middle">98,8 %</text><text class="version" x="163" y="242" text-anchor="middle">0.6.36</text><text class="compte" x="163" y="260" text-anchor="middle">327 sur 331</text></g><g class="point" role="img" aria-label="0.6.37, 98,8 % comptés justes, 327 sur 331 symboles, fourchette 97,6 – 99,7 %"><rect class="colonne colonne-derniere" x="219.6" y="36.2" width="50.8" height="183.8" rx="3"/><path class="moustache moustache-dedans" d="M245,38.5V36.2M237,38.5H253"/><path class="moustache" d="M245,36.2V34.6M237,34.6H253"/><text class="valeur-fin" x="245" y="24.6" text-anchor="middle">98,8 %</text><text class="version version-derniere" x="245" y="242" text-anchor="middle">0.6.37</text><text class="compte" x="245" y="260" text-anchor="middle">327 sur 331</text></g></svg>
+        <figcaption>Part des symboles tirés que chaque version compte exactement. Le trait fin de chaque colonne donne la fourchette à 95 % : là où tomberait le chiffre sur un autre tirage des mêmes plans.</figcaption>
+      </figure>
+    </section>
+<!-- FIN BANC -->
+
+    <section class="bloc methode" id="methode">
+      <h2>Comment on mesure</h2>
+      <ul>
+        <li><strong>Des symboles tirés au hasard, puis revus</strong> — dans des plans PDF dessinés, des plans scannés et des plans CAO. Avant tout comptage, la référence est relue : un tirage qui n'est pas un vrai symbole (un mur, un trait) ou dont la référence est fausse est écarté, pour toutes les versions.</li>
+        <li><strong>Une référence indépendante</strong> — pour chaque symbole tiré, la référence relit les tracés du plan et donne le nombre exact d'occurrences et leur emplacement.</li>
+        <li><strong>Le chemin du logiciel</strong> — Kantibat compte comme à l'écran : le même cadre autour du symbole, le même moteur que celui que vous installez.</li>
+        <li><strong>Juste veut dire juste</strong> — un comptage ne compte juste que si le nombre ET les emplacements concordent, au symbole près. Un repère de trop ou un oubli, et le tirage compte faux.</li>
+        <li><strong>Une référence qui se corrige</strong> — quand la référence est révisée (des tirages écartés, une vérité corrigée), les chiffres ne se comparent plus à ceux d'avant : chaque comparaison est gardée à part, avec sa date, sous « Comparaisons précédentes ».</li>
+        <li><strong>Les mêmes symboles pour toutes les versions</strong> — dans une comparaison, chaque version compte exactement les mêmes tirages. L'écart entre deux versions est celui du logiciel, pas celui du hasard.</li>
+      </ul>
+    </section>
+
+    <section class="bloc" id="defis-metier">
+      <h2>Les pièges du terrain : ce que le banc éprouve</h2>
+      <p>Un dossier d'appel d'offres (DCE) n'est jamais un ensemble de croquis théoriques épurés. Les plans réels sont denses, raccordés par des faisceaux de câbles et annotés de conduites. C'est sur ces cas limites que le moteur vectoriel est jugé à la décimale près :</p>
+
+      <div class="cas-grille">
+        <!-- Cas 1 : Le fil de raccordement et le boîtier -->
+        <article class="cas-carte">
+          <div class="cas-entete">
+            <h3 class="cas-titre">Le fil de raccordement traversant</h3>
+            <span class="cas-badge">Démêlage vectoriel</span>
+          </div>
+          <p class="cas-note"><strong>Le piège :</strong> Dans les lots CFO/CFA, un clavier à code, un interrupteur ou un luminaire reçoit un fil d'alimentation (souvent un aplat ou un trait plein coloré). Un algorithme naïf prend ce fil pour l'ancre du symbole ou fusionne la ligne avec l'équipement, faisant chuter le décompte.</p>
+          <div class="cas-schema">
+            <svg class="cas-svg" viewBox="0 0 460 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Schéma d'un boîtier raccordé par un fil orange, distingué par l'ancrage vectoriel">
+              <rect width="460" height="140" fill="#f4f2ed" rx="4"/>
+              <path d="M20 70h420M140 10v120M320 10v120" stroke="#e6e2d8" stroke-width="1" stroke-dasharray="2 4"/>
+              
+              <!-- Côté gauche : piège naïf -->
+              <g transform="translate(40, 20)">
+                <text x="50" y="14" font-size="11" fill="#5f636b" text-anchor="middle" font-weight="600">Comptage naïf</text>
+                <path d="M0 65 L40 65 L50 65" stroke="#f97316" stroke-width="4" stroke-linecap="round"/>
+                <rect x="45" y="40" width="36" height="46" rx="3" fill="#ffffff" stroke="#1f4fd0" stroke-width="2"/>
+                <rect x="51" y="47" width="24" height="10" fill="#1f4fd0" opacity="0.2"/>
+                <circle cx="56" cy="67" r="2" fill="#1f4fd0"/>
+                <circle cx="63" cy="67" r="2" fill="#1f4fd0"/>
+                <circle cx="70" cy="67" r="2" fill="#1f4fd0"/>
+                <rect x="5" y="32" width="82" height="62" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="3 3" fill="#dc2626" fill-opacity="0.05" rx="3"/>
+                <text x="50" y="106" font-size="10" fill="#dc2626" text-anchor="middle">Fil confondu avec le symbole</text>
+              </g>
+
+              <!-- Séparateur -->
+              <line x1="230" y1="20" x2="230" y2="120" stroke="#dcd8cf" stroke-width="1"/>
+
+              <!-- Côté droit : méthode Kantibat -->
+              <g transform="translate(270, 20)">
+                <text x="50" y="14" font-size="11" fill="#1f4fd0" text-anchor="middle" font-weight="600">Moteur Kantibat</text>
+                <path d="M0 65 L40 65 L50 65" stroke="#f97316" stroke-width="4" stroke-linecap="round"/>
+                <rect x="45" y="40" width="36" height="46" rx="3" fill="#ffffff" stroke="#1f4fd0" stroke-width="2"/>
+                <rect x="51" y="47" width="24" height="10" fill="#1f4fd0" opacity="0.2"/>
+                <circle cx="56" cy="67" r="2" fill="#1f4fd0"/>
+                <circle cx="63" cy="67" r="2" fill="#1f4fd0"/>
+                <circle cx="70" cy="67" r="2" fill="#1f4fd0"/>
+                <rect x="41" y="36" width="44" height="54" stroke="#1f4fd0" stroke-width="2" fill="#1f4fd0" fill-opacity="0.1" rx="4"/>
+                <text x="50" y="106" font-size="10" fill="#15803d" text-anchor="middle" font-weight="600">✓ Ancrage propre (1 repère exact)</text>
+              </g>
+            </svg>
+          </div>
+          <p class="cas-note"><strong>Comment Kantibat tranche :</strong> Le moteur disqualifie les aplats filiformes comme ancres potentielles. Le fil reste un élément de réseau et l'ancre se verrouille sur le contour fermé du boîtier : un repère par boîtier, aucun sur le fil.</p>
+        </article>
+
+        <!-- Cas 2 : La canalisation avec texte intégré -->
+        <article class="cas-carte">
+          <div class="cas-entete">
+            <h3 class="cas-titre">La canalisation avec texte intégré</h3>
+            <span class="cas-badge">Typologie de lignes</span>
+          </div>
+          <p class="cas-note"><strong>Le piège :</strong> Les réseaux CVC et fluides incorporent leurs désignations au cœur même du trait (ex.&nbsp;<code>---&nbsp;GAZ&nbsp;---</code> ou <code>---&nbsp;HT&nbsp;---</code>). Si le moteur traite les caractères comme des symboles isolés, chaque lettre «&nbsp;G&nbsp;» ou «&nbsp;A&nbsp;» risque d'être dénombrée comme un appareil indépendant.</p>
+          <div class="cas-schema">
+            <svg class="cas-svg" viewBox="0 0 460 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Schéma d'une canalisation GAZ avec vanne identifiée et texte de ligne exclu">
+              <rect width="460" height="130" fill="#f4f2ed" rx="4"/>
+              <line x1="20" y1="55" x2="110" y2="55" stroke="#16181c" stroke-width="2.5"/>
+              <text x="145" y="60" font-family="'JetBrains Mono', monospace" font-size="15" font-weight="700" fill="#5f636b" text-anchor="middle">GAZ</text>
+              <line x1="180" y1="55" x2="310" y2="55" stroke="#16181c" stroke-width="2.5"/>
+              
+              <!-- Symbole Vanne à boisseau -->
+              <polygon points="310,40 310,70 340,55" fill="#ffffff" stroke="#1f4fd0" stroke-width="2"/>
+              <polygon points="370,40 370,70 340,55" fill="#ffffff" stroke="#1f4fd0" stroke-width="2"/>
+              <line x1="340" y1="55" x2="340" y2="35" stroke="#1f4fd0" stroke-width="2"/>
+              <circle cx="340" cy="33" r="3" fill="#1f4fd0"/>
+              <line x1="370" y1="55" x2="440" y2="55" stroke="#16181c" stroke-width="2.5"/>
+
+              <!-- Repère vanne -->
+              <rect x="302" y="24" width="76" height="56" rx="4" stroke="#1f4fd0" stroke-width="2" fill="#1f4fd0" fill-opacity="0.12"/>
+              <path d="M340 85v18m-4-4l4 4 4-4" stroke="#1f4fd0" stroke-width="1.5" stroke-linecap="round"/>
+              <text x="340" y="117" font-size="11" fill="#1f4fd0" text-anchor="middle" font-weight="600">1 vanne comptée</text>
+
+              <!-- Exclusion texte GAZ -->
+              <rect x="118" y="42" width="54" height="26" rx="3" stroke="#5f636b" stroke-width="1" stroke-dasharray="2 2" fill="none"/>
+              <path d="M145 74v15m-3-3l3 3 3-3" stroke="#5f636b" stroke-width="1.2" stroke-linecap="round"/>
+              <text x="145" y="102" font-size="10" fill="#5f636b" text-anchor="middle">Type de trait (ignoré)</text>
+            </svg>
+          </div>
+          <p class="cas-note"><strong>Comment Kantibat tranche :</strong> Les suites de segments interrompues par des motifs textuels sont reconnues comme des styles de ligne complexes. Le texte est rattaché à la conduite elle-même ; seules les véritables vannes et appareillages reçoivent un repère de métré.</p>
+        </article>
+
+        <!-- Cas 3 : La philosophie du repère faux -->
+        <article class="cas-carte">
+          <div class="cas-entete">
+            <h3 class="cas-titre">« À métrer » plutôt qu'un repère faux</h3>
+            <span class="cas-badge cas-badge-a-metrer">Règle de l'Éditeur</span>
+          </div>
+          <p class="cas-note"><strong>Le parti pris :</strong> <em>« Un repère faux est pire qu'un repère manquant »</em>. Dans le bâtiment, un symbole inventé par un algorithme trop zélé gonfle la commande de fournitures et fausse l'appel d'offres. Un repère manquant, lui, se repère et s'ajoute en un clic.</p>
+          <div class="cas-schema">
+            <svg class="cas-svg" viewBox="0 0 460 135" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Comparaison entre une extrapolation hasardeuse et le statut à métrer transparent">
+              <rect width="460" height="135" fill="#f4f2ed" rx="4"/>
+              
+              <!-- Colonne gauche : Extrapolation risquée -->
+              <g transform="translate(35, 18)">
+                <text x="80" y="14" font-size="11" fill="#dc2626" text-anchor="middle" font-weight="600">Extrapolation hasardeuse</text>
+                <circle cx="80" cy="52" r="16" stroke="#9ca3af" stroke-width="1.5" stroke-dasharray="2 3"/>
+                <line x1="50" y1="52" x2="110" y2="52" stroke="#dc2626" stroke-width="1.5"/>
+                <text x="80" y="44" font-size="9" fill="#dc2626" text-anchor="middle">Cote 1.20m</text>
+                <circle cx="80" cy="52" r="22" stroke="#dc2626" stroke-width="2" fill="#dc2626" fill-opacity="0.1"/>
+                <text x="80" y="94" font-size="10" fill="#dc2626" text-anchor="middle" font-weight="600">Repère inventé (+1 au devis)</text>
+                <text x="80" y="108" font-size="9" fill="#5f636b" text-anchor="middle">L'artisan commande pour rien</text>
+              </g>
+
+              <line x1="230" y1="18" x2="230" y2="120" stroke="#dcd8cf" stroke-width="1"/>
+
+              <!-- Colonne droite : Philosophie Kantibat -->
+              <g transform="translate(265, 18)">
+                <text x="80" y="14" font-size="11" fill="#1f4fd0" text-anchor="middle" font-weight="600">Règle Kantibat</text>
+                <circle cx="80" cy="52" r="16" stroke="#9ca3af" stroke-width="1.5" stroke-dasharray="2 3"/>
+                <line x1="50" y1="52" x2="110" y2="52" stroke="#5f636b" stroke-width="1.5"/>
+                <rect x="36" y="40" width="88" height="24" rx="4" fill="#f7e05a" stroke="#d4b106" stroke-width="1.5"/>
+                <text x="80" y="56" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700" fill="#16181c" text-anchor="middle">À MÉTRER</text>
+                <text x="80" y="94" font-size="10" fill="#15803d" text-anchor="middle" font-weight="600">Aucune quantité fictive</text>
+                <text x="80" y="108" font-size="9" fill="#5f636b" text-anchor="middle">Contrôle visuel en 1 seconde</text>
+              </g>
+            </svg>
+          </div>
+          <p class="cas-note"><strong>Ce que fait Kantibat quand il ne sait pas :</strong> Quand une forme est tronquée par un cartouche ou altérée par un trait de cote, Kantibat refuse de deviner au hasard : il signale la zone <strong>«&nbsp;à métrer&nbsp;»</strong>. Le banc tient tout faux repère pour une régression immédiate.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="bloc" id="a-metrer">
+      <h2>Ce que ce chiffre ne dit pas</h2>
+      <p>Un comptage qui ne tombe pas juste n'est pas une quantité inventée. Kantibat pose chaque repère sur le plan, et ce qu'il ne sait pas compter reste <strong>« à métrer »</strong>, à vérifier d'un coup d'œil plutôt qu'à croire. Le banc est volontairement sévère : il mesure ce que le logiciel trouve seul, sans la correction que vous feriez à l'écran en quelques clics.</p>
+    </section>
+
+    <section class="bloc" id="confidentialite">
+      <h2>Ce qui ne quitte jamais le banc</h2>
+      <p>Aucun plan, aucune image et aucun nom de projet ne sort du banc : seuls les chiffres de cette page sont publiés.</p>
+    </section>
+
+    <div class="suite">
+      <p>Ce que chaque version a changé, en détail : <a href="/nouveautes/">le journal des versions</a>.</p>
+      <p>Le métré sur plan PDF, expliqué : <a href="/metre-sur-plan-pdf/">la page de fond</a>.</p>
+    </div>
+  </main>
+
+</div>
+
+<footer class="pied">
+  © 2026 Kantibat · Site hébergé par GitHub, Inc., San Francisco, États-Unis · Service et données hébergés par OVH SAS, 2 rue Kellermann, 59100 Roubaix, France · <a href="/tarifs/">Tarifs</a> · <a href="https://api.kantibat.com/connexion">Espace client</a> · <a href="/mentions-legales/">Mentions légales</a>
+</footer>
+
+<!-- La bulle de discussion. `defer` : elle ne retarde pas la page, et la
+     page reste entière sans elle. CHEMIN ABSOLU, et c'est ce qui compte ici :
+     depuis une page en dossier, `discussion.js` viserait
+     `/tarifs/discussion.js` — la bulle disparaîtrait sans une erreur, ni en
+     console ni ailleurs. Voir `site/discussion.js`. -->
+<script src="/discussion.js" defer></script>
+
+
+<!-- Le bandeau d'incident. Ce site est sur un autre hébergement que
+     `api.kantibat.com` : le jour où le serveur tombe, ces pages restent
+     debout tandis que chacun de leurs liens vers le serveur mène au vide.
+     Ce script le constate et le dit. `defer`, et la page reste entière sans
+     lui. Voir `site/sonde-api.js`. -->
+<script src="/sonde-api.js" defer></script>
+<script src="/audience.js" defer></script>
+<script src="/bandeau-v1.js" defer></script>
+</body>
+</html>

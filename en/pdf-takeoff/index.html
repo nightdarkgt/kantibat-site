@@ -1,0 +1,1353 @@
+<!doctype html>
+<html lang="en" data-langue-source="en"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.kantibat.com; media-src 'self' https://api.kantibat.com; font-src 'self'; frame-src 'none'; form-action 'self'; base-uri 'self'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script>try{if(window.top!==window.self){window.top.location=window.self.location}}catch(e){document.documentElement.style.display='none'}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDF takeoff: measuring PDF, DWG and DXF drawings</title>
+<meta name="description" content="How to measure a PDF, DWG or DXF drawing: scale, lengths, areas, symbol counts. What takeoff software automates, and what cannot be measured.">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://kantibat.com/en/pdf-takeoff/"><link rel="alternate" hreflang="fr" href="https://kantibat.com/metre-sur-plan-pdf/"><link rel="alternate" hreflang="en" href="https://kantibat.com/en/pdf-takeoff/"><link rel="alternate" hreflang="x-default" href="https://kantibat.com/metre-sur-plan-pdf/">
+
+
+
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta property="og:title" content="Takeoff on PDF drawings, how it works">
+<meta property="og:description" content="Scale, lengths and areas, symbol counting, and what cannot be measured on a drawing.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kantibat.com/en/pdf-takeoff/">
+<meta property="og:site_name" content="Kantibat">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://kantibat.com/images/kantibat-512.png">
+<meta property="og:image:alt" content="Kantibat icon: a drawing and its dimension line between two measuring points.">
+<meta name="twitter:image" content="https://kantibat.com/images/kantibat-512.png">
+<meta name="twitter:card" content="summary">
+
+<!-- ── Données structurées ───────────────────────────────────────────────
+     `TechArticle` et non `FAQPage` : cette page explique un métier, elle
+     n'aligne pas des questions-réponses. Le balisage décrit ce que la page
+     est ; il ne sert pas à réclamer un affichage qu'elle ne mérite pas.
+
+     Comme sur l'accueil : aucun bloc `offers`, aucun prix. Le produit n'est
+     pas commercialisé, et un prix écrit dans un JSON-LD est une annonce de
+     prix au sens de la LCEN — voir LISEZMOI, « L'adresse postale de
+     l'éditeur ».
+     ─────────────────────────────────────────────────────────────────────── -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://kantibat.com/en/pdf-takeoff/#article",
+      "url": "https://kantibat.com/en/pdf-takeoff/",
+      "headline": "Takeoff on PDF drawings, how it works",
+      "description": "How to measure a PDF, DWG or DXF drawing: scale, lengths, areas, symbol counts. What takeoff software automates, and what cannot be measured.",
+      "inLanguage": "en-GB",
+      "isPartOf": {
+        "@id": "https://kantibat.com/#site"
+      },
+      "author": {
+        "@id": "https://kantibat.com/#editeur"
+      },
+      "publisher": {
+        "@id": "https://kantibat.com/#editeur"
+      },
+      "about": {
+        "@id": "https://kantibat.com/#logiciel"
+      },
+      "dateModified": "2026-11-28",
+      "articleSection": [
+        "Takeoff on drawings, in one sentence",
+        "Why PDF complicates takeoff",
+        "Scale: nothing is measured without it",
+        "What is taken off a drawing",
+        "Symbol counting",
+        "When DXF or DWG is available",
+        "Sorting drawings by building and floor",
+        "What cannot be measured on a drawing",
+        "Checking a takeoff"
+      ],
+      "translationOfWork": {
+        "@id": "https://kantibat.com/metre-sur-plan-pdf/#article"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://kantibat.com/#editeur",
+      "name": "Kantibat",
+      "legalName": "KANTIBAT SAS",
+      "email": "contact@kantibat.com",
+      "url": "https://kantibat.com/",
+      "founder": {
+        "@id": "https://kantibat.com/#auteur"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "147 boulevard Henri Sellier",
+        "postalCode": "92150",
+        "addressLocality": "Suresnes",
+        "addressCountry": "FR"
+      },
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "name": "SIREN",
+          "value": "108512070"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "RCS",
+          "value": "Nanterre 108 512 070"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "EUID",
+          "value": "FR9201.108512070"
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://kantibat.com/#auteur",
+      "name": "Jérôme Mougin",
+      "url": "https://kantibat.com/"
+    }
+  ]
+}
+</script>
+<!-- ── L'icône du site ──────────────────────────────────────────────────
+     Un FICHIER, jamais un `data:image/svg+xml` inline — c'est ce que la page
+     portait, et c'est pourquoi kantibat.com sortait sous le globe gris dans
+     Google : le robot qui compose l'icône d'un résultat va CHERCHER un fichier
+     à une adresse, il ne lit pas une image écrite dans le HTML. Les navigateurs
+     s'en accommodaient, la recherche non, et rien ne le signalait.
+
+     Le dessin vient de `scripts/generer-icone.mjs`, seule source de l'icône
+     produit : celui recopié ici avait déjà divergé de l'application (sa ligne
+     de cote y était bleue, terracotta dans le produit). `/favicon.ico` porte
+     les sept tailles, le PNG de 180 px l'écran d'accueil iOS.
+     ────────────────────────────────────────────────────────────────────── -->
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/images/kantibat-180.png">
+<style>
+  /* ──────────────────────────────────────────────────────────────────────
+     Page de fond — mêmes jetons que l'accueil, VOLONTAIREMENT recopiés.
+     Un fichier de style partagé serait une deuxième requête et une seconde
+     chance de déployer une page sans son habillage ; le bloc `:root`
+     ci-dessous est donc identique à celui d'`index.html`, et doit le rester
+     (voir LISEZMOI, « Les pages de fond »). Aucune ressource externe.
+     ────────────────────────────────────────────────────────────────────── */
+  /* ── Les polices, servies par le site lui-même ────────────────────────
+     Barlow (texte), Barlow Condensed (titres) et JetBrains Mono (relevés), sous
+     licence OFL — le texte des deux licences est déposé avec elles, dans
+     `polices/`.
+
+     DÉPOSÉES avec la page, jamais appelées chez Google : la règle « aucune
+     ressource externe » vaut aussi pour une police, et une requête vers
+     `fonts.gstatic.com` dirait à un tiers qui lit la page d'un produit dont
+     l'argument est que rien ne quitte le poste.
+
+     Deux sous-ensembles par graisse : `latin` sert le français, l'anglais,
+     l'allemand et l'espagnol, `vietnamese` le vietnamien. Le chinois, le coréen
+     et l'arabe retombent sur les polices du système, comme avant — aucune
+     police libre ne les couvre sans peser plusieurs mégaoctets, et les trois
+     familles n'en dessinent de toute façon pas les caractères.
+
+     `font-display: swap` : le texte s'affiche tout de suite dans la police de
+     repli, puis bascule. Un titre invisible le temps du chargement serait pire
+     qu'un titre qui change d'allure une fois.
+     ────────────────────────────────────────────────────────────────────── */
+  @font-face {
+    font-family: "Barlow"; font-style: normal; font-weight: 400; font-display: swap;
+    src: url("/polices/Barlow-400-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  @font-face {
+    font-family: "Barlow"; font-style: normal; font-weight: 400; font-display: swap;
+    src: url("/polices/Barlow-400-vietnamese.woff2") format("woff2");
+    unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+  }
+  @font-face {
+    font-family: "Barlow"; font-style: normal; font-weight: 600; font-display: swap;
+    src: url("/polices/Barlow-600-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  @font-face {
+    font-family: "Barlow"; font-style: normal; font-weight: 600; font-display: swap;
+    src: url("/polices/Barlow-600-vietnamese.woff2") format("woff2");
+    unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+  }
+  @font-face {
+    font-family: "Barlow"; font-style: normal; font-weight: 700; font-display: swap;
+    src: url("/polices/Barlow-700-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  @font-face {
+    font-family: "Barlow"; font-style: normal; font-weight: 700; font-display: swap;
+    src: url("/polices/Barlow-700-vietnamese.woff2") format("woff2");
+    unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+  }
+  @font-face {
+    font-family: "Barlow Condensed"; font-style: normal; font-weight: 700; font-display: swap;
+    src: url("/polices/BarlowCondensed-700-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  @font-face {
+    font-family: "Barlow Condensed"; font-style: normal; font-weight: 700; font-display: swap;
+    src: url("/polices/BarlowCondensed-700-vietnamese.woff2") format("woff2");
+    unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+  }
+  @font-face {
+    font-family: "JetBrains Mono"; font-style: normal; font-weight: 400; font-display: swap;
+    src: url("/polices/JetBrainsMono-400-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  @font-face {
+    font-family: "JetBrains Mono"; font-style: normal; font-weight: 400; font-display: swap;
+    src: url("/polices/JetBrainsMono-400-vietnamese.woff2") format("woff2");
+    unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+  }
+
+  :root {
+    color-scheme: light;
+    --surface: #ffffff;
+    --papier: #f4f2ed;
+    --encre: #16181c;
+    --graphite: #5f636b;
+    --filet: #e6e2d8;
+    --filet-fort: #dcd8cf;
+    /* L'ACTION est bleue. Le terracotta tenait ce rôle et le tenait mal : il
+       disait à la fois « voici le repère » et « cliquez ici ». Le bleu ne dit
+       qu'une chose, et le jaune de surligneur reprend le repérage — c'est le
+       stabilo du métreur, devenu signature plutôt qu'objet à remplacer. */
+    --cote: #1f4fd0;
+    --surligneur: #f7e05a;
+    --marine: #16181c;
+    --titre: "Barlow Condensed", "Bahnschrift", "DIN Alternate", "Arial Narrow", ui-sans-serif, system-ui, sans-serif;
+    --texte: "Barlow", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --releve: "JetBrains Mono", ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  /* ── LA RACINE SUIT LA FENÊTRE ────────────────────────────────────────
+     CE BLOC EST LE MÊME SUR LES DIX-NEUF PAGES, à la virgule près, et c'est
+     tout l'intérêt qu'il présente. Il a d'abord vécu sur l'accueil seul — et
+     sur ses deux versions de langue, qui en sont la copie tirée par
+     `scripts/site-langue.mjs` : l'accueil grandissait au-delà de 1 920 px
+     pendant que les seize PAGES DE DOCUMENT restaient figées à 17 px, si bien
+     qu'on passait de l'une à l'autre sur un grand écran et que le texte
+     fondait d'un cinquième. Le poser sur
+     `/installer` n'a fait que déplacer la marche d'un cran. Une échelle qui ne
+     vaut pas pour toutes les pages n'est pas une échelle, c'est un écart de
+     plus à retenir — `tests/unit/site-theme-partage.test.ts` le tient
+     désormais avec le reste du chrome.
+
+     `+ 5.4px` n'est pas un réglage à l'œil : c'est l'ordonnée qui fait passer
+     la droite par 16 px À 1 920 PX exactement. SOUS CETTE LARGEUR RIEN NE
+     BOUGE — tout écran d'ordinateur portable rend la page au pixel près comme
+     elle a été validée, et c'est la contrainte qui a dicté la pente, pas
+     l'inverse. Le plafond de 24 px est atteint à 3 380 px.
+
+     TOUT CE QUI EST EN `rem` SUIT, ET C'EST CE QU'ON ACHÈTE : la colonne de la
+     page, ses marges, son pied. Une largeur en `px` posée ici ne suivrait pas
+     et ferait diverger la page de sa propre colonne sur un grand écran ; il
+     n'y en a aucune, et il ne faut pas en introduire.
+
+     `vw` À LA RACINE SE PAIE, et il faut le savoir : les unités de fenêtre ne
+     suivent pas le zoom du navigateur. Le plancher en `px` est ce qui sauve le
+     critère WCAG 1.4.4 — il est atteint dès qu'on zoome, et le zoom reprend
+     alors la main entièrement.
+
+     Les points de rupture ne bougent PAS : une requête de média en `rem` se
+     calcule sur la racine INITIALE (16 px), jamais sur celle-ci. `40rem` vaut
+     donc toujours 640 px de fenêtre, et le repli du téléphone tombe où il
+     tombait. */
+  html {
+    -webkit-text-size-adjust: 100%;
+    font-size: clamp(16px, .55vw + 5.4px, 24px);
+  }
+  body {
+    margin: 0;
+    background: var(--surface);
+    color: var(--encre);
+    font-family: var(--texte);
+    /* 17px à la racine de 16 : le corps suit l'échelle au lieu d'être figé. */
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+
+  /* 44rem et non les 76rem de l'accueil : ici tout est du texte suivi, et une
+     ligne de 1200 px ne se lit pas — l'œil perd le début de la suivante. La
+     feuille est donc réglée sur la MESURE du texte, si bien que le bandeau, la
+     colonne, le cartouche et le pied s'alignent sur un seul bord. */
+  .feuille { max-width: 44rem; margin: 0 auto; padding: 0 clamp(1.25rem, 4vw, 2rem); }
+
+  /* ── Bandeau ─────────────────────────────────────────────────────────── */
+  /* ---- LE SOCLE (F980) — le fond et le filigrane de la porte du client.
+         Mêmes jetons, même tracé, même opacité que `api.kantibat.com` et que
+         `/tarifs/`, qui l'a porté le premier.
+         ⚠️ LA TEINTE SE COMPOSE À PARTIR DE `--cote` au lieu de réclamer un
+         jeton `--cote-doux` : le bloc `:root` de ces pages est une recopie
+         de celui de l'accueil (LISEZMOI, « Les pages de fond »), et y ajouter
+         une variable les ferait diverger de leur modèle. ---- */
+  .socle {
+    position: relative; overflow: hidden;
+    border-bottom: 1px solid var(--filet);
+    background:
+      radial-gradient(120% 90% at 8% 0%, color-mix(in srgb, var(--cote) 9%, #fff) 0%, transparent 62%),
+      linear-gradient(155deg, var(--papier) 0%, var(--surface) 100%);
+  }
+  /* Le filigrane est DERRIÈRE et ne prend jamais le clic : c'est un fond, pas
+     un dessin qu'on vient lire. Son voisin repasse donc en « relative », sans
+     quoi le texte glisserait dessous. */
+  .socle .filigrane {
+    position: absolute; right: -4%; bottom: -18%; width: 42%;
+    color: var(--cote); opacity: .13; pointer-events: none;
+  }
+  .socle > .feuille { position: relative; }
+  /* ---- LE BANDEAU TIENT LE BORD DE LA PAGE (F980) ----
+         Il vivait DANS la colonne de lecture (52 rem, centrée), si bien que sur
+         un écran large la marque et le retour flottaient au milieu du vide —
+         relevé par l'Éditeur le 2026-08-22, flèche tracée jusqu'au bord gauche.
+         Un retour « à gauche » ne veut pas dire « à gauche d'une colonne
+         centrée » : il veut dire au bord, là où la main va le chercher.
+
+         Le débordement vaut la moitié de (fenêtre − 56 rem), soit toujours
+         2 rem de MOINS que la marge libre réelle — ces 2 rem couvrent la barre
+         de défilement, que `100vw` compte et que la feuille ne voit pas. Nul
+         sous 56 rem de fenêtre : sur mobile, le bandeau reste dans sa colonne,
+         qui EST déjà la largeur de l'écran. ---- */
+  /* ---- LE RETOUR PASSE DEVANT LA MARQUE (2026-08-23) ----
+         Demandé par l'Éditeur : le bouton « ← Accueil » est le PREMIER objet du
+         bandeau, le logotype le second. Ce que ça répare tient au sens de
+         lecture — en français, l'œil et le pouce partent du coin haut-gauche,
+         et c'est là qu'on cherche la sortie d'une page de fond. La marque y
+         était assise, si bien que le geste le plus fréquent tombait DERRIÈRE le
+         logotype, à une distance qui dépend de la longueur d'un mot.
+
+         RIEN D'AUTRE NE CHANGE, et c'est le point : les deux mènent déjà à la
+         même page, le cadre et le corps du bouton restent ceux de F966, le
+         bandeau tient toujours le bord (F980). Seul l'ordre bascule.
+
+         MÊME ORDRE DANS L'ESPACE CLIENT (`kantibat-abonnements`, la feuille et
+         les portes), changé le même jour : les deux surfaces venaient à peine
+         de se rejoindre, elles ne doivent pas se remettre à diverger sur le
+         coin qu'on regarde en premier. ---- */
+  .bandeau {
+    display: flex; align-items: center; justify-content: flex-start;
+    gap: 1rem 1.5rem; flex-wrap: wrap;
+    padding: 1.5rem 0 1.25rem;
+    border-bottom: 1px solid var(--filet);
+    margin-inline: calc(-1 * clamp(0rem, (100vw - 56rem) / 2, 100rem));
+  }
+  .marque { font-size: 1.15rem; letter-spacing: .01em; color: var(--encre); text-decoration: none; }
+  .marque .eclair { color: var(--graphite); margin-right: .12em; }
+  .marque strong { color: var(--cote); font-weight: 700; }
+  /* Le sélecteur de langue, repris de l'accueil (F1200) : mêmes règles,
+     poussé au bord droit du bandeau par la marge automatique. */
+  .langues { display: flex; margin-left: auto; }
+  .langues[hidden] { display: none; }
+  .langue {
+    font-family: var(--releve); font-size: .86rem; letter-spacing: .06em;
+    background: transparent; border: 1px solid var(--filet); border-radius: 5px;
+    color: var(--graphite); padding: .3rem .5rem; cursor: pointer;
+    transition: color .15s ease, border-color .15s ease;
+  }
+  .langue:hover { color: var(--encre); border-color: var(--filet-fort); }
+  @media (max-width: 30rem) {
+    .langue { min-height: 44px; }
+  }
+  /* ---- LE BOUTON DE RETOUR (F966) ----
+         Demandé par l'Éditeur le 2026-08-22, deux captures comparées : celle du
+         site, où « ← ACCUEIL » sortait en 0,7 rem gris, capitales espacées, à
+         l'autre bout du bandeau — et celle de l'espace client
+         (`api.kantibat.com/connexion`), où le retour est un vrai bouton bordé,
+         à GAUCHE, sous la marque. « Pourquoi le bouton retour est différent ? »
+
+         Il n'y avait aucune raison, et le petit était le mauvais : la sortie
+         d'une page de fond est le geste qu'on cherche quand on a fini de lire,
+         et il était rendu à la taille d'une mention légale, du côté où l'œil ne
+         va pas en français.
+
+         ⚠️ LA PAGE MODÈLE VIT DANS UN AUTRE DÉPÔT (`kantibat-abonnements`) :
+         c'est cette forme-ci qui la rejoint, l'inverse n'est pas possible d'ici.
+         Ce qui est repris est ce qui se voit — cadre, taille de corps, place à
+         gauche —, pas le libellé : « Le site kantibat.com » nomme un domaine
+         qu'on quitte, ce qui n'a pas de sens à l'intérieur du site.
+
+         La flèche est DÉCORATIVE (`aria-hidden`) : un lecteur d'écran annonce
+         « Accueil », et non « flèche vers la gauche Accueil ». ---- */
+  .retour-accueil {
+    display: inline-flex; align-items: center; gap: .45rem;
+    padding: .42rem .85rem;
+    background: var(--surface);
+    border: 1px solid var(--filet-fort);
+    border-radius: .35rem;
+    color: var(--encre); text-decoration: none;
+    font-size: .92rem; font-weight: 600;
+    white-space: nowrap;
+  }
+  .retour-accueil:hover { border-color: var(--cote); color: var(--cote); }
+  .retour-accueil .fleche { line-height: 1; opacity: .8; }
+
+  /* ── Titre ───────────────────────────────────────────────────────────── */
+  .entete { padding: clamp(2.6rem, 7vw, 4rem) 0 clamp(1.6rem, 4vw, 2.4rem); }
+  .surtitre {
+    font-family: var(--releve);
+    font-size: .72rem; letter-spacing: .16em; text-transform: uppercase;
+    color: var(--graphite);
+    margin: 0 0 1.1rem;
+  }
+  h1 {
+    font-family: var(--titre);
+    font-weight: 700;
+    font-size: clamp(2.1rem, 5.5vw, 3.4rem);
+    line-height: 1.02; letter-spacing: -.005em;
+    margin: 0; max-width: 20ch;
+  }
+  .chapo {
+    font-size: clamp(1.02rem, 2.2vw, 1.15rem);
+    color: #33312e;
+    margin: 1.5rem 0 0;
+  }
+
+  /* ── Corps ───────────────────────────────────────────────────────────
+     Une seule colonne, sans largeur propre : c'est la feuille qui la borne,
+     et les filets de section courent donc exactement d'un bord à l'autre du
+     bandeau. Deux largeurs pour une même page en fabriqueraient deux. */
+  .corps { padding-bottom: 1rem; }
+  .bloc { padding: clamp(2rem, 4vw, 2.8rem) 0 0; }
+  .bloc h2 {
+    font-family: var(--titre);
+    font-weight: 600;
+    font-size: clamp(1.45rem, 3.2vw, 1.85rem);
+    line-height: 1.14; letter-spacing: .005em;
+    margin: 0 0 .9rem;
+    padding-top: 1.6rem;
+    border-top: 1px solid var(--filet);
+  }
+  .bloc h3 {
+    font-family: var(--titre);
+    font-weight: 600;
+    font-size: 1.12rem; letter-spacing: .005em;
+    margin: 1.8rem 0 .4rem;
+  }
+  .bloc p { margin: 0 0 1rem; }
+  .bloc ul { margin: 0 0 1rem; padding-left: 1.2rem; }
+  .bloc li { margin-bottom: .55rem; }
+  .bloc li::marker { color: var(--cote); }
+  .bloc strong { font-weight: 600; }
+  .bloc a { color: var(--cote); text-decoration-color: var(--filet-fort); text-underline-offset: 3px; }
+  .bloc a:hover { text-decoration-color: var(--cote); }
+  a:focus-visible { outline: 2px solid var(--cote); outline-offset: 3px; }
+
+  /* Encart : le papier chaud en surface SECONDE, un filet terracotta en
+     signal. Réservé à ce qui engage — jamais pour mettre en avant. */
+  .encart {
+    background: var(--papier);
+    border: 1px solid var(--filet);
+    border-left: 3px solid var(--cote);
+    border-radius: 8px;
+    padding: 1.1rem 1.25rem;
+    margin: 0 0 1rem;
+  }
+  .encart p:last-child { margin-bottom: 0; }
+  .encart .intitule-encart {
+    display: block; margin-bottom: .45rem;
+    font-family: var(--releve);
+    font-size: .66rem; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--cote);
+  }
+
+  /* ── Suite et cartouche ──────────────────────────────────────────────── */
+  .suite {
+    margin: clamp(2.4rem, 5vw, 3.2rem) 0 0;
+    padding-top: 1.6rem;
+    border-top: 1px solid var(--filet);
+  }
+  .suite p { margin: 0 0 .6rem; }
+  .cartouche {
+    border: 1px solid var(--filet);
+    background: var(--papier);
+    border-radius: 10px; overflow: hidden;
+    margin: clamp(2.6rem, 5vw, 3.5rem) 0 2.75rem;
+  }
+  .cartouche-titre {
+    font-family: var(--releve);
+    font-size: .68rem; letter-spacing: .16em; text-transform: uppercase;
+    color: var(--graphite);
+    padding: .7rem 1.1rem;
+    border-bottom: 1px solid var(--filet);
+    margin: 0;
+  }
+  .cartouche-grille { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .champ {
+    padding: .85rem 1.1rem;
+    border-right: 1px solid var(--filet);
+    border-bottom: 1px solid var(--filet);
+  }
+  .champ:last-child { border-right: none; }
+  .champ dt {
+    font-family: var(--releve);
+    font-size: .64rem; letter-spacing: .13em; text-transform: uppercase;
+    color: var(--graphite); margin-bottom: .3rem;
+  }
+  .champ dd { margin: 0; font-size: .92rem; }
+  .champ a { color: var(--encre); text-decoration-color: var(--filet-fort); text-underline-offset: 3px; }
+  .champ a:hover { text-decoration-color: var(--cote); }
+  .avertissement { padding: .9rem 1.1rem; margin: 0; font-size: .86rem; color: var(--graphite); max-width: 62ch; }
+
+  .pied {
+    max-width: 44rem; margin: 0 auto;
+    padding: 0 clamp(1.25rem, 4vw, 2rem) 3rem;
+    font-family: var(--releve);
+    font-size: .66rem; letter-spacing: .06em;
+    color: var(--graphite);
+    text-align: center; line-height: 1.9;
+  }
+
+  /* Le pied porte désormais UN lien, celui des mentions légales — obligatoire
+     et attendu à cet endroit précis. Il prend la couleur du pied plutôt que le
+     bleu d'action : ce n'est pas un appel, c'est une formalité qu'on doit
+     pouvoir trouver. Le soulignement discret suffit à le désigner. */
+  .pied a { color: inherit; text-decoration-color: var(--filet-fort); text-underline-offset: 3px; }
+  .pied a:hover { color: var(--encre); text-decoration-color: currentColor; }
+
+  @media (max-width: 62rem) {
+    .cartouche-grille { grid-template-columns: repeat(2, 1fr); }
+    .champ:nth-child(2n) { border-right: none; }
+  }
+  @media (max-width: 40rem) {
+    body { font-size: 16px; }
+    .cartouche-grille { grid-template-columns: 1fr; }
+    .champ { border-right: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══ LE SOCLE — LA SIGNATURE DE LA PORTE DU CLIENT, SUR TOUTES LES PAGES (F980) ══
+     Demandé par l'Éditeur le 2026-08-22, deux captures comparées : cette
+     page-ci, blanche, contre `api.kantibat.com/connexion`, qui porte le
+     dégradé papier et le filigrane du métré. « Pourquoi je n'ai pas le thème
+     Kantibat comme en PJ2 ? »
+
+     La réponse était : parce qu'il n'existait que sur `/tarifs/`. Il y avait
+     été porté au motif que c'est « la seule page du site où l'on engage de
+     l'argent » — vrai le jour où on l'a écrit, faux depuis : la page
+     d'installation est celle où l'on télécharge un exécutable que Windows va
+     signaler, et « la page a-t-elle l'air vraie » y pèse au moins autant.
+
+     RIEN N'EST CHARGÉ, et c'est la moitié de l'intérêt : le dégradé sort des
+     jetons, le filigrane est un tracé écrit dans le document. Aucune requête
+     ne part vers un tiers. ══ -->
+<div class="socle">
+  <svg class="filigrane" viewBox="0 0 320 240" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
+    <path d="M40 200V70l70-38 70 38v130"></path>
+    <path d="M110 200v-56h44v56"></path>
+    <path d="M180 200V108h100v92"></path>
+    <path d="M204 132h24v24h-24zM248 132h20v24h-20zM204 168h24v20h-24z"></path>
+    <path d="M62 96h34v30H62z"></path>
+    <path d="M20 214h280" stroke-dasharray="1 7"></path>
+    <path d="M40 224v10M180 224v10M40 229h140" stroke-width="1.4"></path>
+    <path d="M36 226l4 3-4 3M184 226l-4 3 4 3" stroke-width="1.4"></path>
+    <path d="M306 108v92M301 108h10M301 200h10" stroke-width="1.4"></path>
+  </svg>
+<div class="feuille">
+
+  <header class="bandeau">
+    <a class="retour-accueil" href="/en/"><span class="fleche" aria-hidden="true">←</span> <span data-t="retourAccueil">Home</span></a>
+    <a class="marque" href="/en/"><span class="eclair" aria-hidden="true">⌁</span> Kanti<strong>bat</strong></a>
+    <span class="langues" hidden="">
+      <select id="langue" class="langue" data-t-aria="languesAria" aria-label="Language">
+        <option value="fr">Français</option>
+        <option value="en">English</option>
+        <option value="de">Deutsch</option>
+        <option value="es">Español</option>
+        <option value="vi">Tiếng Việt</option>
+        <option value="zh">中文</option>
+        <option value="ko">한국어</option>
+        <option value="ar">العربية</option>
+      </select>
+    </span>
+  </header>
+
+  <div class="entete">
+    <p class="surtitre" data-t="surtitre">Background page</p>
+    <h1 data-t="titre">Takeoff on PDF drawings, how it works</h1>
+    <p class="chapo" data-t="chapo">Takeoff on drawings means recording quantities — lengths, areas, equipment counts — directly from a project's drawings, to price a trade package before executing it. This page describes how this work is carried out on PDF drawings: what the format allows, what it prevents, and what cannot be measured on a drawing.</p>
+  </div>
+</div>
+</div>
+
+<div class="feuille">
+<main class="corps">
+
+    <section class="bloc">
+      <h2 data-t="s1Titre">Takeoff on drawings, in one sentence</h2>
+      <p data-t="s1P1">A takeoff is the record of quantities needed to execute a work: metres of cable tray, square metres of suspended ceiling, number of sockets, smoke detectors, radiators. In response to a tender, these quantities feed the bill of quantities: each line of the schedule receives a quantity, and that quantity commits the contractor for the duration of the contract.</p>
+      <p data-t="s1P2" data-t-html="1">A takeoff <strong>from drawings</strong> is distinct from a site takeoff: it is done from the graphic documents of the tender file, before any access to the site. This is the normal situation during the tendering phase, and also the one where an error costs the most, because it is carried unchanged into a firm bid.</p>
+    </section>
+
+    <section class="bloc">
+      <h2 data-t="s2Titre">Why PDF complicates takeoff</h2>
+      <p data-t="s2P1">A PDF is not a model of the building. It is a drawn page: lines, curves and text placed at coordinates. Nothing in the file says that a segment is a wall, that a circle is a light fitting, or that two parallel lines form a duct. All the interpretation falls to the reader — human or software.</p>
+      <p data-t="s2P2">Under the same name of “PDF drawing” hide three very unequal objects:</p>
+      <ul>
+        <li data-t="s2Li1" data-t-html="1"><strong>The vector PDF exported from CAD software.</strong> The geometry is sharp at every zoom level and the text stays selectable: the title block, the scale and the dimensions can be read by a machine. This is the most favourable case.</li>
+        <li data-t="s2Li2" data-t-html="1"><strong>The vector PDF whose text has been outlined.</strong> The geometry is there, but the letters have become curves. The scale written in the title block is visible to the eye and unreadable to a program.</li>
+        <li data-t="s2Li3" data-t-html="1"><strong>The scanned PDF</strong>, that is, the image of a paper print. It contains neither geometry nor text, only pixels. Everything is then measured on screen, and the distortion of the scan — a skewed sheet, a page that isn't flat — adds to the reading errors.</li>
+      </ul>
+      <p data-t="s2P3">This distinction is not theoretical: it decides what can be automated. Symbol counting works on all three; automatic scale reading only works on the first.</p>
+    </section>
+
+    <section class="bloc">
+      <h2 data-t="s3Titre">Scale: nothing is measured without it</h2>
+      <p data-t="s3P1">A length taken from a drawing is first a distance on screen. It only becomes a quantity once converted, and the conversion comes from the scale. At a scale of 1:100, one centimetre on the drawing is one metre on site; at 1:50, it is 50 centimetres. A scale error does not show on the trace: it multiplies the whole takeoff by a constant factor, and a takeoff wrong by a factor of two looks like a correct one.</p>
+      <h3 data-t="s3H3">The two ways to establish the scale</h3>
+      <p data-t="s3P2" data-t-html="1"><strong>Reading it from the title block.</strong> A drawing states its scale in full: “Scale 1/100”, “SCALE 1:200”. When the PDF has kept its text layer, this scale note can be read automatically. Kantibat spots the scales written in the drawing's text and suggests them; it never applies one on its own.</p>
+      <p data-t="s3P3" data-t-html="1"><strong>Calibrating it against a known dimension.</strong> A segment is traced on the drawing whose real length is known — a dimension marked on the drawing, a column grid, a parking space — and the scale is derived from it. This is the only method that verifies itself, and the only one available on a scanned drawing.</p>
+      <div class="encart">
+        <span class="intitule-encart" data-t="s3EncartTitre">The trap</span>
+        <p data-t="s3EncartP">The scale written in the title block is that of the original drawing, at its original format. A PDF re-exported in another format, cropped, or printed with the “fit to page” option no longer respects it — while the mention itself remains written. That is why calibrating against a known dimension is worth more than a read scale, even when both are available: the first checks itself, the second is taken on trust.</p>
+      </div>
+      <p data-t="s3P4">Until the scale is established, no length or area has any value. A count, on the other hand, remains valid: counting symbols does not require a scale.</p>
+    </section>
+
+    <section class="bloc">
+      <h2 data-t="s4Titre">What is taken off a drawing</h2>
+      <p data-t="s4P1">Four types of readings cover the essentials of a technical trade takeoff:</p>
+      <ul>
+        <li data-t="s4Li1" data-t-html="1"><strong>Lengths</strong> — a polyline followed along a cable tray, a pipe, a duct. The result is in metres.</li>
+        <li data-t="s4Li2" data-t-html="1"><strong>Areas</strong> — a closed outline around a room, a suspended-ceiling zone, a raised-floor footprint. The result is in square metres.</li>
+        <li data-t="s4Li3" data-t-html="1"><strong>Counts</strong> — the number of occurrences of a piece of equipment: sockets, light fittings, supply diffusers, radiators. The result is a number, with no unit of length, and therefore does not depend on the scale.</li>
+        <li data-t="s4Li4" data-t-html="1"><strong>Angles</strong> — rarer, useful for a diagonal run or a slope.</li>
+      </ul>
+      <div class="encart">
+        <span class="intitule-encart" data-t="s4EncartTitre">What the drawing does not show</span>
+        <p data-t="s4EncartP" data-t-html="1">A length taken from a drawing is a <strong>horizontal projection</strong>. Drops, standby risers, ceiling heights, cable allowances and vertical runs do not appear on it. They are taken elsewhere — sections, technical specifications, written assumptions — and added to the reading. A takeoff that confuses the linear length read on a drawing with the linear length to be installed is wrong by construction, whatever the precision of the trace.</p>
+      </div>
+    </section>
+
+    <section class="bloc">
+      <h2 data-t="s5Titre">Symbol counting</h2>
+      <p data-t="s5P1">Counting the sockets of an office floor by hand takes an hour and has to be redone at every drawing revision. This is the task automation serves best — provided you know what it can and cannot do.</p>
+      <p data-t="s5P2" data-t-html="1">The principle is <strong>pattern recognition</strong>: the symbol is designated once, in the legend or on the drawing, and the software searches the page for what resembles it. The similarity measure used by Kantibat is a normalised cross-correlation, a deterministic calculation that calls on no artificial intelligence and returns the same result every time it runs.</p>
+      <h3 data-t="s5H3">What counts well, and what defeats counting</h3>
+      <p data-t="s5P3">An automatic count succeeds on repetitive symbols drawn identically. It fails, or degrades, in several situations every surveyor will recognise:</p>
+      <ul>
+        <li data-t="s5Li1">the symbol drawn in a different colour from the one used as the model;</li>
+        <li data-t="s5Li2">the symbol drawn freehand, which is never the same drawing twice;</li>
+        <li data-t="s5Li3">the symbol partly covered by text, a dimension or a cable;</li>
+        <li data-t="s5Li4">two distinct pieces of equipment that differ only by a letter written inside them;</li>
+        <li data-t="s5Li5">a drawing where the same piece of equipment is not drawn the same way from one floor to the next.</li>
+      </ul>
+      <p data-t="s5P4" data-t-html="1">Hence the <strong>similarity threshold</strong>: above it, an occurrence is kept; below it, it is ignored. Lowering it reveals missed symbols and lets in false positives; raising it does the opposite. No threshold is right for every drawing, and that is the underlying reason why an automatic count is presented as a <strong>proposal to validate</strong>, never as a result. In Kantibat, the markers placed by counting stay labelled “proposed” and enter no total until a human has validated them.</p>
+    </section>
+
+    <section class="bloc">
+      <h2 data-t="s6Titre">When DXF or DWG is available</h2>
+      <p data-t="s6P1">The CAD file changes the nature of the work. The geometry in it is real: a segment has coordinates in the drawing's unit, layers separate the trades, blocks carry the name of the equipment they represent. The question of scale no longer arises — the file carries its own unit — and a count can rely on the occurrences of a block rather than on pixel resemblance.</p>
+      <p data-t="s6P2">In practice, the tender file is issued in PDF. The DWG is obtained on request, sometimes late, often partially, sometimes never: the project owner is often happy to reserve it for the contractor awarded the work. A surveyor therefore works in PDF by default and in DWG by luck. Kantibat reads DWG files from versions 2000 to 2026 directly, with its own reading engine and no third-party converter to install, and also reads DXF.</p>
+    </section>
+
+    <section class="bloc">
+      <h2 data-t="s7Titre">Sorting drawings by building and floor</h2>
+      <p data-t="s7P1">A medium-sized technical trade represents dozens of sheets. A quantity without its floor makes no sense: forty sockets mean nothing until you know whether they are on the ground floor or spread over four storeys, and a takeoff can only be checked floor by floor.</p>
+      <p data-t="s7P2">File names in a tender file almost always follow a convention — a revision, a building, a floor, a trade. It allows an automatic sort to be proposed, but it is never guaranteed: a badly named drawing assigned by default to the wrong floor produces a takeoff that is consistent and wrong. The assignment is proposed; it is confirmed.</p>
+    </section>
+
+    <section class="bloc">
+      <h2 data-t="s8Titre">What cannot be measured on a drawing</h2>
+      <p data-t="s8P1">Part of a takeoff is not on the drawings, and no tool will find it there:</p>
+      <ul>
+        <li data-t="s8Li1">cable lengths, which depend on the actual routing and on allowances;</li>
+        <li data-t="s8Li2">penetrations, fire-stopping and patching, which are inferred from crossings;</li>
+        <li data-t="s8Li3">equipment described in the technical specifications but not shown graphically;</li>
+        <li data-t="s8Li4">anything that falls under an execution assumption — fixings, supports, ancillary work.</li>
+      </ul>
+      <div class="encart">
+        <span class="intitule-encart" data-t="s8EncartTitre">The rule</span>
+        <p data-t="s8EncartP">A quantity is sourced — measured, counted — or flagged “to be measured”. A line that cannot be priced is flagged; it is not filled in with a plausible number. A takeoff whose uncertain lines are silently filled in is more dangerous than an incomplete one, because nothing, on review, distinguishes the measured figure from the assumed one.</p>
+      </div>
+    </section>
+
+    <section class="bloc">
+      <h2 data-t="s9Titre">Checking a takeoff</h2>
+      <p data-t="s9P1">A takeoff is checked by answering three questions, line by line:</p>
+      <ul>
+        <li data-t="s9Li1" data-t-html="1"><strong>Where does this number come from?</strong> Which sheet, which trace, which markers.</li>
+        <li data-t="s9Li2" data-t-html="1"><strong>Under what scale was it taken?</strong> A length without an established scale is not a length.</li>
+        <li data-t="s9Li3" data-t-html="1"><strong>What has a human validated?</strong> An unreviewed automatic proposal is not a takeoff.</li>
+      </ul>
+      <p data-t="s9P2">This is what a takeoff record should provide: for each sheet, the list of measurements, their quantity, their unit, the number of markers placed, and what remains to be taken off. Without this document, a takeoff cannot be verified — it can only be trusted or redone.</p>
+    </section>
+
+    <div class="suite">
+      <p data-t="suiteP1" data-t-html="1"><strong>Which software for this work</strong> — JustBIM, Quoter Plan, CalculoCAD, Quantiplan, E-Plans and Kantibat, based on what their publishers state: <a href="/en/takeoff-software-comparison/">the comparison</a>.</p>
+      <p data-t="suiteP2" data-t-html="1"><strong>About Kantibat itself</strong> — what it reads, what it does with your drawings: <a href="/en/#questions">the frequently asked questions</a>.</p>
+      <p data-t="suiteP3" data-t-html="1"><strong>Checking the quantities of a bill of quantities</strong> — the method in five steps and checkpoints by trade: <a href="/verifier-metre-dpgf/">checking a bill of quantities (DPGF) takeoff on PDF drawings</a> (in French).</p>
+      <p>
+        <a href="/en/" data-t="suiteRetour">Back to home</a>
+      </p>
+    </div>
+
+    <section aria-labelledby="cartouche-titre">
+      <div class="cartouche">
+        <p class="cartouche-titre" id="cartouche-titre" data-t="cartoucheTitre">Title block</p>
+        <dl class="cartouche-grille">
+          <div class="champ">
+            <dt data-t="champDocument">Document</dt>
+            <dd data-t="champDocumentValeur">Takeoff on PDF drawings, how it works</dd>
+          </div>
+          <div class="champ">
+            <dt data-t="champEditeur">Publisher</dt>
+            <dd>KANTIBAT SAS — 147 boulevard Henri Sellier, 92150 Suresnes</dd>
+          </div>
+          <div class="champ">
+            <dt data-t="champContact">Contact</dt>
+            <dd><a href="mailto:contact@kantibat.com">contact@kantibat.com</a></dd>
+          </div>
+        </dl>
+        <p class="avertissement" data-t="avertissement">This page describes a professional practice and the limits of a tool; it replaces neither the written documents of a contract nor the surveyor's judgement. Quantities reported in a contractual document remain the responsibility of whoever signs them.</p>
+      </div>
+    </section>
+
+  </main>
+
+</div>
+
+<footer class="pied" data-t="pied" data-t-html="1">© 2026 Kantibat · Website hosted by GitHub, Inc., San Francisco, USA · Service and data hosted by OVH SAS, 2 rue Kellermann, 59100 Roubaix, France · <a href="/en/pricing/">Pricing</a> · <a href="https://api.kantibat.com/connexion">Client area</a> (in French) · <a href="/en/legal-notice/">Legal notice</a> · Updated August 2026</footer>
+
+<!-- La bulle de discussion. `defer` : elle ne retarde pas la page, et la
+     page reste entière sans elle. CHEMIN ABSOLU, et c'est ce qui compte ici :
+     depuis une page en dossier, `discussion.js` viserait
+     `/tarifs/discussion.js` — la bulle disparaîtrait sans une erreur, ni en
+     console ni ailleurs. Voir `site/discussion.js`. -->
+<script src="/langue.js" defer=""></script>
+<script defer="">
+(function () {
+  "use strict";
+  var TRADUCTIONS = {
+    fr: {
+          "retourAccueil": "Accueil",
+          "surtitre": "Page de fond",
+          "titre": "Logiciel de métré sur plan : mesurer un PDF, DWG ou DXF",
+          "chapo": "\n      Un logiciel de métré sur plan relève des quantités — longueurs, surfaces, nombres\n      d'équipements — directement sur les plans d'un projet, pour chiffrer un lot avant de\n      l'exécuter. Cette page décrit comment ce travail se conduit sur des plans PDF, DWG ou DXF :\n      ce que chaque format permet, ce qu'il empêche, et ce qui, sur un plan, ne se mesure pas.\n    ",
+          "s1Titre": "Le métré sur plan, en une phrase",
+          "s1P1": "\n        Le métré est le relevé des quantités nécessaires à l'exécution d'un ouvrage : mètres de\n        chemin de câbles, mètres carrés de faux plafond, nombre de prises, de détecteurs de fumée,\n        de radiateurs. En réponse à un appel d'offres, ces quantités alimentent le DPGF —\n        décomposition du prix global et forfaitaire : chaque ligne du bordereau reçoit une\n        quantité, et cette quantité engage l'entreprise pour la durée du marché.\n      ",
+          "s1P2": "\n        Le métré <strong>sur plan</strong> se distingue du métré sur site : il se fait à partir des\n        documents graphiques du dossier de consultation, avant tout accès au chantier. C'est la\n        situation normale en phase d'appel d'offres, et c'est aussi celle où l'erreur coûte le plus\n        cher, parce qu'elle est reprise telle quelle dans une offre ferme.\n      ",
+          "s2Titre": "Pourquoi le PDF complique le métré",
+          "s2P1": "\n        Un PDF n'est pas une maquette du bâtiment. C'est une page dessinée : des traits, des\n        courbes et du texte posés à des coordonnées. Rien, dans le fichier, ne dit qu'un segment\n        est un mur, qu'un rond est un point lumineux, ni que deux traits parallèles forment une\n        gaine. Toute l'interprétation revient au lecteur — humain ou logiciel.\n      ",
+          "s2P2": "\n        Sous le même nom de « plan PDF » se cachent trois objets très inégaux :\n      ",
+          "s2Li1": "\n          <strong>Le PDF vectoriel exporté d'un logiciel de CAO.</strong> La géométrie est nette à\n          tous les zooms et le texte reste sélectionnable : le cartouche, l'échelle et les cotes\n          peuvent être lus par une machine. C'est le cas le plus favorable.\n        ",
+          "s2Li2": "\n          <strong>Le PDF vectoriel dont le texte a été vectorisé.</strong> La géométrie est là, mais\n          les lettres sont devenues des courbes. L'échelle écrite au cartouche est visible à l'œil\n          et illisible pour un programme.\n        ",
+          "s2Li3": "\n          <strong>Le PDF scanné</strong>, c'est-à-dire l'image d'un tirage papier. Il ne contient ni\n          géométrie ni texte, seulement des pixels. Tout se mesure alors à l'écran, et la\n          déformation du scan — papier de travers, page non plane — s'ajoute aux erreurs de relevé.\n        ",
+          "s2P3": "\n        Cette distinction n'est pas théorique : elle décide de ce qui peut être automatisé. Un\n        comptage de symboles fonctionne sur les trois ; une lecture automatique de l'échelle ne\n        fonctionne que sur le premier.\n      ",
+          "s3Titre": "L'échelle : rien ne se mesure avant elle",
+          "s3P1": "\n        Une longueur relevée sur un plan est d'abord une distance à l'écran. Elle ne devient un\n        métré qu'une fois convertie, et la conversion vient de l'échelle. À l'échelle 1:100, un\n        centimètre sur le plan vaut un mètre sur le chantier ; à 1:50, il en vaut 50\n        centimètres. Une erreur d'échelle ne se voit pas sur le tracé : elle multiplie tout le métré\n        par un facteur constant, et un métré faux d'un facteur deux ressemble à un métré juste.\n      ",
+          "s3H3": "Les deux façons d'établir l'échelle",
+          "s3P2": "\n        <strong>La lire au cartouche.</strong> Un plan porte son échelle en toutes lettres :\n        « Ech. 1/100 », « ÉCHELLE 1:200e ». Quand le PDF a gardé sa couche de texte, cette mention\n        est récupérable automatiquement. Kantibat repère les échelles écrites dans le texte du plan\n        et les propose ; il n'en retient aucune d'office.\n      ",
+          "s3P3": "\n        <strong>La caler sur une cote connue.</strong> On trace sur le plan un segment dont on\n        connaît la longueur réelle — une cote portée au plan, une trame de poteaux, une place de\n        stationnement — et l'échelle s'en déduit. C'est la seule méthode qui se vérifie elle-même,\n        et la seule disponible sur un plan scanné.\n      ",
+          "s3EncartTitre": "Le piège",
+          "s3EncartP": "\n          L'échelle inscrite au cartouche est celle du dessin d'origine, à son format d'origine. Un\n          PDF réexporté dans un autre format, recadré, ou imprimé avec l'option « ajuster à la\n          page » ne la respecte plus — alors que la mention, elle, reste écrite. C'est pourquoi un\n          calage sur une cote connue vaut mieux qu'une échelle lue, même quand les deux sont\n          disponibles : la première se contrôle, la seconde se croit.\n        ",
+          "s3P4": "\n        Tant que l'échelle n'est pas établie, aucune longueur ni aucune surface n'a de valeur. Un\n        comptage, lui, reste valable : compter des symboles ne demande pas d'échelle.\n      ",
+          "s4Titre": "Ce qu'on relève sur un plan",
+          "s4P1": "\n        Quatre types de relevés couvrent l'essentiel d'un métré de lot technique :\n      ",
+          "s4Li1": "\n          <strong>Les longueurs</strong> — une polyligne suivie le long d'un chemin de câbles, d'une\n          canalisation, d'une gaine. Le résultat est en mètres.\n        ",
+          "s4Li2": "\n          <strong>Les surfaces</strong> — un contour fermé autour d'un local, d'une zone de faux\n          plafond, d'une emprise de plancher technique. Le résultat est en mètres carrés.\n        ",
+          "s4Li3": "\n          <strong>Les comptages</strong> — le nombre d'occurrences d'un équipement : prises,\n          luminaires, bouches de soufflage, radiateurs. Le résultat est un nombre, sans unité de\n          longueur, et ne dépend donc pas de l'échelle.\n        ",
+          "s4Li4": "\n          <strong>Les angles</strong> — plus rares, utiles pour un tracé oblique ou une pente.\n        ",
+          "s4EncartTitre": "Ce que le plan ne montre pas",
+          "s4EncartP": "\n          Une longueur relevée sur un plan est une <strong>projection horizontale</strong>. Les\n          descentes, les remontées en attente, les hauteurs sous plafond, les réserves de câble et\n          les cheminements verticaux n'y figurent pas. Ils se prennent ailleurs — coupes, CCTP,\n          hypothèses écrites — et s'ajoutent au relevé. Un métré qui confond le linéaire lu sur plan\n          avec le linéaire à poser est faux par construction, quelle que soit la précision du tracé.\n        ",
+          "s5Titre": "Le comptage de symboles",
+          "s5P1": "\n        Compter à la main les prises d'un plateau de bureaux prend une heure et se refait à chaque\n        indice de plan. C'est la tâche que l'automatisation sert le mieux — à condition de savoir ce\n        qu'elle sait faire.\n      ",
+          "s5P2": "\n        Le principe est la <strong>reconnaissance de motif</strong> : on désigne le symbole une\n        fois, dans la légende ou sur le plan, et le logiciel cherche sur la page ce qui lui\n        ressemble. La mesure de ressemblance employée par Kantibat est une corrélation croisée\n        normalisée, un calcul déterministe qui ne fait appel à aucune intelligence artificielle et\n        rend le même résultat à chaque exécution.\n      ",
+          "s5H3": "Ce qui se compte bien, et ce qui met le comptage en échec",
+          "s5P3": "\n        Un comptage automatique réussit sur les symboles répétitifs dessinés à l'identique. Il\n        échoue, ou dégrade, dans plusieurs situations que tout métreur reconnaîtra :\n      ",
+          "s5Li1": "le symbole dessiné dans une autre couleur que celui qui a servi de modèle ;",
+          "s5Li2": "le symbole tracé à main levée, qui n'est jamais deux fois le même dessin ;",
+          "s5Li3": "le symbole partiellement recouvert par un texte, une cote ou un câble ;",
+          "s5Li4": "deux équipements distincts qui ne diffèrent que par une lettre inscrite à l'intérieur ;",
+          "s5Li5": "un plan où le même équipement n'est pas dessiné de la même façon d'un étage à l'autre.",
+          "s5P4": "\n        D'où le <strong>seuil de ressemblance</strong> : au-dessus, une occurrence est retenue ;\n        au-dessous, elle est ignorée. Le baisser révèle des symboles manqués et fait entrer des faux\n        positifs ; le monter fait l'inverse. Aucun seuil n'est juste pour tous les plans, et c'est\n        la raison de fond pour laquelle un comptage automatique se présente comme une\n        <strong>proposition à valider</strong>, jamais comme un résultat. Dans Kantibat, les repères\n        posés par le comptage restent marqués « proposés » et n'entrent dans aucun total tant qu'un\n        humain ne les a pas validés.\n      ",
+          "s6Titre": "Mesurer un plan DWG ou DXF, quand il est disponible",
+          "s6P1": "\n        Le fichier de CAO change la nature du travail. La géométrie y est réelle : un segment a des\n        coordonnées dans l'unité du dessin, les calques séparent les lots, les blocs portent le nom\n        de l'équipement qu'ils représentent. La question de l'échelle ne se pose plus — le fichier\n        porte son unité — et un comptage peut s'appuyer sur les occurrences d'un bloc plutôt que sur\n        une ressemblance de pixels.\n      ",
+          "s6P2": "\n        En pratique, le dossier de consultation est diffusé en PDF. Le DWG s'obtient sur demande,\n        parfois tard, souvent partiellement, parfois jamais : la maîtrise d'œuvre le réserve\n        volontiers à l'entreprise retenue. Un métreur travaille donc en PDF par défaut et en DWG par\n        chance. Kantibat lit les fichiers DWG des versions 2000 à 2026 directement, avec son propre\n        moteur de lecture et sans convertisseur tiers à installer, et lit également le DXF.\n      ",
+          "s7Titre": "Ranger les plans par bâtiment et par étage",
+          "s7P1": "\n        Un lot technique de taille moyenne représente des dizaines de planches. Une quantité sans son\n        niveau n'a pas de sens : quarante prises ne veulent rien dire tant qu'on ignore si elles sont\n        au rez-de-chaussée ou réparties sur quatre étages, et un métré ne se contrôle qu'étage par\n        étage.\n      ",
+          "s7P2": "\n        Les noms de fichiers d'un DCE suivent presque toujours une convention — un indice, un\n        bâtiment, un niveau, un lot. Elle permet de proposer un rangement automatique, mais elle\n        n'est jamais garantie : un plan mal nommé rattaché d'office au mauvais étage produit un métré\n        cohérent et faux. Le rattachement se propose ; il se confirme.\n      ",
+          "s8Titre": "Ce qui ne se mesure pas sur un plan",
+          "s8P1": "\n        Une partie du métré n'est pas sur les plans, et aucun outil ne l'y trouvera :\n      ",
+          "s8Li1": "les longueurs de câble, qui dépendent du cheminement réel et des réserves ;",
+          "s8Li2": "les percements, calfeutrements et rebouchages, qui se déduisent des traversées ;",
+          "s8Li3": "les équipements décrits au CCTP mais non représentés graphiquement ;",
+          "s8Li4": "tout ce qui relève d'une hypothèse d'exécution — fixations, supports, sujétions.",
+          "s8EncartTitre": "La règle",
+          "s8EncartP": "\n          Une quantité est sourcée — mesurée, comptée — ou marquée « à métrer ». Une ligne qu'on ne\n          sait pas chiffrer se signale ; elle ne se remplit pas d'un nombre plausible. Un métré dont\n          les lignes incertaines sont silencieusement comblées est plus dangereux qu'un métré\n          incomplet, parce que rien, à la relecture, ne distingue le chiffre relevé du chiffre\n          supposé.\n        ",
+          "s9Titre": "Vérifier un métré",
+          "s9P1": "\n        Un métré se contrôle en répondant à trois questions, ligne par ligne :\n      ",
+          "s9Li1": "<strong>D'où vient ce nombre ?</strong> Quelle planche, quel tracé, quels repères.",
+          "s9Li2": "<strong>Sous quelle échelle a-t-il été relevé ?</strong> Une longueur sans échelle établie n'est pas une longueur.",
+          "s9Li3": "<strong>Qu'est-ce qu'un humain a validé ?</strong> Une proposition automatique non relue n'est pas un métré.",
+          "s9P2": "\n        C'est ce que doit permettre un justificatif de métré : pour chaque planche, la liste des\n        mesures, leur quantité, leur unité, le nombre de repères posés, et ce qui reste à métrer.\n        Sans ce document, un métré ne se vérifie pas — il se croit ou se refait.\n      ",
+          "suiteP1": "\n        <strong>Quel logiciel pour ce travail</strong> — JustBIM, Quoter Plan, CalculoCAD,\n        Quantiplan, E-Plans et Kantibat, sur ce que leurs éditeurs annoncent :\n        <a href=\"/comparatif-logiciels-metre/\">le comparatif</a>.\n      ",
+          "suiteP2": "\n        <strong>Sur Kantibat même</strong> — ce qu'il lit, ce qu'il fait de vos plans : <a href=\"/#questions\">les questions fréquentes</a>.\n      ",
+          "suiteP3": "\n        <strong>Contrôler les quantités d'un DPGF</strong> — la méthode en cinq gestes et des repères\n        par lot : <a href=\"/verifier-metre-dpgf/\">vérifier un métré de DPGF sur plans PDF</a>.\n      ",
+          "suiteRetour": "Retour à l'accueil",
+          "cartoucheTitre": "Cartouche",
+          "champDocument": "Document",
+          "champDocumentValeur": "Le métré sur plan PDF, comment ça marche",
+          "champEditeur": "Éditeur",
+          "champContact": "Contact",
+          "avertissement": "\n          Cette page décrit une pratique professionnelle et les limites d'un outil ; elle ne\n          remplace ni les pièces écrites d'un marché, ni le jugement du métreur. Les quantités\n          reportées dans un document contractuel restent sous la responsabilité de celui qui les\n          signe.\n        ",
+          "pied": "\n  © 2026 Kantibat · Site hébergé par GitHub, Inc., San Francisco, États-Unis · Service et données hébergés par OVH SAS, 2 rue Kellermann, 59100 Roubaix, France · <a href=\"/tarifs/\">Tarifs</a> · <a href=\"https://api.kantibat.com/connexion\">Espace client</a> · <a href=\"/mentions-legales/\">Mentions légales</a> · Mise à jour août 2026\n",
+          "languesAria": "Choix de la langue"
+    },
+    en: {
+      retourAccueil: "Home",
+      languesAria: "Language",
+      surtitre: "Background page",
+      titre: "Takeoff on PDF drawings, how it works",
+      chapo: "Takeoff on drawings means recording quantities — lengths, areas, equipment counts — directly from a project's drawings, to price a trade package before executing it. This page describes how this work is carried out on PDF drawings: what the format allows, what it prevents, and what cannot be measured on a drawing.",
+      s1Titre: "Takeoff on drawings, in one sentence",
+      s1P1: "A takeoff is the record of quantities needed to execute a work: metres of cable tray, square metres of suspended ceiling, number of sockets, smoke detectors, radiators. In response to a tender, these quantities feed the bill of quantities: each line of the schedule receives a quantity, and that quantity commits the contractor for the duration of the contract.",
+      s1P2: "A takeoff <strong>from drawings</strong> is distinct from a site takeoff: it is done from the graphic documents of the tender file, before any access to the site. This is the normal situation during the tendering phase, and also the one where an error costs the most, because it is carried unchanged into a firm bid.",
+      s2Titre: "Why PDF complicates takeoff",
+      s2P1: "A PDF is not a model of the building. It is a drawn page: lines, curves and text placed at coordinates. Nothing in the file says that a segment is a wall, that a circle is a light fitting, or that two parallel lines form a duct. All the interpretation falls to the reader — human or software.",
+      s2P2: "Under the same name of “PDF drawing” hide three very unequal objects:",
+      s2Li1: "<strong>The vector PDF exported from CAD software.</strong> The geometry is sharp at every zoom level and the text stays selectable: the title block, the scale and the dimensions can be read by a machine. This is the most favourable case.",
+      s2Li2: "<strong>The vector PDF whose text has been outlined.</strong> The geometry is there, but the letters have become curves. The scale written in the title block is visible to the eye and unreadable to a program.",
+      s2Li3: "<strong>The scanned PDF</strong>, that is, the image of a paper print. It contains neither geometry nor text, only pixels. Everything is then measured on screen, and the distortion of the scan — a skewed sheet, a page that isn't flat — adds to the reading errors.",
+      s2P3: "This distinction is not theoretical: it decides what can be automated. Symbol counting works on all three; automatic scale reading only works on the first.",
+      s3Titre: "Scale: nothing is measured without it",
+      s3P1: "A length taken from a drawing is first a distance on screen. It only becomes a quantity once converted, and the conversion comes from the scale. At a scale of 1:100, one centimetre on the drawing is one metre on site; at 1:50, it is 50 centimetres. A scale error does not show on the trace: it multiplies the whole takeoff by a constant factor, and a takeoff wrong by a factor of two looks like a correct one.",
+      s3H3: "The two ways to establish the scale",
+      s3P2: "<strong>Reading it from the title block.</strong> A drawing states its scale in full: “Scale 1/100”, “SCALE 1:200”. When the PDF has kept its text layer, this scale note can be read automatically. Kantibat spots the scales written in the drawing's text and suggests them; it never applies one on its own.",
+      s3P3: "<strong>Calibrating it against a known dimension.</strong> A segment is traced on the drawing whose real length is known — a dimension marked on the drawing, a column grid, a parking space — and the scale is derived from it. This is the only method that verifies itself, and the only one available on a scanned drawing.",
+      s3EncartTitre: "The trap",
+      s3EncartP: "The scale written in the title block is that of the original drawing, at its original format. A PDF re-exported in another format, cropped, or printed with the “fit to page” option no longer respects it — while the mention itself remains written. That is why calibrating against a known dimension is worth more than a read scale, even when both are available: the first checks itself, the second is taken on trust.",
+      s3P4: "Until the scale is established, no length or area has any value. A count, on the other hand, remains valid: counting symbols does not require a scale.",
+      s4Titre: "What is taken off a drawing",
+      s4P1: "Four types of readings cover the essentials of a technical trade takeoff:",
+      s4Li1: "<strong>Lengths</strong> — a polyline followed along a cable tray, a pipe, a duct. The result is in metres.",
+      s4Li2: "<strong>Areas</strong> — a closed outline around a room, a suspended-ceiling zone, a raised-floor footprint. The result is in square metres.",
+      s4Li3: "<strong>Counts</strong> — the number of occurrences of a piece of equipment: sockets, light fittings, supply diffusers, radiators. The result is a number, with no unit of length, and therefore does not depend on the scale.",
+      s4Li4: "<strong>Angles</strong> — rarer, useful for a diagonal run or a slope.",
+      s4EncartTitre: "What the drawing does not show",
+      s4EncartP: "A length taken from a drawing is a <strong>horizontal projection</strong>. Drops, standby risers, ceiling heights, cable allowances and vertical runs do not appear on it. They are taken elsewhere — sections, technical specifications, written assumptions — and added to the reading. A takeoff that confuses the linear length read on a drawing with the linear length to be installed is wrong by construction, whatever the precision of the trace.",
+      s5Titre: "Symbol counting",
+      s5P1: "Counting the sockets of an office floor by hand takes an hour and has to be redone at every drawing revision. This is the task automation serves best — provided you know what it can and cannot do.",
+      s5P2: "The principle is <strong>pattern recognition</strong>: the symbol is designated once, in the legend or on the drawing, and the software searches the page for what resembles it. The similarity measure used by Kantibat is a normalised cross-correlation, a deterministic calculation that calls on no artificial intelligence and returns the same result every time it runs.",
+      s5H3: "What counts well, and what defeats counting",
+      s5P3: "An automatic count succeeds on repetitive symbols drawn identically. It fails, or degrades, in several situations every surveyor will recognise:",
+      s5Li1: "the symbol drawn in a different colour from the one used as the model;",
+      s5Li2: "the symbol drawn freehand, which is never the same drawing twice;",
+      s5Li3: "the symbol partly covered by text, a dimension or a cable;",
+      s5Li4: "two distinct pieces of equipment that differ only by a letter written inside them;",
+      s5Li5: "a drawing where the same piece of equipment is not drawn the same way from one floor to the next.",
+      s5P4: "Hence the <strong>similarity threshold</strong>: above it, an occurrence is kept; below it, it is ignored. Lowering it reveals missed symbols and lets in false positives; raising it does the opposite. No threshold is right for every drawing, and that is the underlying reason why an automatic count is presented as a <strong>proposal to validate</strong>, never as a result. In Kantibat, the markers placed by counting stay labelled “proposed” and enter no total until a human has validated them.",
+      s6Titre: "When DXF or DWG is available",
+      s6P1: "The CAD file changes the nature of the work. The geometry in it is real: a segment has coordinates in the drawing's unit, layers separate the trades, blocks carry the name of the equipment they represent. The question of scale no longer arises — the file carries its own unit — and a count can rely on the occurrences of a block rather than on pixel resemblance.",
+      s6P2: "In practice, the tender file is issued in PDF. The DWG is obtained on request, sometimes late, often partially, sometimes never: the project owner is often happy to reserve it for the contractor awarded the work. A surveyor therefore works in PDF by default and in DWG by luck. Kantibat reads DWG files from versions 2000 to 2026 directly, with its own reading engine and no third-party converter to install, and also reads DXF.",
+      s7Titre: "Sorting drawings by building and floor",
+      s7P1: "A medium-sized technical trade represents dozens of sheets. A quantity without its floor makes no sense: forty sockets mean nothing until you know whether they are on the ground floor or spread over four storeys, and a takeoff can only be checked floor by floor.",
+      s7P2: "File names in a tender file almost always follow a convention — a revision, a building, a floor, a trade. It allows an automatic sort to be proposed, but it is never guaranteed: a badly named drawing assigned by default to the wrong floor produces a takeoff that is consistent and wrong. The assignment is proposed; it is confirmed.",
+      s8Titre: "What cannot be measured on a drawing",
+      s8P1: "Part of a takeoff is not on the drawings, and no tool will find it there:",
+      s8Li1: "cable lengths, which depend on the actual routing and on allowances;",
+      s8Li2: "penetrations, fire-stopping and patching, which are inferred from crossings;",
+      s8Li3: "equipment described in the technical specifications but not shown graphically;",
+      s8Li4: "anything that falls under an execution assumption — fixings, supports, ancillary work.",
+      s8EncartTitre: "The rule",
+      s8EncartP: "A quantity is sourced — measured, counted — or flagged “to be measured”. A line that cannot be priced is flagged; it is not filled in with a plausible number. A takeoff whose uncertain lines are silently filled in is more dangerous than an incomplete one, because nothing, on review, distinguishes the measured figure from the assumed one.",
+      s9Titre: "Checking a takeoff",
+      s9P1: "A takeoff is checked by answering three questions, line by line:",
+      s9Li1: "<strong>Where does this number come from?</strong> Which sheet, which trace, which markers.",
+      s9Li2: "<strong>Under what scale was it taken?</strong> A length without an established scale is not a length.",
+      s9Li3: "<strong>What has a human validated?</strong> An unreviewed automatic proposal is not a takeoff.",
+      s9P2: "This is what a takeoff record should provide: for each sheet, the list of measurements, their quantity, their unit, the number of markers placed, and what remains to be taken off. Without this document, a takeoff cannot be verified — it can only be trusted or redone.",
+      suiteP1: "<strong>Which software for this work</strong> — JustBIM, Quoter Plan, CalculoCAD, Quantiplan, E-Plans and Kantibat, based on what their publishers state: <a href=\"/en/takeoff-software-comparison/\">the comparison</a>.",
+      suiteP2: "<strong>About Kantibat itself</strong> — what it reads, what it does with your drawings: <a href=\"/en/#questions\">the frequently asked questions</a>.",
+      suiteP3: "<strong>Checking the quantities of a bill of quantities</strong> — the method in five steps and checkpoints by trade: <a href=\"/verifier-metre-dpgf/\">checking a bill of quantities (DPGF) takeoff on PDF drawings</a> (in French).",
+      suiteRetour: "Back to home",
+      cartoucheTitre: "Title block",
+      champDocument: "Document",
+      champDocumentValeur: "Takeoff on PDF drawings, how it works",
+      champEditeur: "Publisher",
+      champContact: "Contact",
+      avertissement: "This page describes a professional practice and the limits of a tool; it replaces neither the written documents of a contract nor the surveyor's judgement. Quantities reported in a contractual document remain the responsibility of whoever signs them.",
+      pied: "© 2026 Kantibat · Website hosted by GitHub, Inc., San Francisco, USA · Service and data hosted by OVH SAS, 2 rue Kellermann, 59100 Roubaix, France · <a href=\"/en/pricing/\">Pricing</a> · <a href=\"https://api.kantibat.com/connexion\">Client area</a> (in French) · <a href=\"/en/legal-notice/\">Legal notice</a> · Updated August 2026"
+    },
+    de: {
+      retourAccueil: "Startseite",
+      languesAria: "Sprache",
+      surtitre: "Hintergrundseite",
+      titre: "Mengenermittlung auf PDF-Plänen, wie das funktioniert",
+      chapo: "Die Mengenermittlung auf Plänen besteht darin, Mengen – Längen, Flächen, Anzahl von Ausstattungen – direkt auf den Plänen eines Projekts zu erfassen, um ein Gewerk vor der Ausführung zu kalkulieren. Diese Seite beschreibt, wie diese Arbeit auf PDF-Plänen durchgeführt wird: was das Format erlaubt, was es verhindert, und was auf einem Plan nicht gemessen werden kann.",
+      s1Titre: "Die Mengenermittlung auf Plänen, in einem Satz",
+      s1P1: "Die Mengenermittlung ist die Erfassung der für die Ausführung eines Bauwerks nötigen Mengen: Meter Kabeltrasse, Quadratmeter abgehängte Decke, Anzahl von Steckdosen, Rauchmeldern, Heizkörpern. Als Antwort auf eine Ausschreibung fließen diese Mengen in die Leistungsverzeichnis-Positionen ein: Jede Zeile des Aufmaßes erhält eine Menge, und diese Menge bindet das Unternehmen für die Dauer des Auftrags.",
+      s1P2: "Die Mengenermittlung <strong>auf Plänen</strong> unterscheidet sich von der Mengenermittlung vor Ort: Sie erfolgt anhand der grafischen Unterlagen des Vergabedossiers, vor jedem Zugang zur Baustelle. Das ist die normale Situation in der Ausschreibungsphase, und auch diejenige, in der ein Fehler am teuersten zu stehen kommt, weil er unverändert in ein verbindliches Angebot übernommen wird.",
+      s2Titre: "Warum das PDF die Mengenermittlung erschwert",
+      s2P1: "Ein PDF ist kein Modell des Gebäudes. Es ist eine gezeichnete Seite: Linien, Kurven und Text, die an Koordinaten platziert sind. Nichts in der Datei sagt, dass ein Segment eine Wand ist, dass ein Kreis eine Leuchte ist, oder dass zwei parallele Linien einen Kanal bilden. Die gesamte Interpretation obliegt dem Leser – Mensch oder Software.",
+      s2P2: "Hinter der gleichen Bezeichnung „PDF-Plan“ verbergen sich drei sehr ungleiche Objekte:",
+      s2Li1: "<strong>Das aus einer CAD-Software exportierte Vektor-PDF.</strong> Die Geometrie ist bei jeder Zoomstufe scharf, und der Text bleibt auswählbar: Schriftfeld, Maßstab und Bemaßung können von einer Maschine gelesen werden. Das ist der günstigste Fall.",
+      s2Li2: "<strong>Das Vektor-PDF, dessen Text in Kurven umgewandelt wurde.</strong> Die Geometrie ist vorhanden, aber die Buchstaben sind zu Kurven geworden. Der im Schriftfeld angegebene Maßstab ist für das Auge sichtbar und für ein Programm unlesbar.",
+      s2Li3: "<strong>Das gescannte PDF</strong>, also das Abbild eines Papierausdrucks. Es enthält weder Geometrie noch Text, nur Pixel. Alles wird dann am Bildschirm gemessen, und die Verzerrung des Scans – schräg liegendes Papier, nicht plane Seite – kommt zu den Ablesefehlern hinzu.",
+      s2P3: "Diese Unterscheidung ist nicht theoretisch: Sie entscheidet darüber, was automatisiert werden kann. Eine Symbolzählung funktioniert bei allen dreien; eine automatische Maßstabserkennung nur beim ersten.",
+      s3Titre: "Der Maßstab: Ohne ihn wird nichts gemessen",
+      s3P1: "Eine auf einem Plan abgelesene Länge ist zunächst eine Bildschirmdistanz. Sie wird erst zu einer Mengenangabe, sobald sie umgerechnet wird, und die Umrechnung ergibt sich aus dem Maßstab. Bei einem Maßstab von 1:100 entspricht ein Zentimeter auf dem Plan einem Meter auf der Baustelle; bei 1:50 sind es 50 Zentimeter. Ein Maßstabsfehler ist an der Zeichnung nicht zu erkennen: Er multipliziert die gesamte Mengenermittlung mit einem konstanten Faktor, und eine um den Faktor zwei falsche Mengenermittlung sieht aus wie eine korrekte.",
+      s3H3: "Die zwei Wege, den Maßstab zu ermitteln",
+      s3P2: "<strong>Ihn im Schriftfeld ablesen.</strong> Ein Plan trägt seinen Maßstab ausgeschrieben: „M. 1:100“, „MASSSTAB 1:200“. Wenn das PDF seine Textebene behalten hat, ist diese Angabe automatisch abrufbar. Kantibat erkennt die im Plantext geschriebenen Maßstäbe und schlägt sie vor; es übernimmt keinen von sich aus.",
+      s3P3: "<strong>Ihn anhand eines bekannten Maßes kalibrieren.</strong> Auf dem Plan wird eine Strecke gezogen, deren tatsächliche Länge bekannt ist – ein auf dem Plan eingetragenes Maß, ein Stützenraster, ein Stellplatz – und daraus ergibt sich der Maßstab. Das ist die einzige Methode, die sich selbst überprüft, und die einzige, die bei einem gescannten Plan verfügbar ist.",
+      s3EncartTitre: "Die Falle",
+      s3EncartP: "Der im Schriftfeld eingetragene Maßstab ist der der Originalzeichnung, in ihrem Originalformat. Ein in ein anderes Format re-exportiertes, zugeschnittenes oder mit der Option „An Seite anpassen“ gedrucktes PDF hält ihn nicht mehr ein – während die Angabe selbst weiterhin dort steht. Deshalb ist eine Kalibrierung anhand eines bekannten Maßes mehr wert als ein abgelesener Maßstab, selbst wenn beide verfügbar sind: Die erste Methode überprüft sich selbst, die zweite wird geglaubt.",
+      s3P4: "Solange der Maßstab nicht feststeht, hat keine Länge und keine Fläche einen Wert. Eine Zählung dagegen bleibt gültig: Symbole zu zählen erfordert keinen Maßstab.",
+      s4Titre: "Was auf einem Plan erfasst wird",
+      s4P1: "Vier Arten von Erfassungen decken das Wesentliche einer Mengenermittlung für ein technisches Gewerk ab:",
+      s4Li1: "<strong>Längen</strong> — eine Polylinie entlang einer Kabeltrasse, einer Leitung, eines Kanals verfolgt. Das Ergebnis ist in Metern.",
+      s4Li2: "<strong>Flächen</strong> — eine geschlossene Kontur um einen Raum, eine abgehängte Deckenzone, eine Doppelbodenfläche. Das Ergebnis ist in Quadratmetern.",
+      s4Li3: "<strong>Zählungen</strong> — die Anzahl der Vorkommen einer Ausstattung: Steckdosen, Leuchten, Zuluftdurchlässe, Heizkörper. Das Ergebnis ist eine Zahl, ohne Längeneinheit, und hängt daher nicht vom Maßstab ab.",
+      s4Li4: "<strong>Winkel</strong> — seltener, nützlich für eine schräge Führung oder ein Gefälle.",
+      s4EncartTitre: "Was der Plan nicht zeigt",
+      s4EncartP: "Eine auf einem Plan abgelesene Länge ist eine <strong>horizontale Projektion</strong>. Abgänge, wartende Steigleitungen, Deckenhöhen, Kabelreserven und vertikale Führungen erscheinen dort nicht. Sie werden anderswo entnommen – Schnitte, Leistungsbeschreibung, schriftliche Annahmen – und zur Erfassung hinzugefügt. Eine Mengenermittlung, die die auf dem Plan gelesene Trassenlänge mit der zu verlegenden Länge verwechselt, ist konstruktionsbedingt falsch, unabhängig von der Genauigkeit der Zeichnung.",
+      s5Titre: "Die Symbolzählung",
+      s5P1: "Die Steckdosen einer Bürofläche von Hand zu zählen dauert eine Stunde und muss bei jeder Planrevision wiederholt werden. Das ist die Aufgabe, der die Automatisierung am besten dient – vorausgesetzt, man weiß, was sie kann.",
+      s5P2: "Das Prinzip ist die <strong>Mustererkennung</strong>: Das Symbol wird einmal benannt, in der Legende oder auf dem Plan, und die Software sucht auf der Seite nach dem, was ihm ähnelt. Das von Kantibat verwendete Ähnlichkeitsmaß ist eine normalisierte Kreuzkorrelation, eine deterministische Berechnung, die auf keine künstliche Intelligenz zurückgreift und bei jeder Ausführung dasselbe Ergebnis liefert.",
+      s5H3: "Was sich gut zählen lässt, und was die Zählung scheitern lässt",
+      s5P3: "Eine automatische Zählung gelingt bei sich wiederholenden, identisch gezeichneten Symbolen. Sie scheitert oder verschlechtert sich in mehreren Situationen, die jeder Mengenermittler wiedererkennt:",
+      s5Li1: "das Symbol, das in einer anderen Farbe gezeichnet ist als das als Vorlage verwendete;",
+      s5Li2: "das freihändig gezeichnete Symbol, das nie zweimal die gleiche Zeichnung ist;",
+      s5Li3: "das Symbol, das teilweise von einem Text, einem Maß oder einem Kabel überdeckt wird;",
+      s5Li4: "zwei unterschiedliche Ausstattungen, die sich nur durch einen innen eingetragenen Buchstaben unterscheiden;",
+      s5Li5: "ein Plan, auf dem dieselbe Ausstattung nicht von einem Stockwerk zum anderen gleich gezeichnet ist.",
+      s5P4: "Daher der <strong>Ähnlichkeitsschwellenwert</strong>: darüber wird ein Vorkommen beibehalten; darunter wird es ignoriert. Ihn zu senken deckt verpasste Symbole auf und lässt Fehlalarme herein; ihn zu erhöhen bewirkt das Gegenteil. Kein Schwellenwert passt für alle Pläne, und das ist der tiefere Grund, warum eine automatische Zählung sich als <strong>zu validierender Vorschlag</strong> darstellt, nie als Ergebnis. In Kantibat bleiben die von der Zählung gesetzten Markierungen als „vorgeschlagen“ gekennzeichnet und fließen in keine Summe ein, solange sie nicht von einem Menschen validiert wurden.",
+      s6Titre: "Wenn DXF oder DWG verfügbar ist",
+      s6P1: "Die CAD-Datei verändert die Natur der Arbeit. Die Geometrie darin ist real: Ein Segment hat Koordinaten in der Einheit der Zeichnung, Ebenen trennen die Gewerke, Blöcke tragen den Namen der Ausstattung, die sie darstellen. Die Frage des Maßstabs stellt sich nicht mehr – die Datei trägt ihre eigene Einheit –, und eine Zählung kann sich auf die Vorkommen eines Blocks stützen statt auf eine Pixelähnlichkeit.",
+      s6P2: "In der Praxis wird das Vergabedossier als PDF verteilt. Das DWG wird auf Anfrage erhalten, manchmal spät, oft teilweise, manchmal nie: Die Bauleitung reserviert es gerne dem beauftragten Unternehmen. Ein Mengenermittler arbeitet also standardmäßig mit PDF und mit DWG, wenn er Glück hat. Kantibat liest DWG-Dateien der Versionen 2000 bis 2026 direkt, mit einer eigenen Leseengine und ohne zu installierenden Drittkonverter, und liest ebenfalls DXF.",
+      s7Titre: "Pläne nach Gebäude und Geschoss ordnen",
+      s7P1: "Ein technisches Gewerk mittlerer Größe umfasst Dutzende von Plänen. Eine Menge ohne ihr Geschoss ergibt keinen Sinn: vierzig Steckdosen sagen nichts aus, solange man nicht weiß, ob sie sich im Erdgeschoss befinden oder auf vier Stockwerke verteilt sind, und eine Mengenermittlung lässt sich nur geschossweise kontrollieren.",
+      s7P2: "Dateinamen eines Vergabedossiers folgen fast immer einer Konvention – ein Index, ein Gebäude, ein Geschoss, ein Gewerk. Sie ermöglicht es, eine automatische Sortierung vorzuschlagen, ist aber nie garantiert: ein falsch benannter, standardmäßig dem falschen Geschoss zugeordneter Plan erzeugt eine Mengenermittlung, die stimmig und falsch ist. Die Zuordnung wird vorgeschlagen; sie wird bestätigt.",
+      s8Titre: "Was auf einem Plan nicht gemessen wird",
+      s8P1: "Ein Teil der Mengenermittlung steht nicht auf den Plänen, und kein Werkzeug wird ihn dort finden:",
+      s8Li1: "Kabellängen, die vom tatsächlichen Verlauf und von Reserven abhängen;",
+      s8Li2: "Durchbrüche, Abschottungen und Verschlüsse, die sich aus den Durchdringungen ableiten;",
+      s8Li3: "in der Leistungsbeschreibung beschriebene, aber grafisch nicht dargestellte Ausstattungen;",
+      s8Li4: "alles, was unter eine Ausführungsannahme fällt – Befestigungen, Halterungen, Nebenleistungen.",
+      s8EncartTitre: "Die Regel",
+      s8EncartP: "Eine Menge ist belegt – gemessen, gezählt – oder als „noch zu ermitteln“ markiert. Eine Zeile, die sich nicht beziffern lässt, wird gemeldet; sie wird nicht mit einer plausiblen Zahl aufgefüllt. Eine Mengenermittlung, deren unsichere Zeilen stillschweigend aufgefüllt werden, ist gefährlicher als eine unvollständige, weil bei der Durchsicht nichts mehr die gemessene von der angenommenen Zahl unterscheidet.",
+      s9Titre: "Eine Mengenermittlung überprüfen",
+      s9P1: "Eine Mengenermittlung wird kontrolliert, indem Zeile für Zeile drei Fragen beantwortet werden:",
+      s9Li1: "<strong>Woher kommt diese Zahl?</strong> Welcher Plan, welche Trasse, welche Markierungen.",
+      s9Li2: "<strong>Unter welchem Maßstab wurde sie erfasst?</strong> Eine Länge ohne festgelegten Maßstab ist keine Länge.",
+      s9Li3: "<strong>Was hat ein Mensch validiert?</strong> Ein nicht überprüfter automatischer Vorschlag ist keine Mengenermittlung.",
+      s9P2: "Das ist es, was ein Mengenermittlungsnachweis ermöglichen soll: für jeden Plan die Liste der Messungen, ihre Menge, ihre Einheit, die Anzahl der gesetzten Markierungen und das, was noch zu ermitteln ist. Ohne dieses Dokument lässt sich eine Mengenermittlung nicht überprüfen – man glaubt sie oder macht sie neu.",
+      suiteP1: "<strong>Welche Software für diese Arbeit</strong> — JustBIM, Quoter Plan, CalculoCAD, Quantiplan, E-Plans und Kantibat, nach dem, was ihre Hersteller angeben: <a href=\"/comparatif-logiciels-metre/\">der Vergleich</a>.",
+      suiteP2: "<strong>Zu Kantibat selbst</strong> — was es liest, was es mit Ihren Plänen macht: <a href=\"/#questions\">die häufig gestellten Fragen</a>.",
+      suiteP3: "<strong>Die Mengen eines Leistungsverzeichnisses prüfen</strong> — die Methode in fünf Schritten und Prüfpunkte je Gewerk: <a href=\"/verifier-metre-dpgf/\">ein DPGF-Aufmaß auf PDF-Plänen prüfen</a> (auf Französisch).",
+      suiteRetour: "Zurück zur Startseite",
+      cartoucheTitre: "Schriftfeld",
+      champDocument: "Dokument",
+      champDocumentValeur: "Mengenermittlung auf PDF-Plänen, wie das funktioniert",
+      champEditeur: "Herausgeber",
+      champContact: "Kontakt",
+      avertissement: "Diese Seite beschreibt eine berufliche Praxis und die Grenzen eines Werkzeugs; sie ersetzt weder die schriftlichen Vertragsunterlagen noch das Urteilsvermögen des Mengenermittlers. Die in einem Vertragsdokument angegebenen Mengen bleiben in der Verantwortung dessen, der sie unterzeichnet.",
+      pied: "© 2026 Kantibat · Website gehostet von GitHub, Inc., San Francisco, USA · Dienst und Daten gehostet von OVH SAS, 2 rue Kellermann, 59100 Roubaix, Frankreich · <a href=\"/tarifs/\">Preise</a> (auf Französisch) · <a href=\"https://api.kantibat.com/connexion\">Kundenbereich</a> (auf Französisch) · <a href=\"/mentions-legales/\">Impressum</a> (auf Französisch) · Stand August 2026"
+    },
+    es: {
+      retourAccueil: "Inicio",
+      languesAria: "Idioma",
+      surtitre: "Página de fondo",
+      titre: "La medición sobre planos PDF, cómo funciona",
+      chapo: "La medición sobre planos consiste en relevar cantidades —longitudes, superficies, número de equipos— directamente sobre los planos de un proyecto, para presupuestar una partida antes de ejecutarla. Esta página describe cómo se realiza este trabajo sobre planos PDF: lo que el formato permite, lo que impide, y lo que, en un plano, no se puede medir.",
+      s1Titre: "La medición sobre planos, en una frase",
+      s1P1: "La medición es el relevamiento de las cantidades necesarias para la ejecución de una obra: metros de bandeja portacables, metros cuadrados de cielorraso suspendido, número de tomas, detectores de humo, radiadores. En respuesta a una licitación, estas cantidades alimentan el cómputo y presupuesto: cada línea de la planilla recibe una cantidad, y esa cantidad compromete a la empresa durante la duración del contrato.",
+      s1P2: "La medición <strong>sobre planos</strong> se distingue de la medición en obra: se realiza a partir de los documentos gráficos del expediente de licitación, antes de cualquier acceso a la obra. Es la situación habitual en fase de licitación, y también aquella en la que el error resulta más costoso, porque se traslada tal cual a una oferta firme.",
+      s2Titre: "Por qué el PDF complica la medición",
+      s2P1: "Un PDF no es una maqueta del edificio. Es una página dibujada: trazos, curvas y texto ubicados en coordenadas. Nada, en el archivo, indica que un segmento es un muro, que un círculo es un punto de luz, ni que dos trazos paralelos forman un conducto. Toda la interpretación recae en quien lo lee, humano o programa.",
+      s2P2: "Bajo el mismo nombre de «plano PDF» se esconden tres objetos muy desiguales:",
+      s2Li1: "<strong>El PDF vectorial exportado de un software de CAD.</strong> La geometría es nítida en cualquier nivel de zoom y el texto permanece seleccionable: el cajetín, la escala y las cotas pueden ser leídos por una máquina. Es el caso más favorable.",
+      s2Li2: "<strong>El PDF vectorial cuyo texto ha sido vectorizado.</strong> La geometría está presente, pero las letras se han convertido en curvas. La escala escrita en el cajetín es visible a simple vista e ilegible para un programa.",
+      s2Li3: "<strong>El PDF escaneado</strong>, es decir, la imagen de una impresión en papel. No contiene ni geometría ni texto, solo píxeles. Todo se mide entonces en pantalla, y la deformación del escaneo —papel torcido, página no plana— se suma a los errores de relevamiento.",
+      s2P3: "Esta distinción no es teórica: decide lo que puede automatizarse. Un conteo de símbolos funciona en los tres casos; una lectura automática de la escala solo funciona en el primero.",
+      s3Titre: "La escala: nada se mide antes que ella",
+      s3P1: "Una longitud relevada sobre un plano es, en primer lugar, una distancia en pantalla. Solo se convierte en una medición una vez convertida, y la conversión proviene de la escala. A escala 1:100, un centímetro en el plano equivale a un metro en obra; a 1:50, equivale a 50 centímetros. Un error de escala no se aprecia en el trazo: multiplica toda la medición por un factor constante, y una medición errónea por un factor de dos se parece a una medición correcta.",
+      s3H3: "Las dos maneras de establecer la escala",
+      s3P2: "<strong>Leerla en el cajetín.</strong> Un plano indica su escala por escrito: «Esc. 1/100», «ESCALA 1:200». Cuando el PDF ha conservado su capa de texto, esta mención puede recuperarse automáticamente. Kantibat detecta las escalas escritas en el texto del plano y las propone; no adopta ninguna por su cuenta.",
+      s3P3: "<strong>Calibrarla sobre una cota conocida.</strong> Se traza sobre el plano un segmento cuya longitud real se conoce —una cota indicada en el plano, una trama de columnas, una plaza de aparcamiento— y de ahí se deduce la escala. Es el único método que se verifica a sí mismo, y el único disponible en un plano escaneado.",
+      s3EncartTitre: "La trampa",
+      s3EncartP: "La escala escrita en el cajetín es la del dibujo original, en su formato original. Un PDF reexportado a otro formato, recortado, o impreso con la opción «ajustar a la página» ya no la respeta, mientras que la mención en sí permanece escrita. Por eso un calibrado sobre una cota conocida vale más que una escala leída, incluso cuando ambas están disponibles: la primera se comprueba, la segunda se cree.",
+      s3P4: "Mientras la escala no esté establecida, ninguna longitud ni superficie tiene valor. Un conteo, en cambio, sigue siendo válido: contar símbolos no requiere escala.",
+      s4Titre: "Lo que se releva sobre un plano",
+      s4P1: "Cuatro tipos de relevamientos cubren lo esencial de una medición de una partida técnica:",
+      s4Li1: "<strong>Las longitudes</strong> — una polilínea seguida a lo largo de una bandeja portacables, una tubería, un conducto. El resultado está en metros.",
+      s4Li2: "<strong>Las superficies</strong> — un contorno cerrado alrededor de un local, una zona de cielorraso suspendido, una huella de piso técnico. El resultado está en metros cuadrados.",
+      s4Li3: "<strong>Los conteos</strong> — el número de ocurrencias de un equipo: tomas, luminarias, difusores de impulsión, radiadores. El resultado es un número, sin unidad de longitud, y por lo tanto no depende de la escala.",
+      s4Li4: "<strong>Los ángulos</strong> — más raros, útiles para un trazado oblicuo o una pendiente.",
+      s4EncartTitre: "Lo que el plano no muestra",
+      s4EncartP: "Una longitud relevada sobre un plano es una <strong>proyección horizontal</strong>. Las bajadas, las subidas en espera, las alturas bajo techo, las reservas de cable y los recorridos verticales no figuran en él. Se toman en otro lugar —cortes, pliego de condiciones técnicas, hipótesis escritas— y se añaden al relevamiento. Una medición que confunde el lineal leído sobre el plano con el lineal a instalar es errónea por construcción, sea cual sea la precisión del trazado.",
+      s5Titre: "El conteo de símbolos",
+      s5P1: "Contar a mano las tomas de una planta de oficinas lleva una hora y hay que rehacerlo con cada revisión de plano. Es la tarea a la que mejor sirve la automatización, siempre que se sepa qué puede y qué no puede hacer.",
+      s5P2: "El principio es el <strong>reconocimiento de patrones</strong>: se designa el símbolo una vez, en la leyenda o en el plano, y el software busca en la página lo que se le parece. La medida de semejanza empleada por Kantibat es una correlación cruzada normalizada, un cálculo determinista que no recurre a ninguna inteligencia artificial y devuelve el mismo resultado en cada ejecución.",
+      s5H3: "Lo que se cuenta bien, y lo que hace fracasar el conteo",
+      s5P3: "Un conteo automático tiene éxito en símbolos repetitivos dibujados de forma idéntica. Falla, o se degrada, en varias situaciones que todo medidor reconocerá:",
+      s5Li1: "el símbolo dibujado en un color distinto al que sirvió de modelo;",
+      s5Li2: "el símbolo trazado a mano alzada, que nunca es dos veces el mismo dibujo;",
+      s5Li3: "el símbolo parcialmente cubierto por un texto, una cota o un cable;",
+      s5Li4: "dos equipos distintos que solo se diferencian por una letra inscrita en su interior;",
+      s5Li5: "un plano donde el mismo equipo no está dibujado de la misma forma de un piso a otro.",
+      s5P4: "De ahí el <strong>umbral de semejanza</strong>: por encima, se conserva una ocurrencia; por debajo, se ignora. Bajarlo revela símbolos no detectados y deja entrar falsos positivos; subirlo produce el efecto contrario. Ningún umbral es adecuado para todos los planos, y esa es la razón de fondo por la que un conteo automático se presenta como una <strong>propuesta por validar</strong>, nunca como un resultado. En Kantibat, los marcadores puestos por el conteo permanecen marcados como «propuestos» y no entran en ningún total mientras un humano no los haya validado.",
+      s6Titre: "Cuando el DXF o el DWG está disponible",
+      s6P1: "El archivo de CAD cambia la naturaleza del trabajo. La geometría es real en él: un segmento tiene coordenadas en la unidad del dibujo, las capas separan las partidas, los bloques llevan el nombre del equipo que representan. La cuestión de la escala deja de plantearse —el archivo lleva su propia unidad— y un conteo puede apoyarse en las ocurrencias de un bloque en lugar de en un parecido de píxeles.",
+      s6P2: "En la práctica, el expediente de licitación se difunde en PDF. El DWG se obtiene bajo solicitud, a veces tarde, a menudo parcialmente, a veces nunca: la dirección de obra suele reservarlo a la empresa adjudicataria. Un medidor trabaja entonces con PDF por defecto y con DWG cuando tiene suerte. Kantibat lee directamente los archivos DWG de las versiones 2000 a 2026, con su propio motor de lectura y sin convertidor de terceros que instalar, y lee también el DXF.",
+      s7Titre: "Ordenar los planos por edificio y por planta",
+      s7P1: "Una partida técnica de tamaño medio representa decenas de láminas. Una cantidad sin su nivel no tiene sentido: cuarenta tomas no dicen nada mientras se ignore si están en planta baja o repartidas en cuatro pisos, y una medición solo se controla piso a piso.",
+      s7P2: "Los nombres de archivo de un expediente de licitación casi siempre siguen una convención —un índice, un edificio, un nivel, una partida. Permite proponer una clasificación automática, pero nunca está garantizada: un plano mal nombrado asignado de oficio al piso equivocado produce una medición coherente y errónea. La asignación se propone; se confirma.",
+      s8Titre: "Lo que no se mide sobre un plano",
+      s8P1: "Parte de la medición no está en los planos, y ninguna herramienta la encontrará allí:",
+      s8Li1: "las longitudes de cable, que dependen del recorrido real y de las reservas;",
+      s8Li2: "las perforaciones, sellados cortafuego y resanes, que se deducen de los pasos;",
+      s8Li3: "los equipos descritos en el pliego de condiciones técnicas pero no representados gráficamente;",
+      s8Li4: "todo lo que dependa de una hipótesis de ejecución —fijaciones, soportes, trabajos accesorios.",
+      s8EncartTitre: "La regla",
+      s8EncartP: "Una cantidad está justificada —medida, contada— o marcada «por medir». Una línea que no se sabe cuantificar se señala; no se rellena con un número plausible. Una medición cuyas líneas inciertas se completan en silencio es más peligrosa que una medición incompleta, porque nada, al revisarla, distingue la cifra relevada de la cifra supuesta.",
+      s9Titre: "Verificar una medición",
+      s9P1: "Una medición se controla respondiendo a tres preguntas, línea por línea:",
+      s9Li1: "<strong>¿De dónde viene este número?</strong> Qué lámina, qué trazado, qué marcadores.",
+      s9Li2: "<strong>¿Bajo qué escala se relevó?</strong> Una longitud sin escala establecida no es una longitud.",
+      s9Li3: "<strong>¿Qué ha validado un humano?</strong> Una propuesta automática no revisada no es una medición.",
+      s9P2: "Esto es lo que debe permitir un justificante de medición: para cada lámina, la lista de mediciones, su cantidad, su unidad, el número de marcadores colocados, y lo que queda por medir. Sin este documento, una medición no se verifica: se cree o se rehace.",
+      suiteP1: "<strong>Qué software para este trabajo</strong> — JustBIM, Quoter Plan, CalculoCAD, Quantiplan, E-Plans y Kantibat, según lo que anuncian sus editores: <a href=\"/comparatif-logiciels-metre/\">la comparativa</a>.",
+      suiteP2: "<strong>Sobre Kantibat mismo</strong> — lo que lee, lo que hace con sus planos: <a href=\"/#questions\">las preguntas frecuentes</a>.",
+      suiteP3: "<strong>Comprobar las cantidades de un presupuesto (DPGF)</strong> — el método en cinco pasos y puntos de control por oficio: <a href=\"/verifier-metre-dpgf/\">verificar una medición de DPGF en planos PDF</a> (en francés).",
+      suiteRetour: "Volver al inicio",
+      cartoucheTitre: "Cajetín",
+      champDocument: "Documento",
+      champDocumentValeur: "La medición sobre planos PDF, cómo funciona",
+      champEditeur: "Editor",
+      champContact: "Contacto",
+      avertissement: "Esta página describe una práctica profesional y los límites de una herramienta; no sustituye ni los documentos escritos de un contrato, ni el criterio del medidor. Las cantidades consignadas en un documento contractual siguen siendo responsabilidad de quien las firma.",
+      pied: "© 2026 Kantibat · Sitio alojado por GitHub, Inc., San Francisco, EE. UU. · Servicio y datos alojados por OVH SAS, 2 rue Kellermann, 59100 Roubaix, Francia · <a href=\"/tarifs/\">Tarifas</a> (en francés) · <a href=\"https://api.kantibat.com/connexion\">Área de cliente</a> (en francés) · <a href=\"/mentions-legales/\">Aviso legal</a> (en francés) · Actualizado en agosto de 2026"
+    },
+    vi: {
+      retourAccueil: "Trang chủ",
+      languesAria: "Ngôn ngữ",
+      surtitre: "Trang nội dung",
+      titre: "Tiên lượng trên bản vẽ PDF, cách thức hoạt động",
+      chapo: "Tiên lượng trên bản vẽ là việc ghi nhận khối lượng — chiều dài, diện tích, số lượng thiết bị — trực tiếp trên bản vẽ của một dự án, để tính giá cho một hạng mục trước khi thi công. Trang này mô tả cách công việc này được thực hiện trên bản vẽ PDF: những gì định dạng này cho phép, những gì nó ngăn cản, và những gì không thể đo được trên bản vẽ.",
+      s1Titre: "Tiên lượng trên bản vẽ, trong một câu",
+      s1P1: "Tiên lượng là việc ghi nhận các khối lượng cần thiết để thi công một công trình: mét máng cáp, mét vuông trần thả, số lượng ổ cắm, đầu báo khói, lò sưởi. Để đáp ứng một hồ sơ mời thầu, các khối lượng này được đưa vào bảng dự toán chi tiết: mỗi dòng của bảng khối lượng nhận một số lượng, và số lượng đó ràng buộc doanh nghiệp trong suốt thời hạn hợp đồng.",
+      s1P2: "Tiên lượng <strong>trên bản vẽ</strong> khác với tiên lượng tại hiện trường: nó được thực hiện từ các tài liệu đồ họa của hồ sơ mời thầu, trước khi tiếp cận công trường. Đây là tình huống bình thường trong giai đoạn đấu thầu, và cũng là tình huống mà sai sót gây tốn kém nhất, vì nó được giữ nguyên trong một báo giá chắc chắn.",
+      s2Titre: "Vì sao PDF làm phức tạp việc tiên lượng",
+      s2P1: "Một tệp PDF không phải là mô hình của tòa nhà. Đó là một trang được vẽ: các đường nét, đường cong và văn bản được đặt theo tọa độ. Không có gì trong tệp cho biết một đoạn thẳng là một bức tường, một hình tròn là một điểm chiếu sáng, hay hai đường thẳng song song tạo thành một ống gen. Toàn bộ việc diễn giải thuộc về người đọc — dù là con người hay phần mềm.",
+      s2P2: "Dưới cùng một tên gọi « bản vẽ PDF » ẩn chứa ba đối tượng rất khác nhau:",
+      s2Li1: "<strong>PDF vector xuất từ phần mềm CAD.</strong> Hình học sắc nét ở mọi mức phóng to và văn bản vẫn có thể chọn được: khung tên, tỷ lệ và kích thước có thể được máy đọc. Đây là trường hợp thuận lợi nhất.",
+      s2Li2: "<strong>PDF vector có văn bản đã được chuyển thành đường nét.</strong> Hình học vẫn còn đó, nhưng các chữ cái đã trở thành đường cong. Tỷ lệ ghi trên khung tên có thể nhìn thấy bằng mắt nhưng không đọc được bằng chương trình.",
+      s2Li3: "<strong>PDF được quét</strong>, tức là hình ảnh của một bản in giấy. Nó không chứa hình học cũng không chứa văn bản, chỉ có điểm ảnh. Mọi thứ khi đó được đo trên màn hình, và sự biến dạng của bản quét — giấy bị lệch, trang không phẳng — cộng thêm vào các sai số đo đạc.",
+      s2P3: "Sự phân biệt này không mang tính lý thuyết: nó quyết định những gì có thể tự động hóa. Việc đếm ký hiệu hoạt động trên cả ba loại; việc đọc tỷ lệ tự động chỉ hoạt động trên loại đầu tiên.",
+      s3Titre: "Tỷ lệ: không có gì được đo trước nó",
+      s3P1: "Một chiều dài đo trên bản vẽ trước hết là một khoảng cách trên màn hình. Nó chỉ trở thành một khối lượng sau khi được quy đổi, và việc quy đổi đến từ tỷ lệ. Ở tỷ lệ 1:100, một centimét trên bản vẽ tương đương một mét ngoài công trường; ở tỷ lệ 1:50, nó tương đương 50 centimét. Sai số tỷ lệ không thể nhìn thấy trên nét vẽ: nó nhân toàn bộ khối lượng với một hệ số không đổi, và một khối lượng sai lệch gấp đôi trông giống như một khối lượng đúng.",
+      s3H3: "Hai cách xác định tỷ lệ",
+      s3P2: "<strong>Đọc trên khung tên.</strong> Một bản vẽ ghi rõ tỷ lệ bằng chữ: « Tỷ lệ 1/100 », « TỶ LỆ 1:200 ». Khi tệp PDF vẫn giữ lớp văn bản, thông tin này có thể được khôi phục tự động. Kantibat phát hiện các tỷ lệ được ghi trong văn bản của bản vẽ và đề xuất chúng; phần mềm không tự áp dụng bất kỳ tỷ lệ nào.",
+      s3P3: "<strong>Hiệu chỉnh theo một kích thước đã biết.</strong> Ta vẽ trên bản vẽ một đoạn thẳng có chiều dài thực tế đã biết — một kích thước ghi trên bản vẽ, một lưới cột, một chỗ đỗ xe — và tỷ lệ được suy ra từ đó. Đây là phương pháp duy nhất tự kiểm chứng, và là phương pháp duy nhất khả dụng trên bản vẽ được quét.",
+      s3EncartTitre: "Cạm bẫy",
+      s3EncartP: "Tỷ lệ ghi trên khung tên là tỷ lệ của bản vẽ gốc, ở định dạng gốc của nó. Một tệp PDF được xuất lại sang định dạng khác, bị cắt xén, hoặc được in với tùy chọn « vừa khít trang » không còn tuân theo tỷ lệ đó — trong khi thông tin ghi chú vẫn còn đó. Đó là lý do vì sao việc hiệu chỉnh theo một kích thước đã biết có giá trị hơn một tỷ lệ được đọc, ngay cả khi cả hai đều khả dụng: cách đầu tiên tự kiểm chứng được, cách thứ hai chỉ được tin tưởng.",
+      s3P4: "Chừng nào tỷ lệ chưa được xác định, không có chiều dài hay diện tích nào có giá trị. Ngược lại, việc đếm vẫn có giá trị: đếm ký hiệu không cần đến tỷ lệ.",
+      s4Titre: "Những gì được ghi nhận trên bản vẽ",
+      s4P1: "Bốn loại ghi nhận bao quát phần cốt lõi của việc tiên lượng một hạng mục kỹ thuật:",
+      s4Li1: "<strong>Chiều dài</strong> — một đường gấp khúc được theo dọc theo một máng cáp, một đường ống, một ống gen. Kết quả tính bằng mét.",
+      s4Li2: "<strong>Diện tích</strong> — một đường bao khép kín quanh một phòng, một khu vực trần thả, một mặt bằng sàn kỹ thuật. Kết quả tính bằng mét vuông.",
+      s4Li3: "<strong>Số lượng</strong> — số lần xuất hiện của một thiết bị: ổ cắm, đèn chiếu sáng, miệng gió cấp, lò sưởi. Kết quả là một con số, không có đơn vị chiều dài, và do đó không phụ thuộc vào tỷ lệ.",
+      s4Li4: "<strong>Góc</strong> — hiếm gặp hơn, hữu ích cho một đường đi xiên hoặc một độ dốc.",
+      s4EncartTitre: "Những gì bản vẽ không thể hiện",
+      s4EncartP: "Một chiều dài đo trên bản vẽ là một <strong>hình chiếu ngang</strong>. Các đoạn đi xuống, các đoạn chờ đi lên, chiều cao trần, dự phòng cáp và các đoạn đi thẳng đứng không xuất hiện trên đó. Chúng được lấy ở nơi khác — mặt cắt, hồ sơ kỹ thuật, các giả định bằng văn bản — và được cộng thêm vào phần ghi nhận. Một tiên lượng nhầm lẫn chiều dài đọc trên bản vẽ với chiều dài cần lắp đặt là sai về bản chất, dù độ chính xác của nét vẽ ra sao.",
+      s5Titre: "Việc đếm ký hiệu",
+      s5P1: "Đếm bằng tay số ổ cắm của một tầng văn phòng mất một giờ và phải làm lại mỗi khi bản vẽ có phiên bản mới. Đây là công việc mà tự động hóa phục vụ tốt nhất — với điều kiện biết được nó có thể làm gì.",
+      s5P2: "Nguyên tắc là <strong>nhận dạng mẫu</strong>: ký hiệu được chỉ định một lần, trong chú giải hoặc trên bản vẽ, và phần mềm tìm kiếm trên trang những gì giống với nó. Thước đo mức độ giống nhau mà Kantibat sử dụng là một phép tương quan chéo chuẩn hóa, một phép tính tất định không sử dụng bất kỳ trí tuệ nhân tạo nào và cho ra cùng một kết quả mỗi lần thực hiện.",
+      s5H3: "Những gì đếm tốt, và những gì khiến việc đếm thất bại",
+      s5P3: "Một phép đếm tự động thành công với các ký hiệu lặp lại được vẽ giống hệt nhau. Nó thất bại, hoặc kém chính xác, trong nhiều tình huống mà bất kỳ người làm tiên lượng nào cũng nhận ra:",
+      s5Li1: "ký hiệu được vẽ với màu khác so với ký hiệu dùng làm mẫu;",
+      s5Li2: "ký hiệu vẽ tay, không bao giờ giống hệt nhau hai lần;",
+      s5Li3: "ký hiệu bị che khuất một phần bởi văn bản, kích thước hoặc dây cáp;",
+      s5Li4: "hai thiết bị khác nhau chỉ phân biệt bởi một chữ cái ghi bên trong;",
+      s5Li5: "một bản vẽ trong đó cùng một thiết bị không được vẽ giống nhau giữa các tầng.",
+      s5P4: "Từ đó có <strong>ngưỡng mức độ giống nhau</strong>: trên ngưỡng, một lần xuất hiện được giữ lại; dưới ngưỡng, nó bị bỏ qua. Hạ ngưỡng sẽ phát hiện các ký hiệu bị bỏ sót nhưng cũng đưa vào các kết quả sai; nâng ngưỡng gây ra hiệu ứng ngược lại. Không có ngưỡng nào đúng cho mọi bản vẽ, và đó là lý do sâu xa vì sao một phép đếm tự động được trình bày như một <strong>đề xuất cần xác nhận</strong>, không bao giờ là một kết quả. Trong Kantibat, các điểm đánh dấu do phép đếm đặt ra vẫn được ghi là « đề xuất » và không được tính vào bất kỳ tổng số nào chừng nào con người chưa xác nhận chúng.",
+      s6Titre: "Khi có tệp DXF hoặc DWG",
+      s6P1: "Tệp CAD làm thay đổi bản chất của công việc. Hình học trong đó là thực: một đoạn thẳng có tọa độ theo đơn vị của bản vẽ, các lớp phân tách các hạng mục, các khối mang tên của thiết bị mà chúng đại diện. Vấn đề tỷ lệ không còn đặt ra nữa — tệp mang theo đơn vị của chính nó — và việc đếm có thể dựa trên số lần xuất hiện của một khối thay vì dựa trên sự giống nhau về điểm ảnh.",
+      s6P2: "Trong thực tế, hồ sơ mời thầu được phát hành dưới dạng PDF. Tệp DWG được cung cấp theo yêu cầu, đôi khi muộn, thường chỉ một phần, đôi khi không bao giờ: bên chủ trì thiết kế thường dành nó cho doanh nghiệp trúng thầu. Vì vậy, người làm tiên lượng làm việc với PDF theo mặc định và với DWG khi may mắn. Kantibat đọc trực tiếp các tệp DWG từ phiên bản 2000 đến 2026, với công cụ đọc riêng của mình và không cần cài đặt bộ chuyển đổi của bên thứ ba, đồng thời cũng đọc được DXF.",
+      s7Titre: "Sắp xếp bản vẽ theo tòa nhà và theo tầng",
+      s7P1: "Một hạng mục kỹ thuật cỡ trung bình gồm hàng chục bản vẽ. Một khối lượng không có tầng của nó thì vô nghĩa: bốn mươi ổ cắm không nói lên điều gì chừng nào chưa biết chúng ở tầng trệt hay phân bố trên bốn tầng, và một tiên lượng chỉ có thể được kiểm soát theo từng tầng.",
+      s7P2: "Tên tệp của một hồ sơ mời thầu hầu như luôn tuân theo một quy ước — một chỉ số, một tòa nhà, một tầng, một hạng mục. Điều này cho phép đề xuất một cách sắp xếp tự động, nhưng không bao giờ được đảm bảo: một bản vẽ đặt tên sai được gán mặc định vào sai tầng sẽ tạo ra một tiên lượng nhất quán nhưng sai. Việc gán được đề xuất; nó cần được xác nhận.",
+      s8Titre: "Những gì không thể đo trên bản vẽ",
+      s8P1: "Một phần của tiên lượng không nằm trên bản vẽ, và không công cụ nào tìm thấy nó ở đó:",
+      s8Li1: "chiều dài dây cáp, phụ thuộc vào đường đi thực tế và các khoản dự phòng;",
+      s8Li2: "các lỗ xuyên, bịt kín chống cháy và trám vá, được suy ra từ các điểm xuyên qua;",
+      s8Li3: "các thiết bị được mô tả trong hồ sơ kỹ thuật nhưng không được thể hiện bằng hình vẽ;",
+      s8Li4: "mọi thứ thuộc về một giả định thi công — bộ phận cố định, giá đỡ, công việc phụ trợ.",
+      s8EncartTitre: "Nguyên tắc",
+      s8EncartP: "Một khối lượng phải có nguồn gốc — được đo, được đếm — hoặc được đánh dấu « cần tiên lượng ». Một dòng không thể định lượng được cần phải báo cáo; không được lấp đầy bằng một con số hợp lý. Một tiên lượng mà các dòng không chắc chắn được lấp đầy một cách âm thầm nguy hiểm hơn một tiên lượng chưa hoàn chỉnh, vì khi xem lại, không có gì phân biệt được con số đo được với con số giả định.",
+      s9Titre: "Kiểm tra một tiên lượng",
+      s9P1: "Một tiên lượng được kiểm tra bằng cách trả lời ba câu hỏi, cho từng dòng:",
+      s9Li1: "<strong>Con số này đến từ đâu?</strong> Bản vẽ nào, nét vẽ nào, điểm đánh dấu nào.",
+      s9Li2: "<strong>Nó được ghi nhận ở tỷ lệ nào?</strong> Một chiều dài không có tỷ lệ xác định thì không phải là một chiều dài.",
+      s9Li3: "<strong>Con người đã xác nhận điều gì?</strong> Một đề xuất tự động chưa được xem lại không phải là một tiên lượng.",
+      s9P2: "Đó là điều mà một hồ sơ chứng minh tiên lượng cần cho phép: đối với mỗi bản vẽ, danh sách các phép đo, số lượng, đơn vị, số điểm đánh dấu đã đặt, và những gì còn cần tiên lượng. Nếu không có tài liệu này, một tiên lượng không thể được kiểm chứng — nó chỉ có thể được tin tưởng hoặc làm lại.",
+      suiteP1: "<strong>Phần mềm nào cho công việc này</strong> — JustBIM, Quoter Plan, CalculoCAD, Quantiplan, E-Plans và Kantibat, theo những gì các nhà phát hành công bố: <a href=\"/comparatif-logiciels-metre/\">bảng so sánh</a>.",
+      suiteP2: "<strong>Về chính Kantibat</strong> — những gì nó đọc được, những gì nó làm với bản vẽ của bạn: <a href=\"/#questions\">các câu hỏi thường gặp</a>.",
+      suiteP3: "<strong>Kiểm tra khối lượng của một bảng DPGF</strong> — phương pháp năm bước và các điểm kiểm tra theo hạng mục: <a href=\"/verifier-metre-dpgf/\">kiểm tra bóc khối lượng DPGF trên bản vẽ PDF</a> (tiếng Pháp).",
+      suiteRetour: "Về trang chủ",
+      cartoucheTitre: "Khung tên",
+      champDocument: "Tài liệu",
+      champDocumentValeur: "Tiên lượng trên bản vẽ PDF, cách thức hoạt động",
+      champEditeur: "Nhà xuất bản",
+      champContact: "Liên hệ",
+      avertissement: "Trang này mô tả một thực hành nghề nghiệp và giới hạn của một công cụ; nó không thay thế các tài liệu bằng văn bản của một hợp đồng, cũng không thay thế phán đoán của người làm tiên lượng. Các khối lượng được ghi trong một tài liệu hợp đồng vẫn thuộc trách nhiệm của người ký tài liệu đó.",
+      pied: "© 2026 Kantibat · Trang web được lưu trữ bởi GitHub, Inc., San Francisco, Hoa Kỳ · Dịch vụ và dữ liệu được lưu trữ bởi OVH SAS, 2 rue Kellermann, 59100 Roubaix, Pháp · <a href=\"/tarifs/\">Bảng giá</a> (tiếng Pháp) · <a href=\"https://api.kantibat.com/connexion\">Khu vực khách hàng</a> (tiếng Pháp) · <a href=\"/mentions-legales/\">Thông tin pháp lý</a> (tiếng Pháp) · Cập nhật tháng 8 năm 2026"
+    },
+    zh: {
+      retourAccueil: "首页",
+      languesAria: "语言",
+      surtitre: "内容页面",
+      titre: "在 PDF 图纸上做工程量核算，原理是什么",
+      chapo: "在图纸上做工程量核算，是指直接在项目图纸上采集数量——长度、面积、设备数量——以便在施工前对某个分项进行报价。本页介绍如何在 PDF 图纸上完成这项工作：该格式允许什么、阻碍什么，以及图纸上无法测量的内容。",
+      s1Titre: "一句话说清图纸工程量核算",
+      s1P1: "工程量核算是指采集施工一项工程所需的数量：电缆桥架的米数、吸顶的平方米数、插座、烟雾探测器、散热器的数量。在投标响应中，这些数量构成总价包干分解表：清单中的每一行都对应一个数量，而这个数量在合同期内约束着企业。",
+      s1P2: "<strong>基于图纸</strong>的工程量核算不同于现场核算：它依据招标文件中的图纸资料完成，且在进入现场之前进行。这是投标阶段的常态，也是差错代价最高的阶段，因为差错会原样被带入正式报价中。",
+      s2Titre: "为什么 PDF 会让工程量核算变复杂",
+      s2P1: "PDF 并不是建筑物的模型。它是一张绘制出来的页面：按坐标排列的线条、曲线和文字。文件中没有任何信息表明一条线段是一面墙、一个圆是一处照明点，或两条平行线构成一根线槽。所有的解读都要靠读者来完成——无论是人还是软件。",
+      s2P2: "在「PDF 图纸」这个统一的名称之下，隐藏着三种差异很大的对象：",
+      s2Li1: "<strong>从 CAD 软件导出的矢量 PDF。</strong>几何图形在任何缩放级别下都清晰，文字依然可以被选中：图框、比例和标注都可以被机器读取。这是最有利的情况。",
+      s2Li2: "<strong>文字已被转为曲线的矢量 PDF。</strong>几何图形还在，但文字已经变成了曲线。图框上写明的比例肉眼可见，但程序无法读取。",
+      s2Li3: "<strong>扫描版 PDF</strong>，也就是纸质图纸的影像。它既不包含几何信息，也不包含文字，只有像素。所有测量只能在屏幕上进行，而扫描件的变形——纸张倾斜、页面不平整——又会叠加到读数误差之上。",
+      s2P3: "这种区分并非纯理论问题：它决定了哪些工作可以自动化。符号计数可以在三种情况下都适用；比例的自动识别则只适用于第一种。",
+      s3Titre: "比例：一切测量都以它为前提",
+      s3P1: "在图纸上采集的长度首先是屏幕上的一段距离。只有经过换算，它才成为一个工程量数据，而换算依赖于比例。在 1:100 的比例下，图纸上的一厘米对应现场的一米；在 1:50 的比例下，则对应50厘米。比例误差在图形上是看不出来的：它会把整个工程量乘以一个恒定系数，一份因比例错误而偏差两倍的工程量表，看起来会和正确的一样。",
+      s3H3: "确定比例的两种方法",
+      s3P2: "<strong>在图框中读取。</strong>图纸会用文字标明比例：「比例 1/100」「比例尺 1:200」。当 PDF 保留了文字层时，这条信息可以被自动提取。Kantibat 会识别图纸文字中写明的比例并将其提示出来；它不会自行采用任何一个比例。",
+      s3P3: "<strong>依据已知尺寸进行校准。</strong>在图纸上画出一条已知实际长度的线段——图上标注的尺寸、柱网间距、一个停车位——比例由此推算得出。这是唯一能够自我验证的方法，也是扫描图纸上唯一可用的方法。",
+      s3EncartTitre: "陷阱",
+      s3EncartP: "图框上标注的比例是原始图纸、原始格式下的比例。一份被重新导出为其他格式、被裁切，或以「适应页面」选项打印的 PDF，已不再符合该比例——而标注文字本身却依然保留在图上。这正是为什么依据已知尺寸校准比它更胜一筹读取标注比例，即便两者都可用：前者可以自我验证，后者只能凭信任。",
+      s3P4: "只要比例尚未确定，任何长度或面积都没有意义。相反，计数依然有效：符号计数不需要比例。",
+      s4Titre: "图纸上采集的内容",
+      s4P1: "四类采集内容涵盖了技术分项工程量核算的主体：",
+      s4Li1: "<strong>长度</strong>——沿电缆桥架、管道、线槽走向所测的折线。结果以米为单位。",
+      s4Li2: "<strong>面积</strong>——围绕一个房间、一处吸顶区域、一处架空地板范围的闭合轮廓。结果以平方米为单位。",
+      s4Li3: "<strong>数量</strong>——某种设备出现的次数：插座、灯具、送风口、散热器。结果是一个数字，没有长度单位，因此不依赖于比例。",
+      s4Li4: "<strong>角度</strong>——较少使用，适用于斜向走线或坡度。",
+      s4EncartTitre: "图纸未显示的内容",
+      s4EncartP: "图纸上采集的长度是一种<strong>水平投影</strong>。下引线、预留的上引线、吸顶净高、电缆余量以及竖向走线都不会出现在图上。它们需要从其他地方获取——剖面图、技术规格书、书面假设——并加到采集结果中。将图纸上读取的线性长度与实际需要敷设的线性长度混为一谈的工程量核算，从根本上就是错误的，无论图形绘制得多精确。",
+      s5Titre: "符号计数",
+      s5P1: "手工清点一层办公空间的插座数量要花一个小时，而且每次图纸修订都要重新来一遍。这正是自动化最能发挥作用的工作——前提是了解它能做什么、不能做什么。",
+      s5P2: "其原理是<strong>模式识别</strong>：在图例或图纸上指定一次符号，软件便会在页面上搜索与之相似的内容。Kantibat 使用的相似度度量是归一化互相关，这是一种确定性算法，不涉及任何人工智能，每次运行都会得出相同的结果。",
+      s5H3: "什么样的符号容易计数，什么会让计数失败",
+      s5P3: "自动计数在绘制方式完全一致的重复符号上表现良好。在以下几种情况下，任何一位工程量核算人员都会认出的情况下，它会失败或效果下降：",
+      s5Li1: "符号所用颜色与作为模板的符号不同；",
+      s5Li2: "手绘符号，每次绘制都不完全相同；",
+      s5Li3: "符号被文字、标注或电缆部分遮挡；",
+      s5Li4: "两种不同设备仅通过内部标注的一个字母区分；",
+      s5Li5: "同一设备在不同楼层的图纸上绘制方式不一致。",
+      s5P4: "由此产生了<strong>相似度阈值</strong>：高于阈值，某个识别结果被保留；低于阈值，则被忽略。降低阈值会发现被遗漏的符号，但也会引入误判；提高阈值则相反。没有一个阈值适用于所有图纸，这正是自动计数始终以<strong>待验证的建议</strong>形式出现、而绝非最终结果的根本原因。在 Kantibat 中，计数标出的标记始终保持「建议」状态，在人工验证之前不计入任何总数。",
+      s6Titre: "当 DXF 或 DWG 文件可用时",
+      s6P1: "CAD 文件从根本上改变了这项工作的性质。其中的几何信息是真实的：线段具有以图纸单位表示的坐标，图层区分了不同分项，图块承载着它们所代表设备的名称。比例的问题不再存在——文件自带其单位——计数可以依据图块的出现次数，而不是依据像素相似度。",
+      s6P2: "实际操作中，招标文件以 PDF 形式发放。DWG 文件需要另行申请，有时很晚才能拿到，通常只能部分获得，有时根本拿不到：设计管理方往往只把它留给中标企业。因此，工程量核算人员默认使用 PDF，只有在幸运的情况下才能用上 DWG。Kantibat 可以直接读取 2000 到 2026 各版本的 DWG 文件，使用自有的读取引擎，无需安装第三方转换工具，同时也支持读取 DXF。",
+      s7Titre: "按楼栋和楼层整理图纸",
+      s7P1: "一个中等规模的技术分项通常涉及数十张图纸。脱离楼层信息的数量是没有意义的：四十个插座在不知道它们是在底层还是分布在四个楼层之前，什么也说明不了，而工程量核算只能按楼层逐一核对。",
+      s7P2: "招标文件的文件命名几乎总是遵循某种约定——版本号、楼栋、楼层、分项。这使得自动分类成为可能，但从来不是绝对可靠的：一份命名有误、被默认归入错误楼层的图纸，会产生一份看似一致却是错误的工程量表。归类只是建议，仍需人工确认。",
+      s8Titre: "图纸上无法测量的内容",
+      s8P1: "工程量核算的一部分内容并不在图纸上，任何工具都无法从图纸中找到它：",
+      s8Li1: "电缆长度，取决于实际走线路径和预留量；",
+      s8Li2: "开孔、防火封堵和修补，需要根据穿越位置推算；",
+      s8Li3: "技术规格书中有描述但图纸上未表示的设备；",
+      s8Li4: "属于施工假设范畴的一切内容——固定件、支撑件、附属工作。",
+      s8EncartTitre: "原则",
+      s8EncartP: "一个数量必须有来源——测量得出或计数得出——否则应标记为「待核算」。无法量化的一行应予以标示，而不是用一个看似合理的数字填补。一份工程量表，如果把不确定的行悬悬地填上数字，其危险性要大于一份不完整的表格，因为复核时已经无法分辨哪个数字是实测的，哪个是假设的。",
+      s9Titre: "核对一份工程量表",
+      s9P1: "核对工程量表要逐行回答三个问题：",
+      s9Li1: "<strong>这个数字从何而来？</strong>哪张图纸、哪条轨迹、哪些标记。",
+      s9Li2: "<strong>它是按照什么比例采集的？</strong>没有确定比例的长度不能算作长度。",
+      s9Li3: "<strong>人工验证了什么？</strong>未经复核的自动建议不能算作工程量。",
+      s9P2: "这正是一份工程量核算证明文件应当提供的内容：针对每一张图纸，列出测量项目、数量、单位、已放置的标记数量，以及仍待核算的内容。没有这份文件，工程量表就无法被核实——只能被相信，或者重新核算。",
+      suiteP1: "<strong>这项工作该用什么软件</strong>——JustBIM、Quoter Plan、CalculoCAD、Quantiplan、E-Plans 与 Kantibat，依据其发行方自述的信息：<a href=\"/comparatif-logiciels-metre/\">对比表</a>。",
+      suiteP2: "<strong>关于 Kantibat 本身</strong>——它能读取什么、如何处理您的图纸：<a href=\"/#questions\">常见问题</a>。",
+      suiteP3: "<strong>核对工程量清单（DPGF）的数量</strong>——五个步骤的方法和按专业的核查要点：<a href=\"/verifier-metre-dpgf/\">在 PDF 图纸上核对 DPGF 工程量</a>（法语）。",
+      suiteRetour: "返回首页",
+      cartoucheTitre: "图框信息",
+      champDocument: "文档",
+      champDocumentValeur: "在 PDF 图纸上做工程量核算，原理是什么",
+      champEditeur: "发行方",
+      champContact: "联系方式",
+      avertissement: "本页介绍的是一种专业实践及某一工具的局限性；它既不能替代合同的书面文件，也不能替代工程量核算人员的专业判断。合同文件中记录的数量，其责任仍由签署人承担。",
+      pied: "© 2026 Kantibat · 网站由 GitHub, Inc. 托管（美国旧金山） · 服务与数据由 OVH SAS 托管，2 rue Kellermann, 59100 Roubaix, 法国 · <a href=\"/tarifs/\">价格</a>（法语）· <a href=\"https://api.kantibat.com/connexion\">客户专区</a>（法语）· <a href=\"/mentions-legales/\">法律声明</a>（法语）· 2026 年 8 月更新"
+    },
+    ko: {
+      retourAccueil: "홈",
+      languesAria: "언어",
+      surtitre: "배경 페이지",
+      titre: "PDF 도면에서 물량 산출, 작동 방식",
+      chapo: "도면상의 물량 산출은 프로젝트 도면에서 직접 수량 — 길이, 면적, 설비 개수 — 을 산출하여, 시공 전에 특정 공종의 견적을 산정하는 작업입니다. 이 페이지는 PDF 도면에서 이 작업이 어떻게 이루어지는지 설명합니다. 즉, 이 형식이 허용하는 것, 막는 것, 그리고 도면상에서 측정할 수 없는 것을 다룹니다.",
+      s1Titre: "한 문장으로 보는 도면상의 물량 산출",
+      s1P1: "물량 산출은 구조물 시공에 필요한 수량을 산출하는 작업입니다. 케이블 트레이의 길이(미터), 흡음 천장의 면적(제곱미터), 콘센트, 화재감지기, 라디에이터의 개수 등이 그 예입니다. 입찰에 대한 응답으로, 이러한 수량은 총액 확정 내역서에 반영됩니다. 내역서의 각 항목은 수량을 부여받고, 그 수량은 계약 기간 동안 업체를 구속합니다.",
+      s1P2: "<strong>도면상의</strong> 물량 산출은 현장 물량 산출과 구별됩니다. 이는 현장 접근 이전에, 입찰 서류의 도면 자료를 바탕으로 이루어집니다. 이는 입찰 단계에서의 일반적인 상황이며, 동시에 오류가 가장 큰 비용을 초래하는 단계이기도 합니다. 오류가 그대로 확정 견적서에 반영되기 떄문입니다.",
+      s2Titre: "PDF가 물량 산출을 복잡하게 만드는 이유",
+      s2P1: "PDF는 건물의 모델이 아닙니다. 그것은 그려진 페이지입니다. 좌표에 배치된 선, 곡선, 텍스트로 구성됩니다. 파일 안에는 어떤 선분이 벽이라는 것, 어떤 원이 조명 지점이라는 것, 또는 두 평행선이 덧트를 이루다는 것을 알려주는 정보가 전혀 없습니다. 모든 해석은 읽는 사람 — 사람이든 소프트웨어든 — 의 못입니다.",
+      s2P2: "「PDF 도면」이라는 같은 이름 아래, 매우 성격이 다른 세 가지 대상이 숨겨져 있습니다.",
+      s2Li1: "<strong>CAD 소프트웨어에서 내보낸 벡터 PDF.</strong> 기하 형상은 어떤 배율에서도 선명하며 텍스트도 선택 가능한 상태로 유지됩니다. 즉, 표제란, 축척, 치수를 기계가 읽을 수 있습니다. 가장 유리한 경우입니다.",
+      s2Li2: "<strong>텍스트가 윤곽선으로 변환된 벡터 PDF.</strong> 기하 형상은 존재하지만, 글자가 곡선으로 변환되어 있습니다. 표제란에 적힌 축척은 눈으로는 보이지만 프로그램은 읽을 수 없습니다.",
+      s2Li3: "<strong>스캔된 PDF</strong>, 즉 종이 출력물의 이미지입니다. 기하 형상도, 텍스트도 담고 있지 않으며 오직 픽셀만 존재합니다. 이 경우 모든 것이 화면상에서 측정되며, 스캔의 왜곡 — 비들어진 종이, 평평하지 않은 페이지 — 이 판독 오차에 더해집니다.",
+      s2P3: "이 구분은 이론적인 것이 아닙니다. 이는 무엇을 자동화할 수 있는지를 결정합니다. 기호 계수는 세 가지 모두에서 작동하지만, 축척의 자동 판독은 첫 번째 경우에만 작동합니다.",
+      s3Titre: "축척: 그것 없이는 아무것도 측정되지 않는다",
+      s3P1: "도면에서 산출한 길이는 우선 화면상의 거리입니다. 이는 변환을 거쳐야만 물량이 되며, 그 변환은 축척에서 비롯됩니다. 축척 1:100에서는 도면상의 1센티미터가 현장에서 1미터가 되고, 1:50에서는 50센티미터가 됩니다. 축척 오류는 도면 자체에서는 드러나지 않습니다. 이는 전체 물량에 일정한 배수를 곱하는 효과를 가지며, 두 배로 잘못된 물량은 올바른 물량처럼 보입니다.",
+      s3H3: "축척을 정하는 두 가지 방법",
+      s3P2: "<strong>표제란에서 읽는 방법.</strong> 도면은 축척을 문자로 명시합니다. 「축척 1/100」, 「SCALE 1:200」 등입니다. PDF가 텍스트 레이어를 유지하고 있다면, 이 정보는 자동으로 추출할 수 있습니다. Kantibat은 도면 텍스트에 적힌 축척을 인식하여 제안하지만, 스스로 임의로 축척을 채택하지는 않습니다.",
+      s3P3: "<strong>알려진 쵘수로 보정하는 방법.</strong> 실제 길이를 알고 있는 선분을 도면 위에 그어 자뒴니다. 도면에 기재된 쵘수, 기둥 그리드, 주차 칸 등이 그 예이며, 이로부터 축척이 도출됩니다. 이는 스스로 검증되는 유일한 방법이며, 스캔된 도면에서 사용할 수 있는 유일한 방법이기도 합니다.",
+      s3EncartTitre: "함정",
+      s3EncartP: "표제란에 적힌 축척은 원본 도면의, 원본 형식 기준 축척입니다. 다른 형식으로 재출력되거나, 잘리거나, 「페이지에 맞춤」 옵션으로 인쇄된 PDF는 더 이상 그 축척을 따르지 않지만, 표기 자체는 그대로 남아 있습니다. 그래서 둘 다 가능한 경우라도, 알려진 쵘수로 보정하는 방법이 표기된 축척을 읽는 것보다 더 신뢰할 수 있습니다. 전자는 스스로 검증되지만, 후자는 그냥 믿을 수밖에 없기 떄문입니다.",
+      s3P4: "축척이 확정되기 전까지는 어떤 길이나 면적도 값을 가지지 않습니다. 반면 계수는 여전히 유효합니다. 기호를 세는 데는 축척이 필요하지 않기 떄문입니다.",
+      s4Titre: "도면에서 산출하는 항목",
+      s4P1: "네 가지 유형의 산출이 기술 공종 물량 산출의 핵심을 이룹니다.",
+      s4Li1: "<strong>길이</strong> — 케이블 트레이, 배관, 덕트를 따라 그린 폴리라인. 결과는 미터 단위입니다.",
+      s4Li2: "<strong>면적</strong> — 실, 흡음 천장 구역, 이중 바닥 면적을 둘러싼 폐곡선. 결과는 제곱미터 단위입니다.",
+      s4Li3: "<strong>개수</strong> — 설비의 출현 횟수. 콘센트, 조명기구, 급기구, 라디에이터 등. 결과는 숫자이며 길이 단위가 없으므로 축척에 좌우되지 않습니다.",
+      s4Li4: "<strong>각도</strong> — 더 드물게 사용되며, 경사진 배선이나 기울기에 유용합니다.",
+      s4EncartTitre: "도면이 보여주지 않는 것",
+      s4EncartP: "도면에서 산출한 길이는 <strong>수평 투영</strong>입니다. 입상관, 대기 중인 입상 배관, 천장고, 케이블 여유분, 수직 배선 경로는 도면에 나타나지 않습니다. 이들은 단면도, 기술 시방서, 서면 가정 등 다른 곳에서 확인하여 산출 결과에 더해야 합니다. 도면에서 읽은 선형 길이와 실제로 시공할 선형 길이를 혼동한 물량 산출은 도면의 정밀도와 관계없이 근본적으로 잘못된 것입니다.",
+      s5Titre: "기호 계수",
+      s5P1: "사무실 한 층의 콘센트를 수작업으로 세는 데는 한 시간이 걸리며, 도면이 개정될 때마다 다시 해야 합니다. 이는 자동화가 가장 잘 기여할 수 있는 작업입니다. 단, 자동화가 무엇을 할 수 있는지 알고 있어야 합니다.",
+      s5P2: "그 원리는 <strong>패턴 인식</strong>입니다. 범례나 도면에서 기호를 한 번 지정하면, 소프트웨어가 페이지 전체에서 그와 유사한 것을 찾습니다. Kantibat이 사용하는 유사도 숞정 방식은 정규화된 교차상관으로, 어떤 인공지능도 사용하지 않는 결정론적 계산이며, 실행할 때마다 동일한 결과를 내농니다.",
+      s5H3: "잘 세어지는 것과, 계수를 실패하게 만드는 것",
+      s5P3: "자동 계수는 동일하게 그려진 반복 기호에서는 성공합니다. 아래와 같은 여러 상황에서는 실패하거나 정확도가 떨어집니다. 다음은 모든 물량 산출 담당자가 익히 아는 문제입니다.",
+      s5Li1: "모델로 사용된 기호와 다른 색으로 그려진 기호;",
+      s5Li2: "손으로 그린 기호로, 매번 동일하게 그려지지 않는 경우;",
+      s5Li3: "텍스트, 치수 또는 케이블에 부분적으로 가려진 기호;",
+      s5Li4: "내부에 표시된 문자 하나만으로 구분되는 서로 다른 두 설비;",
+      s5Li5: "같은 설비가 층마다 동일한 방식으로 그려지지 않은 도면.",
+      s5P4: "이 때문에 <strong>유사도 임곗값</strong>이 존재합니다. 임곗값 이상이면 해당 인식 결과가 채택되고, 이하이면 무시됩니다. 임곗값을 낮추면 누락된 기호가 드러나지만 오탐지도 늘어나고, 반대로 높이면 그 반대 효과가 나타납니다. 모든 도면에 맞는 단일한 임곗값은 존재하지 않으며, 바로 이 때문에 자동 계수는 결과가 아니라 항상 <strong>검증이 필요한 제안</strong>으로 제시됩니다. Kantibat에서는 계수를 통해 표시된 마커가 「제안됨」 상태로 유지되며, 사람이 검증하기 전까지는 어떤 합계에도 포함되지 않습니다.",
+      s6Titre: "DXF 또는 DWG를 사용할 수 있는 경우",
+      s6P1: "CAD 파일은 작업의 성격 자체를 바꿉니다. 그 안의 기하 형상은 실제 데이터입니다. 선분은 도면 단위의 좌표를 가지고, 레이어는 공종을 구분하며, 블록은 그것이 나타내는 설비의 이름을 담고 있습니다. 축척 문제는 더 이상 발생하지 않습니다. 파일 자체가 단위를 가지고 있기 때문입니다. 그리고 계수는 픽셀 유사성이 아니라 블록의 출현 횟수를 기반으로 할 수 있습니다.",
+      s6P2: "실무에서는 입찰 서류가 PDF로 배포됩니다. DWG는 요청 시 제공되지만, 때로는 늦게, 흔히는 부분적으로, 때로는 전혀 제공되지 않습니다. 설계 관리 측은 이를 낙찰된 업체에만 제공하는 경우가 많습니다. 따라서 물량 산출 담당자는 기본적으로 PDF로 작업하며, DWG는 운이 좋을 때만 사용합니다. Kantibat은 2000년부터 2026년 버전까지의 DWG 파일을 자체 판독 엔진으로 직접 읽으며, 설치할 필요가 있는 별도의 변환기 없이도 작동하고, DXF도 함께 읽을 수 있습니다.",
+      s7Titre: "건물과 층별로 도면 정리하기",
+      s7P1: "중간 규모의 기술 공종은 수십 장의 도면을 포함합니다. 층 정보가 없는 수량은 의미가 없습니다. 콘센트 40개가 1층에 있는지 네 개 층에 분산되어 있는지 모른다면 아무 의미가 없으며, 물량 산출은 오직 층별로만 검증할 수 있습니다.",
+      s7P2: "입찰 서류의 파일명은 거의 항상 일정한 규칙을 따릅니다. 개정 번호, 건물, 층, 공종 등이 그 예입니다. 이를 통해 자동 정리를 제안할 수 있지만, 이는 결코 보장되지 않습니다. 잘못 명명되어 기본적으로 잘못된 층에 배정된 도면은 일관성은 있지만 잘못된 물량 산출을 만들어 냅니다. 배정은 제안될 뿐이며, 반드시 확인되어야 합니다.",
+      s8Titre: "도면상에서 측정할 수 없는 것",
+      s8P1: "물량 산출의 일부는 도면에 존재하지 않으며, 어떤 도구도 그것을 도면에서 찾아낼 수 없습니다.",
+      s8Li1: "실제 배선 경로와 여유분에 따라 달라지는 케이블 길이;",
+      s8Li2: "관통부에서 추정해야 하는 천공, 방화 충전, 마감 보수;",
+      s8Li3: "기술 시방서에는 기술되어 있지만 도면에는 표시되지 않은 설비;",
+      s8Li4: "고정물, 지지대, 부대 작업 등 시공상의 가정에 속하는 모든 것.",
+      s8EncartTitre: "원칙",
+      s8EncartP: "수량은 근거가 있어야 합니다. 측정되었거나 계수되었거나, 그렇지 않으면 「산출 필요」로 표시되어야 합니다. 수치화할 수 없는 항목은 표시되어야 하며, 그럴듯한 숫자로 채워져서는 안 됩니다. 불확실한 항목을 조용히 채워 넣은 물량 산출은, 미완성 상태의 물량 산출보다 더 위험합니다. 검토 시 실측된 수치와 추정된 수치를 구별할 방법이 전혀 없기 때문입니다.",
+      s9Titre: "물량 산출 검증하기",
+      s9P1: "물량 산출은 각 항목마다 세 가지 질문에 답함으로써 검증됩니다.",
+      s9Li1: "<strong>이 수치는 어디에서 나왔는가?</strong> 어떤 도면, 어떤 경로, 어떤 마커인지.",
+      s9Li2: "<strong>어떤 축척으로 산출되었는가?</strong> 확정된 축척이 없는 길이는 길이가 아닙니다.",
+      s9Li3: "<strong>사람이 무엇을 검증했는가?</strong> 검토되지 않은 자동 제안은 물량이 아닙니다.",
+      s9P2: "이것이 바로 물량 산출 근거 자료가 갖추어야 할 내용입니다. 각 도면마다 측정 목록, 수량, 단위, 배치된 마커의 수, 그리고 아직 산출해야 할 항목이 포함되어야 합니다. 이 문서가 없으면 물량 산출은 검증될 수 없습니다. 단지 믿거나, 다시 산출할 수밖에 없습니다.",
+      suiteP1: "<strong>이 작업에 어떤 소프트웨어를 쓸 것인가</strong> — JustBIM, Quoter Plan, CalculoCAD, Quantiplan, E-Plans, Kantibat을 각 개발사가 공개한 정보를 기준으로 비교했습니다: <a href=\"/comparatif-logiciels-metre/\">비교표 보기</a>.",
+      suiteP2: "<strong>Kantibat 자체에 대해</strong> — 무엇을 읽을 수 있는지, 도면으로 무엇을 하는지: <a href=\"/#questions\">자주 묻는 질문</a>.",
+      suiteP3: "<strong>DPGF 물량 검토하기</strong> — 다섯 단계의 방법과 공종별 점검 항목: <a href=\"/verifier-metre-dpgf/\">PDF 도면에서 DPGF 물량 검증하기</a>(프랑스어).",
+      suiteRetour: "홈으로 돌아가기",
+      cartoucheTitre: "표제란",
+      champDocument: "문서",
+      champDocumentValeur: "PDF 도면에서 물량 산출, 작동 방식",
+      champEditeur: "발행사",
+      champContact: "연락처",
+      avertissement: "이 페이지는 전문적인 실무와 도구의 한계를 설명합니다. 계약의 서면 문서나 물량 산출 담당자의 판단을 대체하지 않습니다. 계약 문서에 기재된 수량에 대한 책임은 서명한 당사자에게 있습니다.",
+      pied: "© 2026 Kantibat · 웹사이트: GitHub, Inc.(미국 샌프란시스코) 호스팅 · 서비스 및 데이터: OVH SAS 호스팅, 2 rue Kellermann, 59100 Roubaix, 프랑스 · <a href=\"/tarifs/\">요금</a>(프랑스어) · <a href=\"https://api.kantibat.com/connexion\">고객 센터</a>(프랑스어) · <a href=\"/mentions-legales/\">법적 고지</a>(프랑스어) · 2026년 8월 갱신"
+    },
+    ar: {
+      retourAccueil: "الرئيسية",
+      languesAria: "اللغة",
+      surtitre: "صفحة توضيحية",
+      titre: "حصر الكميات على مخططات PDF، كيف تتم العملية",
+      chapo: "يتمثل حصر الكميات على المخططات في رصد الكميات — الأطوال والمساحات وأعداد المعدات — مباشرة من مخططات المشروع، من أجل تسعير مهمة قبل تنفيذها. تصف هذه الصفحة كيفية إجراء هذا العمل على مخططات PDF: ما يسمح به هذه الصيغة، وما تمنعه، وما لا يمكن قياسه على مخطط.",
+      s1Titre: "حصر الكميات على المخططات، في جملة واحدة",
+      s1P1: "حصر الكميات هو رصد الكميات اللازمة لتنفيذ عمل ما: أمتار من مجاري الكابلات، أمتار مربعة من الأسقف المستعارة، عدد المقابس الكهربائية، وكاشفات الدخان، والمشعات. ردًّا على مناقصة، تُغذّي هذه الكميات جدول تفصيل السعر الإجمالي والجزافي: يتلقى كل سطر من الكشف كمية معينة، وتلزم هذه الكمية الشركة طوال مدة العقد.",
+      s1P2: "يختلف حصر الكميات <strong>على المخطط</strong> عن حصر الكميات في الموقع: فهو يُجرى انطلاقًا من الوثائق البيانية لملف الاستشارة، قبل أي دخول إلى الموقع. هذا هو الوضع الطبيعي في مرحلة المناقصة، وهو أيضًا الوضع الذي يكون فيه الخطأ الأكثر تكلفة، لأنه يُنقل كما هو إلى عرض نهائي ملزم.",
+      s2Titre: "لماذا يُعقّد PDF عملية حصر الكميات",
+      s2P1: "ملف PDF ليس نموذجًا للمبنى. إنه صفحة مرسومة: خطوط ومنحنيات ونصوص موضوعة عند إحداثيات معينة. لا شيء في الملف يشير إلى أن قطعة معينة هي جدار، أو أن دائرة ما هي نقطة إضاءة، أو أن خطين متوازيين يشكلان مجرى. كل التفسير يقع على عاتق القارئ — سواء كان إنسانًا أو برنامجًا.",
+      s2P2: "تحت الاسم نفسه «مخطط PDF» تختبئ ثلاثة أنواع مختلفة جدًّا:",
+      s2Li1: "<strong>ملف PDF متجهي مُصدَّر من برنامج تصميم بمساعدة الحاسوب.</strong> الهندسة واضحة عند أي مستوى تكبير، ويظل النص قابلًا للتحديد: يمكن للآلة قراءة الخانة التعريفية والمقياس والأبعاد. هذه هي الحالة الأكثر ملاءمة.",
+      s2Li2: "<strong>ملف PDF متجهي حُوِّل نصه إلى خطوط تفصيلية.</strong> الهندسة موجودة، لكن الحروف تحولت إلى منحنيات. المقياس المكتوب في الخانة التعريفية مرئي للعين وغير قابل للقراءة بواسطة برنامج.",
+      s2Li3: "<strong>ملف PDF ممسوح ضوئيًا</strong>، أي صورة لنسخة مطبوعة على ورق. لا يحتوي على هندسة ولا على نص، بل على بكسلات فقط. يُقاس كل شيء عندئذ على الشاشة، ويضاف تشوه المسح الضوئي — ورقة منحرفة، صفحة غير مسطحة — إلى أخطاء الرصد.",
+      s2P3: "هذا التمييز ليس نظريًا: فهو يحدد ما يمكن أتمتته. يعمل عد الرموز على الأنواع الثلاثة جميعها؛ أما القراءة الآلية للمقياس فلا تعمل إلا على النوع الأول.",
+      s3Titre: "المقياس: لا شيء يُقاس قبله",
+      s3P1: "الطول المرصود على مخطط هو في البداية مسافة على الشاشة. ولا يصبح كمية إلا بعد تحويله، ويأتي هذا التحويل من المقياس. عند مقياس 1:100، يمثل السنتيمتر الواحد على المخطط مترًا واحدًا في الموقع؛ وعند مقياس 1:50، يمثل 50 سنتيمترًا. خطأ المقياس لا يظهر في الرسم: فهو يضرب حصر الكميات بأكمله في معامل ثابت، وحصر كميات خاطئ بمعامل اثنين يبدو كحصر كميات صحيح.",
+      s3H3: "الطريقتان لتحديد المقياس",
+      s3P2: "<strong>قراءته في الخانة التعريفية.</strong> يحمل المخطط مقياسه مكتوبًا بالكامل: «مقياس 1/100»، «المقياس 1:200». وعندما يحتفظ ملف PDF بطبقته النصية، يمكن استرجاع هذه الإشارة تلقائيًا. يكتشف Kantibat المقاييس المكتوبة في نص المخطط ويقترحها؛ ولا يعتمد أيًا منها من تلقاء نفسه.",
+      s3P3: "<strong>معايرته وفق بُعد معروف.</strong> يُرسم على المخطط قطعة معروفة الطول الحقيقي — بُعد مُدوَّن على المخطط، شبكة أعمدة، موضع وقوف سيارة — ويُستنتج المقياس منه. هذه هي الطريقة الوحيدة التي تتحقق من نفسها، والوحيدة المتاحة على مخطط ممسوح ضوئيًا.",
+      s3EncartTitre: "الفخ",
+      s3EncartP: "المقياس المدوَّن في الخانة التعريفية هو مقياس الرسم الأصلي، بصيغته الأصلية. أما ملف PDF الذي أُعيد تصديره بصيغة أخرى، أو قُصّ، أو طُبع بخيار «ملاءمة الصفحة»، فلم يعد يحترم هذا المقياس — في حين تبقى الإشارة نفسها مكتوبة. لهذا السبب تكون المعايرة وفق بُعد معروف أفضل من مقياس مقروء، حتى عندما يكون كلاهما متاحًا: فالأولى تُراجَع، والثانية تُصدَّق فقط.",
+      s3P4: "ما دام المقياس لم يُحدَّد، لا قيمة لأي طول أو مساحة. أما العد، فيبقى صالحًا: فعد الرموز لا يحتاج إلى مقياس.",
+      s4Titre: "ما يُرصد على المخطط",
+      s4P1: "تُغطي أربعة أنواع من الرصد جوهر حصر كميات مهمة تقنية:",
+      s4Li1: "<strong>الأطوال</strong> — خط متعدد الأضلاع يُتبَّع على طول مجرى كابلات أو أنبوب أو مجرى. النتيجة بالأمتار.",
+      s4Li2: "<strong>المساحات</strong> — محيط مغلق حول غرفة، أو منطقة سقف مستعار، أو مساحة أرضية تقنية مرفوعة. النتيجة بالأمتار المربعة.",
+      s4Li3: "<strong>الأعداد</strong> — عدد مرات ظهور معدة ما: مقابس، تجهيزات إضاءة، فتحات نفخ هواء، مشعات. النتيجة رقم بلا وحدة طول، وبالتالي لا يعتمد على المقياس.",
+      s4Li4: "<strong>الزوايا</strong> — أقل شيوعًا، مفيدة في المسارات المائلة أو الانحدارات.",
+      s4EncartTitre: "ما لا يُظهره المخطط",
+      s4EncartP: "الطول المرصود على مخطط هو <strong>إسقاط أفقي</strong>. لا تظهر فيه التنزيلات، ولا الارتفاعات المنتظرة، ولا ارتفاعات السقف، ولا احتياطيات الكابلات، ولا المسارات العمودية. تُؤخذ هذه العناصر من مصادر أخرى — المقاطع، دفتر الشروط التقنية، الفرضيات المكتوبة — وتُضاف إلى الرصد. إن حصر الكميات الذي يخلط بين الطول الخطي المقروء على المخطط والطول الخطي الواجب تركيبه يكون خاطئًا بطبيعته، مهما بلغت دقة الرسم.",
+      s5Titre: "عد الرموز",
+      s5P1: "يستغرق عد مقابس طابق مكاتب يدويًا ساعة كاملة، ويجب إعادته مع كل تعديل للمخطط. هذه هي المهمة التي تخدمها الأتمتة على أفضل وجه — شريطة معرفة ما يمكنها فعله وما لا يمكنها.",
+      s5P2: "المبدأ هو <strong>التعرّف على الأنماط</strong>: يُحدَّد الرمز مرة واحدة، في المفتاح التوضيحي أو على المخطط، ويبحث البرنامج في الصفحة عمّا يشبهه. مقياس التشابه الذي يستخدمه Kantibat هو ارتباط متقاطع معياري، وهو حساب حتمي لا يستعين بأي ذكاء اصطناعي ويُعطي النتيجة نفسها في كل تنفيذ.",
+      s5H3: "ما يُعدّ جيدًا، وما يُفشل عملية العد",
+      s5P3: "ينجح العد الآلي في الرموز المتكررة المرسومة بشكل متطابق. ويفشل، أو يتدهور أداؤه، في عدة حالات سيتعرف عليها كل خبير حصر كميات:",
+      s5Li1: "الرمز المرسوم بلون مختلف عن اللون الذي استُخدم كنموذج؛",
+      s5Li2: "الرمز المرسوم يدويًا بخط حر، الذي لا يتكرر أبدًا بالطريقة نفسها؛",
+      s5Li3: "الرمز المغطى جزئيًا بنص أو بُعد أو كابل؛",
+      s5Li4: "معدتان مختلفتان لا تفترقان إلا بحرف واحد مكتوب داخلهما؛",
+      s5Li5: "مخطط لا تُرسم فيه المعدة نفسها بالطريقة نفسها من طابق إلى آخر.",
+      s5P4: "من هنا تأتي <strong>عتبة التشابه</strong>: فوقها تُحفظ حالة الظهور، وتحتها تُتجاهل. خفضها يكشف الرموز الفائتة ويُدخل نتائج زائفة؛ ورفعها يُحدث العكس. لا توجد عتبة صحيحة لجميع المخططات، وهذا هو السبب الجوهري في أن العد الآلي يُقدَّم دائمًا باعتباره <strong>اقتراحًا يجب التحقق منه</strong>، وليس نتيجة نهائية أبدًا. في Kantibat، تظل العلامات التي يضعها العد موسومة بـ«مقترحة» ولا تدخل في أي مجموع ما لم يتحقق منها إنسان.",
+      s6Titre: "عندما يكون ملف DXF أو DWG متاحًا",
+      s6P1: "يُغيّر ملف التصميم بمساعدة الحاسوب طبيعة العمل. فالهندسة فيه حقيقية: يمتلك كل قطعة إحداثيات بوحدة الرسم، وتفصل الطبقات المهام المختلفة، وتحمل الكتل اسم المعدة التي تمثلها. لم تعد مسألة المقياس مطروحة — إذ يحمل الملف وحدته الخاصة — ويمكن للعد الاعتماد على مرات ظهور كتلة معينة بدلًا من الاعتماد على تشابه البكسلات.",
+      s6P2: "في الواقع العملي، يُوزَّع ملف الاستشارة بصيغة PDF. أما ملف DWG فيُحصل عليه بناءً على الطلب، وأحيانًا في وقت متأخر، وغالبًا بشكل جزئي، وأحيانًا لا يُحصل عليه أبدًا: إذ تحتفظ إدارة المشروع به غالبًا للشركة الفائزة بالصفقة. لذلك يعمل خبير حصر الكميات بصيغة PDF افتراضيًا، وبصيغة DWG عند توفر الحظ. يقرأ Kantibat ملفات DWG من الإصدار 2000 إلى 2026 مباشرة، بمحرك قراءة خاص به دون الحاجة إلى تثبيت أي محوّل خارجي، ويقرأ أيضًا ملفات DXF.",
+      s7Titre: "ترتيب المخططات حسب المبنى والطابق",
+      s7P1: "تمثل مهمة تقنية متوسطة الحجم عشرات اللوحات. لا معنى لكمية دون معرفة طابقها: أربعون مقبسًا لا تعني شيئًا ما دام لا يُعرف إن كانت في الطابق الأرضي أو موزعة على أربعة طوابق، ولا يمكن مراجعة حصر الكميات إلا طابقًا بطابق.",
+      s7P2: "تتبع أسماء ملفات ملف الاستشارة، في الغالب، اصطلاحًا معينًا — رقم مراجعة، ومبنى، وطابق، ومهمة. يتيح ذلك اقتراح ترتيب آلي، لكنه لا يُضمن أبدًا: فمخطط سيّئ التسمية يُنسب افتراضيًا إلى الطابق الخاطئ يُنتج حصر كميات متسقًا لكنه خاطئ. يُقترح الإسناد؛ ويجب تأكيده.",
+      s8Titre: "ما لا يُقاس على المخطط",
+      s8P1: "جزء من حصر الكميات لا يوجد على المخططات، ولن تجده أي أداة هناك:",
+      s8Li1: "أطوال الكابلات، التي تعتمد على المسار الفعلي والاحتياطيات؛",
+      s8Li2: "الفتحات، وأعمال السد ضد الحريق، والترميمات، التي تُستنتج من نقاط العبور؛",
+      s8Li3: "المعدات الموصوفة في دفتر الشروط التقنية لكن غير الممثَّلة بيانيًا؛",
+      s8Li4: "كل ما يندرج ضمن فرضية تنفيذ — التثبيتات، والدعامات، والأعمال التبعية.",
+      s8EncartTitre: "القاعدة",
+      s8EncartP: "يجب أن تكون الكمية موثقة — مقاسة أو معدودة — أو موسومة بـ«يجب حصرها». يُشار إلى السطر الذي لا يمكن تسعيره؛ ولا يُملأ برقم معقول. حصر الكميات الذي تُملأ فيه السطور غير المؤكدة بصمت أخطر من حصر كميات غير مكتمل، لأنه لا شيء، عند المراجعة، يميز الرقم المرصود من الرقم المفترض.",
+      s9Titre: "التحقق من حصر الكميات",
+      s9P1: "يُراجَع حصر الكميات بالإجابة عن ثلاثة أسئلة، سطرًا بسطر:",
+      s9Li1: "<strong>من أين جاء هذا الرقم؟</strong> أي لوحة، وأي مسار، وأي علامات.",
+      s9Li2: "<strong>تحت أي مقياس تم رصده؟</strong> الطول بلا مقياس مُحدَّد ليس طولًا.",
+      s9Li3: "<strong>ماذا تحقق منه إنسان؟</strong> الاقتراح الآلي غير المُراجَع ليس حصر كميات.",
+      s9P2: "هذا ما يجب أن يتيحه مسوّغ حصر الكميات: بالنسبة لكل لوحة، قائمة القياسات، وكمياتها، ووحداتها، وعدد العلامات الموضوعة، وما تبقى حصره. من دون هذه الوثيقة، لا يمكن التحقق من حصر الكميات — فإما أن يُصدَّق أو يُعاد إجراؤه.",
+      suiteP1: "<strong>أي برنامج لهذا العمل</strong> — JustBIM وQuoter Plan وCalculoCAD وQuantiplan وE-Plans وKantibat، بناءً على ما تعلنه الجهات الناشرة: <a href=\"/comparatif-logiciels-metre/\">المقارنة</a>.",
+      suiteP2: "<strong>عن Kantibat نفسه</strong> — ما يقرأه، وما يفعله بمخططاتكم: <a href=\"/#questions\">الأسئلة الشائعة</a>.",
+      suiteP3: "<strong>التحقق من كميات جدول DPGF</strong> — الطريقة في خمس خطوات ونقاط مراجعة لكل تخصص: <a href=\"/verifier-metre-dpgf/\">التحقق من حصر كميات DPGF على مخططات PDF</a> (بالفرنسية).",
+      suiteRetour: "العودة إلى الرئيسية",
+      cartoucheTitre: "الخانة التعريفية",
+      champDocument: "المستند",
+      champDocumentValeur: "حصر الكميات على مخططات PDF، كيف تتم العملية",
+      champEditeur: "الناشر",
+      champContact: "التواصل",
+      avertissement: "تصف هذه الصفحة ممارسة مهنية وحدود أداة؛ وهي لا تحل محل الوثائق المكتوبة لصفقة ما، ولا محل تقدير خبير حصر الكميات. تبقى الكميات المُدرجة في وثيقة تعاقدية على مسؤولية من يوقعها.",
+      pied: "© 2026 Kantibat · استضافة الموقع لدى GitHub, Inc.، سان فرانسيسكو، الولايات المتحدة · استضافة الخدمة والبيانات لدى OVH SAS، 2 rue Kellermann، 59100 Roubaix، فرنسا · <a href=\"/tarifs/\">الأسعار</a> (بالفرنسية) · <a href=\"https://api.kantibat.com/connexion\">مساحة العميل</a> (بالفرنسية) · <a href=\"/mentions-legales/\">إشعار قانوني</a> (بالفرنسية) · تحديث أغسطس 2026"
+    }
+  };
+  var HORS_DOM = {};
+  function demarrer() { window.KantibatLangue.init(TRADUCTIONS, HORS_DOM); }
+  if (window.KantibatLangue) { demarrer(); } else { document.addEventListener("DOMContentLoaded", demarrer); }
+})();
+</script>
+<script src="/discussion.js" defer=""></script>
+
+
+<!-- Le bandeau d'incident. Ce site est sur un autre hébergement que
+     `api.kantibat.com` : le jour où le serveur tombe, ces pages restent
+     debout tandis que chacun de leurs liens vers le serveur mène au vide.
+     Ce script le constate et le dit. `defer`, et la page reste entière sans
+     lui. Voir `site/sonde-api.js`. -->
+<script src="/sonde-api.js" defer=""></script>
+<script src="/audience.js" defer=""></script>
+<script src="/bandeau-v1.js" defer=""></script>
+
+
+</body></html>

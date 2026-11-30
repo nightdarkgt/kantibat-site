@@ -1,0 +1,2300 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.kantibat.com; media-src 'self' https://api.kantibat.com; font-src 'self'; frame-src 'none'; form-action 'self'; base-uri 'self'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script>try{if(window.top!==window.self){window.top.location=window.self.location}}catch(e){document.documentElement.style.display='none'}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nouveautés — Kantibat</title>
+<meta name="description" content="Journal des versions de Kantibat : ce que chaque version apporte, dans l'ordre des publications.">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://kantibat.com/nouveautes/">
+<link rel="alternate" hreflang="fr" href="https://kantibat.com/nouveautes/">
+<link rel="alternate" hreflang="en" href="https://kantibat.com/news/">
+<link rel="alternate" hreflang="x-default" href="https://kantibat.com/nouveautes/">
+<!-- Aperçu de partage : adresse ABSOLUE (T346). Un réseau qui reprend la page
+     ne sait pas de quel domaine elle vient, et un chemin relatif ne lui donne
+     aucune image. -->
+<meta property="og:title" content="Nouveautés de Kantibat">
+<meta property="og:description" content="Ce que chaque version de Kantibat apporte, dans l'ordre des publications.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kantibat.com/nouveautes/">
+<meta property="og:site_name" content="Kantibat">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:image" content="https://kantibat.com/images/kantibat-512.png">
+<meta property="og:image:alt" content="Icône de Kantibat : un plan et sa ligne de cote entre deux points de mesure.">
+<meta name="twitter:image" content="https://kantibat.com/images/kantibat-512.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/images/kantibat-180.png">
+<style>
+  /* ──────────────────────────────────────────────────────────────────────
+     Page de fond — mêmes jetons que l'accueil, VOLONTAIREMENT recopiés.
+     Un fichier de style partagé serait une deuxième requête et une seconde
+     chance de déployer une page sans son habillage ; le bloc `:root`
+     ci-dessous est donc identique à celui d'`index.html`, et doit le rester
+     (voir LISEZMOI, « Les pages de fond »). Aucune ressource externe.
+     ────────────────────────────────────────────────────────────────────── */
+  /* ── Les polices, servies par le site lui-même ────────────────────────
+     Barlow (texte), Barlow Condensed (titres) et JetBrains Mono (relevés), sous
+     licence OFL — le texte des deux licences est déposé avec elles, dans
+     `polices/`.
+
+     DÉPOSÉES avec la page, jamais appelées chez Google : la règle « aucune
+     ressource externe » vaut aussi pour une police, et une requête vers
+     `fonts.gstatic.com` dirait à un tiers qui lit la page d'un produit dont
+     l'argument est que rien ne quitte le poste.
+
+     Deux sous-ensembles par graisse : `latin` sert le français, l'anglais,
+     l'allemand et l'espagnol, `vietnamese` le vietnamien. Le chinois, le coréen
+     et l'arabe retombent sur les polices du système, comme avant — aucune
+     police libre ne les couvre sans peser plusieurs mégaoctets, et les trois
+     familles n'en dessinent de toute façon pas les caractères.
+
+     `font-display: swap` : le texte s'affiche tout de suite dans la police de
+     repli, puis bascule. Un titre invisible le temps du chargement serait pire
+     qu'un titre qui change d'allure une fois.
+     ────────────────────────────────────────────────────────────────────── */
+  @font-face {
+    font-family: "Barlow"; font-style: normal; font-weight: 400; font-display: swap;
+    src: url("../polices/Barlow-400-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  @font-face {
+    font-family: "Barlow"; font-style: normal; font-weight: 400; font-display: swap;
+    src: url("../polices/Barlow-400-vietnamese.woff2") format("woff2");
+    unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+  }
+  @font-face {
+    font-family: "Barlow"; font-style: normal; font-weight: 600; font-display: swap;
+    src: url("../polices/Barlow-600-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  @font-face {
+    font-family: "Barlow"; font-style: normal; font-weight: 600; font-display: swap;
+    src: url("../polices/Barlow-600-vietnamese.woff2") format("woff2");
+    unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+  }
+  @font-face {
+    font-family: "Barlow"; font-style: normal; font-weight: 700; font-display: swap;
+    src: url("../polices/Barlow-700-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  @font-face {
+    font-family: "Barlow"; font-style: normal; font-weight: 700; font-display: swap;
+    src: url("../polices/Barlow-700-vietnamese.woff2") format("woff2");
+    unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+  }
+  @font-face {
+    font-family: "Barlow Condensed"; font-style: normal; font-weight: 700; font-display: swap;
+    src: url("../polices/BarlowCondensed-700-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  @font-face {
+    font-family: "Barlow Condensed"; font-style: normal; font-weight: 700; font-display: swap;
+    src: url("../polices/BarlowCondensed-700-vietnamese.woff2") format("woff2");
+    unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+  }
+  @font-face {
+    font-family: "JetBrains Mono"; font-style: normal; font-weight: 400; font-display: swap;
+    src: url("../polices/JetBrainsMono-400-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  @font-face {
+    font-family: "JetBrains Mono"; font-style: normal; font-weight: 400; font-display: swap;
+    src: url("../polices/JetBrainsMono-400-vietnamese.woff2") format("woff2");
+    unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+  }
+
+  :root {
+    color-scheme: light;
+    --surface: #ffffff;
+    --papier: #f4f2ed;
+    --encre: #16181c;
+    --graphite: #5f636b;
+    --filet: #e6e2d8;
+    --filet-fort: #dcd8cf;
+    /* L'ACTION est bleue. Le terracotta tenait ce rôle et le tenait mal : il
+       disait à la fois « voici le repère » et « cliquez ici ». Le bleu ne dit
+       qu'une chose, et le jaune de surligneur reprend le repérage — c'est le
+       stabilo du métreur, devenu signature plutôt qu'objet à remplacer. */
+    --cote: #1f4fd0;
+    --surligneur: #f7e05a;
+    --marine: #16181c;
+    --titre: "Barlow Condensed", "Bahnschrift", "DIN Alternate", "Arial Narrow", ui-sans-serif, system-ui, sans-serif;
+    --texte: "Barlow", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --releve: "JetBrains Mono", ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  /* ── LA RACINE SUIT LA FENÊTRE ────────────────────────────────────────
+     CE BLOC EST LE MÊME SUR LES DIX-NEUF PAGES, à la virgule près, et c'est
+     tout l'intérêt qu'il présente. Il a d'abord vécu sur l'accueil seul — et
+     sur ses deux versions de langue, qui en sont la copie tirée par
+     `scripts/site-langue.mjs` : l'accueil grandissait au-delà de 1 920 px
+     pendant que les seize PAGES DE DOCUMENT restaient figées à 17 px, si bien
+     qu'on passait de l'une à l'autre sur un grand écran et que le texte
+     fondait d'un cinquième. Le poser sur
+     `/installer` n'a fait que déplacer la marche d'un cran. Une échelle qui ne
+     vaut pas pour toutes les pages n'est pas une échelle, c'est un écart de
+     plus à retenir — `tests/unit/site-theme-partage.test.ts` le tient
+     désormais avec le reste du chrome.
+
+     `+ 5.4px` n'est pas un réglage à l'œil : c'est l'ordonnée qui fait passer
+     la droite par 16 px À 1 920 PX exactement. SOUS CETTE LARGEUR RIEN NE
+     BOUGE — tout écran d'ordinateur portable rend la page au pixel près comme
+     elle a été validée, et c'est la contrainte qui a dicté la pente, pas
+     l'inverse. Le plafond de 24 px est atteint à 3 380 px.
+
+     TOUT CE QUI EST EN `rem` SUIT, ET C'EST CE QU'ON ACHÈTE : la colonne de la
+     page, ses marges, son pied. Une largeur en `px` posée ici ne suivrait pas
+     et ferait diverger la page de sa propre colonne sur un grand écran ; il
+     n'y en a aucune, et il ne faut pas en introduire.
+
+     `vw` À LA RACINE SE PAIE, et il faut le savoir : les unités de fenêtre ne
+     suivent pas le zoom du navigateur. Le plancher en `px` est ce qui sauve le
+     critère WCAG 1.4.4 — il est atteint dès qu'on zoome, et le zoom reprend
+     alors la main entièrement.
+
+     Les points de rupture ne bougent PAS : une requête de média en `rem` se
+     calcule sur la racine INITIALE (16 px), jamais sur celle-ci. `40rem` vaut
+     donc toujours 640 px de fenêtre, et le repli du téléphone tombe où il
+     tombait. */
+  html {
+    -webkit-text-size-adjust: 100%;
+    font-size: clamp(16px, .55vw + 5.4px, 24px);
+  }
+  body {
+    margin: 0;
+    background: var(--surface);
+    color: var(--encre);
+    font-family: var(--texte);
+    /* 17px à la racine de 16 : le corps suit l'échelle au lieu d'être figé. */
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+
+  /* 44rem et non les 76rem de l'accueil : ici tout est du texte suivi, et une
+     ligne de 1200 px ne se lit pas — l'œil perd le début de la suivante. La
+     feuille est donc réglée sur la MESURE du texte, si bien que le bandeau, la
+     colonne, le cartouche et le pied s'alignent sur un seul bord. */
+  .feuille { max-width: 44rem; margin: 0 auto; padding: 0 clamp(1.25rem, 4vw, 2rem); }
+
+  /* ── Bandeau ─────────────────────────────────────────────────────────── */
+  /* ---- LE SOCLE (F980) — le fond et le filigrane de la porte du client.
+         Mêmes jetons, même tracé, même opacité que `api.kantibat.com` et que
+         `/tarifs/`, qui l'a porté le premier.
+         ⚠️ LA TEINTE SE COMPOSE À PARTIR DE `--cote` au lieu de réclamer un
+         jeton `--cote-doux` : le bloc `:root` de ces pages est une recopie
+         de celui de l'accueil (LISEZMOI, « Les pages de fond »), et y ajouter
+         une variable les ferait diverger de leur modèle. ---- */
+  .socle {
+    position: relative; overflow: hidden;
+    border-bottom: 1px solid var(--filet);
+    background:
+      radial-gradient(120% 90% at 8% 0%, color-mix(in srgb, var(--cote) 9%, #fff) 0%, transparent 62%),
+      linear-gradient(155deg, var(--papier) 0%, var(--surface) 100%);
+  }
+  /* Le filigrane est DERRIÈRE et ne prend jamais le clic : c'est un fond, pas
+     un dessin qu'on vient lire. Son voisin repasse donc en « relative », sans
+     quoi le texte glisserait dessous. */
+  .socle .filigrane {
+    position: absolute; right: -4%; bottom: -18%; width: 42%;
+    color: var(--cote); opacity: .13; pointer-events: none;
+  }
+  .socle > .feuille { position: relative; }
+  /* ---- LE BANDEAU TIENT LE BORD DE LA PAGE (F980) ----
+         Il vivait DANS la colonne de lecture (52 rem, centrée), si bien que sur
+         un écran large la marque et le retour flottaient au milieu du vide —
+         relevé par l'Éditeur le 2026-08-22, flèche tracée jusqu'au bord gauche.
+         Un retour « à gauche » ne veut pas dire « à gauche d'une colonne
+         centrée » : il veut dire au bord, là où la main va le chercher.
+
+         Le débordement vaut la moitié de (fenêtre − 56 rem), soit toujours
+         2 rem de MOINS que la marge libre réelle — ces 2 rem couvrent la barre
+         de défilement, que `100vw` compte et que la feuille ne voit pas. Nul
+         sous 56 rem de fenêtre : sur mobile, le bandeau reste dans sa colonne,
+         qui EST déjà la largeur de l'écran. ---- */
+  /* ---- LE RETOUR PASSE DEVANT LA MARQUE (2026-08-23) ----
+         Demandé par l'Éditeur : le bouton « ← Accueil » est le PREMIER objet du
+         bandeau, le logotype le second. Ce que ça répare tient au sens de
+         lecture — en français, l'œil et le pouce partent du coin haut-gauche,
+         et c'est là qu'on cherche la sortie d'une page de fond. La marque y
+         était assise, si bien que le geste le plus fréquent tombait DERRIÈRE le
+         logotype, à une distance qui dépend de la longueur d'un mot.
+
+         RIEN D'AUTRE NE CHANGE, et c'est le point : les deux mènent déjà à la
+         même page, le cadre et le corps du bouton restent ceux de F966, le
+         bandeau tient toujours le bord (F980). Seul l'ordre bascule.
+
+         MÊME ORDRE DANS L'ESPACE CLIENT (`kantibat-abonnements`, la feuille et
+         les portes), changé le même jour : les deux surfaces venaient à peine
+         de se rejoindre, elles ne doivent pas se remettre à diverger sur le
+         coin qu'on regarde en premier. ---- */
+  .bandeau {
+    display: flex; align-items: center; justify-content: flex-start;
+    gap: 1rem 1.5rem; flex-wrap: wrap;
+    padding: 1.5rem 0 1.25rem;
+    border-bottom: 1px solid var(--filet);
+    margin-inline: calc(-1 * clamp(0rem, (100vw - 56rem) / 2, 100rem));
+  }
+  .marque { font-size: 1.15rem; letter-spacing: .01em; color: var(--encre); text-decoration: none; }
+  .marque .eclair { color: var(--graphite); margin-right: .12em; }
+  .marque strong { color: var(--cote); font-weight: 700; }
+  /* Pas de SÉLECTEUR de langue ici : la version anglaise (`/news/`) est une
+     page à part, liée par `hreflang` et, depuis F2189, par un simple lien
+     sous le titre (« Read in English »), qui se suit sans script. Son adresse ne porte pas de
+     préfixe `/en/` : contrairement à l'accueil, elle n'a jamais été publiée
+     ni indexée, et un mot anglais dans l'adresse pèse pour le référencement
+     anglophone — ce que `/en/` ne dit à personne avant d'ouvrir la page. */
+  /* ---- LE BOUTON DE RETOUR (F966) ----
+         Demandé par l'Éditeur le 2026-08-22, deux captures comparées : celle du
+         site, où « ← ACCUEIL » sortait en 0,7 rem gris, capitales espacées, à
+         l'autre bout du bandeau — et celle de l'espace client
+         (`api.kantibat.com/connexion`), où le retour est un vrai bouton bordé,
+         à GAUCHE, sous la marque. « Pourquoi le bouton retour est différent ? »
+
+         Il n'y avait aucune raison, et le petit était le mauvais : la sortie
+         d'une page de fond est le geste qu'on cherche quand on a fini de lire,
+         et il était rendu à la taille d'une mention légale, du côté où l'œil ne
+         va pas en français.
+
+         ⚠️ LA PAGE MODÈLE VIT DANS UN AUTRE DÉPÔT (`kantibat-abonnements`) :
+         c'est cette forme-ci qui la rejoint, l'inverse n'est pas possible d'ici.
+         Ce qui est repris est ce qui se voit — cadre, taille de corps, place à
+         gauche —, pas le libellé : « Le site kantibat.com » nomme un domaine
+         qu'on quitte, ce qui n'a pas de sens à l'intérieur du site.
+
+         La flèche est DÉCORATIVE (`aria-hidden`) : un lecteur d'écran annonce
+         « Accueil », et non « flèche vers la gauche Accueil ». ---- */
+  .retour-accueil {
+    display: inline-flex; align-items: center; gap: .45rem;
+    padding: .42rem .85rem;
+    background: var(--surface);
+    border: 1px solid var(--filet-fort);
+    border-radius: .35rem;
+    color: var(--encre); text-decoration: none;
+    font-size: .92rem; font-weight: 600;
+    white-space: nowrap;
+  }
+  .retour-accueil:hover { border-color: var(--cote); color: var(--cote); }
+  .retour-accueil .fleche { line-height: 1; opacity: .8; }
+
+  /* ── Titre ───────────────────────────────────────────────────────────── */
+  .entete { padding: clamp(2.6rem, 7vw, 4rem) 0 clamp(1.6rem, 4vw, 2.4rem); }
+  .surtitre {
+    font-family: var(--releve);
+    font-size: .72rem; letter-spacing: .16em; text-transform: uppercase;
+    color: var(--graphite);
+    margin: 0 0 1.1rem;
+  }
+  h1 {
+    font-family: var(--titre);
+    font-weight: 700;
+    font-size: clamp(2.1rem, 5.5vw, 3.4rem);
+    line-height: 1.02; letter-spacing: -.005em;
+    margin: 0; max-width: 20ch;
+  }
+  .chapo {
+    font-size: clamp(1.02rem, 2.2vw, 1.15rem);
+    color: #33312e;
+    margin: 1.5rem 0 0;
+  }
+  /* F2189 — le lien vers l'autre langue, sous le titre. DISCRET : une
+     ligne en petit, gris, soulignée au survol — la page parle d'abord de ses
+     versions, pas de sa traduction. */
+  .autre-langue {
+    font-size: .85rem;
+    margin: .7rem 0 0;
+  }
+  .autre-langue a {
+    color: var(--graphite);
+    text-decoration-color: var(--filet-fort); text-underline-offset: 3px;
+  }
+  .autre-langue a:hover { color: var(--cote); text-decoration-color: var(--cote); }
+
+  /* ── Corps ───────────────────────────────────────────────────────────
+     Une seule colonne, sans largeur propre : c'est la feuille qui la borne,
+     et les filets de section courent donc exactement d'un bord à l'autre du
+     bandeau. Deux largeurs pour une même page en fabriqueraient deux. */
+  .corps { padding-bottom: 1rem; }
+  .bloc { padding: clamp(2rem, 4vw, 2.8rem) 0 0; }
+  .bloc h2 {
+    font-family: var(--titre);
+    font-weight: 600;
+    font-size: clamp(1.45rem, 3.2vw, 1.85rem);
+    line-height: 1.14; letter-spacing: .005em;
+    margin: 0 0 .9rem;
+    padding-top: 1.6rem;
+    border-top: 1px solid var(--filet);
+  }
+  .bloc h3 {
+    font-family: var(--titre);
+    font-weight: 600;
+    font-size: 1.12rem; letter-spacing: .005em;
+    margin: 1.8rem 0 .4rem;
+  }
+  .bloc p { margin: 0 0 1rem; }
+  .bloc ul { margin: 0 0 1rem; padding-left: 1.2rem; }
+  .bloc li { margin-bottom: .55rem; }
+  .bloc li::marker { color: var(--cote); }
+  .bloc strong { font-weight: 600; }
+  .bloc a { color: var(--cote); text-decoration-color: var(--filet-fort); text-underline-offset: 3px; }
+  .bloc a:hover { text-decoration-color: var(--cote); }
+  a:focus-visible { outline: 2px solid var(--cote); outline-offset: 3px; }
+
+  /* Encart : le papier chaud en surface SECONDE, un filet terracotta en
+     signal. Réservé à ce qui engage — jamais pour mettre en avant. */
+  .encart {
+    background: var(--papier);
+    border: 1px solid var(--filet);
+    border-left: 3px solid var(--cote);
+    border-radius: 8px;
+    padding: 1.1rem 1.25rem;
+    margin: 0 0 1rem;
+  }
+  .encart p:last-child { margin-bottom: 0; }
+  .encart .intitule-encart {
+    display: block; margin-bottom: .45rem;
+    font-family: var(--releve);
+    font-size: .66rem; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--cote);
+  }
+
+  /* ── Suite et cartouche ──────────────────────────────────────────────── */
+  .suite {
+    margin: clamp(2.4rem, 5vw, 3.2rem) 0 0;
+    padding-top: 1.6rem;
+    border-top: 1px solid var(--filet);
+  }
+  .suite p { margin: 0 0 .6rem; }
+  .cartouche {
+    border: 1px solid var(--filet);
+    background: var(--papier);
+    border-radius: 10px; overflow: hidden;
+    margin: clamp(2.6rem, 5vw, 3.5rem) 0 2.75rem;
+  }
+  .cartouche-titre {
+    font-family: var(--releve);
+    font-size: .68rem; letter-spacing: .16em; text-transform: uppercase;
+    color: var(--graphite);
+    padding: .7rem 1.1rem;
+    border-bottom: 1px solid var(--filet);
+    margin: 0;
+  }
+  .cartouche-grille { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .champ {
+    padding: .85rem 1.1rem;
+    border-right: 1px solid var(--filet);
+    border-bottom: 1px solid var(--filet);
+  }
+  .champ:last-child { border-right: none; }
+  .champ dt {
+    font-family: var(--releve);
+    font-size: .64rem; letter-spacing: .13em; text-transform: uppercase;
+    color: var(--graphite); margin-bottom: .3rem;
+  }
+  .champ dd { margin: 0; font-size: .92rem; }
+  .champ a { color: var(--encre); text-decoration-color: var(--filet-fort); text-underline-offset: 3px; }
+  .champ a:hover { text-decoration-color: var(--cote); }
+  .avertissement { padding: .9rem 1.1rem; margin: 0; font-size: .86rem; color: var(--graphite); max-width: 62ch; }
+
+  .pied {
+    max-width: 44rem; margin: 0 auto;
+    padding: 0 clamp(1.25rem, 4vw, 2rem) 3rem;
+    font-family: var(--releve);
+    font-size: .66rem; letter-spacing: .06em;
+    color: var(--graphite);
+    text-align: center; line-height: 1.9;
+  }
+
+  /* Le pied porte désormais UN lien, celui des mentions légales — obligatoire
+     et attendu à cet endroit précis. Il prend la couleur du pied plutôt que le
+     bleu d'action : ce n'est pas un appel, c'est une formalité qu'on doit
+     pouvoir trouver. Le soulignement discret suffit à le désigner. */
+  .pied a { color: inherit; text-decoration-color: var(--filet-fort); text-underline-offset: 3px; }
+  .pied a:hover { color: var(--encre); text-decoration-color: currentColor; }
+
+  @media (max-width: 62rem) {
+    .cartouche-grille { grid-template-columns: repeat(2, 1fr); }
+    .champ:nth-child(2n) { border-right: none; }
+  }
+  @media (max-width: 40rem) {
+    body { font-size: 16px; }
+    .cartouche-grille { grid-template-columns: 1fr; }
+    .champ { border-right: none; }
+  }
+</style>
+
+<style>
+  /* Le journal : une version = un bloc, la plus récente en premier. Le numéro
+     et la date tiennent la même ligne — c'est le couple qu'on cherche quand on
+     vient vérifier si le poste est à jour. */
+  .version { margin: 0 0 2.5rem; }
+  .version-entete {
+    display: flex; flex-wrap: wrap; align-items: baseline; gap: .75rem;
+    padding-bottom: .4rem; margin-bottom: 1rem;
+    border-bottom: 1px solid var(--filet, #e6e2d8);
+  }
+  .version-numero { margin: 0; font-size: 1.45rem; }
+  .version-date { font-family: var(--police-donnee, monospace); font-size: .95rem; color: #6b6558; }
+  /* La version en tête de page est celle qu'on télécharge : elle se distingue,
+     sans pastille de couleur — la place et le mot suffisent. */
+  .version-derniere { font-size: .8rem; letter-spacing: .04em; text-transform: uppercase; color: #7c2d12; }
+  .entrees { margin: 0; padding-left: 1.15rem; }
+  .entrees li { margin: 0 0 .9rem; line-height: 1.6; }
+  .journal-note { margin: .25rem 0 1.25rem; font-size: .95rem; color: #6b6558; font-style: italic; }
+  /* Le lien vers le banc (F1735), dans le chapeau : le bleu d'action du site. */
+  .chapo a { color: var(--cote); text-decoration-color: var(--filet-fort); text-underline-offset: 3px; }
+  .chapo a:hover { text-decoration-color: var(--cote); }
+</style>
+</head>
+<body>
+
+<!-- ══ LE SOCLE — LA SIGNATURE DE LA PORTE DU CLIENT, SUR TOUTES LES PAGES (F980) ══
+     Demandé par l'Éditeur le 2026-08-22, deux captures comparées : cette
+     page-ci, blanche, contre `api.kantibat.com/connexion`, qui porte le
+     dégradé papier et le filigrane du métré. « Pourquoi je n'ai pas le thème
+     Kantibat comme en PJ2 ? »
+
+     La réponse était : parce qu'il n'existait que sur `/tarifs/`. Il y avait
+     été porté au motif que c'est « la seule page du site où l'on engage de
+     l'argent » — vrai le jour où on l'a écrit, faux depuis : la page
+     d'installation est celle où l'on télécharge un exécutable que Windows va
+     signaler, et « la page a-t-elle l'air vraie » y pèse au moins autant.
+
+     RIEN N'EST CHARGÉ, et c'est la moitié de l'intérêt : le dégradé sort des
+     jetons, le filigrane est un tracé écrit dans le document. Aucune requête
+     ne part vers un tiers. ══ -->
+<div class="socle">
+  <svg class="filigrane" viewBox="0 0 320 240" fill="none"
+    stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
+    <path d="M40 200V70l70-38 70 38v130"/>
+    <path d="M110 200v-56h44v56"/>
+    <path d="M180 200V108h100v92"/>
+    <path d="M204 132h24v24h-24zM248 132h20v24h-20zM204 168h24v20h-24z"/>
+    <path d="M62 96h34v30H62z"/>
+    <path d="M20 214h280" stroke-dasharray="1 7"/>
+    <path d="M40 224v10M180 224v10M40 229h140" stroke-width="1.4"/>
+    <path d="M36 226l4 3-4 3M184 226l-4 3 4 3" stroke-width="1.4"/>
+    <path d="M306 108v92M301 108h10M301 200h10" stroke-width="1.4"/>
+  </svg>
+<div class="feuille">
+
+  <header class="bandeau">
+    <a class="retour-accueil" href="/"><span class="fleche" aria-hidden="true">←</span> Accueil</a>
+    <a class="marque" href="/"><span class="eclair" aria-hidden="true">⌁</span> Kanti<strong>bat</strong></a>
+  </header>
+
+  <div class="entete">
+    <p class="surtitre">Journal des versions</p>
+    <h1>Nouveautés</h1>
+    <p class="autre-langue"><a href="/news/" lang="en" hreflang="en">Read in English</a></p>
+    <p class="chapo">Ce que chaque version de Kantibat apporte, dans l'ordre des publications. La version 1 est sortie en novembre 2026 ; toutes les versions, la version 1 comprise, sont listées plus bas, une par une. Ce que chaque version change au comptage, mesuré version après version : <a href="/banc/">le banc de comptage</a>.</p>
+  </div>
+</div>
+</div>
+
+<div class="feuille">
+<main class="corps">
+<!-- DÉBUT JOURNAL — engendré depuis CHANGELOG.md par `npm run site:nouveautes`.
+     NE RIEN ÉCRIRE ICI À LA MAIN : la prochaine génération l'effacerait, et le
+     texte publié doit rester celui que le dépôt a validé. Une nouveauté s'écrit
+     dans CHANGELOG.md, puis se régénère. -->
+    <div class="encart" id="note-ia">
+      <span class="intitule-encart">Kantibat n'embarque aucune IA</span>
+      <p>Depuis la version 1.0.4, Kantibat n'embarque aucune intelligence artificielle. Les entrées plus anciennes de ce journal parlent d'une IA locale expérimentale et d'une connexion à un serveur d'IA d'entreprise : ces deux options ont été retirées, et chaque entrée dit ce qui était vrai à sa date.</p>
+    </div>
+
+    <section class="version bloc" id="v1.0.8">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 1.0.8</h2>
+        <time class="version-date" datetime="2026-11-29T13:45">29 novembre 2026 à 13 h 45</time>
+        <span class="version-derniere">Dernière version</span>
+      </div>
+      <ul class="entrees">
+        <li>Le tableau des quantitatifs perd les colonnes « Chute » et « Qté nette » : la quantité d'une ligne est la quantité mesurée sur le plan, et c'est elle qui part au report et aux documents.</li>
+        <li>Comptage : les copies proposées avant « Valider » ne cachent plus le symbole du plan.</li>
+        <li><strong>Site en anglais, relu</strong> — une seule convention, l'anglais britannique, avec « takeoff » sans trait d'union ; des calques du français corrigés (« not supported » au lieu de « not served », « Workspace » au lieu de « Workshop », « PDF record » pour le justificatif) ; CCTP et DPGF expliqués à leur première occurrence ; la page du banc dit « to be measured ».</li>
+        <li>Dans Paramètres, l'entrée « IA » se nomme désormais « Apprentissage » : elle ne contenait plus que la mémoire locale de vos corrections de comptage.</li>
+        <li>« Scanner légende » sur un plan scanné ne parle plus de « lecture par IA » : il dit que le plan n'a pas de texte lisible et qu'il faut pointer les symboles à la main.</li>
+        <li>Paramètres › Sauvegarde ne liste plus une « configuration IA » parmi ce que la sauvegarde ne contient pas.</li>
+      </ul>
+    </section>
+
+    <section class="version bloc" id="v1.0.7">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 1.0.7</h2>
+        <time class="version-date" datetime="2026-11-28T10:19">28 novembre 2026 à 10 h 19</time>
+      </div>
+      <ul class="entrees">
+        <li>La ligne de commande : <code>--sortie</code> n'écrase plus un fichier existant.</li>
+        <li>Sécurité : un dossier réseau (NAS, partage d'entreprise) ne s'ouvre plus qu'avec le bouton « Parcourir… » de l'explorateur de dossiers, qui ouvre la boîte de choix de Windows.</li>
+        <li>Ouvrir un plan d'un partage réseau (NAS) demande désormais une confirmation : une boîte du système vous demande d'ouvrir le fichier du partage, une seule fois par partage et par session.</li>
+        <li><strong>Les pages <code>/cli/</code> et <code>/mcp/</code> décrivent le justificatif PDF au présent</strong> : la commande <code>kantibat justificatif</code> et l'outil MCP du même nom écrivent le PDF à remettre au client, et le site ne dit plus « arrive avec la prochaine version ».</li>
+        <li><strong>La fiche du logiciel pour les moteurs de recherche est en anglais sur la page anglaise</strong> : sa description, sa catégorie, la mémoire, le stockage et le processeur demandés, la liste des fonctions et le statut y sont désormais écrits en anglais, au lieu de rester en français.</li>
+        <li><strong>Le site dit le même Mac partout, et le banc dit ce qu'il fait</strong> : les pages Documentation, Déploiement en entreprise, Entreprises, Comparatif et Tarifs indiquent que le paquet Mac est en version 0.6.15 (Apple Silicon) et que la Version 1 pour Mac est à venir.</li>
+        <li><strong>La mention « éprouvé sur macOS 26 (Tahoe) » dit quel paquet a été éprouvé</strong> : les pages Documentation, Tarifs et Installer écrivent « Paquet Mac 0.6.15 éprouvé sur macOS 26 (Tahoe) » dans les huit langues.</li>
+        <li><strong>Le tableau « Pourquoi passer par Kantibat » dit comment justifier les quantités au client, et se lit enfin sur téléphone</strong> : une huitième ligne, « Le dossier pour le client », indique que l'application remet le justificatif en PDF (le plan annoté, puis une ligne par article avec sa quantité, son unité et son nombre de repères) et le métré en Excel ou CSV, alors que la CLI et le MCP n'écrivent que l'aperçu du plan en HTML ou en PNG, pas le PDF.</li>
+        <li><strong>Les pages « La CLI de Kantibat » et « Brancher Kantibat en MCP » expliquent le PDF à remettre au client</strong> : la commande <code>kantibat justificatif</code> et l'outil MCP du même nom écrivent le plan annoté, avec un repère numéroté par symbole compté, puis une ligne par article avec sa quantité, son unité et son nombre de repères ; pour un plan DWG ou DXF, <code>--bloc</code> ou <code>--tout</code> (avec <code>--profil</code>) donnent le dessin du plan puis les blocs comptés, les longueurs en mètres et les surfaces en m².</li>
+        <li>La ligne de commande et le serveur MCP produisent le justificatif client en PDF : <code>kantibat justificatif &lt;plan.pdf&gt; --article L1 --article L2 --pdf justificatif.pdf</code>.</li>
+        <li>Le justificatif en PDF existe aussi pour les plans CAO (DWG, DXF) : <code>kantibat justificatif &lt;plan.dxf&gt; --bloc LUM-60 --pdf justificatif.pdf</code> (les blocs comptés) ou <code>--tout [--profil elec] --pdf justificatif.pdf</code> (le relevé complet : longueurs en m, surfaces en m², blocs comptés).</li>
+      </ul>
+    </section>
+
+    <section class="version bloc" id="v1.0.5">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 1.0.5</h2>
+        <time class="version-date" datetime="2026-11-27T10:12">27 novembre 2026 à 10 h 12</time>
+      </div>
+      <ul class="entrees">
+        <li><strong>Le Mac se dit partout de la même façon</strong> : « Mac : 0.6.15 (Apple Silicon), Version 1 pour Mac à venir », sans date ni « prochains jours ».</li>
+        <li><strong>Le banc de comptage ne promet plus « 100 % »</strong> : la note du cas « fil collé au boîtier » dit maintenant ce que fait le moteur — l'ancre se verrouille sur le contour fermé du boîtier, un repère par boîtier, aucun sur le fil — au lieu de garantir toutes les occurrences.</li>
+        <li><strong>Le banc de comptage a sa version anglaise</strong> : <code>/en/counting-benchmark/</code> montre les mêmes chiffres que <code>/banc/</code> — mêmes versions, même date, mêmes comptes —, puisque les deux pages sortent de la même génération.</li>
+        <li>Comptage : juste avant « Valider », les copies trouvées ressortent sur le plan.</li>
+        <li>Glisser un ou plusieurs plans dans la fenêtre les ajoute au projet et les ouvre aussitôt, un onglet par plan (jusqu'à 5 ; au-delà, ils entrent au projet et un message vous laisse choisir d'ouvrir les 5 premiers, tous ou aucun).</li>
+        <li><strong>L'écran « À propos » et les mentions légales disent la même chose que le site</strong> : Kantibat n'embarque aucune IA, on peut le piloter avec la sienne par la CLI ou le connecteur MCP, et aucune IA ne fixe un chiffre.</li>
+        <li>Dans le tableau des quantitatifs, la touche Entrée fait avancer la ligne que vous êtes en train de traiter : une fois le symbole scanné et nommé, « Compter » passe en bleu plein et Entrée lance le comptage ; une fois le comptage fini, c'est « Valider » qui est bleu et Entrée valide, puis la sélection passe à la prochaine ligne à traiter.</li>
+        <li>Comptage sur plan vectoriel : lorsque l'ancre retenue est décentrée dans le symbole encadré, chaque repère retrouvé est désormais recentré sur le centre du dessin du modèle (selon l'orientation de la copie), sans ajouter ni retirer aucun repère.</li>
+        <li>Comptage sur plan vectoriel : deux symboles reliés par un câble doublé ou une barre hachurée étroite de leur couleur ne sont plus fusionnés à tort en un seul repère au milieu du trait — chaque symbole est désormais compté à sa position réelle.</li>
+        <li>Tableau des quantitatifs : un clic droit sur sa barre de titre (ou la touche Menu, ou Maj + F10) ouvre la liste des colonnes, avec une case par colonne pour la masquer ou l'afficher — pratique quand votre métier n'utilise jamais « Montée / descente » ni « Raccordement ».</li>
+        <li><code>kantibat metrer --tout</code> (et l'outil MCP) rend le relevé complet d'un plan DWG ou DXF : tous les blocs comptés, la longueur de chaque calque tracé, l'aire de chaque calque hachuré.</li>
+        <li>La commande <code>kantibat metrer</code> (et l'outil MCP du même nom) mesure un plan DWG ou DXF : <code>--calque &lt;nom&gt;</code> rend la longueur tracée d'un calque, <code>--surface &lt;nom&gt;</code> l'aire de ses hachures, chaque quantité avec son unité et sa source.</li>
+        <li><strong>Le site s'ouvre en anglais, page de fond par page de fond</strong> : la configuration requise (<code>/en/documentation/</code>), le téléchargement (<code>/en/download/</code>), l'offre pour les entreprises (<code>/en/business/</code>), le déploiement sur un parc géré (<code>/en/enterprise-deployment/</code>), l'offre pour les établissements d'enseignement (<code>/en/schools/</code>) et les mentions légales (<code>/en/legal-notice/</code>) ont leur version anglaise, aux mêmes montants que la page française.</li>
+      </ul>
+    </section>
+
+    <section class="version bloc" id="v1.0.4">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 1.0.4</h2>
+        <time class="version-date" datetime="2026-11-26T11:00">26 novembre 2026 à 11 h 00</time>
+      </div>
+      <ul class="entrees">
+        <li>Dans la fenêtre « Tableau » détachée, la ligne d'aide « Double-cliquez une cellule pour la modifier… » ne prend plus de place : le tableau gagne une ligne, et l'indication reste lisible en survolant le tableau.</li>
+        <li>L'IA intégrée à Kantibat est retirée — l'IA locale expérimentale et la connexion à un serveur d'IA d'entreprise : la ligne de commande et le connecteur MCP les remplacent, avec l'IA de votre choix, même hébergée chez vous.</li>
+        <li>Le contrat de licence passe en version 1.6 : Kantibat n'embarque plus d'IA, et le contrat dit que vous pouvez le piloter avec la vôtre (ligne de commande, connecteur MCP), sous votre responsabilité.</li>
+        <li>La ligne de commande <code>kantibat</code> et le connecteur MCP lisent maintenant les plans DWG et DXF : <code>calques</code> donne l'unité, les calques et les blocs d'un plan ; <code>compter --bloc</code> compte chaque bloc demandé avec ses repères (un bloc absent est « à métrer », jamais zéro) ; <code>apercu --bloc --html</code> écrit une page locale qui dessine le plan et ses repères.</li>
+        <li><strong>Le comptage distingue désormais l'interrupteur étanche à disque plein de l'interrupteur simple à anneau creux</strong> : un modèle dont l'aplat évidé porte un grand disque noir plein refuse les copies dont le disque noir inscrit est inférieur à 0,85 pt.</li>
+      </ul>
+    </section>
+
+    <section class="version bloc" id="v1.0.3">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 1.0.3</h2>
+        <time class="version-date" datetime="2026-11-25T12:56">25 novembre 2026 à 12 h 56</time>
+      </div>
+      <ul class="entrees">
+        <li>Le tableau détaché sur le second écran gagne trois égards.</li>
+        <li>Depuis le tableau détaché sur le second écran, les boutons de ligne qui agissent sur le plan (Voir, Compter, Compter à la main, Parcourir, Re-détourer, Détourer ici, Exemplaire, Ajuster, Autres plans) fonctionnent : le clic ramène la fenêtre principale au premier plan et lance le geste sur le plan affiché, comme si vous aviez cliqué sous le plan.</li>
+        <li>Le tableau détaché sur le second écran est désormais exactement celui du panneau sous le plan : mêmes colonnes (masque, zone, équipement, quantité, marges, périmètre, chute, quantité nette, unité, symbole, icône, actions, commentaire), mêmes états (« à métrer — tracé gardé… », « repris — à métrer ici », « proposé ») et mêmes boutons de ligne.</li>
+        <li>Sur le second écran, le tableau détaché sait maintenant changer l'unité d'une ligne, régler son icône (forme, couleur, taille, épaisseur, trait, opacité, numérotation) avec le même panneau que sous le plan, masquer ses repères sur le plan affiché, et mettre une ligne à la corbeille.</li>
+        <li>Le premier comptage d'un symbole sur un plan dense est plus rapide : pour juger si le symbole est une simple bande ou s'il est absent du dessin, Kantibat ne peint plus le plan entier mais seulement la zone utile autour du cadre.</li>
+        <li>Une page pour vérifier un métré de DPGF sur plans PDF.</li>
+      </ul>
+    </section>
+
+    <section class="version bloc" id="v1.0.2">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 1.0.2</h2>
+        <time class="version-date" datetime="2026-11-24T16:48">24 novembre 2026 à 16 h 48</time>
+      </div>
+      <ul class="entrees">
+        <li>Depuis la fenêtre du tableau détachée, vous pouvez maintenant valider une ligne proposée : le bouton « Valider » est le même que celui du panneau sous le plan, dans la colonne « Actions », pour tous les plans du projet.</li>
+        <li>Dans la fenêtre du tableau détachée, « Tout le projet » se modifie maintenant pour tous les plans, pas seulement celui qui est affiché : double-cliquez sur le nom, la zone, la montée, le raccordement, la chute ou le commentaire d'une ligne de n'importe quel plan.</li>
+        <li>Quand vous détachez le tableau, sa fenêtre s'ouvre maintenant en plein écran sur l'autre écran, au lieu de se poser par-dessus le plan.</li>
+        <li>Depuis la fenêtre du second écran, vous pouvez maintenant modifier le tableau : double-cliquez sur le nom, la zone, la montée, le raccordement, la chute ou le commentaire d'une ligne, et la modification apparaît aussitôt dans la fenêtre principale — et inversement.</li>
+        <li>La fenêtre du second écran montre désormais le même tableau que le panneau sous votre plan : par défaut « Cette page », avec les colonnes du panneau (zone, équipement, quantité, marges, périmètre, chute, quantité nette, unité, icône, commentaire), le nom du plan, la page, « ✓ Enregistré » et le nombre de mesures.</li>
+        <li>Le tableau des quantitatifs et métrés peut maintenant s'afficher sur votre second écran directement depuis le plan ouvert : le bouton « ⇱ Détacher » se trouve à droite du bandeau du tableau, comme sur l'écran du projet.</li>
+        <li>Le site se met aux couleurs de Noël du 1er décembre au 6 janvier : flocons qui tombent, deux sapins et une guirlande lumineuse sur le bandeau de la Version 1.</li>
+        <li>Le comptage d'un symbole est plus rapide sur les plans denses : la recherche écarte plus tôt les emplacements qui ne peuvent pas ressembler au symbole.</li>
+        <li>Corrigé : la ligne de commande <code>kantibat</code> (et le serveur MCP) n'écrit plus d'avertissements de police de pdf.js (<code>Warning: TT: …</code>) sur la sortie d'erreur.</li>
+        <li>Comptage sur plan : un luminaire dont le symbole porte un dessin fin (les deux points de suspension du LU06) ne compte plus, comme ses copies, les tubes posés de biais qui n'en portent pas — sur un dossier témoin, le LU06 de la légende ne prend plus 12 luminaires étanches des trois sous-sols.</li>
+        <li><strong>Le comptage ne prend plus une prise tournée pour un interrupteur</strong> : un symbole posé de biais est désormais jugé comme les autres, par la quantité de traits qu'il porte dedans, et non plus laissé passer.</li>
+        <li>Comptage sur plan : un cadre posé sur un symbole qui porte un autre symbole accolé contre lui — l'étiquette « BDV » et son détecteur de présence — ne compte plus les copies de ce voisin que le cadre ne tient qu'en partie.</li>
+      </ul>
+    </section>
+
+    <section class="version bloc" id="v1.0.0">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 1.0.0</h2>
+        <time class="version-date" datetime="2026-11-23T05:22">23 novembre 2026 à 05 h 22</time>
+      </div>
+      <ul class="entrees">
+        <li>Le tableau des métrés peut s'afficher sur un second écran, à côté du plan.</li>
+        <li>Kantibat Version 1 est annoncée sur le site.</li>
+        <li>Corrigé : une planche portant une ligne de comptage restée « à métrer » parce que son cadre entourait une bande (un chemin de câble, une hachure) n'était plus enregistrée — l'enregistrement automatique était refusé en bloc.</li>
+        <li>Kantibat repère, à son ouverture, une ancienne copie de vos données (licence, essai) rangée par une application installée par paquet comme Claude Desktop : elle montrait à la ligne de commande et au serveur MCP une licence périmée.</li>
+        <li>Le titre d'une légende (« LÉGENDE », « NOMENCLATURE »…) n'est plus lu comme un article : en encadrant la légende, ou avec la ligne de commande, le premier article est désormais le premier symbole, et plus aucune mesure « LÉGENDE » n'est créée.</li>
+        <li>Un symbole posé plus grand que le modèle encadré est désormais vérifié sur son dessin intérieur : un registre circulaire n'est plus compté pour un bouton poussoir, et l'article est annoncé absent du dessin quand il n'y en a pas.</li>
+        <li>La fenêtre de Kantibat tient maintenant à votre écran et s'en souvient.</li>
+        <li>Un symbole dont la moitié au moins est recouverte par un aplat opaque (une zone colorée peinte par-dessus le plan) n'est plus compté : il est tenu pour caché.</li>
+      </ul>
+    </section>
+
+    <section class="version bloc" id="v0.6.55">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 0.6.55</h2>
+        <time class="version-date" datetime="2026-11-22T10:38">22 novembre 2026 à 10 h 38</time>
+      </div>
+      <ul class="entrees">
+        <li><strong>Le site a trois pages de plus en anglais</strong> : le métré sur plan PDF (<code>/en/pdf-takeoff/</code>), le comparatif des logiciels de métré (<code>/en/takeoff-software-comparison/</code>) et les tarifs (<code>/en/pricing/</code>), aux mêmes montants que la page française.</li>
+        <li>Le serveur MCP de Kantibat (<code>kantibat mcp</code>) répond enfin sous Windows : il recevait une entrée vide et s'arrêtait aussitôt, sans rien répondre à l'application d'IA.</li>
+        <li>Au bord d'un aplat opaque, le liseré qui ne fait pas compter un symbole se mesure désormais à la longueur du symbole entier, et non à celle de la seule pièce qui a servi de modèle.</li>
+        <li>Le site ne change plus de langue tout seul : une page s'ouvre dans sa langue, et si celle de votre navigateur est disponible, un bandeau en haut vous la propose (« This page is also available in English »).</li>
+        <li>La ligne de commande <code>kantibat</code> se pilote par une IA : <code>kantibat aide-ia</code> donne son mode d'emploi, et <code>kantibat aide-ia --skill</code> l'écrit en compétence d'agent dans le dossier du chantier.</li>
+        <li>Lancée sous la forme <code>kantibat --competence …</code>, la commande refuse tout ce qui écrirait sur le poste : c'est la seule forme que la compétence autorise sans demander votre accord.</li>
+        <li>Le serveur MCP local arrive : une application d'IA de votre poste (Claude Desktop, Claude Code, VS Code avec GitHub Copilot, LM Studio, Gemini CLI, Codex CLI, Cursor, Google Antigravity) peut lancer <code>kantibat mcp</code> et appeler la légende, le comptage, le relevé d'un dossier de plans et l'aperçu (qui écrit son image et sa page là où vous le demandez), sans réseau et sous la même licence que la ligne de commande.</li>
+        <li>Comptage sur plan : le luminaire dont le symbole ne porte ni traverse ni embout ne compte plus non plus les luminaires voisins au même cadre fermés par des embouts — sur un dossier témoin, le LU04 ne prend plus les LU10 des étages (658 repères faux de moins, aucune copie juste perdue).</li>
+        <li>Un luminaire tube dont le cadre englobe aussi le boîtier posé contre lui retrouve ses copies seules, sans compter les tubes d'un autre modèle : sur trois plans d'un dossier réel, 14 tubes oubliés sont désormais comptés, sans aucun repère faux.</li>
+        <li>Comptage sur plan : un luminaire posé de biais dont l'aplat est écrit comme une boîte droite se lit désormais dans l'angle de son contour tracé — sur un dossier témoin, le LU04 ne prend plus les LU03 posés de biais des sous-sols (102 repères faux de moins, aucune copie juste perdue).</li>
+        <li>Comptage : quand le modèle encadré est tout en noir, un symbole qui porte un dessin en couleur n'est plus compté pour lui — le downlight tout noir ne compte plus les détecteurs au pictogramme rouge dessinés sur le même disque.</li>
+        <li>La page du banc de comptage montre les repères faux.</li>
+        <li>Dans les Paramètres, les rubriques qui servent à faire piloter Kantibat par une application d'IA disent désormais qu'une IA intervient : ce qu'elle lit (noms de fichiers, libellés, comptes et positions), que ces éléments partent chez son éditeur si son modèle est distant et restent sur le poste s'il est local, et que Kantibat n'envoie rien lui-même.</li>
+        <li>Au bord d'un aplat opaque, un symbole dont ne dépasse qu'un liseré n'est plus compté, quelle que soit sa longueur : le liseré se mesure désormais à la taille du symbole (15 % de sa longueur quand le bord le coupe en travers, un tiers de son épaisseur quand il le longe).</li>
+        <li>Paramètres : la CLI a désormais sa propre rubrique, « CLI », dans un nouveau groupe « Automatiser », et quitte l'onglet Licence, qui n'en garde qu'un lien.</li>
+        <li>Comptage : le cadre posé sur une nourrice « + cordon » ne compte plus les nourrices sans cordon, plus courtes, que leur dessin intérieur faisait passer pour elle.</li>
+        <li>Comptage sur plan : le luminaire dont le symbole ne porte aucune traverse ne compte plus les luminaires voisins au même cadre qui en portent — sur un dossier témoin, le LU04 ne prend plus les LU03 des sous-sols et des parkings (745 repères faux de moins, aucune copie juste perdue).</li>
+        <li>Comptage sur plan : l'interrupteur étanche n'est plus compté sur les prises étanches posées dans le même boîtier carré : dans un boîtier carré au fond gris découpé, une copie droite ou d'un quart de tour dont le pictogramme porte nettement plus de traits que le symbole encadré est écartée.</li>
+        <li>Les boutons de l'en-tête répondent de nouveau sur toute leur hauteur.</li>
+      </ul>
+    </section>
+
+    <section class="version bloc" id="v0.6.53">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 0.6.53</h2>
+        <time class="version-date" datetime="2026-11-20">20 novembre 2026</time>
+      </div>
+      <ul class="entrees">
+        <li>La ligne de commande de Kantibat (legende, compter, dossier, apercu) est livrée : elle s'active dans Paramètres → Licence et se lance par le chemin complet de <code>Kantibat.exe</code>, avec <code>--sortie &lt;fichier&gt;</code> pour lire le résultat.</li>
+        <li>Le comptage des luminaires tubulaires à embouts (LU10) ne prend plus pour des LU10 les luminaires posés de biais dont la forme est ramassée.</li>
+        <li>La corbeille fonctionne enfin sur les lignes « repris — à métrer ici » proposées par le catalogue du projet : la ligne disparaît du tableau, et ne revient pas à la réouverture du plan.</li>
+        <li>Dans le tableau des quantitatifs et métrés, un clic posé par mégarde sur une ligne ne la sélectionne plus et ne fait plus surgir la barre noire en bas du tableau.</li>
+        <li>Ligne de commande : les messages qui demandent d'activer la commande ou d'en accepter les nouvelles conditions et son aide indiquent désormais le bon chemin, Paramètres → Licence → Ligne de commande, dans les huit langues.</li>
+        <li><code>Kantibat.exe --help --sortie &lt;fichier&gt;</code> rend de nouveau l'aide de la ligne de commande (et <code>--version</code> la version) au lieu d'ouvrir l'application ; l'écran Paramètres l'indique une fois la ligne de commande activée.</li>
+        <li>Comptage : un luminaire dont les traits intérieurs tombent à la limite de la lecture (par exemple les petites fermetures en bout de tube) est de nouveau reconnu, sans que les luminaires voisins au dessin différent reviennent.</li>
+        <li>Le comptage distingue mieux les luminaires tubulaires : le cadre posé sur un luminaire à embouts (LU10) exige désormais ses deux embouts, et compte beaucoup moins de luminaires voisins qui n'en ont pas.</li>
+        <li>Le comptage distingue mieux les luminaires qui se ressemblent : un luminaire suspendu dont l'aplat porte deux traverses ne se confond plus avec ses voisins qui n'en ont pas.</li>
+        <li>Ligne de commande : <code>kantibat apercu</code> écrit aussi une image PNG avec <code>--png &lt;fichier&gt;</code> — le même plan annoté que la page HTML, avec à droite une colonne qui reprend le fichier, l'article, le statut, le compte et la liste numérotée des repères, à une taille (1 568 px) lisible telle quelle. <code>--html</code> et <code>--png</code> ensemble ne comptent qu'une fois et montrent les mêmes numéros.</li>
+        <li>Ligne de commande : <code>kantibat apercu &lt;plan.pdf&gt; --article &lt;id&gt; --html &lt;fichier&gt;</code> écrit une page HTML qui montre, sur le plan lui-même, ce que <code>compter</code> a rendu — un cadre numéroté par repère et leur liste à côté, ou la page entière hachurée avec son motif quand l'article est « à métrer ».</li>
+        <li>Accueil : le titre se règle sur la taille de l'écran.</li>
+        <li>Accueil : le bandeau au-dessus du titre ne dit plus que « Moteur déterministe ».</li>
+        <li>Comptage : quand le contour d'un luminaire est tracé sur le bord de son cadre, une copie n'est retenue que si elle porte les mêmes lignes intérieures que l'exemplaire de la légende — même nombre, même place, même longueur.</li>
+        <li>Le comptage reconnaît un symbole encadré avec la lettre qui le coiffe, même quand c'est la lettre qui sert de repère : la prise de courant au « S » (départ spécialisé), qui restait « à métrer », est comptée, et seulement là où la lettre est posée contre la prise.</li>
+        <li><code>kantibat dossier</code> porte un résumé : plans lus, illisibles, sans légende, et avec <code>--article</code> un total des repères qui se déclare incomplet — « au moins N » — dès qu'un plan est à métrer.</li>
+        <li>Sous Windows, Kantibat montre son icône dans la zone de notification, en bas à droite, tant qu'il est ouvert : un clic l'ouvre, le clic droit propose « Ouvrir Kantibat », « Lancer au démarrage de Windows » et « Quitter Kantibat ».</li>
+        <li>Comptage sur plan : un cadre posé sur le joint d'un chemin de câbles — une tranche mince, de la largeur exacte de la bande qui la prolonge des deux côtés — reste « à métrer » au lieu de compter les autres joints du plan comme des appareils.</li>
+        <li>Le comptage ne confond plus deux étiquettes écrites en contours de lettres qui ne diffèrent que d'un caractère : « LI54 » encadrée n'est plus comptée sur « LI52 » ni sur « LI57 ».</li>
+        <li>Le comptage distingue mieux les appareils « étanches » qui partagent le même boîtier : l'arrêt d'urgence ne compte plus les prises ni les interrupteurs étanches, et le détecteur 360° à centre plein ne compte plus le détecteur encastré à centre creux.</li>
+        <li>Le comptage ne confond plus deux symboles au même contour dont l'un a le centre vide et l'autre une pastille ou un anneau : un disque vide n'est plus compté sur un disque à pastille, ni l'inverse — le détecteur de présence 360° encastré n'est plus compté comme étanche saillie.</li>
+        <li>Comptage : un symbole dont le contour est tracé exactement sur le bord de son cadre gris (luminaires LU04 et LU10 des plans METAL 57) n'est plus manqué selon l'arrondi du fichier.</li>
+        <li>Le comptage d'un boîtier qui ne se distingue d'un autre que par la lettre inscrite dedans lit aussi cette lettre quand elle est tracée en couleur : un boîtier « E » à lettre rouge ne compte plus les boîtiers « N ».</li>
+        <li>Le comptage ne confond plus deux symboles qui ne diffèrent que par une lettre dessinée contre eux : une prise au sol et la même prise coiffée d'un « S » sont deux articles.</li>
+        <li>Comptage sur plan : un symbole posé uniquement en rangées serrées (une nourrice de bureau, par exemple) n'est plus pris pour une ligne en tirets quand la légende du plan le montre posé seul.</li>
+        <li>Une copie posée sur un halo gris ne se compte plus.</li>
+        <li>Comptage sur plan : un symbole caché sous une zone de métré pleine et opaque n'est plus compté quand cette zone est une annotation dont l'apparence est enregistrée décalée dans le PDF.</li>
+        <li>Comptage sur plan : un symbole posé au bord d'une zone de métré opaque, dont rien ne dépasse — ou à peine un liseré —, n'est plus compté.</li>
+      </ul>
+    </section>
+
+    <section class="version bloc" id="v0.6.52">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 0.6.52</h2>
+        <time class="version-date" datetime="2026-11-17T12:09">17 novembre 2026 à 12 h 09</time>
+      </div>
+      <ul class="entrees">
+        <li>Le comptage d'un symbole rond à deux disques (noir, puis gris) ne prend plus pour lui un symbole au même contour qui porte, dedans, un dessin en couleur que le symbole encadré n'a pas : sur un plan d'étage, le downlight comptait encore les détecteurs de présence 360° encastrés, au dessin rouge (36 repères en trop) ; ils ne le sont plus, et aucune vraie copie n'est perdue sur les plans mesurés.</li>
+        <li>Le comptage d'un appareil dessiné dans un double carré (noir, puis gris) ne prend plus pour lui l'appareil voisin au même double carré et au pictogramme différent, quel que soit le carré que le fichier lui donne pour repère : sur quatre plans d'un même étage, l'interrupteur simple étanche comptait les « câbles en attente pour robinet » (93 repères en trop) ; ils ne le sont plus, et aucune vraie copie n'est perdue.</li>
+        <li>Le comptage d'un boîtier qui ne se distingue d'un autre que par la lettre inscrite dedans ne prend plus les copies de l'autre lettre, quel que soit l'étage du dessin sur lequel le cadre est tombé : sur des plans d'étage, le boîtier de faux-plancher « E » comptait les boîtiers « N » (48 repères en trop par plan) ; il ne les compte plus, et aucune vraie copie n'est perdue.</li>
+      </ul>
+    </section>
+
+    <section class="version bloc" id="v0.6.51">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 0.6.51</h2>
+        <time class="version-date" datetime="2026-11-16">16 novembre 2026</time>
+      </div>
+      <ul class="entrees">
+        <li>Le comptage d'un symbole rond à deux disques (noir, puis gris) ne prend plus pour lui un symbole au même contour dont le dessin intérieur est bien plus chargé : sur un plan d'étage, le downlight comptait aussi les sondes multicapteur, à la spirale serrée (161 repères en trop) ; elles ne le sont plus, et aucune vraie copie n'est perdue.</li>
+        <li>Le comptage ne prend plus un luminaire pour un autre quand ils partagent le même cadre : les détails dessinés dans un luminaire allongé (des points, une barre) doivent se retrouver à leur place dans chaque copie, et non plus seulement à la bonne distance de son centre.</li>
+        <li>Le comptage ne prend plus une rangée de symboles pour une ligne en tirets : une nourrice — un boîtier de prises posé en rangées régulières sur les plans d'étage — était tue comme un pointillé, avec 0 repère au lieu de plusieurs centaines.</li>
+        <li>Un symbole caché sous un aplat opaque ne compte plus : quand une zone du plan est recouverte d'un aplat de couleur plein peint par-dessus le dessin — une surface métrée surlignée en rouge, par exemple —, les copies qu'il cache n'ont plus de repère.</li>
+        <li>Une ligne pointillée décorative dont les tirets portent un dessin intérieur reste « à métrer » : une rangée ne se compte comme des symboles que si le même dessin est aussi posé seul ailleurs sur le plan, comme le sont les nourrices.</li>
+        <li>La page de téléchargement place « Les nouveautés de Kantibat » et « Les tests sur banc » juste sous les cartes Windows, macOS et Linux, en deux cartes bien visibles, dans les huit langues de la page.</li>
+        <li>Le comptage vectoriel ne compte plus un symbole sur son sosie au même contour mais au dedans différent quand ce dedans est dessiné en noir sur un aplat gris ou noir : le boîtier marqué « E » n'est plus retrouvé sur les boîtiers marqués « N », la prise murale (un rond et une barre dans un carré noir) sur le même carré portant un robinet, la prise au sol « ménage » sur la prise au sol ordinaire.</li>
+        <li>Le comptage n'écarte plus seulement les cases du cartouche qui se nomment : sur un plan dont le cartouche est une colonne pleine hauteur le long du bord (légende, annotations, titre du projet, intervenants, logos, bandeau), les cases intermédiaires — le titre, les logos, le cadre des annotations — sont désormais écartées elles aussi, sur la seule largeur du cartouche.</li>
+        <li>Nouveau bouton « Exclure une zone » dans le bandeau Comptage : un cliquer-glisser trace un rectangle que tous les comptages de la planche ignorent — légende, cartouche, tableau d'un plan scanné.</li>
+        <li>Un comptage lancé sur tous les plans du projet n'efface plus rien sur les autres planches où il écrit : leurs zones, leurs flèches, le redressement d'une photo, le format de feuille déclaré et les références localisées sont conservés, alors qu'ils pouvaient disparaître sans avertissement.</li>
+        <li>Le comptage vectoriel distingue les étiquettes de repérage par leur code quand ce code porte un tiret — « lettre, chiffres, tiret, chiffres » : faute de lire ce code, il comptait la même étiquette rouge portant n'importe quel autre code.</li>
+        <li>Le comptage vectoriel ne compte plus un symbole sur son voisin plus riche quand le modèle est dessiné en traits séparés : un trapèze rouge et ses rayons était compté sur chaque trapèze du plan qui porte, en plus, deux petits dessins à l'intérieur — un autre appareil.</li>
+        <li>Le comptage vectoriel retrouve les symboles dont l'exemplaire sélectionné est dessiné deux fois l'un sur l'autre, à un cheveu près : un double cercle barré en trait très pâle, peint deux fois dans le fichier à l'endroit sélectionné et une seule fois ailleurs, paraissait porter deux fois plus de traits que ses copies, et 14 symboles identiques à l'œil n'étaient pas comptés.</li>
+        <li>Le comptage des plans scannés pose moins de repères faux : quand il apprend du plan lui-même de nouveaux modèles du symbole, un repère que le symbole encadré ne reconnaît pas à cet endroit n'est plus posé — les tirets d'une ligne pointillée de la même couleur, le vide entre deux autres symboles, le cœur d'un symbole voisin de la même teinte.</li>
+        <li>Le comptage vectoriel retrouve les flèches et appareils dont le dessin porte de minuscules pièces pleines — le point rond au départ d'une flèche, découpé en trois fragments de moins d'un quart de millimètre — quand le fichier arrondit chacun de leurs sommets à un cran de sa grille : ces pièces changeaient de longueur d'un tiers d'une copie à l'autre, et la copie tombait.</li>
+        <li>Le comptage vectoriel ne prend plus pour l'étiquette d'un symbole un code écrit à côté de lui dans une annotation du plan qui le traverse — « CF 1H1/2 », le degré coupe-feu d'une cloison, écrit d'un seul tenant à travers un appareil : seul un code écrit lui-même sur le dessin le distingue désormais de ses sosies.</li>
+        <li>Le comptage vectoriel ne compte plus un symbole sur son sosie au même aplat et au même cadre mais au pictogramme différent : un carré gris bordé de bleu portant un pictogramme n'est plus retrouvé sur le même carré portant un autre pictogramme.</li>
+        <li>Le comptage écarte aussi du balayage les tableaux de légende titrés « REPÈRE / DÉSIGNATION » sans le mot « légende » ainsi que les cartouches au bord de la feuille portant des champs ou abréviations courants (« Projet », « Client », « Dessinateur », « Éch. », « Ind. »), ce qui évite d'y compter les symboles d'exemple.</li>
+        <li>Le comptage vectoriel retrouve les symboles au trait en couleur — un carré cyan et son motif, posé sur une canalisation — quand le cadre prend aussi un petit morceau noir du libellé voisin : ce morceau devenait le modèle, et le comptage, ne voyant qu'un fragment, se taisait.</li>
+      </ul>
+    </section>
+
+    <section class="version bloc" id="v0.6.50">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 0.6.50</h2>
+        <time class="version-date" datetime="2026-11-14T02:07">14 novembre 2026 à 02 h 07</time>
+      </div>
+      <ul class="entrees">
+        <li>Le comptage vectoriel retrouve les petits appareils dessinés en pavé plein — un rectangle rouge de moins de 2 mm sur le plan — quand le fichier arrondit leurs côtés à un cran de sa grille : le même pavé sort à 1,80 × 5,04 ici, à 1,92 × 4,92 là, et le comptage prenait le second pour un autre symbole.</li>
+        <li>Les menus du clic droit se lisent mieux : la première ligne (« Repère de … ») passe en noir, plus grande et plus grasse, au lieu d'un gris pâle de la taille d'une légende, et les lignes du menu se resserrent (environ 27 px au lieu de 33 px chacune) pour que le menu se parcoure d'un coup d'œil.</li>
+        <li>Le comptage vectoriel retrouve les symboles au trait en couleur posés sur un appareil d'un autre lot : un petit rond vert de flèche de repère, posé sur un appareil bleu, n'était compté que là où il était au propre — un rond sur soixante-six retrouvés sur un plan d'essai.</li>
+        <li>Le comptage vectoriel retrouve les symboles dont un trait épais est dessiné en aplat très fin : selon l'endroit du plan où le symbole est posé, le fichier arrondit l'épaisseur de ce trait à un cran de sa grille ou à deux, et le comptage prenait les deux pour des formes différentes — il ne comptait que les symboles arrondis comme le modèle.</li>
+        <li>Le comptage vectoriel retrouve les appareils dessinés en aplat de couleur d'où partent des liaisons d'une autre couleur — un pavé rouge et ses fils bleus en tirets : il exigeait de chaque appareil les mêmes fils que ceux du modèle, à la même longueur et du même côté, et ne comptait que ceux qui étaient câblés à l'identique.</li>
+      </ul>
+    </section>
+
+    <section class="version bloc" id="v0.6.49">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 0.6.49</h2>
+        <time class="version-date" datetime="2026-11-12T21:22">12 novembre 2026 à 21 h 22</time>
+      </div>
+      <ul class="entrees">
+        <li>Le comptage vectoriel se tait de nouveau quand le cadre n'a pris qu'un bout de trait d'une ligne ou d'un contour : une correction récente, qui évite de poser deux repères sur un même symbole, faisait passer certains de ces morceaux sous le seuil où la ligne reste « à métrer », et les repères revenaient — douze faux sur une porte de gaine d'un plan de ventilation.</li>
+        <li>Le comptage est désactivé sur les plannings rangés parmi les plans d'un dossier : quand la page porte le mot « planning » et l'échelle des mois d'un diagramme, « Compter » ne pose plus de repères sur ses barres et ses jalons.</li>
+        <li>Kantibat s'ouvre de nouveau après un arrêt brutal ou une extinction de la machine : un verrou de base laissé par un lancement mort, dont Windows avait réattribué le numéro de processus à un autre programme, empêchait l'ouverture avec « HTTP 503 » et proposait à tort de restaurer une sauvegarde.</li>
+        <li>Le comptage vectoriel ne pose plus deux repères, ou davantage, sur un même symbole quand celui-ci est dessiné en plusieurs morceaux semblables : un point lumineux dont le disque est peint en quatre quartiers, posé de biais sur le plan, ou un détecteur fait de deux arcs face à face.</li>
+        <li>Sur le plan, les icônes des comptages, leur numéro et le nombre de la ligne (« 68 u ») sont désormais collés au dessin : ils grossissent et rétrécissent avec le plan, et gardent toujours la même taille par rapport au symbole qu'ils marquent — comme sur le plan exporté.</li>
+        <li>Le comptage vectoriel ne prend plus pour un symbole quelques tirets d'une ligne en pointillé ou quelques grains d'une hachure : quand le dessin encadré porte plus de blanc que de traits et qu'il se retrouve vingt fois ou plus sur le plan, la ligne reste « à métrer » et « Afficher quand même » rend les repères — sur des symboles tirés au hasard dans nos plans d'essai, un semis de hachure rendait 68 repères pour 1.</li>
+        <li>Le comptage vectoriel exige tout le modèle quand vous encadrez plusieurs symboles accolés dessinés en gris et noir — une prise et l'interrupteur posé contre elle, une pile de trois appareils : il ne pose plus un repère sur chaque prise seule du plan.</li>
+        <li>Le comptage vectoriel ne confond plus deux symboles au même dessin quand leur texte est dessiné en traits et non écrit en texte : un cercle marqué « JD4 » n'est plus compté sur les cercles « JD5 », « JD3 » et « JD1 », une pastille « 19 » sur les pastilles 12, 21 et 16.</li>
+      </ul>
+    </section>
+
+    <section class="version bloc" id="v0.6.48">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 0.6.48</h2>
+        <time class="version-date" datetime="2026-11-11T15:21">11 novembre 2026 à 15 h 21</time>
+      </div>
+      <ul class="entrees">
+        <li>La recherche dans l'image ne pose plus des dizaines de repères quand le cadre a pris un mot ou une écriture à la main : quand presque tous les repères trouvés se chevauchent, la ligne reste « à métrer », dit pourquoi, et « Afficher quand même » les rend — sur notre banc d'essai, 97 repères faux de moins, sans liste juste touchée.</li>
+        <li>Le comptage vectoriel ne prend plus pour un symbole un cadre posé sur un chemin de câbles ou une gaine de même couleur : il dit « à métrer » au lieu de poser un repère sur chaque jonction du plan — 36 repères pour 1 sur un plan de cheminement de notre banc d'essai.</li>
+        <li>Le comptage vectoriel exige chacune des parties détachées d'un symbole détouré, et non plus la plupart d'entre elles prises ensemble : une étiquette « LI54 » dessinée en contours de lettres n'est plus comptée sur « LI52 » et « LI57 » parce qu'elles partagent « LI5 » — sur notre banc d'essai, de 27 à 20 repères faux sur ce plan, et 11 de moins en tout, sans symbole juste perdu.</li>
+        <li>Le comptage vectoriel compte de nouveau les petits symboles pleins en couleur — un voyant, une prise, un point lumineux de quelques millimètres — quand ils sont nombreux sur le plan : une règle de prudence du 6 novembre, réglée sur un seul de nos corpus d'essai, les laissait « à métrer » alors qu'ils étaient justes.</li>
+        <li>Le comptage vectoriel reconnaît le libellé d'un symbole quand le mot est écrit en biais le long du dessin : une flèche marquée « STORES » n'est plus comptée sur les flèches marquées « V.C ».</li>
+        <li>Le comptage vectoriel tient pour le libellé d'un symbole le seul mot que vous avez encadré avec lui, même quand ce mot ne touche pas le dessin : une flèche encadrée avec « STORES » n'est comptée que sur les flèches « STORES ».</li>
+      </ul>
+    </section>
+
+    <section class="version bloc" id="v0.6.47">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 0.6.47</h2>
+        <time class="version-date" datetime="2026-11-09T15:55">9 novembre 2026 à 15 h 55</time>
+      </div>
+      <ul class="entrees">
+        <li>Le banc de comptage reprend bien sa comparaison coupée : un dossier de TNR rangé à côté la masquait, et la relance repartait de zéro — sur notre corpus de test, 352 plans sur 610 recomptés pour rien après une coupure à 2 h.</li>
+        <li>Le comptage vectoriel ne prend plus pour le symbole encadré une longue ligne qui traverse le cadre quand le symbole est dessiné en segments séparés : sur un plan de cheminement de notre banc d'essai, de 38 repères faux à 4 symboles justes sur 4.</li>
+        <li>Le banc de comptage ne prend plus le texte voisin d'une étiquette de local (« 12.69 m² ») pour une partie du symbole : sa vérité ne retenait que les symboles posés contre le même texte, et jugeait faux des comptages justes — de 2 à 117 symboles attendus sur un plan de régulation.</li>
+        <li>Le banc de comptage refuse de mesurer une version avec des scripts de banc qui ne sont pas les siens : il s'arrête avant tout téléchargement et dit comment se placer sur la bonne version.</li>
+        <li>Sécurité : la bibliothèque <code>minimatch</code>, embarquée par l'export Excel, passe en 11.0.5 et corrige un risque de déni de service (GHSA-g3hv-75wg-m249). <code>npm audit</code> ne relève plus aucune alerte dans les composants livrés.</li>
+        <li>Le comptage vectoriel retrouve les marques faites d'un même trait redessiné plusieurs fois au même endroit — un repère rouge posé sur les câbles, par exemple — même quand le cadre tracé a pris avec lui un trait voisin qui n'appartient pas au symbole : sur des plans de câblage de notre banc d'essai, de 1 à 353 symboles trouvés, et de 3 à 540, sans faux symbole ajouté.</li>
+      </ul>
+    </section>
+
+    <section class="version bloc" id="v0.6.46">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 0.6.46</h2>
+        <time class="version-date" datetime="2026-11-07">7 novembre 2026</time>
+      </div>
+      <ul class="entrees">
+        <li>La pré-revue d'un banc de comptage hors électricité (<code>BANC_METIER</code>) n'écarte plus que les symboles à plus de 150 copies : ses seuils de dessin, calibrés sur l'électricité, écartaient des symboles de CVC que le moteur compte justes.</li>
+        <li>Le comptage vectoriel ne pose plus des centaines de repères pour un tout petit symbole qu'un seul indice distingue du reste du plan : un rond ou un trait de quelques millimètres retrouvé plus de vingt fois, sans rien d'autre pour le confirmer, reste « à métrer » au lieu d'être compté.</li>
+        <li>La pré-revue d'un banc de comptage neuf écarte aussi le « symbole » à plus de 150 copies, qui est le morceau d'un motif répété (tiret de ligne pointillée, trame de hachure).</li>
+        <li>Le comptage vectoriel revient sur un réglage du 4 novembre qui laissait passer de faux symboles : quand le dessin d'un symbole touchait un câble ou un trait qui sort de son cadre, une partie de ce dessin n'était plus exigée des autres exemplaires, et des dessins voisins étaient comptés à tort.</li>
+      </ul>
+    </section>
+
+    <section class="version bloc" id="v0.6.44">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 0.6.44</h2>
+        <time class="version-date" datetime="2026-11-06T08:50">6 novembre 2026 à 08 h 50</time>
+      </div>
+      <ul class="entrees">
+        <li>Le parcours des repères (« Parcourir ») commence désormais par <strong>les plus douteux</strong> — ceux dont le comptage est le moins sûr — au lieu de suivre l'ordre du plan.</li>
+        <li>Le banc de comptage peut tirer les symboles de la CVC ou de la plomberie (<code>BANC_METIER</code>) au lieu de ceux de l'électricité, pour mesurer le moteur hors de l'électricité ; le défaut ne change rien.</li>
+        <li>Les repères d'un comptage se vérifient désormais <strong>un par un, zoomés</strong> : le bouton « Parcourir » d'une ligne ouvre chaque symbole à son tour, « Bon » le garde, « Pas bon » le barre, et l'on passe automatiquement au suivant — au clavier aussi (B et N).</li>
+        <li>Les boutons qui ne paraissent que sur un comptage à valider — « Valider », « Vider », « Revoir sur le plan » — portent désormais eux aussi de vraies icônes dessinées, comme le reste de la ligne : la rangée ne mélange plus deux écritures selon l'état du comptage.</li>
+        <li>Sur un plan DWG ou DXF, l'avertissement « N symboles hors zone » s'ouvre désormais d'un clic : il liste les symboles que Kantibat n'a rangés dans aucune zone, groupe par groupe et par nom de bloc, et « Afficher » montre chaque groupe sur le plan.</li>
+      </ul>
+    </section>
+
+    <section class="version bloc" id="v0.6.43">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 0.6.43</h2>
+        <time class="version-date" datetime="2026-11-05T14:24">5 novembre 2026 à 14 h 24</time>
+      </div>
+      <ul class="entrees">
+        <li>Les boutons d'une ligne du tableau des quantitatifs portent désormais de vraies icônes dessinées, à la place des signes <code>🔍 ⟳ ⤢ ⊕ ⛶ ◎ ⧉</code> qui les précédaient : ceux-là n'étaient pas des icônes mais des caractères que Windows allait chercher dans une autre police, si bien que chaque bouton affichait deux écritures collées.</li>
+        <li>Sur le plan, les icônes des comptages et leur numéro (1, 2, 3…) gardent désormais la même taille à l'écran quand on zoome ou qu'on dézoome : ils ne grossissent plus avec le dessin.</li>
+        <li>Le contrôle de non-régression du comptage (TNR) du corpus TEST bloque désormais une demande de fusion qui touche le comptage quand il manque, est périmé, partiel ou conclut à une régression ; le corpus KEO reste informatif, et une panne de lecture du TNR publié ne bloque pas.</li>
+        <li>Un contrôle de non-régression du comptage coupé par un redémarrage de la machine qui le fait tourner reprend là où il s'était arrêté, au lieu de tout recompter : il peut désormais aller à son terme malgré des coupures rapprochées.</li>
+        <li>Un comptage automatique montre désormais le PLAN ENTIER avec les symboles comptés, au lieu de zoomer sur eux — et la fenêtre qui proposait de les revoir un par un ne paraît plus.</li>
+        <li>L'écran de démarrage et le bandeau de l'application disent désormais la même chose de votre essai.</li>
+      </ul>
+    </section>
+
+    <section class="version bloc" id="v0.6.41">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 0.6.41</h2>
+        <time class="version-date" datetime="2026-11-05T02:57">5 novembre 2026 à 02 h 57</time>
+      </div>
+      <ul class="entrees">
+        <li>En comptage vectoriel sur plan, les symboles composites disjoints (dont les éléments satellites sont séparés par un blanc, y compris de même couleur ou mono-élément) sont reconnus comme compagnons d'ancrage, dénombrant fidèlement les ensembles composés sans faux repères sur les éléments isolés.</li>
+        <li>En comptage de symboles, les variantes typographiques d'apostrophes (« E’ » / « E' »), les ponctuations périphériques (« (PC1) », « [PC1] », « PC1: ») et les abréviations avec ou sans point (« V.C » / « V.C. ») sont normalisées, retrouvant les occurrences étiquetées sans introduire aucun faux repère.</li>
+        <li>En comptage vectoriel sur plan, les motifs et répliques circulaires dont la discrétisation polygonale varie entre occurrences sont repêchés dans les tracés composites et dans le motif du symbole grâce à la comparaison par rayon, assurant le rappel sans faux repères.</li>
+        <li>En comptage vectoriel sur plan, les morceaux d'un trait ou cheminement extérieur traversant le cadre d'ancre ne sont plus comptés comme des détails du symbole, permettant de retrouver toutes les occurrences propres non traversées par les réseaux.</li>
+        <li>Le comptage d'un symbole ne perd plus ses copies parce qu'un grand nombre du plan, écrit par hasard sur le symbole tiré, a été pris pour son libellé : un nombre seul n'est le libellé que s'il tient dans le symbole.</li>
+      </ul>
+    </section>
+
+    <section class="version bloc" id="v0.6.39">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 0.6.39</h2>
+        <time class="version-date" datetime="2026-11-04">4 novembre 2026</time>
+      </div>
+      <ul class="entrees">
+        <li>En comptage vectoriel sur plan, les formes candidates portant un micro-côté dégénéré ou un artefact de discrétisation (kink, résidu d'accrochage d'au plus 3,5 % du périmètre) sont repêchées au lieu d'être écartées par l'infini, préservant les symboles réels tout en maintenant le rejet strict des polygones de famille distincte.</li>
+        <li>En comptage vectoriel sur tracés composites répétés, la décomposition par sous-chemin utilise une comparaison par paires avec tolérance au pas de grille, empêchant un sous-chemin de début ou de fin atypique d'écarter l'ensemble des motifs réguliers.</li>
+        <li>Dans la visionneuse de métré, la rangée de proposition de comptage par bloc affiche le calque et les attributs textuels de l'équipement CAO, et l'étanchéité d'échelle entre les pages d'un plan est assurée lors des transitions.</li>
+        <li>Sur un plan CAO (DWG ou DXF), le comptage de symboles par blocs extrait les attributs textuels (ATTRIB) et permet de filtrer les équipements par leurs caractéristiques techniques.</li>
+        <li>Sur un plan CAO (DWG ou DXF), le comptage de symboles par blocs prend en charge le filtrage par calque pour isoler les équipements de même dessin posés sur des réseaux ou corps d'état distincts.</li>
+        <li>Sur un plan CAO (DWG ou DXF), le comptage de symboles par blocs prend en charge les exemplaires supplémentaires pour dénombrer en un seul geste plusieurs variantes ou orientations d'un équipement.</li>
+        <li>En comptage vectoriel, lorsqu'un symbole composite comporte à la fois des grands traits rares et des remplissages d'une autre teinte que l'ancre, les deux minorités distinctives sont requises conjointement, empêchant les symboles voisins dépourvus de l'une des deux de passer.</li>
+        <li>Le comptage sur plan améliore la précision et le rappel sur les plans vectoriels et scannés : un aplat de couleur bordé d'un contour polygonal préserve ses repères métier d'une autre teinte, les symboles tournés le long de murs obliques (30°, 45°...) sont fidèlement reconnus par l'empreinte de cadre, les travées de luminaires en parking ne sont plus confondues avec des lignes de tirets et les scans compressés conservent leurs vrais repères face au bruit de numérisation, et les gabarits allongés en voie image retrouvent 100 % de leurs exemplaires perpendiculaires grâce aux quarts de tour sans rognage.</li>
+        <li>La modification du renouvellement automatique passe par votre espace d'abonnement identifié pour protéger la décision du titulaire.</li>
+        <li>Le comptage sur plan vectoriel fiabilise la voie vectorielle sur les plans d'électricité et de second œuvre (zéro régression) : un symbole du fond d'architecte n'embarque plus les traits des lots qui le survolent, la grille de coordonnées est retrouvée malgré les points de contrôle de courbe sur les symboles en bandes, les blocs de symboles alignés ne sont plus scindés par une colonne voisine, une ancre pleine à dessin intérieur dense écarte les variantes moins garnies, le cortège à tige unique et l'exclusion des voyants intérieurs écartent les doubles allumages et les cercles nus sur les interrupteurs va-et-vient, et un symbole de lot métier en couleur prime sur la hachure grise de référence externe.</li>
+      </ul>
+    </section>
+
+    <section class="version bloc" id="v0.6.38">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 0.6.38</h2>
+        <time class="version-date" datetime="2026-11-02T09:40">2 novembre 2026 à 09 h 40</time>
+      </div>
+      <ul class="entrees">
+        <li>Le bloc de secours vert dont le cadre ne tient que la porte retrouve tous ses exemplaires : les deux côtés fins de son cadre redeviennent l'ancre, et le fil orange seul de sa teinte reste écarté.</li>
+        <li>Un symbole qui porte son libellé dans son emprise (« STORES » le long d'une flèche, « E' » ou « 12 » dans une bulle d'axe) n'est plus compté sur les symboles qui portent un autre libellé.</li>
+      </ul>
+    </section>
+
+    <section class="version bloc" id="v0.6.37">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 0.6.37</h2>
+        <time class="version-date" datetime="2026-11-01T12:14">1er novembre 2026 à 12 h 14</time>
+      </div>
+      <ul class="entrees">
+        <li>Une prise dont le visage est fait de petites pastilles d'une autre couleur que son carré n'est plus comptée sur les autres symboles du même carré.</li>
+      </ul>
+    </section>
+
+    <section class="version bloc" id="v0.6.36">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 0.6.36</h2>
+        <time class="version-date" datetime="2026-10-31T21:07">31 octobre 2026 à 21 h 07</time>
+      </div>
+      <ul class="entrees">
+        <li>Le banc de tirages accepte de valider à l'œil un symbole tiré que la référence ne retrouve pas elle-même (<code>soi: true</code> dans <code>verites.json</code>) : le tirage entre alors dans les chiffres.</li>
+        <li>Quand le cadre ne prend qu'une partie d'un symbole, un bord fin du dessin qui déborde du cadre ne sert plus de modèle : chaque caméra n'est plus comptée deux fois.</li>
+        <li>Une prise triphasée encadrée n'est plus comptée sur les prises ordinaires des blocs voisins : ses grands traits sont exigés à part.</li>
+        <li>Le banc de tirages sait pré-revoir un banc tiré à neuf : les fragments que personne ne cadrerait (dessin pâle, trop pauvre ou sans assez d'encre) sont proposés à l'écart avant la revue à l'œil.</li>
+      </ul>
+    </section>
+
+    <section class="version bloc" id="v0.6.35">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 0.6.35</h2>
+        <time class="version-date" datetime="2026-10-31T14:04">31 octobre 2026 à 14 h 04</time>
+      </div>
+      <ul class="entrees">
+        <li>Un banc de comptage coupé par un redémarrage de la machine qui le fait tourner se relance tout seul, au lieu d'attendre que quelqu'un s'en aperçoive : les plans déjà comptés sont gardés et le banc reprend là où il s'était arrêté.</li>
+        <li>Le banc des dernières versions publiées, qui alimente la page publique des chiffres, reprend là où un redémarrage l'a coupé au lieu de tout recompter : un banc d'une cinquantaine de minutes n'est plus perdu à chaque coupure.</li>
+        <li>La vérification d'une demande de fusion du comptage exige désormais un contrôle sur chaque corpus de plans, et non plus sur un seul : une régression sur le corpus KEO, comme celle de la 0.6.32, ne passe plus inaperçue à côté d'un corpus TEST resté au vert.</li>
+        <li>Un petit symbole est moins souvent confondu avec un sosie : quand la précision des coordonnées d'un plan se déduit d'autres objets de la page, la tolérance de forme qu'elle ouvre est bornée.</li>
+        <li>Le comptage d'un symbole peint à travers une découpe ne compte plus les voisins d'un autre code (PT7 et PT3 quand on encadre PT5), ni deux fois le même symbole.</li>
+        <li>Une flèche dont le libellé est une abréviation à points (« V.C », « S.M », « PLOMB. ») n'est plus comptée sur les flèches d'un autre libellé ; celles dont le libellé est posé plus loin restent à métrer.</li>
+        <li>Un symbole fait d'un contour et de deux traits (une applique : un cercle surmonté d'un V) n'est plus compté sur le même contour qui ne porte qu'un trait.</li>
+        <li>Un symbole dont on encadre deux petits cercles vides (une caméra) n'est plus compté deux fois par exemplaire, ni sur un autre symbole aux mêmes cercles remplis d'un point.</li>
+      </ul>
+    </section>
+
+    <section class="version bloc" id="v0.6.34">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 0.6.34</h2>
+        <time class="version-date" datetime="2026-10-31T10:58">31 octobre 2026 à 10 h 58</time>
+      </div>
+      <ul class="entrees">
+        <li>Les repères de comptage cessent de grossir sans limite quand on zoome sur une grande feuille : ils suivent le dessin jusqu'à 2,5 fois leur taille d'ouverture, puis gardent cette taille, et le plan reste lisible dessous.</li>
+        <li>La page publique du banc de comptage n'affiche plus la bulle noire au survol d'une colonne : le graphique se lit d'un coup d'œil, sans rien cacher.</li>
+        <li>La page de recette dit où en sont les bancs lancés par une release : le déclencheur est-il posé, quelle étiquette a été traitée, quels bancs sont partis ou à refaire, et pourquoi le dernier passage n'a rien lancé.</li>
+        <li>Une réglette dessinée en long contour, dont on n'encadre qu'un bout, n'est plus comptée deux fois au comptage sur plan : les deux bouts d'un même contour font un seul symbole.</li>
+        <li>Un symbole plein dessiné par certains logiciels de CAO comme une forme découpée dans un rectangle est désormais reconnu à tous ses angles, et non plus seulement dans le sens de l'exemplaire.</li>
+        <li>Un symbole posé tourné sous une boîte droite que le logiciel de dessin redessine à chaque angle (un projecteur en éventail) est désormais retrouvé à tous ses angles et en miroir, reconnu au dessin qu'il porte.</li>
+      </ul>
+    </section>
+
+    <section class="version bloc" id="v0.6.33">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 0.6.33</h2>
+        <time class="version-date" datetime="2026-10-30T14:57">30 octobre 2026 à 14 h 57</time>
+      </div>
+      <ul class="entrees">
+        <li>Un symbole au trait posé sur un treillis ou une hachure découpés en petits traits est désormais compté : les traits du fond qui débordent du symbole ne sont plus pris pour ses détails.</li>
+        <li>Un symbole dont le dessin est tracé, sur certaines copies, en moins de traits plus longs est désormais compté sur toutes : l'encre exigée se juge sur sa longueur, plus sur le nombre de morceaux que l'export a découpés.</li>
+        <li>Un symbole en couleur posé sur un mur hachuré ou sur un sol texturé est désormais retrouvé partout sur la page, et non plus seulement là où le même fond l'entoure ; la même pointe sans le reste de son dessin n'est pas comptée avec lui.</li>
+        <li>L'IA locale est désormais clairement annoncée comme une option expérimentale : une étiquette « Expérimental » et une note sur la carte du moteur local, et la même étiquette sur l'interrupteur quand elle est allumée.</li>
+        <li>Le diagnostic du banc de tirages dit aussi pourquoi un symbole est manqué : le fond que l'exemplaire exige autour de lui, l'encre qui manque, ou la taille qui l'écarte.</li>
+        <li>Un boîtier au dessin riche, dont l'étiquette ou un texte voisin ajoute un peu d'encre (le clavier magenta posé contre un trait), est désormais reconnu : le recouvrement exigé d'une copie baisse à 92 % pour les seules ancres riches, le dessin pauvre gardant 97 %.</li>
+        <li>Un symbole de couleur détouré sur un fond marqué de traits presque noirs (un poteau incendie sur une pelouse) est désormais compté aussi là où ce fond n'est pas : les marques du fond ne sont plus exigées autour de lui.</li>
+        <li>Un symbole dessiné en traits séparés avec de minuscules arrondis aux coins (un profilé en I) est désormais compté en entier, au lieu d'être pris pour un morceau de ligne et laissé « à métrer ».</li>
+        <li>Le banc de tirages diagnostique ses écarts en une commande : pour chaque repère faux, ce que la référence refuse ; pour chaque symbole manqué, l'étape du comptage qui le perd ; et s'il faut regarder la référence ou le moteur.</li>
+      </ul>
+    </section>
+
+    <section class="version bloc" id="v0.6.32">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 0.6.32</h2>
+        <time class="version-date" datetime="2026-10-30T03:30">30 octobre 2026 à 03 h 30</time>
+      </div>
+      <ul class="entrees">
+        <li>Un symbole plein dont certaines poses sont bordées d'un contour de sa couleur est désormais retrouvé aussi sur les poses qui n'en ont pas.</li>
+        <li>Un symbole au trait dont le contour est vide n'est plus compté sur un symbole de même contour qui porte des hachures à l'intérieur.</li>
+        <li>Un fil dessiné comme un aplat très fin, encadré avec l'appareil qu'il dessert, ne prend plus la place de l'appareil : c'est l'appareil qui est compté.</li>
+        <li>Un petit symbole au trait dont les copies sont arrondies au dixième de point près (une base de 5,16 au lieu de 5,04) est désormais retrouvé partout sur la page.</li>
+        <li>Un symbole posé sur le trait d'un autre dessin, d'un autre calque, n'empêche plus de retrouver ses copies qui n'ont pas ce dessin sous elles.</li>
+        <li>Un symbole rond tracé en petits segments est désormais retrouvé partout sur la page, même quand ses copies ne sont pas découpées de la même façon que celui que vous avez encadré.</li>
+        <li>Un petit symbole dessiné au trait, encadré sur un meuble plus grand que le cadre (un clavier sur un bureau), est désormais compté lui-même, et non le meuble sur lequel il est posé.</li>
+        <li>Un petit symbole dessiné au trait n'est plus compté sur un symbole voisin qui porte un détail de plus dans son contour : le carré à un rond n'est plus pris pour le carré à deux ronds.</li>
+        <li>Un cadre posé sur un symbole dessiné au trait, au milieu d'un grand aplat de mur, ne prend plus le mur pour le symbole : le repère se pose sur le symbole encadré.</li>
+        <li>La référence du banc de tirages détoure un dessin fin et long à sa mesure : autour d'une bande de quelques points de large, le cadre simulé ne s'élargit plus de sa longueur, où tenait tout entier un symbole voisin.</li>
+        <li>Un symbole dessiné en petits traits séparés, posé dans plusieurs sens (un repère tourné autour de chaque poteau), est désormais compté dans toutes ses orientations, et plus seulement dans celle de l'exemplaire.</li>
+        <li>Le code écrit dans un symbole compte aussi quand il mêle une capitale et une minuscule, comme « Ex » dans le cercle d'un extincteur : un cercle sans ce code n'est plus compté avec lui.</li>
+        <li>Un symbole dessiné au trait, un contour portant quelques détails, n'est plus confondu au comptage sur plan avec un contour de même taille vide ou incomplet.</li>
+        <li>Le comptage sur plan ne perd plus les symboles sous lesquels un câble d'une autre couleur ne passe pas au même endroit que sous le symbole détouré : la ligne qui traverse le cadre n'est plus prise pour une partie du symbole.</li>
+        <li>Un symbole de couleur dessiné au trait (un arc vert qui porte des chevrons bleus) n'est plus compté sur chaque arc vert du plan qui n'a pas ses chevrons : les détails qu'il porte doivent être là.</li>
+      </ul>
+    </section>
+
+    <section class="version bloc" id="v0.6.31">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 0.6.31</h2>
+        <time class="version-date" datetime="2026-10-28T22:55">28 octobre 2026 à 22 h 55</time>
+      </div>
+      <ul class="entrees">
+        <li>Un cadre posé autour de deux symboles de couleurs différentes, côte à côte sans se toucher (une prise bleue au-dessus d'une prise rouge), compte les paires et non chaque prise seule.</li>
+        <li>Un symbole bordé de deux barres d'épaisseurs différentes ne reçoit plus deux repères au comptage sur plan : un seul, posé en son centre.</li>
+        <li>Un symbole posé de biais, à un angle quelconque, est désormais compté au comptage sur plan comme ses copies posées droites, quand son dessin est le même.</li>
+        <li>Un symbole dont le dessin répète une même pièce, écrite autrement d'un endroit à l'autre, ne reçoit plus deux repères au comptage sur plan : un seul, posé en son centre.</li>
+        <li>Dans la barre de comptage, « ⛶ Ajuster auto » se présente désormais comme un interrupteur, séparé des trois gestes : allumé, il ne se confond plus avec un outil en cours.</li>
+        <li>Le comptage sur plan vectoriel ne compte plus un symbole qui ressemble au symbole détouré par l'essentiel de son dessin mais en diffère par un détail : un ventilateur au cœur noir au lieu du cœur blanc, un quart de ventilateur retrouvé dans chaque ventilateur entier, un repère sans le petit symbole qui l'accompagne.</li>
+        <li>Le comptage sur plan permet désormais d'exclure manuellement des teintes indésirables détectées dans le gabarit (cloisons, quadrillages ou réseaux traversants) directement depuis le tableau des quantitatifs.</li>
+        <li>Un nouveau bouton « ⛶ Ajuster » dans le tableau de métré permet de recentrer et resserrer automatiquement le cadre de recherche au plus près du symbole utile.</li>
+        <li>Le bandeau de comptage propose désormais une option « ⛶ Ajuster auto » pour activer ou désactiver le resserrement automatique immédiat du gabarit dès le lâcher de souris au scan, mémorisée sur le poste.</li>
+        <li>Le comptage de symboles permet désormais d'ajouter plusieurs exemplaires (orientations, rotations ou variantes graphiques) à une même ligne de métré avec le bouton « ⊕ Exemplaire », en balayant le plan vectoriel ou pixel sur tous les exemplaires sans écraser le cadre d'origine.</li>
+        <li>Les canalisations et réseaux techniques sur plans CAO (DWG et DXF) affichent désormais les libellés de leurs types de ligne complexes le long du tracé (<code>EU</code>, <code>EP</code>, <code>GAZ</code>, <code>ECS</code>...), redressés pour rester toujours lisibles de gauche à droite ou de bas en haut.</li>
+        <li>Après un comptage lancé depuis un symbole détouré, Kantibat propose désormais de revoir les repères un par un.</li>
+      </ul>
+    </section>
+
+    <section class="version bloc" id="v0.6.30">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 0.6.30</h2>
+        <time class="version-date" datetime="2026-10-25">25 octobre 2026</time>
+      </div>
+      <ul class="entrees">
+        <li>Dans la question de portée du comptage, « Sur ce plan » est désormais l'action principale : la touche Entrée lance seulement le comptage de la planche affichée.</li>
+      </ul>
+    </section>
+
+    <section class="version bloc" id="v0.6.29">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 0.6.29</h2>
+        <time class="version-date" datetime="2026-10-25T10:22">25 octobre 2026 à 10 h 22</time>
+      </div>
+      <ul class="entrees">
+        <li>Les symboles de comptage prennent moins de place sur le plan : leur taille par défaut et l'anneau pointillé des propositions sont réduits d'un tiers, sans déplacer les repères ni changer les quantités.</li>
+        <li>Après un comptage lu dans les tracés du PDF, la ligne technique sous le quantitatif disparaît.</li>
+      </ul>
+    </section>
+
+    <section class="version bloc" id="v0.6.28">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 0.6.28</h2>
+        <time class="version-date" datetime="2026-10-24">24 octobre 2026</time>
+      </div>
+      <ul class="entrees">
+        <li>Le comptage sur plan vectoriel ne compte plus un symbole qui ressemble au symbole détouré mais à une autre taille (plus de 5 % d'écart) : mieux vaut un compte partiel, à compléter à la main, que des symboles comptés là où ils n'existent pas.</li>
+        <li>Un cadre posé sur un tout petit point noyé dans un dessin bien plus grand ne pose plus des repères partout où ce point se répète : la ligne reste « à métrer ».</li>
+        <li>Une ligne repérée malgré des symboles de tailles différentes reste « à métrer » : le comptage ne reprend plus parce que sa sélection stricte a masqué une partie de la ligne.</li>
+        <li>Un cadre posé sur un point de relevé, ou sur un petit rond répété partout dans le plan, ne pose plus des centaines de repères pour un seul symbole : la ligne reste « à métrer ».</li>
+        <li>Mise à jour d'Electron vers 43.8.3, dans la même majeure : l'application ne fait plus confiance aux certificats intermédiaires eMudhra compromis (GHSA-jr5w-w6x2-84p9).</li>
+        <li>Un symbole aux coins arrondis, ou dessiné en nombreux petits segments, est reconnu même quand ses copies sont tracées autrement par le fichier : les boîtiers et les portes en courbes sont mieux comptés.</li>
+      </ul>
+    </section>
+
+    <section class="version bloc" id="v0.6.27">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 0.6.27</h2>
+        <time class="version-date" datetime="2026-10-24T01:15">24 octobre 2026 à 01 h 15</time>
+      </div>
+      <ul class="entrees">
+        <li>Quand la recherche dans l'image trouve une liste douteuse (plus de cent repères, un petit bout de trait, une trame), la ligne reste « à métrer » mais dit pourquoi, propose de re-détourer le symbole au plus près, et « Afficher quand même » pose les repères trouvés en proposés, à trier avant de valider.</li>
+        <li>Un cadre posé sur un petit morceau d'un dessin plus grand (un coin de cartouche, un bout de cote) ne pose plus des dizaines de repères là où le symbole n'existe pas : la ligne reste « à métrer ».</li>
+        <li>Un symbole posé sur un mur ou traversé par une ligne n'empêche plus de compter ses copies : la ligne qui passe dans le cadre n'est plus prise pour une partie du symbole.</li>
+        <li>Un symbole de couleur détouré avec les murs gris qui le traversent est cherché à sa propre couleur, et non à un mélange des deux : la recherche dans l'image le retrouve mieux et se trompe moins.</li>
+        <li>Une ligne proposée se revoit un repère à la fois : « Revoir un par un » cadre la vue sur chaque repère, Oui le garde, Non le retire, et la ligne est validée à la fin avec ceux qui restent.</li>
+      </ul>
+    </section>
+
+    <section class="version bloc" id="v0.6.26">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 0.6.26</h2>
+        <time class="version-date" datetime="2026-10-23T01:32">23 octobre 2026 à 01 h 32</time>
+      </div>
+      <ul class="entrees">
+        <li>Sur un plan DWG ou DXF, un symbole encadré se compte désormais par les poses de son bloc dans le fichier : un compte exact, à n'importe quel angle, en miroir ou à une autre échelle, et en un instant.</li>
+        <li>Un cadre posé sur le coin d'une hachure n'est plus pris pour un symbole fait de traits séparés : il ne rend plus le coin d'une autre zone hachurée comme une occurrence.</li>
+      </ul>
+    </section>
+
+    <section class="version bloc" id="v0.6.25">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 0.6.25</h2>
+        <time class="version-date" datetime="2026-10-22T17:43">22 octobre 2026 à 17 h 43</time>
+      </div>
+      <ul class="entrees">
+        <li>Un symbole dessiné en traits qui se croisent ou ne se touchent pas (une croix, des traits parallèles, un petit pictogramme) se compte désormais sur les tracés du PDF, à n'importe quel angle, au lieu de la recherche dans l'image : plus juste, bien moins de repères faux, et en moins d'une seconde.</li>
+        <li>Un cadre posé sur un bout de trait pâle (gris clair, cyan, magenta) se juge désormais comme un trait foncé : un fragment de quelques millimètres ne pose plus des milliers de repères, la ligne reste « à métrer ».</li>
+        <li>Un cadre posé sur un petit bout de dessin (coin de cloison, morceau de mur d'environ 2 mm) ne pose plus des milliers de repères par la recherche dans l'image : la ligne reste « à métrer ».</li>
+        <li>Une ligne retrouvée par la recherche dans l'image (des centaines de repères alignés le long d'un trait) reste aussi « à métrer », avec la même proposition de la mesurer en longueur.</li>
+        <li>Un symbole fait de petits traits, encadré largement, n'est plus pris pour un simple point et se compte de nouveau ; seul un point isolé dans un cadre presque vide reste « à métrer ».</li>
+        <li>Le comptage par l'image d'un symbole encadré large sur un plan CAO chargé ne se relance plus deux fois à pleine définition quand la première relance a déjà coûté presque tout le temps admis : mesuré sur un relevé de site, 29 minutes ramenées à 14, pour le même résultat.</li>
+        <li>Un symbole dessiné en traits séparés (le carré d'une armoire en quatre traits, une petite grille) se compte désormais sur les tracés du PDF, plus sûr et plus rapide que la recherche dans l'image.</li>
+        <li>Un cadre posé sur le tiret d'une ligne (canalisation, limite, clôture) ou sur un simple point ne pose plus des centaines de repères : la ligne reste « à métrer », l'écran propose de la mesurer en longueur, et « Afficher quand même » rend les repères trouvés.</li>
+        <li>Le comptage par l'image ne tourne plus des heures sur certains plans CAO très chargés (relevés de site couverts de hachures, symbole encadré large) : la recherche à pleine définition, quand elle coûterait trop, n'est pas lancée, l'écran le dit, et la ligne reste à métrer plutôt que de proposer des repères qu'aucune recherche aboutie n'a confirmés.</li>
+        <li>Le comptage par l'image retrouve le symbole que vous avez encadré, où que tombe le cadre : sur un plan vectoriel aux traits fins, il pouvait le manquer lui-même, et le résultat changeait du tout au tout pour un cadre déplacé d'un cheveu.</li>
+        <li>Le comptage sur les tracés d'un plan ne retient plus un symbole au même dessin mais d'une autre taille (un cercle deux fois plus grand, le même bloc 1,3 fois plus grand) : la taille admise passe de 0,7–2 fois à 0,8–1,25 fois celle du symbole détouré.</li>
+        <li>Le comptage par image ne pose plus des centaines de repères quand le symbole encadré n'est qu'un fragment de quelques points (un trait de hachure, un coin de cloison) : la ligne reste à métrer.</li>
+      </ul>
+    </section>
+
+    <section class="version bloc" id="v0.6.24">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 0.6.24</h2>
+        <time class="version-date" datetime="2026-10-19T23:03">19 octobre 2026 à 23 h 03</time>
+      </div>
+      <ul class="entrees">
+        <li>Le banc de comptage rejoue seul un plan tué faute de mémoire et, s'il reste sans résultat, refuse de déposer ou de publier une comparaison incomplète au lieu de compter ses tirages comme manqués.</li>
+      </ul>
+    </section>
+
+    <section class="version bloc" id="v0.6.22">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 0.6.22</h2>
+        <time class="version-date" datetime="2026-10-19">19 octobre 2026</time>
+      </div>
+      <ul class="entrees">
+        <li>Le parcours de recette joint à chaque client les courriels qu'il a reçus — code de vérification, confirmation, invitations — pour qu'ils se relisent depuis la page d'état, liens compris, sans charger aucune image de suivi.</li>
+        <li>Les anciennes configurations d’abonnement IA exécutent leurs lectures dans un dossier temporaire, avec des accès restreints.</li>
+        <li>Le comptage qui lit les tracés du PDF tient compte du texte écrit dans le symbole détouré : une prise marquée d'un code ne compte plus les prises voisines au même dessin qui portent un autre code.</li>
+        <li>Le comptage par l'image (plan scanné, ou symbole que les tracés du PDF ne retrouvent pas) ne pose plus une longue liste de repères quand il ne sait pas distinguer le symbole du reste du dessin : la ligne reste à métrer, au lieu d'un nombre faux.</li>
+        <li>L'écran de fin d'essai affiche le compte auquel le poste est rattaché.</li>
+        <li>Le comptage qui lit les tracés du PDF ne compte plus un symbole pour un autre parce qu'ils partagent un même élément — le disque d'un interrupteur qui est aussi celui des prises : tout le dessin détouré doit se retrouver.</li>
+        <li>Un symbole en couleur détouré sur un mur hachuré, ou contre une étiquette, retrouve toutes ses occurrences : la hachure grise et le texte noir qui le touchent ne sont plus exigés des autres symboles, qui ne les portent pas.</li>
+        <li>Un symbole en couleur est retrouvé même quand le plan ne le découpe pas de la même façon d'une occurrence à l'autre : un « T » tracé d'un seul trait ici et en deux là, un cône rempli par bandes qui tournent avec lui, des bras de longueurs inégales.</li>
+        <li>Une boîte grise au même carré que d'autres n'est plus comptée avec celles qui en reprennent seulement une partie du dessin : la boîte au « Y » ne compte plus celles qui portent un petit cercle, dont les morceaux ont la longueur de ceux du « Y », mais pas sa tige.</li>
+        <li>Les planches les plus chargées — celles qui portent plus d'un demi-million de tracés, comme les plans d'électricité courants forts posés sur le fond d'architecte — se comptent désormais en lisant le dessin du PDF, comme les autres planches, au lieu de repasser par l'image.</li>
+        <li>Les repères d'un comptage automatique encore à valider sont désormais aussi pleins que des repères validés, et entourés d'un anneau pointillé, y compris quand le comptage lit les tracés du PDF.</li>
+        <li>Les repères de comptage grandissent de nouveau avec le plan quand on zoome : ils gardent leur taille quand le plan tient entier dans l'écran, et suivent le dessin au-delà.</li>
+        <li>Quand le symbole détouré regroupe plusieurs symboles identiques — deux prises empilées —, la ligne propose les deux comptes, lus dans les tracés du PDF : par blocs comme celui détouré, ou à l'unité.</li>
+        <li>Sur les plans les plus chargés, le comptage qui lit les tracés du PDF ne prend plus pour le symbole un caractère d'étiquette noir pris au bord du détourage, quand le symbole est dessiné en couleur.</li>
+        <li>Le comptage qui lit les tracés du PDF tient compte de l'épaisseur du trait : un disque cerclé d'un trait fin n'est plus compté avec le même disque cerclé d'un anneau épais, qui est un autre symbole.</li>
+        <li>Le compte d'un symbole lu dans les tracés du PDF dépend moins de la façon dont on le détoure : le contour vert foncé d'un luminaire n'est plus pris pour de l'encre noire, et un détourage large qui attrape une cloison grise s'ancre sur le symbole en couleur, pas sur la cloison.</li>
+        <li>Sur un plan exporté de CAO avec ses calques, le comptage qui lit les tracés du PDF reconnaît le fond d'architecte posé en référence et le laisse de côté : une cloison, une hachure ou une étiquette du fond prise dans le détourage n'est plus exigée des autres symboles.</li>
+      </ul>
+    </section>
+
+    <section class="version bloc" id="v0.6.21">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 0.6.21</h2>
+        <time class="version-date" datetime="2026-10-10T09:33">10 octobre 2026 à 09 h 33</time>
+      </div>
+      <ul class="entrees">
+        <li>Les projets transférés par QR code sont chiffrés et leur intégrité est vérifiée dans les deux sens.</li>
+        <li>Fermer un aperçu PDF arrête son rendu et libère ses ressources.</li>
+      </ul>
+    </section>
+
+    <section class="version bloc" id="v0.6.20">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 0.6.20</h2>
+        <time class="version-date" datetime="2026-10-05T22:19">5 octobre 2026 à 22 h 19</time>
+      </div>
+      <ul class="entrees">
+        <li>La page Entreprises du site cite toutes les portes du compte : « mot de passe, Google, Microsoft ou Apple ».</li>
+        <li>Sur la page Entreprises du site, les boutons « S'abonner » mensuel et annuel mènent chacun à l'inscription avec sa période : le choix fait sur la carte suit jusqu'au compte, au lieu de se perdre au clic.</li>
+      </ul>
+    </section>
+
+    <section class="version bloc" id="v0.6.16">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 0.6.16</h2>
+        <time class="version-date" datetime="2026-10-03">3 octobre 2026</time>
+      </div>
+      <ul class="entrees">
+        <li>La page d'installation montre le logo de chaque système — Windows, macOS, Linux — en tête de sa carte, et la page des tarifs celui de Stripe, qui encaisse les paiements.</li>
+        <li>Le déplacement et le zoom dans les plans prennent la priorité sur la préparation des onglets voisins.</li>
+        <li>Le parrainage, sur la page des tarifs, annonce le vrai gain : 60 jours offerts au parrain, 30 jours à son confrère en plus de son essai.</li>
+        <li>Les transferts de projets sur le réseau local résistent aux requêtes malformées et aux ouvertures simultanées.</li>
+        <li>Les appels IA refusent les redirections HTTP : une image ou une consigne n'est plus réexpédiée automatiquement vers une autre adresse.</li>
+        <li>Le site écrit ses durées et ses quantités en chiffres : « virement à 30 jours », « dès 10 licences », « 12 mois », « 3 mois offerts ».</li>
+        <li>Le site dit ce qui est vrai aujourd'hui : la remise de volume vaut −10 % dès 10 licences et jusqu'à −30 % dès 50 ; un abonnement arrêté repasse en version gratuite ; l'IA est locale par défaut, et seul l'administrateur d'une entreprise peut désigner un serveur d'IA distant ; la version 1 n'est pas encore disponible, Kantibat est vendu en bêta.</li>
+        <li>Le site appelle « licence » ce qu'on achète : une licence par compte, donc par personne, avec la remise de volume dès 10 licences. « Poste » ne désigne plus que l'ordinateur sur lequel on travaille.</li>
+        <li>La page d'installation propose de nouveau la dernière version pour Mac, sur le bouton comme dans le détail des fichiers, et dans toutes les langues.</li>
+      </ul>
+    </section>
+
+    <section class="version bloc" id="v0.6.14">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 0.6.14</h2>
+        <time class="version-date" datetime="2026-09-28T01:38">28 septembre 2026 à 01 h 38</time>
+      </div>
+      <ul class="entrees">
+        <li>Le tableau « Configuration recommandée » se lit d'un coup d'œil.</li>
+        <li><strong>Voir les tarifs…</strong> ouvre désormais la page des tarifs du site, avec ses onglets <strong>Individuel</strong>, <strong>Entreprise</strong> et <strong>École</strong> : celui qui équipe une équipe ou un établissement y trouve son chemin.</li>
+      </ul>
+    </section>
+
+    <section class="version bloc" id="v0.6.13">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 0.6.13</h2>
+        <time class="version-date" datetime="2026-09-27T23:06">27 septembre 2026 à 23 h 06</time>
+      </div>
+      <ul class="entrees">
+        <li>Avec <strong>Accrocher</strong> allumé, un nouveau tracé se <strong>colle aux tracés déjà posés</strong> : au bout d'une longueur, au coin d'une surface ou d'une découpe, et à défaut n'importe où le long d'un côté.</li>
+        <li>Le menu des <strong>polices</strong> du texte propose désormais <strong>toutes les polices installées sur votre poste</strong>, rangées comme dans Bluebeam : celles déjà employées <strong>dans ce plan</strong>, les huit de <strong>Kantibat</strong>, puis <strong>celles du poste</strong>, avec une <strong>recherche</strong>.</li>
+        <li>Le texte du plan se compose dans <strong>huit polices</strong> au lieu de trois : aux linéale, empattements et chasse fixe s'ajoutent <strong>Étroite</strong>, <strong>Technique</strong>, <strong>Arrondie</strong>, <strong>Titre</strong> et <strong>Manuscrite</strong>.</li>
+        <li>Dans le menu des <strong>tailles</strong> du texte, la <strong>molette</strong> fait désormais défiler la liste des tailles : elle ne zoome plus le plan caché sous le menu.</li>
+        <li><strong>Remplir la pièce d'un clic</strong> ne bute plus sur une porte ouverte.</li>
+        <li>Quand le remplissage déborde de la pièce, l'ouverture par où il s'échappe est désormais <strong>entourée en rouge</strong>, avec un bouton <strong>Boucher l'ouverture</strong> : tracez le trait, et le remplissage reprend tout seul depuis votre clic.</li>
+      </ul>
+    </section>
+
+    <section class="version bloc" id="v0.6.12">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 0.6.12</h2>
+        <time class="version-date" datetime="2026-09-27T18:12">27 septembre 2026 à 18 h 12</time>
+      </div>
+      <ul class="entrees">
+        <li>Avec l'outil <strong>Texte</strong>, un nouveau bouton <strong>Orientation</strong> dans la barrette met le mot dans le sens voulu : horizontal, montant, descendant ou à 45° en un clic, ou à l'<strong>angle exact</strong> tapé au degré (90 : le mot monte), avec deux boutons pour tourner de 15° en 15°.</li>
+        <li><strong>Suivre un trait du plan</strong> fonctionne maintenant sur les plans <strong>PDF</strong> : cliquez un trait pour que le mot en prenne l'angle, ou, si aucun trait n'est reconnu, cliquez <strong>deux points</strong> le long d'un mur ou d'une voirie — le mot suit cette direction, sans jamais se retrouver à l'envers.</li>
+        <li>La <strong>police</strong> et la <strong>taille</strong> du texte se choisissent dans deux <strong>menus</strong>, qui affichent le nom de la police et la taille en chiffres.</li>
+        <li>Avec l'outil <strong>Texte</strong>, les <strong>flèches d'un mot</strong> ne partent plus toutes du même point.</li>
+      </ul>
+    </section>
+
+    <section class="version bloc" id="v0.6.11">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 0.6.11</h2>
+        <time class="version-date" datetime="2026-09-27T11:02">27 septembre 2026 à 11 h 02</time>
+      </div>
+      <ul class="entrees">
+        <li>Le panneau de réglages d'un outil (Stylet, Surligneur, Gomme, Nuage, Flèche, Longueur, Surface, Zone) <strong>s'ouvre désormais juste sous son bouton</strong>, et non plus au début de la barre d'outils.</li>
+        <li>Les curseurs d'<strong>épaisseur</strong> du stylet, du surligneur, du nuage et de la flèche s'ouvrent <strong>au trait le plus fin, curseur en butée à gauche</strong> — comme ceux de Longueur et Surface.</li>
+        <li>Avec l'outil <strong>Texte</strong>, la barrette s'ouvre de nouveau sous le mot qu'on tape, même au bord droit du plan : elle pouvait partir à gauche de l'écran, à moitié cachée, et le plan glissait d'un cran à chaque mot.</li>
+        <li>Un texte neuf s'écrit désormais <strong>à une taille lisible à l'écran</strong>, quel que soit le zoom : zoomé, il ne s'affiche plus en lettres énormes, et dézoomé il n'est plus minuscule.</li>
+        <li>Pour écrire un <strong>bloc de texte</strong> de plusieurs lignes, il suffit de <strong>glisser un cadre</strong> avec l'outil Texte ; un clic écrit toujours un mot.</li>
+        <li>La valeur affichée au bout d'une mesure (longueur, surface, angle), les numéros des symboles et le pourcentage de ressemblance ne sont plus cernés d'un liseré gris : ils s'écrivent directement sur le plan, comme le texte posé.</li>
+        <li>Les pages de prix du site ont un <strong>même sélecteur à trois onglets</strong> : Individuel, Entreprise, École.</li>
+      </ul>
+    </section>
+
+    <section class="version bloc" id="v0.6.10">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 0.6.10</h2>
+        <time class="version-date" datetime="2026-09-25T21:39">25 septembre 2026 à 21 h 39</time>
+      </div>
+      <ul class="entrees">
+        <li>Les écoles, CFA et universités ont désormais <strong>leur propre page</strong>, « Équiper un établissement d'enseignement » : le parcours en quatre étapes, la remise de 50 % dès le premier poste, sans devis, et le bouton pour créer le compte de l'établissement.</li>
+        <li>Sur la page <strong>Tarifs</strong>, un sélecteur « Pour moi / Pour mon entreprise » au-dessus des prix mène directement à l'offre à plusieurs postes.</li>
+        <li>Les textes posés sur le plan ne sont plus entourés d'une <strong>ombre grise</strong> : le mot s'affiche net, dans sa seule couleur, pendant la frappe comme une fois posé.</li>
+      </ul>
+    </section>
+
+    <section class="version bloc" id="v0.6.9">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 0.6.9</h2>
+        <time class="version-date" datetime="2026-09-23T23:52">23 septembre 2026 à 23 h 52</time>
+      </div>
+      <ul class="entrees">
+        <li>Dans la barrette de l'outil <strong>Texte</strong>, les trois polices sont désormais trois boutons « Aa », chacun écrit dans sa police : un clic suffit, sans menu à ouvrir.</li>
+        <li>Un fichier reçu d'ailleurs — paquet de projet renvoyé par une tablette, fichier d'échange, plan AutoCAD — ne peut plus faire lire à Kantibat un fichier de votre poste que vous n'avez pas choisi, ni le faire se connecter à un partage réseau qu'il désigne.</li>
+        <li>Sur la tablette, le QR code affiché par le poste pourra s'ouvrir avec <strong>l'appareil photo</strong> : Kantibat s'ouvre directement.</li>
+        <li>Scanné sur une tablette <strong>où Kantibat n'est pas encore installé</strong>, ce même code mène à une page de kantibat.com qui dit où l'installer — Google Play ou App Store — dans la langue de la tablette.</li>
+        <li>Sur la tablette, <strong>« Recevoir du poste… » et « Envoyer au poste… »</strong> n'acceptent plus qu'un code affiché par un poste Kantibat de votre réseau local.</li>
+        <li>Le panneau d'encre du métré (couleur, épaisseur, type de trait) se referme <strong>au premier clic gauche sur le plan</strong> : le réglage est gardé, et ce même clic pose le point visé.</li>
+        <li>Le panneau qui règle la couleur et l'épaisseur d'une longueur ou d'une surface, avant de tracer, s'ouvre désormais au trait <strong>le plus fin de la plage (0,5 px)</strong> plutôt qu'à 1 px — celui qui masque le moins le plan qu'on mesure.</li>
+        <li><strong>Envoyer à une tablette</strong> ne demande plus « Sur quel réseau ? » quand la réponse est évidente.</li>
+        <li>Les images nettes des plans PDF et CAO sont conservées localement entre les ouvertures de l'application.</li>
+      </ul>
+    </section>
+
+    <section class="version bloc" id="v0.6.8">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 0.6.8</h2>
+        <time class="version-date" datetime="2026-09-22">22 septembre 2026</time>
+      </div>
+      <ul class="entrees">
+        <li>Le tableau du quantitatif porte une <strong>case à cocher en bout de ligne</strong> : cocher prend la ligne dans la sélection, décocher l'en retire.</li>
+        <li>L'en-tête de cette colonne porte une case <strong>« tout sélectionner »</strong> : elle prend toutes les lignes de la planche ouverte, et les relâche toutes quand on la décoche.</li>
+        <li>Dans le tableau des quantitatifs, la ligne de réglage d'un comptage proposé — le curseur de ressemblance, ou celui de tolérance de forme — <strong>traverse désormais tout le tableau</strong> au lieu de s'arrêter avant les dernières colonnes.</li>
+        <li>La rangée du métré ne porte plus que sa quantité.</li>
+      </ul>
+    </section>
+
+    <section class="version bloc" id="v0.6.7">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 0.6.7</h2>
+        <time class="version-date" datetime="2026-09-22T03:25">22 septembre 2026 à 03 h 25</time>
+      </div>
+      <ul class="entrees">
+        <li>L'encre du métré se règle à nouveau <strong>avant de tracer</strong> : armer Longueur, Surface ou Zone rouvre un panneau — couleur, épaisseur, type de trait, aplat — et rappuyer sur l'outil le referme sans le lâcher.</li>
+        <li>Le <strong>type de trait</strong> se choisit : plein, tireté ou pointillé, sur une longueur comme sur le contour d'une surface.</li>
+        <li>Les plans acceptent enfin un <strong>bloc de texte</strong> : un cadre qu'on pose, et le commentaire s'y replie tout seul, sur autant de lignes qu'il faut.</li>
+        <li>Les fichiers d'échange de projet dépassant 64 Mio sont refusés avec un message explicite, dès leur aperçu ou leur import.</li>
+        <li>Sur la tablette, les fichiers sortent enfin.</li>
+        <li>Les <strong>repères de comptage</strong> ne grossissent plus avec le plan quand on zoome : ils gardent la taille qu'on leur a réglée.</li>
+        <li>Sur la tablette, le bouton qui reçoit un projet s'appelle désormais <strong>« Recevoir du poste… »</strong>, et non plus « Scanner un QR code… ».</li>
+        <li>Les textes posés sur un plan se <strong>composent</strong> enfin : trois polices (linéale, à empattements, à chasse fixe — celle où le 0 ne se confond pas avec le O pour un code d'armoire), le <strong>gras</strong> et l'<strong>italique</strong>.</li>
+        <li>La <strong>palette complète</strong> s'ouvre depuis la barrette du texte : les six encres les plus employées restent à portée d'un clic, les trente du stylet se déplient juste en dessous.</li>
+        <li>Un texte se <strong>déplace depuis sa barrette</strong>, sans avoir à le reprendre à la souris sur le plan : on glisse le bouton pour le pousser à la main, ou on le clique pour obtenir quatre flèches qui le calent au pixel (dix pixels avec Maj).</li>
+        <li>La barrette du texte s'organise en <strong>deux rangées</strong> — le mot au-dessus, son encre et sa place en dessous — et garde ainsi exactement la largeur qu'elle avait, malgré sept commandes de plus.</li>
+        <li>L'épaisseur qu'on règle pour un trait de métré est désormais celle qu'on voit, <strong>à tous les niveaux de zoom</strong>.</li>
+        <li>Les <strong>points de contrôle</strong> d'un tracé sélectionné ne grossissent plus, eux non plus, et ils sont plus petits : sur une planche zoomée, les carrés couvraient ce qu'ils étaient censés montrer.</li>
+        <li><strong>« Envoyer à une tablette… » est maintenant dans le menu d'une ligne de projet</strong>, et affiche le code tout de suite.</li>
+        <li><strong>Un bouton « Tablette… »</strong> réunit les deux sens du transfert en haut de la liste des projets : envoyer un projet, ou recevoir celui qu'une tablette renvoie.</li>
+        <li>L'écran de réception affiche enfin le QR code qu'il annonçait.</li>
+        <li><strong>« Exporter le projet… » ne propose plus que les deux fichiers</strong>, avec le poids de chacun.</li>
+      </ul>
+    </section>
+
+    <section class="version bloc" id="v0.6.6">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 0.6.6</h2>
+        <time class="version-date" datetime="2026-09-20">20 septembre 2026</time>
+      </div>
+      <ul class="entrees">
+        <li>Dans le bandeau, le texte de l'essai gratuit et de la licence ne coupe plus le bas des lettres « g » et « j » (« Essai gratuit — N jours restants »).</li>
+        <li>Les traits d'annotation peuvent descendre sous le pixel : l'épaisseur se règle désormais à partir de <strong>0,5 px</strong> — pour le métré comme pour le stylet, le surligneur, la flèche et le nuage de révision — et les curseurs avancent au demi-pixel.</li>
+        <li>Un bouton <strong>« Traits fins »</strong> met toutes les annotations au trait le plus fin de l'écran, le temps de relire le plan dessous ; rappuyer rend à chaque trait l'épaisseur qu'on lui avait donnée.</li>
+        <li>La vérification « la publication est close » ne prend plus une version purement interne pour une publication oubliée : le journal du site, qui ne porte que les versions au contenu public, peut rester en retard de l'index sur elles.</li>
+        <li>Les boucles de correction corrigent elles-mêmes un défaut d'outillage de publication ou de déploiement (avec son test), attendent la fusion de leur correctif avant de relancer, et ne relancent plus quand la correction n'a pas abouti.</li>
+        <li>Le dépôt du site juge lui aussi une version purement interne comme la vérification « la publication est close » : il ne refuse plus un site dont le journal est en retard sur l'index APT à cause d'elle.</li>
+        <li>Une boucle de correction qui reçoit une réponse sans verdict de l'agent (travail interrompu en plein vol) ne relance plus : le verdict est obligatoire, et l'agent lance installation, tests et build au premier plan.</li>
+        <li>Sur la page d'état, le bouton de mise à jour de la page (« Mise à jour site APPSCRIPT via clasp ») a sa propre ligne au lieu d'être poussé au bout d'une autre rangée, où il retombait seul dès qu'elle manquait de place.</li>
+      </ul>
+    </section>
+
+    <section class="version bloc" id="v0.6.4">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 0.6.4</h2>
+        <time class="version-date" datetime="2026-09-18T16:45">18 septembre 2026 à 16 h 45</time>
+      </div>
+      <ul class="entrees">
+        <li>L'outil Flèche fait une flèche, et rien d'autre.</li>
+        <li>Une annotation écrite se tourne maintenant en la sélectionnant.</li>
+        <li>Et vous lisez l'angle pendant que vous tirez.</li>
+        <li>Le cadre de sélection suit enfin le mot quand il est couché.</li>
+        <li>Le panneau « Couleurs / Épaisseur » de Longueur, Surface et Zone est retiré.</li>
+        <li>Et le faux-plafond arrive tireté lui aussi.</li>
+        <li>Et l'évacuation EU/EV arrive tiretée.</li>
+        <li>Vos tracés se posent enfin en tirets ou en pointillé.</li>
+        <li><strong>Et le motif s'adapte à l'épaisseur du trait</strong>, ce qui n'est pas un détail : un pointillé calculé pour un trait fin disparaît sous un trait gras, et des tirets calculés pour un trait gras hachent un trait fin.</li>
+        <li>Et le conduit encastré vous arrive déjà tireté.</li>
+        <li>Et la tranchée aussi arrive tiretée.</li>
+      </ul>
+    </section>
+
+    <section class="version bloc" id="v0.6.3">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 0.6.3</h2>
+        <time class="version-date" datetime="2026-09-17T17:42">17 septembre 2026 à 17 h 42</time>
+      </div>
+      <ul class="entrees">
+        <li>La section d'une gaine rectangulaire se lit maintenant sur le dessin.</li>
+        <li>Vos gaines se chiffrent au mètre carré de tôle, sans calculatrice.</li>
+        <li>Le calorifuge devient un poste à part, et il attend VOTRE épaisseur.</li>
+        <li>Les coudes et les tés que votre tracé laisse voir, comptés sous vos yeux.</li>
+        <li>Les mots écrits sur un plan sombre ne portent plus de liseré blanc.</li>
+        <li>Des flèches sur le plan, et elles suivent le mot qu'elles prolongent.</li>
+        <li>Une annotation écrite se couche désormais sur le plan, et se choisit une couleur.</li>
+        <li>La fenêtre répond pendant qu'un plan CAO se dessine.</li>
+        <li>Revenir sur un onglet DWG ou DXF est redevenu immédiat.</li>
+        <li>À l'ouverture d'un projet, le plan reprend la place que la liste des plans lui prenait.</li>
+        <li>Vous choisissez la couleur et l'épaisseur de vos mesures AVANT de les tracer.</li>
+        <li>Une surface règle enfin l'épaisseur de son contour et la transparence de son aplat.</li>
+        <li>Une zone peut porter la couleur que vous lui donnez.</li>
+        <li>Chaque article de métré prend sa propre couleur, sans que vous ayez rien à régler.</li>
+        <li>Le panneau de l'outil dit aussi À QUOI votre tracé appartient.</li>
+        <li>Et votre panoplie arrive garnie.</li>
+        <li>Vos articles vous suivent d'une affaire à l'autre.</li>
+        <li><strong>Le diamètre d'une gaine se dit enfin jusqu'au bordereau.</strong> « Ø 315 » et « R 158 » vivaient dans le tableau des quantitatifs sans en sortir : la désignation part maintenant dans l'export CSV, en dernière colonne, et dans le justificatif remis au client, à côté de l'article qu'elle qualifie.</li>
+        <li>Vous pouvez écrire la désignation d'une ligne vous-même.</li>
+        <li>Le quantitatif Excel cumule les longueurs par désignation.</li>
+        <li>Sur un PDF, Kantibat lit le diamètre écrit à côté du tracé.</li>
+        <li>Le diamètre se prend maintenant AU CERCLE, sur un plan PDF aussi.</li>
+      </ul>
+    </section>
+
+    <section class="version bloc" id="v0.6.2">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 0.6.2</h2>
+        <time class="version-date" datetime="2026-09-15T16:55">15 septembre 2026 à 16 h 55</time>
+      </div>
+      <ul class="entrees">
+        <li>Un projet modifié sur tablette peut désormais revenir directement au poste, par QR code.</li>
+        <li>Les mentions légales créditent désormais deux auteurs.</li>
+        <li>Les projets reçus respectent vos autorisations de fichiers.</li>
+      </ul>
+    </section>
+
+    <section class="version bloc" id="v0.6.1">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 0.6.1</h2>
+        <time class="version-date" datetime="2026-09-14T12:11">14 septembre 2026 à 12 h 11</time>
+      </div>
+      <ul class="entrees">
+        <li>La fenêtre d'activation ne coupe plus « Continuer avec la version gratuite » en deux.</li>
+        <li>« Se connecter » directement depuis la fenêtre « Un autre poste a pris la main ».</li>
+      </ul>
+    </section>
+
+    <section class="version bloc" id="v0.6.0">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 0.6.0</h2>
+        <time class="version-date" datetime="2026-09-13T21:21">13 septembre 2026 à 21 h 21</time>
+      </div>
+      <ul class="entrees">
+        <li>« Continuer avec Apple » à l'écran d'activation.</li>
+        <li>La version gratuite reste ouverte, même quand une autre de vos machines travaille.</li>
+        <li><strong>Le journal des versions se lit aussi en anglais.</strong> <code>kantibat.com/news/</code> reprend les 44 versions publiées de <code>kantibat.com/nouveautes/</code>, traduites et engendrées du même geste (<code>npm run site:nouveautes</code>) depuis un second journal, <code>CHANGELOG.en.md</code>.</li>
+      </ul>
+    </section>
+
+    <section class="version bloc" id="v0.5.49">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 0.5.49</h2>
+        <time class="version-date" datetime="2026-09-13T14:39">13 septembre 2026 à 14 h 39</time>
+      </div>
+      <ul class="entrees">
+        <li>Le comptage automatique retrouve un appareil quel que soit son sens sur le plan.</li>
+        <li>Sur tablette, « Continuer avec Microsoft », « Google » et « Apple » sont désormais en haut de l'écran de connexion.</li>
+        <li>Sur tablette, vous connecter par Microsoft, Google ou Apple ouvre bien vos mesures — et Kantibat vous le dit.</li>
+        <li>La connexion Google ou Microsoft ne redemande plus votre mot de passe et votre code de vérification à chaque fois.</li>
+        <li>La connexion par un compte Apple est prête, sans être encore ouverte.</li>
+        <li>Un plan dont le cartouche ne se lit pas se cale quand même, tout seul, sur ses escaliers.</li>
+        <li>Passer d'un onglet à l'autre est de nouveau instantané, même avec beaucoup de plans ouverts.</li>
+      </ul>
+    </section>
+
+    <section class="version bloc" id="v0.5.48">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 0.5.48</h2>
+        <time class="version-date" datetime="2026-09-12T05:48">12 septembre 2026 à 05 h 48</time>
+      </div>
+      <ul class="entrees">
+        <li>Vos plans sont là au redémarrage, même après qu'une autre machine a pris la main.</li>
+        <li>Un poste qui a perdu la main reste en version gratuite tant qu'il ne s'est pas reconnecté pour de bon.</li>
+        <li>Les paramètres disent enfin la même chose que le reste de l'écran.</li>
+        <li>Les plans dessinés au trait se comptent enfin sans repasser par l'image.</li>
+        <li>Deux symboles au même contour ne sont plus comptés ensemble.</li>
+      </ul>
+    </section>
+
+    <section class="version bloc" id="v0.5.47">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 0.5.47</h2>
+        <time class="version-date" datetime="2026-09-11T15:24">11 septembre 2026 à 15 h 24</time>
+      </div>
+      <ul class="entrees">
+        <li>Un second exemple de plan lu, sur le site.</li>
+      </ul>
+    </section>
+
+    <section class="version bloc" id="v0.5.46">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 0.5.46</h2>
+        <time class="version-date" datetime="2026-09-11T04:45">11 septembre 2026 à 04 h 45</time>
+      </div>
+      <ul class="entrees">
+        <li>Un grand plan CAO s'ouvre plus vite, et il montre exactement le même dessin.</li>
+      </ul>
+    </section>
+
+    <section class="version bloc" id="v0.5.45">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 0.5.45</h2>
+        <time class="version-date" datetime="2026-09-10T23:28">10 septembre 2026 à 23 h 28</time>
+      </div>
+      <ul class="entrees">
+        <li>Un poste qui se reconnecte ne démarre plus en version payante pendant qu'une autre de vos machines travaille.</li>
+        <li>Le cadre des fenêtres d'une feuille de présentation reste fin quand on zoome.</li>
+        <li>Un plan CAO qui se dit en millimètres alors qu'il est dessiné en mètres ne vous impose plus une échelle mille fois trop petite.</li>
+        <li>Un symbole très détaillé ne fait plus disparaître les symboles simples autour de lui.</li>
+        <li>L'anneau qui marque un symbole non dessiné reste un anneau quand on zoome.</li>
+        <li>Les plans DWG au format AutoCAD 2010 montrent enfin leurs onglets de présentation.</li>
+        <li>Kantibat porte enfin son logo dans le menu « Ouvrir avec » de l'Explorateur.</li>
+        <li>Les chemins de câbles, canalisations et contours dessinés en polylignes larges s'affichent en bandes, à leur largeur.</li>
+        <li>Un plan DWG lu en entier ne s'annonce plus « dessiné à 99 % ».</li>
+        <li>Quand un autre poste prend la main, celui-ci est déconnecté du compte — et vos plans restent.</li>
+        <li>Le numéro de version n'est plus suivi d'un code technique.</li>
+        <li>Sur Mac, les menus sont enfin ceux de Kantibat, dans votre langue.</li>
+        <li><strong>Le contrat embarqué précise les droits des particuliers</strong>, les garanties, les mises à jour et le maintien de la consultation gratuite.</li>
+        <li>Le fond de plan s'efface derrière votre dessin.</li>
+        <li>Les plans DWG chargés de symboles s'ouvrent environ deux fois plus vite.</li>
+        <li>Un plan dont une partie des symboles ne peut pas être dessinée vous le dit maintenant, avec le nombre.</li>
+        <li>Le plan reste net plus longtemps quand on le déplace à la main.</li>
+        <li>Kantibat vérifie son installation à chaque lancement, et la répare tout seul.</li>
+        <li><strong>La recherche de mises à jour s'interrompt d'elle-même quand elle risquerait de faire plus de mal que de bien</strong>, et reprend dès que la situation est rétablie.</li>
+      </ul>
+    </section>
+
+    <section class="version bloc" id="v0.5.44">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 0.5.44</h2>
+        <time class="version-date" datetime="2026-09-08T22:50">8 septembre 2026 à 22 h 50</time>
+      </div>
+      <ul class="entrees">
+        <li>Kantibat est disponible sur macOS.</li>
+        <li>La version iPad est partie en test.</li>
+      </ul>
+    </section>
+
+    <section class="version bloc" id="v0.5.43">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 0.5.43</h2>
+        <time class="version-date" datetime="2026-09-08">8 septembre 2026</time>
+      </div>
+      <ul class="entrees">
+        <li>Un plan dont le fond de plan est dessiné dans une autre unité s'affiche enfin en entier.</li>
+        <li><strong>Kantibat se propose désormais directement dans le sous-menu du clic droit « Ouvrir avec »</strong>, sans qu'il faille d'abord passer par « Choisir une autre application ».</li>
+      </ul>
+    </section>
+
+    <section class="version bloc" id="v0.5.42">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 0.5.42</h2>
+        <time class="version-date" datetime="2026-09-07T15:46">7 septembre 2026 à 15 h 46</time>
+      </div>
+      <ul class="entrees">
+        <li>Les plans CAO très chargés s'affichent, au lieu de figer la fenêtre.</li>
+        <li>Les plans DWG enregistrés en format 2000 ou 2007 reçoivent eux aussi l'ordre de tracé du projeteur.</li>
+        <li>Une table de tri périmée n'est plus appliquée.</li>
+        <li>Sur un plan ouvert directement en DWG, les remplissages se superposent aussi dans l'ordre du projeteur, comme chez TrueView.</li>
+        <li>Sur un plan DXF, les remplissages se superposent dans l'ordre du projeteur, comme chez TrueView.</li>
+        <li>Les paquets de projet reçus sont mieux contrôlés.</li>
+        <li>Les erreurs de stockage préservent les projets existants.</li>
+        <li>Un plan DWG dont une classe porte une version de maintenance récente se lit à nouveau en entier.</li>
+        <li>Quand un autre poste prend la main, celui-ci repasse à la version gratuite — et le dit d'une seule voix.</li>
+        <li>Sur un plan DWG ou DXF, une étiquette écrite dans une boîte de texte large se lit désormais là où le projeteur l'a mise — dans son ellipse, comme chez TrueView.</li>
+        <li>Les tables et les objets d'applications tierces d'un plan DWG s'affichent par leur aperçu, comme chez TrueView.</li>
+        <li>Les traits en tirets d'un plan DWG suivent l'échelle de type de ligne du fichier, comme dans TrueView.</li>
+        <li>Les textes centrés ou cadrés d'un plan DWG retrouvent leur place exacte.</li>
+        <li>Les remplissages dont le contour est fait d'arcs tracés en sens horaire retrouvent leur forme.</li>
+        <li>Le site dit désormais quelle version il sert.</li>
+        <li>Revenir en arrière sur un serveur se fait depuis la page d'état, et on voit d'abord vers quoi.</li>
+        <li><strong>L'annonce d'essai est retirée des trois pages du site qui la portaient</strong> : <code>/tarifs/</code>, <code>/installer/</code> et <code>/entreprises/</code>.</li>
+      </ul>
+    </section>
+
+    <section class="version bloc" id="v0.5.41">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 0.5.41</h2>
+        <time class="version-date" datetime="2026-09-06T17:45">6 septembre 2026 à 17 h 45</time>
+      </div>
+      <ul class="entrees">
+        <li>Un numéro de règle publié deux fois se signale tout de suite.</li>
+        <li>Un dossier eTransmit n'entre plus avec ses fonds de plan.</li>
+        <li>Le panneau « XREF » s'appelle « Références de fichier » et liste tous les fichiers du dessin.</li>
+        <li>Le journal mal rangé se recale depuis la page d'état, sans terminal.</li>
+        <li>La page des tarifs dit « Compte requis », comme la page de téléchargement, et sa section « Écoles, CFA et universités » n'a plus de bouton.</li>
+        <li>Correction : fermer Kantibat attend désormais le dernier enregistrement du plan.</li>
+      </ul>
+    </section>
+
+    <section class="version bloc" id="v0.5.40">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 0.5.40</h2>
+        <time class="version-date" datetime="2026-09-06T12:48">6 septembre 2026 à 12 h 48</time>
+      </div>
+      <ul class="entrees">
+        <li>La version iPad se fabrique elle aussi sans qu'on prépare quoi que ce soit.</li>
+        <li>Une seule machine louée peut désormais fabriquer la version Mac ET la version iPad.</li>
+        <li>La colonne « Unité » se resserre une seconde fois, jusqu'au dernier cran possible.</li>
+        <li>Valider l'échelle lue sur le plan : cliquer dans le champ, frapper Entrée.</li>
+        <li>La colonne du projet montre douze étages là où elle en montrait neuf.</li>
+      </ul>
+    </section>
+
+    <section class="version bloc" id="v0.5.39">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 0.5.39</h2>
+        <time class="version-date" datetime="2026-09-05T12:49">5 septembre 2026 à 12 h 49</time>
+      </div>
+      <ul class="entrees">
+        <li><strong>Le site annonce ses pages consultées au serveur, sans cookie</strong> (<code>audience.js</code>).</li>
+        <li>Vos machines portent maintenant leur nom dans votre espace abonné.</li>
+        <li>Kantibat propose maintenant de restaurer une sauvegarde quand il ne peut plus ouvrir vos données.</li>
+        <li>Chaque sauvegarde est maintenant relue juste après avoir été écrite.</li>
+        <li><strong>Un bouton « Vérifier mes données »</strong> dans l'onglet Sauvegarde.</li>
+        <li>Supprimer ou archiver un dossier client se confirme maintenant dans une fenêtre.</li>
+        <li>Chaque client a maintenant sa couleur dans le portefeuille.</li>
+        <li>Correction : « un autre poste a pris la main » après une mise à jour, alors que personne ne l'avait prise.</li>
+        <li>L'entrée « Fiche projet… » du menu d'un projet s'appelle maintenant « Corriger le projet ».</li>
+      </ul>
+    </section>
+
+    <section class="version bloc" id="v0.5.38">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 0.5.38</h2>
+        <time class="version-date" datetime="2026-09-04T21:02">4 septembre 2026 à 21 h 02</time>
+      </div>
+      <ul class="entrees">
+        <li>Correction : une zone rendait le plan illisible dans le justificatif PDF.</li>
+        <li>Une zone se voit maintenant comme une surface, et chaque local a sa couleur.</li>
+        <li>La maison en filigrane remonte en haut à droite, et elle est enfin entière.</li>
+        <li>La barre du plan rend de la place : le mot « Échelle » entre dans le champ.</li>
+      </ul>
+    </section>
+
+    <section class="version bloc" id="v0.5.37">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 0.5.37</h2>
+        <time class="version-date" datetime="2026-09-04T02:12">4 septembre 2026 à 02 h 12</time>
+      </div>
+      <ul class="entrees">
+        <li>Les versions Mac se publient désormais sans que personne n'approche une machine.</li>
+        <li>La machine qui fabrique la version Mac se change sans toucher au code, et les contrôles ne dépendent plus d'elle.</li>
+        <li>La colonne « Unité » du tableau des quantitatifs rend un tiers de sa largeur au reste de la ligne.</li>
+        <li>Les versions Mac sortent désormais par la même chaîne que Windows et Linux.</li>
+        <li>Le diamètre d'une gaine se mesure enfin comme dans un logiciel de dessin — et le tableau écrit « Ø 315 ».</li>
+        <li>« Remplir la pièce d'un clic » fonctionne enfin sur les plans DWG.</li>
+        <li>« ← Changer de projet » répond de nouveau.</li>
+        <li>La barre du haut s'aligne : tous ses repères ont la même hauteur, et « Voir les tarifs… » ne recouvre plus le numéro de version.</li>
+        <li>La zone « Déposez ici un projet reçu » ne prend plus la moitié de l'écran sur un grand moniteur.</li>
+        <li>Vos projets s'affichent dès l'ouverture, sans repasser par l'accueil.</li>
+        <li>Votre adresse s'affiche en haut à droite de la fenêtre, à côté des menus.</li>
+      </ul>
+    </section>
+
+    <section class="version bloc" id="v0.5.36">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 0.5.36</h2>
+        <time class="version-date" datetime="2026-09-03T20:28">3 septembre 2026 à 20 h 28</time>
+      </div>
+      <ul class="entrees">
+        <li>Sur Windows, trois boutons en moins dans l'atelier : ce que les menus de la fenêtre disent déjà n'est plus répété.</li>
+        <li>Le portefeuille remplit l'écran d'un portable, au lieu d'en laisser la moitié vide.</li>
+        <li>Trois chiffres en tête du portefeuille : affaires, plans mesurés, plans à mesurer.</li>
+        <li>Les liens « pour aller plus loin » de l'accueil sont une liste, plus une file.</li>
+        <li>Sur téléphone, l'accueil montre son titre deux fois plus tôt.</li>
+        <li>Les menus Fichier · Édition · Affichage · Outils · Aide vivent dans la barre de titre de la fenêtre, comme dans une application de bureau.</li>
+        <li>Sur téléphone, l'accueil ne commence plus par une colonne d'un mot par ligne.</li>
+        <li>Un plan CAO n'est plus rogné par son cadrage.</li>
+      </ul>
+    </section>
+
+    <section class="version bloc" id="v0.5.35">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 0.5.35</h2>
+        <time class="version-date" datetime="2026-09-03T15:40">3 septembre 2026 à 15 h 40</time>
+      </div>
+      <ul class="entrees">
+        <li>Le site ne promet plus deux manques que le produit a comblés.</li>
+        <li>Le reste du site sait aussi que le Mac est servi.</li>
+        <li>La configuration requise pour Mac est publiée.</li>
+        <li>Les commandes du haut de la fenêtre restent sur une seule ligne.</li>
+        <li>La colonne du projet gagne une ligne : le chevron qui la replie rejoint la rangée des commandes.</li>
+        <li>Un menu « Affichage » range les commandes les moins utilisées de la planche.</li>
+        <li>L'échelle du cartouche est lue même quand le plan l'écrit en deux cases.</li>
+        <li><strong>Le chapô du site rejoint le tableau de l'accueil du client</strong>. <code>site/index.html</code> affichait seul, jusque-là, le paragraphe de prose retiré de l'accueil de l'application ; il affiche désormais le même tableau <code>accueil.resume</code>, mot pour mot, dans les huit langues.</li>
+        <li>Le passage au tactile de l'ardoise a maintenant un filet direct.</li>
+        <li><strong>Sur tablette, on se connecte SANS quitter Kantibat : un code reçu par courriel.</strong> « Se connecter » ouvrait jusqu'ici la page web de l'espace abonné — celle où l'on gère ses postes et reprend ses factures —, ce qui n'est pas un écran de connexion et fait sortir de l'application sur une tablette.</li>
+        <li>Sur tablette, un compte connecté ouvre enfin la mesure.</li>
+        <li>Entourez un local sur le plan, et ses mesures prennent son nom.</li>
+        <li>L'atelier de métré s'adapte au doigt et au Pencil, sur tablette.</li>
+        <li>Le stylet, le surligneur et la gomme suivent enfin le doigt et le Pencil sans à-coups sur tablette — et une main posée pendant qu'on dessine ne fait plus rien de travers.</li>
+        <li>Un projet reçu sur l'iPad ou la tablette arrive maintenant AVEC ses plans.</li>
+        <li>L'icône de Kantibat tient mieux sa place sur l'écran d'accueil Android.</li>
+        <li>« Exporter le projet… » vous demande maintenant lequel des deux fichiers, et vous dit ce que chacun pèse.</li>
+        <li>Un projet s'emporte maintenant sur l'iPad ou la tablette, plans compris.</li>
+        <li>Sur tablette, les Paramètres proposent enfin de se connecter.</li>
+        <li>Le bouton qui referme la fenêtre de connexion ne dit plus « Annuler ».</li>
+        <li>« Reprendre » vous demande maintenant sur QUELLES planches poser l'équipement.</li>
+        <li>« Démarrer mes 60 jours » ouvre directement la connexion.</li>
+        <li>L'échelle confirmée est enfin RETENUE.</li>
+        <li>Plusieurs lignes se corrigent d'un seul geste.</li>
+      </ul>
+    </section>
+
+    <section class="version bloc" id="v0.5.25">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 0.5.25</h2>
+        <time class="version-date" datetime="2026-08-31T15:00">31 août 2026 à 15 h 00</time>
+      </div>
+      <ul class="entrees">
+        <li><strong>L'échelle du cartouche est enfin lue sur les plans qui ne sont pas en français — et Kantibat vous demande de la confirmer.</strong> « TỶ LỆ 1/100 », « SCALE 1:100 », « Maßstab 1:50 » : le cartouche n'était reconnu qu'en français, si bien que sur un plan vietnamien ou anglais le champ Échelle restait vide sans rien dire.</li>
+        <li>La chute déclarée suit désormais dans les documents remis.</li>
+        <li>« Continuer avec Apple » rejoint l'écran d'ouverture de compte.</li>
+        <li>Quand un collègue ouvre votre compte Kantibat sur une autre machine, votre poste vous prévient au lieu de vous couper la parole.</li>
+        <li>Et le poste qui perd la main y passe VRAIMENT, sans attendre d'être relancé.</li>
+        <li>L'écran « Choisir un projet sur ce poste » dit désormais ce qu'il cherche.</li>
+        <li>Sur Mac, un dossier ou un plan se renomme à nouveau quand seule sa casse change.</li>
+        <li>Un plan DWG occupe désormais toute la zone de dessin, d'un bord à l'autre.</li>
+        <li>« Se connecter » remonte en tête de l'écran du compte, et chaque geste dit ce qu'il ouvre.</li>
+        <li>L'écran d'activation a été recomposé.</li>
+        <li>La maison du fond ne passe plus devant vos projets.</li>
+        <li>Un plan DWG s'ouvre toujours au trait fin.</li>
+        <li>Le détail du métré s'exporte de nouveau en CSV.</li>
+        <li>Les projets sans propriétaire se récupèrent enfin — le geste avait été écrit, il n'avait jamais eu de bouton.</li>
+        <li>Une école, un CFA ou une université peut désormais s'abonner sans demander de devis.</li>
+        <li>Vos plans ne disparaissent plus quand vous vous déconnectez.</li>
+        <li>Une pièce se mesure d'un seul clic.</li>
+        <li>Ctrl+F cherche enfin sur la planche.</li>
+        <li>Un cahier de plans se navigue enfin comme un cahier.</li>
+        <li>Quand la feuille annonce plusieurs échelles, le ruban le dit.</li>
+        <li>Le panneau des calques se règle en largeur : tirez son bord pour lire les noms en entier.</li>
+      </ul>
+    </section>
+
+    <section class="version bloc" id="v0.5.24">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 0.5.24</h2>
+        <time class="version-date" datetime="2026-08-30T07:42">30 août 2026 à 07 h 42</time>
+      </div>
+      <ul class="entrees">
+        <li>L'accrochage au dessin fonctionne désormais sur les plans DXF et DWG.</li>
+        <li>Sous Linux, Kantibat se met à jour tout seul.</li>
+        <li>Équiper un poste, c'est se connecter à son compte — et rien d'autre.</li>
+        <li>Un bouton « XREF » sur la barre d'outils des plans DWG et DXF.</li>
+        <li>La page de téléchargement dit enfin les 60 jours d'essai, juste au-dessus des boutons.</li>
+        <li>Sur un plan DWG/DXF, le trait d'une mesure reste fin, même en zoomant très près.</li>
+        <li>Trois colonnes nouvelles au tableau des quantitatifs : Périmètre, Chute et Qté nette.</li>
+        <li>Les textes du bord d'un plan DWG ne sont plus coupés en deux : le cadre suit désormais les écritures jusqu'à leur dernier caractère.</li>
+        <li>Un bouton « voir tout » montre ce que le cadrage écarte.</li>
+        <li>Les masques de dessin et les images des plans DWG 2004 sont enfin lus : fini le « dessiné à 98 % ».</li>
+      </ul>
+    </section>
+
+    <section class="version bloc" id="v0.5.23">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 0.5.23</h2>
+        <time class="version-date" datetime="2026-08-29T20:39">29 août 2026 à 20 h 39</time>
+      </div>
+      <ul class="entrees">
+        <li>Le mode d'emploi de l'outil ne prend plus une ligne au plan.</li>
+        <li>Le bouton du compte dit maintenant ce qu'il fait : « Se connecter ou créer un compte ».</li>
+        <li>Le prix se trouve enfin depuis un poste déconnecté.</li>
+        <li>Votre droit d'usage est vérifié quand vous vous reconnectez.</li>
+        <li>Reprendre votre licence sur ce poste : un seul geste, et il vous demande qui vous êtes.</li>
+        <li>Les trois premières fenêtres se ressemblent enfin.</li>
+      </ul>
+    </section>
+
+    <section class="version bloc" id="v0.5.22">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 0.5.22</h2>
+        <time class="version-date" datetime="2026-08-29T19:10">29 août 2026 à 19 h 10</time>
+      </div>
+      <ul class="entrees">
+        <li>Les fenêtres de Kantibat portent enfin les couleurs de Kantibat.</li>
+        <li>Une longueur se chiffre en millimètres ou en centimètres, ligne à ligne.</li>
+        <li>Zoomer un grand plan DWG fait enfin apparaître ses écritures, ses cotes, ses pointillés et ses hachures — comme dans votre visualiseur.</li>
+        <li>Les feuilles de présentation d'un DWG montrent enfin leur dessin.</li>
+        <li>La seule écriture à FOND opaque d'un dossier réel manquait au dessin : elle est lue.</li>
+        <li>Un seul de vos postes travaille à la fois, essai gratuit compris.</li>
+        <li><strong>Votre espace en ligne montre toutes vos machines</strong>, y compris celles qui tournent encore sur l'essai gratuit, et indique laquelle travaille.</li>
+        <li>Kantibat continue de mesurer quand le réseau manque.</li>
+        <li>L'écran d'accueil dit la même chose en deux fois moins de mots, et sous une forme qui se consulte.</li>
+        <li>La maison de Kantibat ne disparaît plus au premier clic.</li>
+        <li>Le bouton de mise à jour dit désormais ce qu'il a trouvé, au lieu de revenir comme si rien ne s'était passé.</li>
+        <li><strong>Ce clic cherche aussi mieux qu'avant</strong> : il repart d'une recherche neuve, et retrouve donc les deux chemins que Kantibat sait emprunter pour joindre ses versions, là où il n'en avait plus qu'un après une première tentative restée sans réponse.</li>
+        <li>Un équipement repris sur les autres plans retrouve son bouton « ⟳ Compter », même s'il a été repris avant que l'application ne sache où chercher son symbole.</li>
+        <li>La même chose vaut au troisième plan, et pour les plans comptés en une fois.</li>
+        <li>Un plan DWG s'ouvre désormais comme dans votre visualiseur : les calques que le fichier ÉTEINT arrivent masqués.</li>
+      </ul>
+    </section>
+
+    <section class="version bloc" id="v0.5.21">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 0.5.21</h2>
+        <time class="version-date" datetime="2026-08-28T21:16">28 août 2026 à 21 h 16</time>
+      </div>
+      <ul class="entrees">
+        <li>La recherche de licence après un paiement ne s'arrête plus trop tôt.</li>
+        <li>Un poste qui récupère sa licence tout seul n'affiche plus une situation périmée.</li>
+        <li>Les entreprises voient désormais les deux façons réelles de commander.</li>
+      </ul>
+    </section>
+
+    <section class="version bloc" id="v0.5.20">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 0.5.20</h2>
+        <time class="version-date" datetime="2026-08-28T14:48">28 août 2026 à 14 h 48</time>
+      </div>
+      <ul class="entrees">
+        <li>Après un paiement, l'application va chercher la licence toute seule, sans attendre un redémarrage.</li>
+        <li>La récupération automatique de licence annoncée en 0.5.19 fonctionne vraiment.</li>
+      </ul>
+    </section>
+
+    <section class="version bloc" id="v0.5.19">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 0.5.19</h2>
+        <time class="version-date" datetime="2026-08-28T06:56">28 août 2026 à 06 h 56</time>
+      </div>
+      <ul class="entrees">
+        <li>Un poste que le serveur ne reconnaît plus récupère sa licence tout seul, sans code à recopier.</li>
+        <li>Le logo de Kantibat revient dans la barre des tâches.</li>
+        <li>Le parcours entreprise dit maintenant le geste qui fonctionne réellement.</li>
+        <li>Le bouton qui reprend un équipement sur les autres plans s'appelle désormais « ⧉ Reprendre ».</li>
+        <li>Le dépôt d'entreprise fera confiance au magasin de certificats du poste, et non à une empreinte épinglée.</li>
+        <li>Le signalement de problème dit maintenant ce qui se passe après l'envoi.</li>
+      </ul>
+    </section>
+
+    <section class="version bloc" id="v0.5.18">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 0.5.18</h2>
+        <time class="version-date" datetime="2026-08-27T10:30">27 août 2026 à 10 h 30</time>
+      </div>
+      <ul class="entrees">
+        <li>Un équipement repris d'un autre plan se compte sans le redétourer.</li>
+        <li>L'IA peut tourner sur le serveur de votre entreprise.</li>
+        <li>Le plan récupère la place que le tableau gardait pour rien.</li>
+        <li>La barre d'outils descend d'un cran une fois l'échelle calée.</li>
+        <li>Les outils s'arment au clavier.</li>
+        <li>Les tracés en 3D et les lignes de renvoi apparaissent sur les plans DWG.</li>
+        <li>Les courbes « rationnelles » d'un plan DWG s'affichent enfin.</li>
+        <li>La liste des plans n'affiche plus la taille des fichiers.</li>
+        <li>Le bouton « Appliquer aux pages suivantes » est retiré.</li>
+        <li>Le stylet et le surligneur s'ouvrent au trait le plus fin.</li>
+        <li>Le tableau des quantitatifs gagne de la place, et le bandeau ne dit plus que ce qui sert.</li>
+        <li>Le zoom du plan va cinq fois plus près : jusqu'à 3 200 %, au lieu de 600 %.</li>
+        <li>Les plans DWG cotés ne sont plus criblés de points blancs.</li>
+        <li>Sur la page de téléchargement, chaque bouton dit la version qu'il donne.</li>
+        <li>Sur la page de tarifs, les trois boutons « S'abonner » sont de nouveau sur la même ligne.</li>
+        <li>Les écoles, les CFA et les universités trouvent leur tarif sur la page des prix.</li>
+      </ul>
+    </section>
+
+    <section class="version bloc" id="v0.5.16">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 0.5.16</h2>
+        <time class="version-date" datetime="2026-08-26T13:11">26 août 2026 à 13 h 11</time>
+      </div>
+      <ul class="entrees">
+        <li>Les photos insérées dans un plan DWG s'affichent.</li>
+        <li>Les plans qui portent des photos ne sont plus refusés.</li>
+        <li>Les photos d'un plan ne sortent plus du cadre, et celles des symboles apparaissent.</li>
+        <li>Les logos et cachets dessinés en courbes reparaissent sur les plans DWG.</li>
+        <li>Un plan DWG sans carnet de couleurs retrouve son unité de dessin.</li>
+        <li>Les épaisseurs de trait deviennent un bouton — éteint d'usine, comme dans les visualiseurs.</li>
+        <li>Se déconnecter ferme de nouveau toute reconnexion automatique.</li>
+        <li>Le dessin DWG s'affine encore : traits fins et fonds à leur place.</li>
+        <li>Les couleurs de carnet (DIC, RAL, Pantone…) s'affichent sur les plans DWG.</li>
+        <li>Un plan DWG se lit enfin comme dans TrueView.</li>
+        <li>Le logo du cartouche revient sur les plans DWG, et les feuillages retrouvent leur forme.</li>
+        <li>La fenêtre de discussion ne se referme plus quand on change de page.</li>
+        <li>L'adresse vérifiée se dit vérifiée, tout de suite.</li>
+      </ul>
+    </section>
+
+    <section class="version bloc" id="v0.5.15">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 0.5.15</h2>
+        <time class="version-date" datetime="2026-08-25T12:53">25 août 2026 à 12 h 53</time>
+      </div>
+      <ul class="entrees">
+        <li>« Appliquer aux pages suivantes » propage la bonne échelle sur chaque page.</li>
+        <li>Le logo de Kantibat s'affiche aussi dans la barre des tâches.</li>
+        <li>Des plans DWG refusés à tort s'ouvrent désormais.</li>
+        <li>Le menu « Exporter » se lit en entier, un export par ligne.</li>
+        <li>Le cartouche des onglets de présentation affiche enfin ses valeurs.</li>
+        <li>Le raccourci de Kantibat porte le logo de Kantibat, et ne change plus.</li>
+        <li>Les plans DWG/DXF s'ouvrent sur le fond sombre de l'espace objet.</li>
+        <li>Une référence externe introuvable se localise à la main.</li>
+        <li>Les onglets de présentation montrent enfin le plan.</li>
+        <li>Les hachures des plans DWG/DXF affichent leur vrai motif.</li>
+        <li>Les onglets de présentation d'un plan DWG/DXF s'ouvrent dans Kantibat.</li>
+        <li>L'adresse électronique du compte se modifie depuis l'espace abonné, avec vérification des deux boîtes.</li>
+        <li>Le contrat de support dit désormais exactement ce qui se passe après un signalement.</li>
+      </ul>
+    </section>
+
+    <section class="version bloc" id="v0.5.14">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 0.5.14</h2>
+        <time class="version-date" datetime="2026-08-24T18:50">24 août 2026 à 18 h 50</time>
+      </div>
+      <ul class="entrees">
+        <li>Les plans DWG/DXF s'affichent avec leurs épaisseurs de trait.</li>
+        <li>Un volet « Références externes » sur les plans DWG/DXF, comme dans les visionneuses AutoCAD.</li>
+        <li>Un plan DWG récent (AutoCAD 2018 et au-delà) retrouve son fond de plan : les références externes sont de nouveau détectées et chargées.</li>
+        <li>Le tableau des quantitatifs est redessiné : colonnes resserrées, « Enregistrer maintenant » retiré, et la reprise d'un équipement sur les autres plans se fait désormais ligne par ligne.</li>
+        <li>Un seul bouton « Exporter », à côté d'« Importer un fichier ».</li>
+        <li>Le tarif étudiant ouvre d'abord une connexion, comme les deux autres offres.</li>
+        <li>Le bloc « et nous » de la page des tarifs va à l'essentiel, et cesse de promettre une chose qu'il n'a pas à promettre.</li>
+        <li>Le bouton du tarif étudiant garde le mot des deux autres offres, et distingue autrement ce qui le distingue vraiment.</li>
+        <li>Sur la carte du tarif étudiant, le prix annuel ne se lit plus derrière une phrase.</li>
+        <li>La page des tarifs disait « essai de 60 jours, sans carte bancaire » sans dire comment on l'obtient.</li>
+        <li>Les polices du site ne se mettaient toujours pas en cache — la 0.5.13 avait annoncé la moitié du correctif.</li>
+      </ul>
+    </section>
+
+    <section class="version bloc" id="v0.5.13">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 0.5.13</h2>
+        <time class="version-date" datetime="2026-08-23T23:04">23 août 2026 à 23 h 04</time>
+      </div>
+      <ul class="entrees">
+        <li>Le formulaire « Être prévenu de la sortie » ne perdait plus rien, mais il perdait tout sur deux pages sur trois.</li>
+        <li>Le tarif étudiant dit enfin à qui il s'adresse.</li>
+        <li>Les mentions légales ne disent plus qu'on ne peut rien acheter.</li>
+        <li>Le site ne dit plus aux moteurs de recherche que Kantibat n'est pas en vente.</li>
+        <li>Les tarifs et le téléchargement se lisent maintenant par une machine.</li>
+        <li>Les polices et les images du site ne se retéléchargent plus à chaque visite.</li>
+        <li><strong>Les trois tarifs se nomment enfin comme le reste du produit.</strong> « Au mois » et « À l'année » sont devenus <strong>Mensuel</strong> et <strong>Annuel</strong> — les mots que porte déjà votre espace client —, et « Moitié prix » dit maintenant à qui il s'adresse et combien il retire : <strong>Réduction étudiant −50 %</strong>.</li>
+        <li>La page des tarifs dit aussi qui tient le service, et où.</li>
+        <li>La discussion en direct est maintenant sur TOUTES les pages du site.</li>
+        <li><strong>L'application ouvre sur le décor de kantibat.com</strong> — le papier chaud viré au blanc, et le pignon coté en filigrane dans l'angle.</li>
+        <li>La vérification de votre adresse vous répond enfin.</li>
+        <li>« Nom affiché — aucune » dit enfin à quoi cette ligne sert, et où la remplir.</li>
+        <li>La page des tarifs dit désormais qui encaisse votre paiement.</li>
+        <li><strong>Le tarif étudiant se lit désormais à droite de la rangée</strong>, après les deux formules pleines, et non plus en tête.</li>
+        <li><strong>Le bouton « ← Accueil » passe devant le logotype</strong>, sur toutes les pages du site et dans votre espace client.</li>
+      </ul>
+    </section>
+
+    <section class="version bloc" id="v0.5.12">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 0.5.12</h2>
+        <time class="version-date" datetime="2026-08-23T09:58">23 août 2026 à 09 h 58</time>
+      </div>
+      <ul class="entrees">
+        <li>Les symboles repassés à la main sont enfin comptés.</li>
+        <li>La liste des composants tiers s'affiche depuis le logiciel, et se consulte en ligne.</li>
+        <li>Un repère que vous avez retiré à la main ne revient plus au comptage suivant.</li>
+        <li>Vous entrez avec Google ou Microsoft ? Votre adresse est déjà vérifiée.</li>
+        <li>L'écran du compte dit ce qu'une adresse non vérifiée ne vous coûte pas.</li>
+        <li>La fenêtre de vérification ne raconte plus d'envoi qui n'a pas eu lieu, et reconnaît le lien toute seule.</li>
+        <li>Le journal des versions donne maintenant l'heure de chaque publication.</li>
+        <li>Vos corrections servent maintenant quel que soit le zoom auquel vous les avez faites.</li>
+        <li>Le parrainage est dit sur la page des tarifs — un mois offert de chaque côté.</li>
+        <li>Tout le site porte enfin la même identité que votre espace client.</li>
+        <li>Le bouton « ← Accueil » tient maintenant le bord gauche de la page.</li>
+        <li>Les 60 jours d'essai gratuit sont annoncés en grand, au-dessus des prix.</li>
+        <li><strong>La configuration requise se lit désormais sur la page de téléchargement</strong>, juste sous les fichiers : les deux tableaux, Windows et Linux.</li>
+      </ul>
+    </section>
+
+    <section class="version bloc" id="v0.5.11">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 0.5.11</h2>
+        <time class="version-date" datetime="2026-08-22T17:36">22 août 2026 à 17 h 36</time>
+      </div>
+      <ul class="entrees">
+        <li>Vous voyez enfin quelle page votre échelle couvre, et vous pouvez l'étendre.</li>
+        <li>Un plan calé n'est plus annoncé « non calé » dans le justificatif.</li>
+        <li>Le tableau des quantitatifs se lit d'un seul corps, et laisse voir trois lignes de plus.</li>
+        <li>Un symbole compté pour la première fois profite de ce que vous avez déjà corrigé ailleurs.</li>
+        <li>Les 60 jours d'essai gratuit sont dits en clair, là où vous regardez les prix.</li>
+        <li>Un vrai bouton « ← Accueil », à gauche, sur toutes les pages du site.</li>
+      </ul>
+    </section>
+
+    <section class="version bloc" id="v0.5.10">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 0.5.10</h2>
+        <time class="version-date" datetime="2026-08-22T11:32">22 août 2026 à 11 h 32</time>
+      </div>
+      <ul class="entrees">
+        <li>Le justificatif PDF porte la barre d'échelle, comme l'écran.</li>
+        <li>L'écran « Profil » de vos paramètres a été redessiné.</li>
+        <li>Le texte que vous écrivez sur un plan reste horizontal dans le PDF exporté.</li>
+        <li>Un plan qui ne s'ouvre pas n'efface plus le métré qu'il porte.</li>
+        <li>Une barre d'échelle est posée sur vos plans calés.</li>
+        <li>Le repère « Téléchargement en cours… » reste sur sa ligne.</li>
+        <li>Le comptage sur plan répond deux fois plus vite.</li>
+        <li>L'outil « Nuage » rend au plan les deux lignes de texte qu'il gardait au-dessus.</li>
+        <li>« Montée / descente » et « Raccordement » comptent enfin, et ne partent plus de 3 ml.</li>
+        <li>Le nom de l'équipement se lit maintenant comme du texte.</li>
+        <li>Les tracés de métré ne sèment plus de points sur le plan.</li>
+        <li>L'accrochage au dessin démarre ÉTEINT : c'est vous qui l'allumez.</li>
+        <li>« 🔍 Voir » ramène un tracé sous la main, prêt à être corrigé.</li>
+      </ul>
+    </section>
+
+    <section class="version bloc" id="v0.5.9">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 0.5.9</h2>
+        <time class="version-date" datetime="2026-08-21T21:02">21 août 2026 à 21 h 02</time>
+      </div>
+      <ul class="entrees">
+        <li>Le format de feuille déclaré ne fait plus mentir la ligne qui décrit votre photo.</li>
+        <li>Une licence qui s'arrête ne ferme plus l'application.</li>
+        <li>La fin d'un abonnement s'annonce à la bonne date.</li>
+        <li>L'onglet du navigateur vous dit enfin que c'est fait.</li>
+        <li>Et cette page d'arrivée est enfin dans votre langue.</li>
+        <li>Les vues « En cours », « Terminés » et « Archivés » restent en place.</li>
+      </ul>
+    </section>
+
+    <section class="version bloc" id="v0.5.8">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 0.5.8</h2>
+        <time class="version-date" datetime="2026-08-21T11:45">21 août 2026 à 11 h 45</time>
+      </div>
+      <ul class="entrees">
+        <li>Déclarer « A1 » sur une photo redressée de travers ne passe plus.</li>
+        <li>La page d'accueil dit enfin que Kantibat ouvre aussi vos scans et vos photos de plan.</li>
+        <li>L'écran de création de compte annonce enfin la bonne fenêtre.</li>
+        <li>Kantibat dit désormais lui-même quand il écarte une clé d'accès.</li>
+      </ul>
+    </section>
+
+    <section class="version bloc" id="v0.5.7">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 0.5.7</h2>
+        <time class="version-date" datetime="2026-08-21T01:07">21 août 2026 à 01 h 07</time>
+      </div>
+      <ul class="entrees">
+        <li>Le plan récupère la bande que les avertissements lui prenaient.</li>
+        <li>Le dessin éclaté ne s'annonce plus deux fois.</li>
+        <li>Le site existe en anglais et en vietnamien.</li>
+        <li>Sur la page de téléchargement, « Bientôt » se voit.</li>
+        <li>Votre essai gratuit ne s'écoule plus pendant que vous payez.</li>
+        <li>Se connecter ne demande plus qu'un clic.</li>
+        <li>Le tarif étudiant est enfin écrit sur la page des tarifs.</li>
+        <li>La barre de téléchargement d'une mise à jour se voit enfin.</li>
+        <li>Se déconnecter reste valable après avoir fermé Kantibat.</li>
+        <li>« Continuer avec Google » repasse, même quand Google refuse notre fenêtre.</li>
+        <li>La page de téléchargement donne les trois systèmes d'un coup d'œil.</li>
+      </ul>
+    </section>
+
+    <section class="version bloc" id="v0.5.6">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 0.5.6</h2>
+        <time class="version-date" datetime="2026-08-20T19:43">20 août 2026 à 19 h 43</time>
+      </div>
+      <ul class="entrees">
+        <li>Kantibat est édité par KANTIBAT SAS, et le contrat que vous acceptez le dit enfin.</li>
+      </ul>
+    </section>
+
+    <section class="version bloc" id="v0.5.5">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 0.5.5</h2>
+        <time class="version-date" datetime="2026-08-20T16:04">20 août 2026 à 16 h 04</time>
+      </div>
+      <ul class="entrees">
+        <li>L'export CSV dit ce que vous avez déclaré, et ce que le plan a donné.</li>
+        <li>Kantibat se télécharge maintenant pour Linux.</li>
+        <li>Vous achetez pendant votre essai, et Kantibat le voit au lancement suivant — y compris avec un compte à mot de passe.</li>
+        <li>Les calques éteints dans le fichier sont enfin RÉCUPÉRABLES.</li>
+        <li>Un plan DWG ne s'écrase plus à cause d'une poignée de cotes hors d'échelle.</li>
+        <li>Un poste d'entreprise ne propose plus de changer l'adresse de l'abonnement.</li>
+      </ul>
+    </section>
+
+    <section class="version bloc" id="v0.5.4">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 0.5.4</h2>
+        <time class="version-date" datetime="2026-08-20T12:51">20 août 2026 à 12 h 51</time>
+      </div>
+      <ul class="entrees">
+        <li>Les plans DWG s'ouvrent avec leur fond de plan.</li>
+        <li>La référence de votre affaire ne passe plus pour le nom du projet écrit deux fois.</li>
+        <li>Le bouton « Redémarrer » d'une mise à jour ne devient plus blanc quand on approche la souris.</li>
+      </ul>
+    </section>
+
+    <section class="version bloc" id="v0.5.3">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 0.5.3</h2>
+        <time class="version-date" datetime="2026-08-20T11:36">20 août 2026 à 11 h 36</time>
+      </div>
+      <ul class="entrees">
+        <li>Le clic droit sur un projet ouvre enfin son menu — et il range.</li>
+        <li>La mise à jour montre enfin qu'elle travaille.</li>
+        <li><strong>Kantibat regarde s'il existe une nouvelle version toutes les demi-heures</strong>, au lieu de toutes les quatre heures.</li>
+        <li>Vous achetez, et l'application le sait au lancement suivant — sans code à recopier.</li>
+      </ul>
+    </section>
+
+    <section class="version bloc" id="v0.5.2">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 0.5.2</h2>
+        <time class="version-date" datetime="2026-08-20T10:16">20 août 2026 à 10 h 16</time>
+      </div>
+      <ul class="entrees">
+        <li>Le tracé qu'on corrige se voit enfin, et ses points cessent de couvrir le plan.</li>
+      </ul>
+    </section>
+
+    <section class="version bloc" id="v0.5.1">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 0.5.1</h2>
+        <time class="version-date" datetime="2026-08-20T01:23">20 août 2026 à 01 h 23</time>
+      </div>
+      <ul class="entrees">
+        <li>Les aplats d'un plan DWG s'affichent : pointes de flèches, tampons, remplissages simples.</li>
+        <li>Les polylignes de l'ancien format sont enfin lues — et celles-là comptaient dans vos métrés.</li>
+        <li>Les repères d'un plan CAO s'affichent enfin.</li>
+        <li>Kantibat vous dit désormais ce qu'un plan ne montre PAS.</li>
+        <li>Les hachures d'un plan DWG s'affichent.</li>
+        <li>Les cotes d'un plan DWG s'affichent enfin.</li>
+        <li>Un plan DWG ne perd plus ses gros blocs.</li>
+        <li>Ce qui monte et ce qui descend entre enfin dans le métré.</li>
+        <li>« Importer un projet » n'ouvre plus l'explorateur de Windows.</li>
+        <li>Le calage de la comparaison de révisions se corrige à la main, en quatre clics.</li>
+        <li>Le libellé du redressement désignait le mauvais rectangle.</li>
+        <li>Dites le format de la feuille, et une photo de plan se cale comme un scan.</li>
+      </ul>
+    </section>
+
+    <section class="version bloc" id="v0.5.0">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 0.5.0</h2>
+        <time class="version-date" datetime="2026-08-19T19:22">19 août 2026 à 19 h 22</time>
+      </div>
+      <ul class="entrees">
+        <li>Le contrat que vous acceptez dit enfin ce que le produit vous promet.</li>
+        <li>L'accrochage au dessin sert aussi quand vous CORRIGEZ un tracé.</li>
+        <li>Maj redresse aussi un sommet que vous CORRIGEZ.</li>
+        <li>Un projet se passe d'un poste à l'autre, par un simple fichier.</li>
+        <li>Les plans reçus se relient au dossier du DCE tel qu'il est rangé chez vous.</li>
+        <li>Un import annonce ce qu'il a fait, et ce qu'il n'a pas pu faire.</li>
+        <li>Une suppression ressort désormais dans la comparaison de deux révisions.</li>
+        <li>Les autres formats d'un même plan restent ouvrables après enregistrement.</li>
+        <li>Un grand TIFF se réduit pendant sa lecture.</li>
+        <li><strong>Un seul justificatif PDF pour TOUT le projet.</strong> « Exporter justificatif » proposait la page ouverte ou toutes les pages du plan ; il propose désormais aussi <strong>tous les plans du projet</strong>, en annonçant combien il y en a.</li>
+        <li>Le document dit ce qu'il ne couvre pas.</li>
+        <li>L'échelle écrite au cartouche est bien celle de la planche qu'on regarde.</li>
+        <li>La question de la portée se pose dès qu'il y a un choix.</li>
+        <li>Une photo de plan prise de biais se REDRESSE, et devient mesurable.</li>
+        <li>Les plans SCANNÉS s'ouvrent, et se mesurent.</li>
+        <li>Ranger une affaire chez un client sans avoir à la faire glisser, et gérer ses succursales au clic droit.</li>
+        <li>Une planche révisée ne se recompte plus de zéro.</li>
+        <li>Changer l'adresse de son compte depuis son espace la change AUSSI sur ses machines.</li>
+        <li>« Exporter plan » : votre plan, à sa taille d'origine, avec ce que vous avez dessiné dessus.</li>
+        <li>Votre gestionnaire de mots de passe est enfin accepté : les mots de passe passent à douze signes, sans caractère spécial obligatoire.</li>
+        <li>Le contour d'une surface ne recouvre plus le plan non plus.</li>
+        <li>Un tracé raté ne se refait plus en entier : ses points se corrigent un par un.</li>
+        <li>Un plan DWG reste net quand on zoome.</li>
+        <li>Le haut de la colonne du projet ne porte plus que deux commandes.</li>
+        <li>L'état de l'échelle ne répète plus le nombre qui est juste à côté.</li>
+        <li>Écrire sur le plan n'y laisse plus de point noir.</li>
+        <li>La barre du plan perd « Ajuster », et l'accrochage change de place.</li>
+        <li>L'accrochage au dessin se règle désormais là où l'on mesure.</li>
+        <li>L'installation de Kantibat porte enfin le nom et le logo du produit.</li>
+        <li>Kantibat s'affiche avec son icône dans « Applications et fonctionnalités ».</li>
+        <li>Une longueur se trace désormais au trait le plus fin, et ne recouvre plus le plan.</li>
+        <li>Vos projets ne disparaissent plus quand la fenêtre repart.</li>
+        <li>Un projet qui refuse de s'ouvrir dit enfin pourquoi.</li>
+        <li>Le vietnamien devient une langue du SITE, plus une langue de l'application.</li>
+        <li>L'interface vietnamienne cesse d'écrire comme du français.</li>
+        <li>L'atelier vietnamien nomme enfin chaque geste d'une seule façon.</li>
+        <li>Le portefeuille de projets vietnamien perd ses dernières tournures françaises.</li>
+        <li>Le champ « Échelle » n'affiche plus « 100 » sur un plan qui n'annonce pas son échelle.</li>
+        <li>Un repère ne cache plus le symbole qu'il désigne : les derniers cernes blancs disparaissent.</li>
+        <li>La liste d'équipements ne se retape plus sur chaque plan : elle se reprend d'un clic sur tous les autres.</li>
+        <li>Sur un écran de portable, la barre d'outils tenait sur deux rangées et le tableau des métrés ne montrait plus que deux ou trois lignes.</li>
+        <li>Le mot d'accueil livré avec l'installateur décrivait un premier lancement qui n'existe plus.</li>
+        <li>Une fiche technique publique dit enfin quelle machine il faut, et sur quel système.</li>
+        <li>Deux affirmations du site qui n'étaient plus vraies ont été corrigées.</li>
+        <li>Le classeur Excel du quantitatif a été refait, et il s'imprime enfin.</li>
+        <li>L'adresse de votre compte se change depuis l'application.</li>
+        <li>Le tarif se trouve enfin depuis l'application, dès le premier écran.</li>
+        <li>Les prix s'affichent dans l'application, et suivent le catalogue sans mise à jour.</li>
+        <li>Le site mène enfin à ses tarifs, et cesse d'affirmer qu'il les cache.</li>
+        <li>L'adresse de votre compte se change depuis l'application.</li>
+        <li>Les échelles écrites sur votre plan restent à portée de clic.</li>
+        <li>Le bouton « Cote connue » ressemble enfin à ce qu'il est.</li>
+        <li>Le tableau des quantitatifs ne se redessine plus quand on travaille sur le plan.</li>
+        <li>Le changement de formule est retiré des réglages, le temps que le service suive.</li>
+        <li>Vos mises à jour continuent d'arriver même si le service qui les annonce tombe.</li>
+        <li>macOS : les plans s'ouvrent depuis le Bureau, Documents et Téléchargements.</li>
+        <li>La fenêtre de vérification d'adresse ne réclame plus un code qu'elle n'affiche pas, et ne vous envoie plus chercher une panne ailleurs.</li>
+        <li>« Continuer avec Microsoft » est désormais dans TOUS les paquets, quelle que soit la machine qui les fabrique.</li>
+        <li>Découper une surface : les trémies, gaines et locaux exclus se déduisent enfin tout seuls.</li>
+        <li>Vous changez de formule vous-même, du mois à l'année et retour.</li>
+      </ul>
+    </section>
+
+    <section class="version bloc" id="v0.4.0">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 0.4.0</h2>
+        <time class="version-date" datetime="2026-08-15">15 août 2026</time>
+      </div>
+      <ul class="entrees">
+        <li>La double authentification (code du téléphone) est retirée.</li>
+        <li>L'onglet « Sécurité » de vos réglages a été repris.</li>
+        <li>« Compter sur tous les plans » lit désormais vos plans au lieu de les deviner.</li>
+        <li>La fenêtre qui s'ouvre sur un outil fermé dit ce que vous gagnez, et non ce que vous devez.</li>
+        <li>L'écran « Profil » de vos réglages dit enfin quelque chose de juste.</li>
+        <li>Le bouton « Exporter plan » s'appelle maintenant « Exporter justificatif », et il peut couvrir tout le plan d'un coup.</li>
+        <li>Les menus du clic droit ont l'allure de menus.</li>
+        <li>Les plans DWG 2019 à 2026 étaient lus depuis toujours — l'annonce disait le contraire.</li>
+        <li>Un seul geste pour signaler un incident.</li>
+        <li>« Vos données » vous dit maintenant QUI détient quoi — vous ne voyiez que votre machine.</li>
+        <li>Le mot de passe demandé à la création d'un compte est enfin celui qui vous est annoncé.</li>
+        <li>Les réglages ne vous réclament plus le mot de passe d'un compte que vous n'avez pas.</li>
+        <li>On voit enfin, en haut de la fenêtre, que l'on travaille en version gratuite — et ce qu'elle ne fait pas.</li>
+        <li>Votre espace client se trouve depuis le site, sur toutes les pages.</li>
+        <li><strong>Le haut de la colonne du projet ne part plus quand vous faites défiler vos plans.</strong> « ← Changer de projet », les deux boutons d'import, l'export du quantitatif et le nom du projet restent maintenant collés en haut de la colonne : l'arborescence défile dessous.</li>
+        <li>Un symbole mal encadré se réencadre, sans repartir de zéro.</li>
+        <li>Après « Compter », l'écran vous rend le plan au lieu de vous expliquer ce qu'il vient de faire.</li>
+        <li>Deux blocs qui ne diffèrent que par la lettre écrite dedans se comptent enfin à part.</li>
+        <li>Le comptage automatique ne confond plus un symbole avec le pictogramme posé à côté.</li>
+        <li>Vous pouvez chercher un réglage, emporter vos données, et fermer votre compte.</li>
+        <li>Les Paramètres se parcourent par un menu à gauche, et votre compte y a trois pages.</li>
+        <li>Les réglages de sécurité de votre compte se lisent d'un coup d'œil.</li>
+        <li>Kantibat se déploie en entreprise, par paquet MSI.</li>
+        <li>La mise à jour ne vous coupe plus au milieu d'un comptage.</li>
+        <li>Les postes administrés ne se mettent plus à jour tout seuls.</li>
+        <li>La fenêtre « À quoi sert l'IA de Kantibat ? » ne s'ouvre plus, et elle ne reviendra pas.</li>
+        <li>Les réglages de l'IA vous disent d'abord si elle marche.</li>
+        <li>Le modèle d'IA installé sur votre poste se retire.</li>
+        <li>Un outil grisé vous dit maintenant ce qui l'ouvre.</li>
+        <li>Kantibat s’achète et se gère depuis l’application.</li>
+        <li>L’application indique qui l’édite.</li>
+        <li>Vous déconnecter vous rend le produit gratuit, sans rien vous redemander.</li>
+        <li>Les plans volumineux s’importent avec beaucoup moins de mémoire.</li>
+        <li>Les dossiers riches et les emplacements réseau répondent plus vite.</li>
+        <li>Vous voyez enfin où vous en êtes, et comment aller plus loin.</li>
+        <li>Vos métrés sont sauvegardés sans que vous ayez rien eu à régler.</li>
+        <li>Une sauvegarde est écrite même quand Kantibat est fermé.</li>
+        <li>Revenez à une sauvegarde en un clic, sans chercher de fichier.</li>
+        <li>Un dossier de destination impossible est refusé tout de suite.</li>
+        <li>Pour les entreprises : la sauvegarde se déploie en parc.</li>
+        <li>Kantibat s'ouvre maintenant sans rien vous demander.</li>
+        <li>Vos métreurs peuvent travailler sans créer de compte.</li>
+        <li>Le comptage dit toujours qu'il a laissé la légende et le cartouche de côté.</li>
+        <li>Un symbole voisin n'est plus compté à la place du vôtre.</li>
+        <li>Ouvrir un plan ne le modifie plus.</li>
+        <li>Comptez ce qui n'a pas de symbole : salles, marches, poteaux.</li>
+        <li>Votre poste ne vous redemande plus un mot de passe que votre compte n'a pas.</li>
+        <li>Kantibat s'ouvre plus vite.</li>
+        <li>Déplacer un plan ne traîne plus.</li>
+        <li>L'écran « Projets » tient en deux volets : vos vues à gauche, vos affaires à droite.</li>
+        <li>Vos clients ont maintenant leurs agences.</li>
+        <li>Créer un client, archiver un dossier, ranger d'un glissement.</li>
+        <li>La bulle de discussion se lit mieux, et montre qui vous répond.</li>
+        <li>Vos affaires se parcourent en arbre : client, projet, plan.</li>
+        <li>Le repère « ⓘ » a quitté la barre du tableau des quantitatifs.</li>
+        <li>La fenêtre de connexion ne vous impose plus la clé d'accès, et n'insiste pas.</li>
+        <li>La bulle de discussion se replie, s'agrandit, et vous rend la conversation.</li>
+        <li>Un chevron referme le tableau des quantitatifs vers le bas, et rend toute la place au plan.</li>
+        <li>Kantibat vous propose de créer une clé d'accès, si vous en voulez une.</li>
+        <li>La page « Déployer Kantibat sur un parc géré » répond enfin sur la sauvegarde et sur le réseau.</li>
+        <li>Une discussion en direct sur le site, dans votre langue.</li>
+        <li>La page d'accueil ne s'affiche plus qu'une fois : ensuite, vous arrivez directement sur vos projets.</li>
+        <li>La clé d'accès reste utilisable pour se connecter, quand vous la demandez.</li>
+        <li>La connexion Google ou Microsoft ne fait plus surgir « Choisir une clé d'accès ».</li>
+        <li>L'essai terminé, Kantibat continue de s'ouvrir.</li>
+        <li><strong>Le bouton « Calques » est passé avec les outils du plan</strong>, juste après « Nuage », sous une icône de deux feuilles superposées.</li>
+        <li>Ouvrez un plan par un clic droit dans l'Explorateur.</li>
+        <li>La fenêtre « Votre compte Kantibat » ne coupe plus son contenu.</li>
+        <li>Le compte fonctionne depuis l'application installée.</li>
+        <li>On sait quelle version on essaie, et pas seulement laquelle est installée.</li>
+        <li><strong>Le site publie le journal des versions</strong>, sur <a href="https://kantibat.com/nouveautes/">kantibat.com/nouveautes/</a> : ce qu'apporte chaque version, dans l'ordre des publications, avec sa date.</li>
+        <li><strong>Le site dit enfin comment équiper toute une équipe</strong>, sur <a href="https://kantibat.com/entreprises/">kantibat.com/entreprises/</a> : un seul abonnement portant autant de postes que de métreurs, une invitation à chacun, et la répartition des postes sans compte ni mot de passe à retenir.</li>
+        <li>Votre poste vous reconnaît au lancement, et vos projets restent les vôtres.</li>
+      </ul>
+    </section>
+
+    <section class="version bloc" id="v0.3.0">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 0.3.0</h2>
+        <time class="version-date" datetime="2026-08-12">12 août 2026</time>
+      </div>
+      <ul class="entrees">
+        <li>« Choisir les dossiers de plans » affiche les plans du dossier ouvert.</li>
+        <li>L'icône du raccourci passe au bleu de l'application.</li>
+        <li>Mot de passe oublié : réinitialisation par courriel.</li>
+        <li><strong>« Importer un fichier » ouvre le même explorateur que « Importer des dossiers »</strong> : plus de boîte de dialogue Windows.</li>
+        <li><strong>« Sauvegarder maintenant » dans le dossier de sauvegarde</strong> : une fois le dossier désigné (Paramètres → Sauvegarde), un bouton y écrit une archive immédiatement — sans redemander où l'enregistrer et sans attendre l'échéance du jour ou de la semaine.</li>
+        <li><strong>« Choisir les dossiers de plans » ne montre plus que des dossiers</strong> : la liste des fichiers du dossier ouvert, qui remplissait le bas du dialogue avec tout ce qui traîne sur un Bureau, disparaît.</li>
+        <li><strong>L'achat part de l'application, et la licence arrive toute seule</strong> : le bouton « Acheter » emporte le code de ce poste jusqu'à Stripe.</li>
+        <li><strong>Activation d'un clic depuis l'email</strong> : l'application enregistre <code>kantibat://</code> à l'installation, et le bouton « Activer Kantibat sur ce poste » reçu après paiement l'ouvre avec le code déjà rempli.</li>
+        <li><strong>Activation immédiate par le serveur d'abonnement</strong> : l'abonné colle le code reçu après son paiement, l'application demande la licence de ce poste et l'installe.</li>
+        <li>Icône produit redessinée dans la famille visuelle « tuile sombre + document » (anthracite, feuille blanche, ligne de cote terracotta) ; raccourci bureau et Ajout/Suppression de programmes libellés « Kantibat » (<code>title</code> Squirrel).</li>
+        <li>Guide utilisateur court (<code>docs/guide-utilisateur.md</code>), joint automatiquement au dossier de remise client (<code>livraison:preparer</code>).</li>
+        <li>Icône produit, éditeur légal et informations de version dans l'exécutable et l'installateur ; favicon de l'outil web.</li>
+        <li>Cycle Squirrel complet : raccourcis créés à l'installation et à la mise à jour, retirés à la désinstallation.</li>
+        <li>Bouton « Exporter le diagnostic » dans le client lourd : version, plateforme et journaux — jamais les clés IA.</li>
+        <li>Sauvegarde/restauration vérifiée de la base PGlite de l'outil.</li>
+      </ul>
+    </section>
+
+    <section class="version bloc" id="v0.2.0">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 0.2.0</h2>
+        <time class="version-date" datetime="2026-07-20">20 juillet 2026</time>
+      </div>
+      <p class="journal-note"><em>Version publiée sans journal : ces lignes sont reconstituées après coup depuis l'historique du dépôt, et s'en tiennent donc à ce qu'il dit.</em></p>
+      <ul class="entrees">
+        <li>IA vision multifournisseur en local, <strong>facultative</strong> : le moteur déterministe ne dépend d'aucun modèle.</li>
+        <li>Démarrage du client lourd Electron stabilisé.</li>
+        <li>Sélecteurs de l'interface rendus lisibles.</li>
+      </ul>
+    </section>
+
+    <section class="version bloc" id="v0.1.0">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 0.1.0</h2>
+        <time class="version-date" datetime="2026-07-19">19 juillet 2026</time>
+      </div>
+      <ul class="entrees">
+        <li>Première version autonome Windows x64.</li>
+        <li>Profils électricité, CVC et plomberie.</li>
+        <li>Comptage manuel et déterministe sur plans PDF.</li>
+        <li>Persistance locale PGlite et export CSV.</li>
+        <li>Activation Ed25519 hors ligne liée au poste.</li>
+      </ul>
+    </section>
+<!-- FIN JOURNAL -->
+  </main>
+
+</div>
+
+<footer class="pied">
+  © 2026 Kantibat · Site hébergé par GitHub, Inc., San Francisco, États-Unis · Service et données hébergés par OVH SAS, 2 rue Kellermann, 59100 Roubaix, France · <a href="/tarifs/">Tarifs</a> · <a href="https://api.kantibat.com/connexion">Espace client</a> · <a href="/mentions-legales/">Mentions légales</a>
+</footer>
+
+<!-- La bulle de discussion. `defer` : elle ne retarde pas la page, et la
+     page reste entière sans elle. CHEMIN ABSOLU, et c'est ce qui compte ici :
+     depuis une page en dossier, `discussion.js` viserait
+     `/tarifs/discussion.js` — la bulle disparaîtrait sans une erreur, ni en
+     console ni ailleurs. Voir `site/discussion.js`. -->
+<script src="/discussion.js" defer></script>
+
+
+<!-- Le bandeau d'incident. Ce site est sur un autre hébergement que
+     `api.kantibat.com` : le jour où le serveur tombe, ces pages restent
+     debout tandis que chacun de leurs liens vers le serveur mène au vide.
+     Ce script le constate et le dit. `defer`, et la page reste entière sans
+     lui. Voir `site/sonde-api.js`. -->
+<script src="/sonde-api.js" defer></script>
+<script src="/audience.js" defer></script>
+<script src="/bandeau-v1.js" defer></script>
+</body>
+</html>

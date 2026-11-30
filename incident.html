@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.kantibat.com; media-src 'self' https://api.kantibat.com; font-src 'self'; frame-src 'none'; form-action 'self'; base-uri 'self'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script>try{if(window.top!==window.self){window.top.location=window.self.location}}catch(e){document.documentElement.style.display='none'}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Service momentanément indisponible — Kantibat</title>
+<meta name="description" content="Ce que devient votre licence quand nos serveurs ne répondent pas, et ce qu'il faut faire.">
+<meta name="theme-color" content="#ffffff">
+<!-- PAS DE `canonical`, PAS DE SITEMAP, ET `noindex` : cette page n'existe que
+     pour être atteinte depuis le bandeau de `sonde-api.js`, jamais depuis un
+     moteur. Indexée, elle finirait par s'afficher dans les résultats de
+     recherche du produit — « Kantibat : service momentanément indisponible » —
+     des mois après l'incident, pour quelqu'un qui n'a jamais rien vu tomber.
+
+     C'est aussi pourquoi elle est un FICHIER DE RACINE et non un dossier :
+     `scripts/site-manifeste.mjs` déduit du `sitemap.xml` les dossiers qu'il
+     dépose, si bien qu'un `incident/` non déclaré ne partirait jamais et qu'un
+     `incident/` déclaré serait indexé. Le fichier de racine se dépose par
+     `RACINE_FIXE`, comme `discussion.js` et pour la même raison. -->
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/images/kantibat-180.png">
+<style>
+  /* ──────────────────────────────────────────────────────────────────────
+     Le bloc `:root` est recopié depuis `index.html`, à l'identique — voir
+     LISEZMOI, « Les pages de fond ». Aucune ressource externe, et ici la
+     règle a une seconde raison : cette page s'affiche le jour où quelque
+     chose ne répond pas. Tout ce qu'elle appellerait ailleurs serait une
+     chance de plus de ne pas s'afficher.
+     ────────────────────────────────────────────────────────────────────── */
+  /* LES DIX DÉCLARATIONS, sous-ensembles vietnamiens compris. Cinq auraient
+     suffi à cette page-ci, qui n'existe qu'en français — mais le thème se tient
+     à dix (`site-theme-partage.test.ts`), et une page qui n'en déclare que la
+     moitié rend une autre écriture dès qu'un caractère sort du latin, en
+     silence. Une exception ici serait la première d'une série. */
+  @font-face {
+    font-family: "Barlow"; font-style: normal; font-weight: 400; font-display: swap;
+    src: url("polices/Barlow-400-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  @font-face {
+    font-family: "Barlow"; font-style: normal; font-weight: 400; font-display: swap;
+    src: url("polices/Barlow-400-vietnamese.woff2") format("woff2");
+    unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+  }
+  @font-face {
+    font-family: "Barlow"; font-style: normal; font-weight: 600; font-display: swap;
+    src: url("polices/Barlow-600-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  @font-face {
+    font-family: "Barlow"; font-style: normal; font-weight: 600; font-display: swap;
+    src: url("polices/Barlow-600-vietnamese.woff2") format("woff2");
+    unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+  }
+  @font-face {
+    font-family: "Barlow"; font-style: normal; font-weight: 700; font-display: swap;
+    src: url("polices/Barlow-700-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  @font-face {
+    font-family: "Barlow"; font-style: normal; font-weight: 700; font-display: swap;
+    src: url("polices/Barlow-700-vietnamese.woff2") format("woff2");
+    unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+  }
+  @font-face {
+    font-family: "Barlow Condensed"; font-style: normal; font-weight: 700; font-display: swap;
+    src: url("polices/BarlowCondensed-700-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  @font-face {
+    font-family: "Barlow Condensed"; font-style: normal; font-weight: 700; font-display: swap;
+    src: url("polices/BarlowCondensed-700-vietnamese.woff2") format("woff2");
+    unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+  }
+  @font-face {
+    font-family: "JetBrains Mono"; font-style: normal; font-weight: 400; font-display: swap;
+    src: url("polices/JetBrainsMono-400-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  @font-face {
+    font-family: "JetBrains Mono"; font-style: normal; font-weight: 400; font-display: swap;
+    src: url("polices/JetBrainsMono-400-vietnamese.woff2") format("woff2");
+    unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+  }
+
+  :root {
+    color-scheme: light;
+    --surface: #ffffff;
+    --papier: #f4f2ed;
+    --encre: #16181c;
+    --graphite: #5f636b;
+    --filet: #e6e2d8;
+    --filet-fort: #dcd8cf;
+    --cote: #1f4fd0;
+    --surligneur: #f7e05a;
+    --marine: #16181c;
+    --titre: "Barlow Condensed", "Bahnschrift", "DIN Alternate", "Arial Narrow", ui-sans-serif, system-ui, sans-serif;
+    --texte: "Barlow", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --releve: "JetBrains Mono", ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  /* LA COURBE DE LA RACINE, identique aux seize autres pages. Elle est du
+     chrome : sans elle, on passerait de l'accueil à cette page sur un grand
+     écran et le texte fondrait d'un cinquième. Le plancher en `px` sauve le
+     critère WCAG 1.4.4, `vw` ne suivant pas le zoom du navigateur. Les points
+     de rupture ne bougent pas : une requête de média en `rem` se calcule sur
+     la racine INITIALE, donc `40rem` vaut toujours 640 px de fenêtre. */
+  html {
+    -webkit-text-size-adjust: 100%;
+    font-size: clamp(16px, .55vw + 5.4px, 24px);
+  }
+  body {
+    margin: 0;
+    background: var(--surface);
+    color: var(--encre);
+    font-family: var(--texte);
+    /* 17px à la racine de 16 : le corps suit l'échelle au lieu d'être figé. */
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+
+  .feuille { max-width: 44rem; margin: 0 auto; padding: 0 clamp(1.25rem, 4vw, 2rem); }
+
+  /* L'anneau de focus : il ne se voit sur aucune capture, et son absence rend
+     la page inutilisable à qui navigue au clavier. Celle-ci porte un bouton
+     de reprise et une adresse de support — ce sont exactement les deux liens
+     qu'on veut pouvoir atteindre sans souris un jour de panne. */
+  a:focus-visible { outline: 2px solid var(--cote); outline-offset: 3px; }
+
+  .bandeau {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 1rem 1.5rem; flex-wrap: wrap;
+    padding: 1.5rem 0 1.25rem;
+    border-bottom: 1px solid var(--filet);
+  }
+  .marque { font-size: 1.15rem; letter-spacing: .01em; color: var(--encre); text-decoration: none; }
+  .marque .eclair { color: var(--graphite); margin-right: .12em; }
+  .marque strong { color: var(--cote); font-weight: 700; }
+  .retour-accueil {
+    font-family: var(--releve);
+    font-size: .7rem; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--graphite); text-decoration: none;
+  }
+  .retour-accueil:hover { color: var(--encre); }
+
+  .entete { padding: clamp(2.6rem, 7vw, 4rem) 0 clamp(1.6rem, 4vw, 2.4rem); }
+  .surtitre {
+    font-family: var(--releve);
+    font-size: .72rem; letter-spacing: .16em; text-transform: uppercase;
+    color: var(--graphite);
+    margin: 0 0 1.1rem;
+  }
+  h1 {
+    font-family: var(--titre);
+    font-weight: 700;
+    font-size: clamp(2.1rem, 5.5vw, 3.4rem);
+    line-height: 1.02; letter-spacing: -.005em;
+    margin: 0; max-width: 20ch;
+  }
+  .chapo { font-size: clamp(1.02rem, 2.2vw, 1.15rem); color: #33312e; margin: 1.5rem 0 0; }
+
+  /* Le rassurement d'abord, et il est encadré : c'est la seule chose que la
+     plupart des visiteurs ont besoin de lire, et la seule qu'ils liront si
+     l'incident les trouve en chantier, sur un téléphone. */
+  .rassurance {
+    margin: 2rem 0 0;
+    padding: 1.2rem 1.4rem;
+    background: var(--papier);
+    border-left: 3px solid var(--cote);
+  }
+  .rassurance p { margin: 0; }
+  .rassurance p + p { margin-top: .8rem; }
+
+  .corps { padding-bottom: 1rem; }
+  .bloc { padding: clamp(2rem, 4vw, 2.8rem) 0 0; }
+  .bloc h2 {
+    font-family: var(--titre);
+    font-weight: 600;
+    font-size: clamp(1.45rem, 3.2vw, 1.85rem);
+    line-height: 1.14; letter-spacing: .005em;
+    margin: 0 0 .9rem;
+    padding-top: 1.6rem;
+    border-top: 1px solid var(--filet);
+  }
+  .bloc p { margin: 0 0 1rem; }
+  .bloc ul { margin: 0 0 1rem; padding-left: 1.2rem; }
+  .bloc li { margin: 0 0 .45rem; }
+  .bloc a { color: var(--cote); text-decoration-color: var(--filet-fort); text-underline-offset: 3px; }
+  .bloc a:hover { text-decoration-color: currentColor; }
+  code { font-family: var(--releve); font-size: .92em; }
+
+  /* LE BOUTON EST CREUX, ET C'EST VOULU. La section qui le porte s'ouvre sur
+     « Rien, et surtout pas réinstaller » : un pavé bleu plein juste dessous
+     était l'élément le plus voyant de la page, et poussait au geste que le
+     texte déconseille. Il reprend donc le `.bouton.creux` de `tarifs/` —
+     contour `--cote`, coins arrondis comme partout ailleurs sur le site —, et
+     se place juste après « revenez dans quelques minutes », là où réessayer a
+     un sens ; le support vient après. Pleine largeur sur téléphone : on le
+     touche du pouce, sur un chantier (44 px de haut au moins).
+
+     `.bloc .reprise`, et pas `.reprise` seul : la règle `.bloc a` (0,1,1)
+     l'emporterait sur `.reprise` (0,1,0). C'est ce qui, le 2026-10-03, rendait
+     l'ancien bouton plein muet — du bleu `--cote` sur un fond `--cote`. */
+  .bloc .reprise {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 2.75rem;
+    margin: 0 0 1.4rem;
+    padding: 0 1.4rem;
+    border: 1px solid var(--cote); border-radius: .35rem;
+    background: none; color: var(--cote);
+    font-weight: 600; text-decoration: none;
+  }
+  .bloc .reprise:hover { background: var(--papier); }
+  @media (max-width: 40rem) { .bloc .reprise { display: flex; } }
+
+  .pied {
+    max-width: 44rem; margin: 0 auto;
+    padding: 0 clamp(1.25rem, 4vw, 2rem) 3rem;
+    font-family: var(--releve);
+    font-size: .66rem; letter-spacing: .06em;
+    color: var(--graphite);
+    text-align: center; line-height: 1.9;
+  }
+  .pied a { color: inherit; text-decoration-color: var(--filet-fort); text-underline-offset: 3px; }
+  .pied a:hover { color: var(--encre); text-decoration-color: currentColor; }
+
+  @media (max-width: 40rem) { body { font-size: 16px; } }
+</style>
+</head>
+<body>
+
+<div class="feuille">
+
+  <header class="bandeau">
+    <a class="marque" href="/"><span class="eclair" aria-hidden="true">⌁</span> Kanti<strong>bat</strong></a>
+    <a class="retour-accueil" href="/">← Accueil</a>
+  </header>
+
+  <div class="entete">
+    <p class="surtitre">État du service</p>
+    <h1>Nos serveurs ne répondent pas</h1>
+    <p class="chapo">Souscrire, activer un poste ou ouvrir votre espace client est momentanément impossible. <strong>Le logiciel que vous avez installé, lui, continue de fonctionner.</strong></p>
+
+    <div class="rassurance">
+      <p><strong>Vous pouvez continuer à métrer.</strong> Kantibat vérifie votre droit d'usage <em>sur votre poste</em>, à partir d'un fichier signé, sans rien demander au réseau. Une panne chez nous ne l'interrompt pas : ouvrez vos projets, mesurez, exportez.</p>
+      <p>Vos plans et vos mesures ne sont pas concernés — ils n'ont jamais quitté votre machine, et il n'y a rien de vous sur les serveurs qui ne répondent pas.</p>
+    </div>
+  </div>
+
+  <main class="corps">
+
+    <section class="bloc">
+      <h2>Ce qui est momentanément impossible</h2>
+      <ul>
+        <li>Souscrire un abonnement ou ajouter des postes.</li>
+        <li>Activer Kantibat sur une machine neuve, ou rattacher un poste à un abonnement existant.</li>
+        <li><strong>Basculer d'une machine à l'autre</strong> : reprendre la main sur un autre poste passe par nos serveurs.</li>
+        <li>Ouvrir votre espace client, vos factures ou le portail de paiement.</li>
+        <li>Recevoir une licence par courriel, ou vous en faire renvoyer une.</li>
+      </ul>
+      <p>Le formulaire de contact du site, lui, fonctionne normalement : il ne passe pas par les serveurs concernés.</p>
+    </section>
+
+    <section class="bloc">
+      <h2>Ce qu'il faut faire</h2>
+      <p><strong>Rien, et surtout pas réinstaller.</strong> Une réinstallation ne réparerait rien ici, et vous demanderait justement une activation — c'est-à-dire le seul geste qui ne peut pas aboutir en ce moment.</p>
+      <p>Revenez dans quelques minutes, ou réessayez d'ici.</p>
+      <a class="reprise" id="reprise" href="/">Réessayer maintenant</a>
+      <p>Si c'est bloquant pour vous — une machine à changer aujourd'hui, une installation en attente —, écrivez à <a href="mailto:support@kantibat.com">support@kantibat.com</a> : cette boîte n'est pas hébergée sur les serveurs en cause.</p>
+    </section>
+
+    <section class="bloc">
+      <h2>Si votre poste vous réclame une licence</h2>
+      <p>Chaque licence porte une échéance courte, et le logiciel va d'ordinaire en chercher une nouvelle tout seul, en silence, au démarrage. Un incident bref passe donc inaperçu : il reste toujours plusieurs jours de marge devant vous.</p>
+      <p>Si un poste finit malgré tout par réclamer un renouvellement pendant l'incident, ne le réinstallez pas et ne rachetez rien : écrivez-nous, votre abonnement est intact et la licence repartira dès le rétablissement.</p>
+    </section>
+
+    <section class="bloc">
+      <h2>Est-ce vous, ou est-ce nous ?</h2>
+      <p>Cette page s'affiche parce que <em>ce navigateur</em> n'a obtenu aucune réponse de <code>api.kantibat.com</code>. C'est nous, dans la grande majorité des cas — mais pas toujours : un réseau d'entreprise ou un pare-feu de chantier qui filtre cette adresse produirait exactement le même symptôme, alors que le service, lui, irait bien.</p>
+      <p>Si vous êtes seul à ne pas passer, essayez depuis un autre réseau — un partage de connexion mobile suffit à trancher.</p>
+      <p>Dès que nos serveurs répondent de nouveau, l'état détaillé des cinq services et l'historique des incidents se lisent sur <a href="https://api.kantibat.com/statut">api.kantibat.com/statut</a>. Cette adresse est hébergée sur les machines en cause : tant que dure l'incident, elle ne répond pas non plus.</p>
+    </section>
+
+  </main>
+
+</div>
+
+<footer class="pied">
+  <!-- Le pied COMMUN, celui des seize autres pages, lien « Espace client »
+       compris — alors même que cette page existe parce qu'il ne répond pas.
+       Deux raisons de ne pas l'amputer : `site-espace-client.test.ts` et
+       `site-tarif-atteignable.test.ts` tiennent ce pied sur CHAQUE page du
+       site, et une exception ici serait la première d'une série ; et cette
+       page se rouvre aussi après coup, depuis un historique, un jour où le
+       lien marche très bien. Ce qui doit prévenir le visiteur est le corps de
+       la page, pas un pied amputé. -->
+  © 2026 Kantibat · Site hébergé par GitHub, Inc., San Francisco, États-Unis · Service et données hébergés par OVH SAS, 2 rue Kellermann, 59100 Roubaix, France · <a href="/tarifs/">Tarifs</a> · <a href="https://api.kantibat.com/connexion">Espace client</a> · <a href="/mentions-legales/">Mentions légales</a>
+</footer>
+
+<script>
+/* Le bouton « Réessayer » repart vers la page que le visiteur VOULAIT ouvrir.
+   Elle est déposée par `sonde-api.js` dans `sessionStorage` et non dans
+   l'adresse : un lien du site peut porter une période d'abonnement ou un
+   identifiant, et rien de tout cela n'a à s'écrire dans une barre d'adresse,
+   un journal d'accès ou un en-tête `Referer`.
+
+   Sans dépôt lisible — accès direct à cette page, stockage refusé par le
+   navigateur —, le bouton reste sur l'accueil : c'est le lien que porte déjà
+   le HTML, et il vaut mieux qu'un bouton mort. */
+(function () {
+  "use strict";
+  var CLE = "kantibat.incident.vers";
+  var bouton = document.getElementById("reprise");
+  if (!bouton) return;
+  var vers = null;
+  try { vers = window.sessionStorage.getItem(CLE); } catch (e) { vers = null; }
+  if (!vers) return;
+  /* On ne réécrit le bouton QUE vers nos propres serveurs. Le dépôt vient de
+     notre script, mais il transite par un stockage que la page partage avec
+     tout ce qui s'exécute dans cet onglet. */
+  if (vers.lastIndexOf("https://api.kantibat.com/", 0) !== 0) return;
+  bouton.setAttribute("href", vers);
+})();
+</script>
+
+<!-- LA BALISE D'AUDIENCE. Cette page était la seule page mesurable du site à
+     n'être comptée nulle part : on savait qu'elle existait, jamais si elle
+     servait — et une page d'incident que personne n'ouvre est une page mal
+     annoncée, pas une page inutile. C'est exactement le renseignement que
+     `sonde-api.js` ne peut pas donner, puisqu'il pose son bandeau sans jamais
+     savoir si quelqu'un l'a suivi.
+
+     PAS DE `sonde-api.js` ICI, et c'est voulu : le bandeau annonce l'incident
+     aux vingt-deux autres pages ; celle-ci EST l'annonce.
+
+     Ce qu'elle mesurera : les incidents où le serveur répond encore « panne »
+     à `/statut.json` — le cas le plus fréquent —, et les réouvertures après
+     coup. Ce qu'elle ne mesurera jamais : la panne totale, où ce compteur part
+     vers le serveur mort comme tout le reste. Le détail est dans `audience.js`,
+     à l'entrée `/incident.html`. -->
+<script src="/audience.js" defer></script>
+
+</body>
+</html>

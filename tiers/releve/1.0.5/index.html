@@ -1,0 +1,639 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.kantibat.com; media-src 'self' https://api.kantibat.com; font-src 'self'; frame-src 'none'; form-action 'self'; base-uri 'self'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script>try{if(window.top!==window.self){window.top.location=window.self.location}}catch(e){document.documentElement.style.display='none'}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Composants tiers — version 1.0.5 — Kantibat</title>
+<meta name="description" content="Relevé des composants tiers incorporés à la version 1.0.5 de Kantibat : dénomination, version, licence et mentions imposées par leurs auteurs.">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://kantibat.com/tiers/releve/1.0.5/">
+<meta property="og:title" content="Composants tiers — version 1.0.5">
+<meta property="og:description" content="Relevé des composants tiers incorporés à la version 1.0.5 de Kantibat : dénomination, version, licence et mentions imposées par leurs auteurs.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kantibat.com/tiers/releve/1.0.5/">
+<meta property="og:site_name" content="Kantibat">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:image" content="https://kantibat.com/images/kantibat-512.png">
+<meta property="og:image:alt" content="Icône de Kantibat : un plan et sa ligne de cote entre deux points de mesure.">
+<meta name="twitter:image" content="https://kantibat.com/images/kantibat-512.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/images/kantibat-180.png">
+<style>
+  /* ──────────────────────────────────────────────────────────────────────
+     Page de fond — mêmes jetons que l'accueil, VOLONTAIREMENT recopiés.
+     Un fichier de style partagé serait une deuxième requête et une seconde
+     chance de déployer une page sans son habillage ; le bloc `:root`
+     ci-dessous est donc identique à celui d'`index.html`, et doit le rester
+     (voir LISEZMOI, « Les pages de fond »). Aucune ressource externe.
+     ────────────────────────────────────────────────────────────────────── */
+  /* ── Les polices, servies par le site lui-même ────────────────────────
+     Barlow (texte), Barlow Condensed (titres) et JetBrains Mono (relevés), sous
+     licence OFL — le texte des deux licences est déposé avec elles, dans
+     `polices/`.
+
+     DÉPOSÉES avec la page, jamais appelées chez Google : la règle « aucune
+     ressource externe » vaut aussi pour une police, et une requête vers
+     `fonts.gstatic.com` dirait à un tiers qui lit la page d'un produit dont
+     l'argument est que rien ne quitte le poste.
+
+     Deux sous-ensembles par graisse : `latin` sert le français, l'anglais,
+     l'allemand et l'espagnol, `vietnamese` le vietnamien. Le chinois, le coréen
+     et l'arabe retombent sur les polices du système, comme avant — aucune
+     police libre ne les couvre sans peser plusieurs mégaoctets, et les trois
+     familles n'en dessinent de toute façon pas les caractères.
+
+     `font-display: swap` : le texte s'affiche tout de suite dans la police de
+     repli, puis bascule. Un titre invisible le temps du chargement serait pire
+     qu'un titre qui change d'allure une fois.
+     ────────────────────────────────────────────────────────────────────── */
+  @font-face {
+    font-family: "Barlow"; font-style: normal; font-weight: 400; font-display: swap;
+    src: url("/polices/Barlow-400-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  @font-face {
+    font-family: "Barlow"; font-style: normal; font-weight: 400; font-display: swap;
+    src: url("/polices/Barlow-400-vietnamese.woff2") format("woff2");
+    unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+  }
+  @font-face {
+    font-family: "Barlow"; font-style: normal; font-weight: 600; font-display: swap;
+    src: url("/polices/Barlow-600-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  @font-face {
+    font-family: "Barlow"; font-style: normal; font-weight: 600; font-display: swap;
+    src: url("/polices/Barlow-600-vietnamese.woff2") format("woff2");
+    unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+  }
+  @font-face {
+    font-family: "Barlow"; font-style: normal; font-weight: 700; font-display: swap;
+    src: url("/polices/Barlow-700-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  @font-face {
+    font-family: "Barlow"; font-style: normal; font-weight: 700; font-display: swap;
+    src: url("/polices/Barlow-700-vietnamese.woff2") format("woff2");
+    unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+  }
+  @font-face {
+    font-family: "Barlow Condensed"; font-style: normal; font-weight: 700; font-display: swap;
+    src: url("/polices/BarlowCondensed-700-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  @font-face {
+    font-family: "Barlow Condensed"; font-style: normal; font-weight: 700; font-display: swap;
+    src: url("/polices/BarlowCondensed-700-vietnamese.woff2") format("woff2");
+    unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+  }
+  @font-face {
+    font-family: "JetBrains Mono"; font-style: normal; font-weight: 400; font-display: swap;
+    src: url("/polices/JetBrainsMono-400-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  @font-face {
+    font-family: "JetBrains Mono"; font-style: normal; font-weight: 400; font-display: swap;
+    src: url("/polices/JetBrainsMono-400-vietnamese.woff2") format("woff2");
+    unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+  }
+
+  :root {
+    color-scheme: light;
+    --surface: #ffffff;
+    --papier: #f4f2ed;
+    --encre: #16181c;
+    --graphite: #5f636b;
+    --filet: #e6e2d8;
+    --filet-fort: #dcd8cf;
+    /* L'ACTION est bleue. Le terracotta tenait ce rôle et le tenait mal : il
+       disait à la fois « voici le repère » et « cliquez ici ». Le bleu ne dit
+       qu'une chose, et le jaune de surligneur reprend le repérage — c'est le
+       stabilo du métreur, devenu signature plutôt qu'objet à remplacer. */
+    --cote: #1f4fd0;
+    --surligneur: #f7e05a;
+    --marine: #16181c;
+    --titre: "Barlow Condensed", "Bahnschrift", "DIN Alternate", "Arial Narrow", ui-sans-serif, system-ui, sans-serif;
+    --texte: "Barlow", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --releve: "JetBrains Mono", ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  /* ── LA RACINE SUIT LA FENÊTRE ────────────────────────────────────────
+     CE BLOC EST LE MÊME SUR LES DIX-NEUF PAGES, à la virgule près, et c'est
+     tout l'intérêt qu'il présente. Il a d'abord vécu sur l'accueil seul — et
+     sur ses deux versions de langue, qui en sont la copie tirée par
+     `scripts/site-langue.mjs` : l'accueil grandissait au-delà de 1 920 px
+     pendant que les seize PAGES DE DOCUMENT restaient figées à 17 px, si bien
+     qu'on passait de l'une à l'autre sur un grand écran et que le texte
+     fondait d'un cinquième. Le poser sur
+     `/installer` n'a fait que déplacer la marche d'un cran. Une échelle qui ne
+     vaut pas pour toutes les pages n'est pas une échelle, c'est un écart de
+     plus à retenir — `tests/unit/site-theme-partage.test.ts` le tient
+     désormais avec le reste du chrome.
+
+     `+ 5.4px` n'est pas un réglage à l'œil : c'est l'ordonnée qui fait passer
+     la droite par 16 px À 1 920 PX exactement. SOUS CETTE LARGEUR RIEN NE
+     BOUGE — tout écran d'ordinateur portable rend la page au pixel près comme
+     elle a été validée, et c'est la contrainte qui a dicté la pente, pas
+     l'inverse. Le plafond de 24 px est atteint à 3 380 px.
+
+     TOUT CE QUI EST EN `rem` SUIT, ET C'EST CE QU'ON ACHÈTE : la colonne de la
+     page, ses marges, son pied. Une largeur en `px` posée ici ne suivrait pas
+     et ferait diverger la page de sa propre colonne sur un grand écran ; il
+     n'y en a aucune, et il ne faut pas en introduire.
+
+     `vw` À LA RACINE SE PAIE, et il faut le savoir : les unités de fenêtre ne
+     suivent pas le zoom du navigateur. Le plancher en `px` est ce qui sauve le
+     critère WCAG 1.4.4 — il est atteint dès qu'on zoome, et le zoom reprend
+     alors la main entièrement.
+
+     Les points de rupture ne bougent PAS : une requête de média en `rem` se
+     calcule sur la racine INITIALE (16 px), jamais sur celle-ci. `40rem` vaut
+     donc toujours 640 px de fenêtre, et le repli du téléphone tombe où il
+     tombait. */
+  html {
+    -webkit-text-size-adjust: 100%;
+    font-size: clamp(16px, .55vw + 5.4px, 24px);
+  }
+  body {
+    margin: 0;
+    background: var(--surface);
+    color: var(--encre);
+    font-family: var(--texte);
+    /* 17px à la racine de 16 : le corps suit l'échelle au lieu d'être figé. */
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+
+  /* 44rem et non les 76rem de l'accueil : ici tout est du texte suivi, et une
+     ligne de 1200 px ne se lit pas — l'œil perd le début de la suivante. La
+     feuille est donc réglée sur la MESURE du texte, si bien que le bandeau, la
+     colonne, le cartouche et le pied s'alignent sur un seul bord. */
+  .feuille { max-width: 44rem; margin: 0 auto; padding: 0 clamp(1.25rem, 4vw, 2rem); }
+
+  /* ── Bandeau ─────────────────────────────────────────────────────────── */
+  /* ---- LE SOCLE (F980) — le fond et le filigrane de la porte du client.
+         Mêmes jetons, même tracé, même opacité que `api.kantibat.com` et que
+         `/tarifs/`, qui l'a porté le premier.
+         ⚠️ LA TEINTE SE COMPOSE À PARTIR DE `--cote` au lieu de réclamer un
+         jeton `--cote-doux` : le bloc `:root` de ces pages est une recopie
+         de celui de l'accueil (LISEZMOI, « Les pages de fond »), et y ajouter
+         une variable les ferait diverger de leur modèle. ---- */
+  .socle {
+    position: relative; overflow: hidden;
+    border-bottom: 1px solid var(--filet);
+    background:
+      radial-gradient(120% 90% at 8% 0%, color-mix(in srgb, var(--cote) 9%, #fff) 0%, transparent 62%),
+      linear-gradient(155deg, var(--papier) 0%, var(--surface) 100%);
+  }
+  /* Le filigrane est DERRIÈRE et ne prend jamais le clic : c'est un fond, pas
+     un dessin qu'on vient lire. Son voisin repasse donc en « relative », sans
+     quoi le texte glisserait dessous. */
+  .socle .filigrane {
+    position: absolute; right: -4%; bottom: -18%; width: 42%;
+    color: var(--cote); opacity: .13; pointer-events: none;
+  }
+  .socle > .feuille { position: relative; }
+  /* ---- LE BANDEAU TIENT LE BORD DE LA PAGE (F980) ----
+         Il vivait DANS la colonne de lecture (52 rem, centrée), si bien que sur
+         un écran large la marque et le retour flottaient au milieu du vide —
+         relevé par l'Éditeur le 2026-08-22, flèche tracée jusqu'au bord gauche.
+         Un retour « à gauche » ne veut pas dire « à gauche d'une colonne
+         centrée » : il veut dire au bord, là où la main va le chercher.
+
+         Le débordement vaut la moitié de (fenêtre − 56 rem), soit toujours
+         2 rem de MOINS que la marge libre réelle — ces 2 rem couvrent la barre
+         de défilement, que `100vw` compte et que la feuille ne voit pas. Nul
+         sous 56 rem de fenêtre : sur mobile, le bandeau reste dans sa colonne,
+         qui EST déjà la largeur de l'écran. ---- */
+  /* ---- LE RETOUR PASSE DEVANT LA MARQUE (2026-08-23) ----
+         Demandé par l'Éditeur : le bouton « ← Accueil » est le PREMIER objet du
+         bandeau, le logotype le second. Ce que ça répare tient au sens de
+         lecture — en français, l'œil et le pouce partent du coin haut-gauche,
+         et c'est là qu'on cherche la sortie d'une page de fond. La marque y
+         était assise, si bien que le geste le plus fréquent tombait DERRIÈRE le
+         logotype, à une distance qui dépend de la longueur d'un mot.
+
+         RIEN D'AUTRE NE CHANGE, et c'est le point : les deux mènent déjà à la
+         même page, le cadre et le corps du bouton restent ceux de F966, le
+         bandeau tient toujours le bord (F980). Seul l'ordre bascule.
+
+         MÊME ORDRE DANS L'ESPACE CLIENT (`kantibat-abonnements`, la feuille et
+         les portes), changé le même jour : les deux surfaces venaient à peine
+         de se rejoindre, elles ne doivent pas se remettre à diverger sur le
+         coin qu'on regarde en premier. ---- */
+  .bandeau {
+    display: flex; align-items: center; justify-content: flex-start;
+    gap: 1rem 1.5rem; flex-wrap: wrap;
+    padding: 1.5rem 0 1.25rem;
+    border-bottom: 1px solid var(--filet);
+    margin-inline: calc(-1 * clamp(0rem, (100vw - 56rem) / 2, 100rem));
+  }
+  .marque { font-size: 1.15rem; letter-spacing: .01em; color: var(--encre); text-decoration: none; }
+  .marque .eclair { color: var(--graphite); margin-right: .12em; }
+  .marque strong { color: var(--cote); font-weight: 700; }
+  /* Pas de sélecteur de langue ici : cette page n'existe qu'en français, et
+     un contrôle qui ne changerait rien est pire qu'absent. */
+  /* ---- LE BOUTON DE RETOUR (F966) ----
+         Demandé par l'Éditeur le 2026-08-22, deux captures comparées : celle du
+         site, où « ← ACCUEIL » sortait en 0,7 rem gris, capitales espacées, à
+         l'autre bout du bandeau — et celle de l'espace client
+         (`api.kantibat.com/connexion`), où le retour est un vrai bouton bordé,
+         à GAUCHE, sous la marque. « Pourquoi le bouton retour est différent ? »
+
+         Il n'y avait aucune raison, et le petit était le mauvais : la sortie
+         d'une page de fond est le geste qu'on cherche quand on a fini de lire,
+         et il était rendu à la taille d'une mention légale, du côté où l'œil ne
+         va pas en français.
+
+         ⚠️ LA PAGE MODÈLE VIT DANS UN AUTRE DÉPÔT (`kantibat-abonnements`) :
+         c'est cette forme-ci qui la rejoint, l'inverse n'est pas possible d'ici.
+         Ce qui est repris est ce qui se voit — cadre, taille de corps, place à
+         gauche —, pas le libellé : « Le site kantibat.com » nomme un domaine
+         qu'on quitte, ce qui n'a pas de sens à l'intérieur du site.
+
+         La flèche est DÉCORATIVE (`aria-hidden`) : un lecteur d'écran annonce
+         « Accueil », et non « flèche vers la gauche Accueil ». ---- */
+  .retour-accueil {
+    display: inline-flex; align-items: center; gap: .45rem;
+    padding: .42rem .85rem;
+    background: var(--surface);
+    border: 1px solid var(--filet-fort);
+    border-radius: .35rem;
+    color: var(--encre); text-decoration: none;
+    font-size: .92rem; font-weight: 600;
+    white-space: nowrap;
+  }
+  .retour-accueil:hover { border-color: var(--cote); color: var(--cote); }
+  .retour-accueil .fleche { line-height: 1; opacity: .8; }
+
+  /* ── Titre ───────────────────────────────────────────────────────────── */
+  .entete { padding: clamp(2.6rem, 7vw, 4rem) 0 clamp(1.6rem, 4vw, 2.4rem); }
+  .surtitre {
+    font-family: var(--releve);
+    font-size: .72rem; letter-spacing: .16em; text-transform: uppercase;
+    color: var(--graphite);
+    margin: 0 0 1.1rem;
+  }
+  h1 {
+    font-family: var(--titre);
+    font-weight: 700;
+    font-size: clamp(2.1rem, 5.5vw, 3.4rem);
+    line-height: 1.02; letter-spacing: -.005em;
+    margin: 0; max-width: 20ch;
+  }
+  .chapo {
+    font-size: clamp(1.02rem, 2.2vw, 1.15rem);
+    color: #33312e;
+    margin: 1.5rem 0 0;
+  }
+
+  /* ── Corps ───────────────────────────────────────────────────────────
+     Une seule colonne, sans largeur propre : c'est la feuille qui la borne,
+     et les filets de section courent donc exactement d'un bord à l'autre du
+     bandeau. Deux largeurs pour une même page en fabriqueraient deux. */
+  .corps { padding-bottom: 1rem; }
+  .bloc { padding: clamp(2rem, 4vw, 2.8rem) 0 0; }
+  .bloc h2 {
+    font-family: var(--titre);
+    font-weight: 600;
+    font-size: clamp(1.45rem, 3.2vw, 1.85rem);
+    line-height: 1.14; letter-spacing: .005em;
+    margin: 0 0 .9rem;
+    padding-top: 1.6rem;
+    border-top: 1px solid var(--filet);
+  }
+  .bloc h3 {
+    font-family: var(--titre);
+    font-weight: 600;
+    font-size: 1.12rem; letter-spacing: .005em;
+    margin: 1.8rem 0 .4rem;
+  }
+  .bloc p { margin: 0 0 1rem; }
+  .bloc ul { margin: 0 0 1rem; padding-left: 1.2rem; }
+  .bloc li { margin-bottom: .55rem; }
+  .bloc li::marker { color: var(--cote); }
+  .bloc strong { font-weight: 600; }
+  .bloc a { color: var(--cote); text-decoration-color: var(--filet-fort); text-underline-offset: 3px; }
+  .bloc a:hover { text-decoration-color: var(--cote); }
+  a:focus-visible { outline: 2px solid var(--cote); outline-offset: 3px; }
+
+  /* Encart : le papier chaud en surface SECONDE, un filet terracotta en
+     signal. Réservé à ce qui engage — jamais pour mettre en avant. */
+  .encart {
+    background: var(--papier);
+    border: 1px solid var(--filet);
+    border-left: 3px solid var(--cote);
+    border-radius: 8px;
+    padding: 1.1rem 1.25rem;
+    margin: 0 0 1rem;
+  }
+  .encart p:last-child { margin-bottom: 0; }
+  .encart .intitule-encart {
+    display: block; margin-bottom: .45rem;
+    font-family: var(--releve);
+    font-size: .66rem; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--cote);
+  }
+
+  /* ── Suite et cartouche ──────────────────────────────────────────────── */
+  .suite {
+    margin: clamp(2.4rem, 5vw, 3.2rem) 0 0;
+    padding-top: 1.6rem;
+    border-top: 1px solid var(--filet);
+  }
+  .suite p { margin: 0 0 .6rem; }
+  .cartouche {
+    border: 1px solid var(--filet);
+    background: var(--papier);
+    border-radius: 10px; overflow: hidden;
+    margin: clamp(2.6rem, 5vw, 3.5rem) 0 2.75rem;
+  }
+  .cartouche-titre {
+    font-family: var(--releve);
+    font-size: .68rem; letter-spacing: .16em; text-transform: uppercase;
+    color: var(--graphite);
+    padding: .7rem 1.1rem;
+    border-bottom: 1px solid var(--filet);
+    margin: 0;
+  }
+  .cartouche-grille { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .champ {
+    padding: .85rem 1.1rem;
+    border-right: 1px solid var(--filet);
+    border-bottom: 1px solid var(--filet);
+  }
+  .champ:last-child { border-right: none; }
+  .champ dt {
+    font-family: var(--releve);
+    font-size: .64rem; letter-spacing: .13em; text-transform: uppercase;
+    color: var(--graphite); margin-bottom: .3rem;
+  }
+  .champ dd { margin: 0; font-size: .92rem; }
+  .champ a { color: var(--encre); text-decoration-color: var(--filet-fort); text-underline-offset: 3px; }
+  .champ a:hover { text-decoration-color: var(--cote); }
+  .avertissement { padding: .9rem 1.1rem; margin: 0; font-size: .86rem; color: var(--graphite); max-width: 62ch; }
+
+  .pied {
+    max-width: 44rem; margin: 0 auto;
+    padding: 0 clamp(1.25rem, 4vw, 2rem) 3rem;
+    font-family: var(--releve);
+    font-size: .66rem; letter-spacing: .06em;
+    color: var(--graphite);
+    text-align: center; line-height: 1.9;
+  }
+
+  /* Le pied porte désormais UN lien, celui des mentions légales — obligatoire
+     et attendu à cet endroit précis. Il prend la couleur du pied plutôt que le
+     bleu d'action : ce n'est pas un appel, c'est une formalité qu'on doit
+     pouvoir trouver. Le soulignement discret suffit à le désigner. */
+  .pied a { color: inherit; text-decoration-color: var(--filet-fort); text-underline-offset: 3px; }
+  .pied a:hover { color: var(--encre); text-decoration-color: currentColor; }
+
+  @media (max-width: 62rem) {
+    .cartouche-grille { grid-template-columns: repeat(2, 1fr); }
+    .champ:nth-child(2n) { border-right: none; }
+  }
+  @media (max-width: 40rem) {
+    body { font-size: 16px; }
+    .cartouche-grille { grid-template-columns: 1fr; }
+    .champ { border-right: none; }
+  }
+
+  /* Choix de langue — repris à l'identique de l'accueil (`site/index.html`,
+     autour de la ligne 635) : sélecteur natif, masqué tant que le script ne
+     l'a pas révélé, chaque langue nommée dans sa propre langue. */
+  .langues { display: flex; }
+  .langues[hidden] { display: none; }
+  .langue {
+    font-family: var(--releve); font-size: .86rem; letter-spacing: .06em;
+    background: transparent; border: 1px solid var(--filet); border-radius: 5px;
+    color: var(--graphite); padding: .3rem .5rem; cursor: pointer;
+    transition: color .15s ease, border-color .15s ease;
+  }
+  .langue:hover { color: var(--encre); border-color: var(--filet-fort); }
+  @media (max-width: 30rem) {
+    .langue { min-height: 44px; }
+  }
+
+  .avis-traduction {
+    font-size: .86rem; color: var(--graphite);
+    border-left: 3px solid var(--filet-fort);
+    padding: .3rem 0 .3rem .9rem;
+    margin: 0 0 1.6rem;
+  }
+
+  /* Le lien vers l'autre langue, sous le titre. DISCRET, comme sur
+     `/nouveautes/` (F2189) : une ligne en petit, grise, soulignée au survol —
+     la page parle d'abord de son sujet, pas de sa traduction. */
+  .autre-langue {
+    font-size: .85rem;
+    margin: .7rem 0 0;
+  }
+  .autre-langue a {
+    color: var(--graphite);
+    text-decoration-color: var(--filet-fort); text-underline-offset: 3px;
+  }
+  .autre-langue a:hover { color: var(--cote); text-decoration-color: var(--cote); }
+</style>
+<style>
+  /* Le releve est posé TEL QUEL : chasse fixe, retour à la ligne conservé, et
+     défilement horizontal plutôt que repli — replier une ligne de tableau la
+     rend illisible, et l'alignement de ces tableaux EST l'information. */
+  .releve {
+    margin: 1.5rem 0 0; padding: 1.25rem;
+    border: 1px solid var(--filet, #e6e2d8); border-radius: 6px;
+    background: var(--papier, #f4f2ed);
+    font-family: ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+    font-size: .85rem; line-height: 1.55;
+    white-space: pre; overflow-x: auto; tab-size: 4;
+  }
+  .versions { margin: 1.25rem 0 0; padding: 0; list-style: none; }
+  .versions li { margin: 0 0 .6rem; }
+  .versions .encours { font-weight: 600; }
+</style>
+</head>
+<body>
+
+<div class="socle">
+  <svg class="filigrane" viewBox="0 0 320 240" fill="none"
+    stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
+    <path d="M40 200V70l70-38 70 38v130"/>
+    <path d="M110 200v-56h44v56"/>
+    <path d="M180 200V108h100v92"/>
+    <path d="M204 132h24v24h-24zM248 132h20v24h-20zM204 168h24v20h-24z"/>
+    <path d="M62 96h34v30H62z"/>
+    <path d="M20 214h280" stroke-dasharray="1 7"/>
+    <path d="M40 224v10M180 224v10M40 229h140" stroke-width="1.4"/>
+    <path d="M36 226l4 3-4 3M184 226l-4 3 4 3" stroke-width="1.4"/>
+    <path d="M306 108v92M301 108h10M301 200h10" stroke-width="1.4"/>
+  </svg>
+<div class="feuille">
+
+<header class="bandeau">
+    <a class="retour-accueil" href="/"><span class="fleche" aria-hidden="true">←</span> <span data-t="retourAccueil">Accueil</span></a>
+    <a class="marque" href="/"><span class="eclair" aria-hidden="true">⌁</span> Kanti<strong>bat</strong></a>
+    <span class="langues" hidden>
+      <select id="langue" class="langue" data-t-aria="languesAria" aria-label="Choix de la langue">
+        <option value="fr">Français</option>
+        <option value="en">English</option>
+        <option value="de">Deutsch</option>
+        <option value="es">Español</option>
+        <option value="vi">Tiếng Việt</option>
+        <option value="zh">中文</option>
+        <option value="ko">한국어</option>
+        <option value="ar">العربية</option>
+      </select>
+    </span>
+  </header>
+
+  <div class="entete">
+    <p class="surtitre">Composants tiers</p>
+    <h1>Version 1.0.5</h1>
+    <p class="chapo">Relevé des composants dont l'Éditeur n'est pas l'auteur, tel qu'il est livré avec cette version.</p>
+  </div>
+</div>
+</div>
+
+<div class="feuille">
+
+  <main class="corps">
+
+    <section class="bloc">
+      <h2>Ce que vous lisez</h2>
+      <p>
+        Ce releve est reproduit <strong>tel qu'il est livré</strong> avec la version 1.0.5
+        du logiciel : le même texte, aux mêmes octets, que le fichier posé par l'installateur dans
+        <code>resources\licences-tierces</code> et que l'écran « Mentions légales » de l'application
+        affiche. Rien n'y est reformulé, et les adresses y figurent en clair plutôt qu'en liens :
+        une licence qui exige d'être reproduite l'est mot pour mot ou ne l'est pas.
+      </p>
+      <p>
+        L'<a href="/tiers/">annexe composants tiers</a> du contrat dit ce à quoi l'Éditeur
+        s'engage sur ce releve — son contenu, son exactitude, son délai de correction — et ce que
+        vous pouvez faire de ces composants.
+      </p>
+      <pre class="releve"># Licences tierces — Kantibat
+
+Kantibat intègre des composants open source, distribués sous leurs licences
+respectives. Les droits accordés par ces licences prévalent sur toute restriction
+incompatible du CLUF pour les composants concernés. Le code propre à Kantibat
+reste régi par son contrat, sous réserve des obligations des licences tierces.
+Ce relevé ne dispense pas de vérifier les licences et notices du paquet exact
+redistribué, y compris ses dépendances transitives.
+
+Les textes complets des licences citées ci-dessous sont livrés à côté du présent
+inventaire, dans le dossier `resources\licences-tierces` de l'installation.
+
+## Composants embarqués dans le produit livré
+
+| Composant | Version | Licence | Rôle |
+|---|---|---|---|
+| [React](https://react.dev) | 19.3.0 | MIT | Interface |
+| [React DOM](https://react.dev) | 19.3.0 | MIT | Rendu de l'interface |
+| [Next.js](https://nextjs.org) | 16.3.8 | MIT | Application web `/outil` |
+| [Electron](https://www.electronjs.org) | 43.7.7 | MIT | Client lourd Windows |
+| [pdfjs-dist](https://mozilla.github.io/pdf.js/) | 6.3.289 | Apache-2.0 | Lecture et rendu des plans PDF |
+| [ExcelJS](https://github.com/exceljs/exceljs) | ^4.4.0 | MIT | Export quantitatif Excel |
+| [Noble Ciphers](https://github.com/paulmillr/noble-ciphers) | 2.4.0 | MIT | Chiffrement authentifié des transferts de projets |
+| [PGlite](https://pglite.dev) | 0.5.8 | Apache-2.0 | Base locale du poste |
+
+Electron embarque lui-même Chromium et Node.js ; les avis de licence de leurs
+composants sont livrés dans le même dossier.
+
+**llama.cpp et le runtime OpenMP LLVM ne sont plus redistribués** depuis la
+désactivation de l'IA locale (2026-11-25) : l'installeur ne contient plus de
+moteur d'inférence, donc plus d'obligation de mention pour ces deux composants.
+Les versions publiées avant cette date les portaient (llama.cpp b10107, MIT ;
+runtime OpenMP LLVM, Apache-2.0 avec exception LLVM) : leurs avis restent dus
+pour ces versions.
+
+Les outils de développement (TypeScript, Vitest, ESLint, Electron Forge…) ne
+sont pas redistribués avec le produit et ne figurent pas dans ce tableau.
+
+## Poids de modèles — téléchargés par l'utilisateur, non redistribués
+
+*Depuis le 2026-11-25 l'IA locale est désactivée : plus aucun poids ne se
+télécharge. La section décrit les versions antérieures et le code conservé.*
+
+Les poids des modèles vision ne sont **pas** empaquetés dans l'installeur : ils
+sont téléchargés depuis leur dépôt d'origine, à l'initiative explicite de
+l'utilisateur, et vérifiés par empreinte SHA-256. Kantibat reste pleinement
+utilisable sans eux (le métré déterministe ne dépend d'aucun modèle).
+
+| Modèle | Licence | Source |
+|---|---|---|
+| SmolVLM-500M-Instruct (GGUF Q8_0) | Apache-2.0 | [ggml-org](https://huggingface.co/ggml-org/SmolVLM-500M-Instruct-GGUF) |
+| Qwen2-VL-2B-Instruct (GGUF Q4_K_M) | Apache-2.0 | [ggml-org](https://huggingface.co/ggml-org/Qwen2-VL-2B-Instruct-GGUF) |
+
+Le catalogue est **restreint aux modèles dont les conditions sont compatibles
+avec le parcours de téléchargement et l'usage proposé**. Les modèles **Gemma**
+(Google) en sont exclus : les *Gemma Terms of Use* ne sont pas une licence OSI,
+imposent de répercuter les restrictions d'usage comme provision opposable dans
+le contrat qui gouverne l'usage en aval, et réservent à Google le droit de
+restreindre l'usage à distance — incompatible avec la distribution hors ligne du
+produit sous le contrat de licence de l'éditeur.
+
+## Composants NON redistribués, appelés s'ils sont installés par le Client
+
+- **ODA File Converter** (Open Design Alliance) — conversion DWG → DXF, en
+  **repli seulement** : le convertisseur DWG intégré ouvre les versions reçues
+  en pratique, et le produit ne demande plus au Client de l'installer ni de le
+  désigner. S'il se trouve déjà sur le poste, Kantibat se contente de l'appeler
+  pour ce que le lecteur intégré ne sait pas lire. Rien n'est redistribué ni
+  revendu.
+- **Ollama**, **Claude Code**, **Codex CLI** — fournisseurs d'IA optionnels,
+  installés et gérés par le Client sous leurs propres conditions. Depuis
+  l'introduction du moteur embarqué, Kantibat **ne les installe plus et ne les
+  pilote plus** : il se contente de les appeler s'ils sont sélectionnés et
+  présents.
+
+## Lecture DWG intégrée : implémentation propre (clean-room)
+
+Le lecteur DWG intégré est une **implémentation originale de l'éditeur**,
+écrite d'après la **description publique** du format (spécification DWG ouverte
+publiée par l'Open Design Alliance, notes de rétro-ingénierie publiques). Il
+**ne contient ni ne lie** aucun composant tiers — en particulier ni
+**LibreDWG** (GPL v3) ni le **SDK ODA**. Rien n'est redistribué : ce module ne
+fait donc jouer aucune licence tierce et n'entre pas dans le tableau ci-dessus.
+La rétro-ingénierie d'un format aux fins d'**interopérabilité** est permise
+(directive UE 2009/24 art. 6 ; art. L122-6-1 du code de la propriété
+intellectuelle).
+
+## Accès aux sources et obligations de redistribution
+
+Les textes des licences applicables font foi pour les destinataires de l'offre,
+sa durée, son support et les éléments à remettre. Lorsqu'une licence exige que
+les sources accompagnent le binaire, une simple adresse de contact ne remplace
+pas cette remise. Une durée commerciale indicative de réponse ne peut réduire
+un droit d'accès aux sources. L'offre et les notices doivent correspondre au
+paquet effectivement redistribué et à sa version.
+</pre>
+    </section>
+
+    <section class="bloc">
+      <h2>Autres versions</h2>
+      <ul class="versions">
+        <li><a href="/tiers/releve/1.0.8/">Version 1.0.8</a></li>
+        <li><a href="/tiers/releve/1.0.7/">Version 1.0.7</a></li>
+      </ul>
+    </section>
+
+  </main>
+
+</div>
+
+<footer class="pied" data-t="pied" data-t-html="1">
+  © 2026 Kantibat · Site hébergé par GitHub, Inc., San Francisco, États-Unis · Service et données hébergés par OVH SAS, 2 rue Kellermann, 59100 Roubaix, France · <a href="/tarifs/">Tarifs</a> · <a href="https://api.kantibat.com/connexion">Espace client</a> · <a href="/mentions-legales/">Mentions légales</a> · Mise à jour août 2026
+</footer>
+
+<!-- La bulle de discussion, empruntée au donneur comme le style et le pied.
+     En defer : elle ne retarde pas la page, et la page reste entière sans elle. -->
+<script src="/discussion.js" defer></script>
+
+</body>
+</html>

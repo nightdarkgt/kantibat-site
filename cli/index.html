@@ -1,0 +1,1393 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.kantibat.com; media-src 'self' https://api.kantibat.com; font-src 'self'; frame-src 'none'; form-action 'self'; base-uri 'self'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script>try{if(window.top!==window.self){window.top.location=window.self.location}}catch(e){document.documentElement.style.display='none'}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La CLI de Kantibat — Kantibat</title>
+<meta name="description" content="La commande kantibat compte les symboles de vos plans PDF, DWG et DXF depuis un terminal : les prérequis, le premier appel en trois étapes, les commandes, les codes de sortie et l'usage avec un agent IA.">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://kantibat.com/cli/">
+<link rel="alternate" hreflang="fr" href="https://kantibat.com/cli/">
+<link rel="alternate" hreflang="en" href="https://kantibat.com/en/cli/">
+<link rel="alternate" hreflang="x-default" href="https://kantibat.com/cli/">
+<meta property="og:title" content="La CLI de Kantibat">
+<meta property="og:description" content="Compter les symboles de vos plans PDF, DWG et DXF depuis un terminal : prérequis, premier appel, commandes et codes de sortie.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kantibat.com/cli/">
+<meta property="og:site_name" content="Kantibat">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:image" content="https://kantibat.com/images/kantibat-512.png">
+<meta property="og:image:alt" content="Icône de Kantibat : un plan et sa ligne de cote entre deux points de mesure.">
+<meta name="twitter:image" content="https://kantibat.com/images/kantibat-512.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/images/kantibat-180.png">
+<style>
+  /* ──────────────────────────────────────────────────────────────────────
+     Page de fond — mêmes jetons que l'accueil, VOLONTAIREMENT recopiés.
+     Un fichier de style partagé serait une deuxième requête et une seconde
+     chance de déployer une page sans son habillage ; le bloc `:root`
+     ci-dessous est donc identique à celui d'`index.html`, et doit le rester
+     (voir LISEZMOI, « Les pages de fond »). Aucune ressource externe.
+     ────────────────────────────────────────────────────────────────────── */
+  @font-face {
+    font-family: "Barlow"; font-style: normal; font-weight: 400; font-display: swap;
+    src: url("../polices/Barlow-400-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  @font-face {
+    font-family: "Barlow"; font-style: normal; font-weight: 400; font-display: swap;
+    src: url("../polices/Barlow-400-vietnamese.woff2") format("woff2");
+    unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+  }
+  @font-face {
+    font-family: "Barlow"; font-style: normal; font-weight: 600; font-display: swap;
+    src: url("../polices/Barlow-600-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  @font-face {
+    font-family: "Barlow"; font-style: normal; font-weight: 600; font-display: swap;
+    src: url("../polices/Barlow-600-vietnamese.woff2") format("woff2");
+    unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+  }
+  @font-face {
+    font-family: "Barlow"; font-style: normal; font-weight: 700; font-display: swap;
+    src: url("../polices/Barlow-700-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  @font-face {
+    font-family: "Barlow"; font-style: normal; font-weight: 700; font-display: swap;
+    src: url("../polices/Barlow-700-vietnamese.woff2") format("woff2");
+    unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+  }
+  @font-face {
+    font-family: "Barlow Condensed"; font-style: normal; font-weight: 700; font-display: swap;
+    src: url("../polices/BarlowCondensed-700-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  @font-face {
+    font-family: "Barlow Condensed"; font-style: normal; font-weight: 700; font-display: swap;
+    src: url("../polices/BarlowCondensed-700-vietnamese.woff2") format("woff2");
+    unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+  }
+  @font-face {
+    font-family: "JetBrains Mono"; font-style: normal; font-weight: 400; font-display: swap;
+    src: url("../polices/JetBrainsMono-400-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  @font-face {
+    font-family: "JetBrains Mono"; font-style: normal; font-weight: 400; font-display: swap;
+    src: url("../polices/JetBrainsMono-400-vietnamese.woff2") format("woff2");
+    unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+  }
+
+  :root {
+    color-scheme: light;
+    --surface: #ffffff;
+    --papier: #f4f2ed;
+    --encre: #16181c;
+    --graphite: #5f636b;
+    --filet: #e6e2d8;
+    --filet-fort: #dcd8cf;
+    --cote: #1f4fd0;
+    --surligneur: #f7e05a;
+    --marine: #16181c;
+    --titre: "Barlow Condensed", "Bahnschrift", "DIN Alternate", "Arial Narrow", ui-sans-serif, system-ui, sans-serif;
+    --texte: "Barlow", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --releve: "JetBrains Mono", ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  /* ── LA RACINE SUIT LA FENÊTRE ────────────────────────────────────────
+     CE BLOC EST LE MÊME SUR LES DIX-NEUF PAGES, à la virgule près, et c'est
+     tout l'intérêt qu'il présente. Il a d'abord vécu sur l'accueil seul — et
+     sur ses deux versions de langue, qui en sont la copie tirée par
+     `scripts/site-langue.mjs` : l'accueil grandissait au-delà de 1 920 px
+     pendant que les seize PAGES DE DOCUMENT restaient figées à 17 px, si bien
+     qu'on passait de l'une à l'autre sur un grand écran et que le texte
+     fondait d'un cinquième. Le poser sur
+     `/installer` n'a fait que déplacer la marche d'un cran. Une échelle qui ne
+     vaut pas pour toutes les pages n'est pas une échelle, c'est un écart de
+     plus à retenir — `tests/unit/site-theme-partage.test.ts` le tient
+     désormais avec le reste du chrome.
+
+     `+ 5.4px` n'est pas un réglage à l'œil : c'est l'ordonnée qui fait passer
+     la droite par 16 px À 1 920 PX exactement. SOUS CETTE LARGEUR RIEN NE
+     BOUGE — tout écran d'ordinateur portable rend la page au pixel près comme
+     elle a été validée, et c'est la contrainte qui a dicté la pente, pas
+     l'inverse. Le plafond de 24 px est atteint à 3 380 px.
+
+     TOUT CE QUI EST EN `rem` SUIT, ET C'EST CE QU'ON ACHÈTE : la colonne de la
+     page, ses marges, son pied. Une largeur en `px` posée ici ne suivrait pas
+     et ferait diverger la page de sa propre colonne sur un grand écran ; il
+     n'y en a aucune, et il ne faut pas en introduire.
+
+     `vw` À LA RACINE SE PAIE, et il faut le savoir : les unités de fenêtre ne
+     suivent pas le zoom du navigateur. Le plancher en `px` est ce qui sauve le
+     critère WCAG 1.4.4 — il est atteint dès qu'on zoome, et le zoom reprend
+     alors la main entièrement.
+
+     Les points de rupture ne bougent PAS : une requête de média en `rem` se
+     calcule sur la racine INITIALE (16 px), jamais sur celle-ci. `40rem` vaut
+     donc toujours 640 px de fenêtre, et le repli du téléphone tombe où il
+     tombait. */
+  html {
+    -webkit-text-size-adjust: 100%;
+    font-size: clamp(16px, .55vw + 5.4px, 24px);
+  }
+  body {
+    margin: 0;
+    background: var(--surface);
+    color: var(--encre);
+    font-family: var(--texte);
+    /* 17px à la racine de 16 : le corps suit l'échelle au lieu d'être figé. */
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+
+  /* 48rem plutôt que les 44rem des autres pages de fond : celle-ci porte des
+     tableaux de paramètres et des commandes, qui se lisent mal repliés. Le
+     texte suivi y perd un peu, les relevés y gagnent beaucoup. */
+  .feuille { max-width: 48rem; margin: 0 auto; padding: 0 clamp(1.25rem, 4vw, 2rem); }
+
+  /* ---- LE SOCLE (F980) — le fond et le filigrane de la porte du client.
+         Mêmes jetons, même tracé, même opacité que `api.kantibat.com` et que
+         `/tarifs/`, qui l'a porté le premier.
+         ⚠️ LA TEINTE SE COMPOSE À PARTIR DE `--cote` au lieu de réclamer un
+         jeton `--cote-doux` : le bloc `:root` de ces pages est une recopie
+         de celui de l'accueil (LISEZMOI, « Les pages de fond »), et y ajouter
+         une variable les ferait diverger de leur modèle. ---- */
+  .socle {
+    position: relative; overflow: hidden;
+    border-bottom: 1px solid var(--filet);
+    background:
+      radial-gradient(120% 90% at 8% 0%, color-mix(in srgb, var(--cote) 9%, #fff) 0%, transparent 62%),
+      linear-gradient(155deg, var(--papier) 0%, var(--surface) 100%);
+  }
+  /* Le filigrane est DERRIÈRE et ne prend jamais le clic : c'est un fond, pas
+     un dessin qu'on vient lire. Son voisin repasse donc en « relative », sans
+     quoi le texte glisserait dessous. */
+  .socle .filigrane {
+    position: absolute; right: -4%; bottom: -18%; width: 42%;
+    color: var(--cote); opacity: .13; pointer-events: none;
+  }
+  .socle > .feuille { position: relative; }
+  /* ---- LE BANDEAU TIENT LE BORD DE LA PAGE (F980) ----
+         Il vivait DANS la colonne de lecture (52 rem, centrée), si bien que sur
+         un écran large la marque et le retour flottaient au milieu du vide —
+         relevé par l'Éditeur le 2026-08-22, flèche tracée jusqu'au bord gauche.
+         Un retour « à gauche » ne veut pas dire « à gauche d'une colonne
+         centrée » : il veut dire au bord, là où la main va le chercher.
+
+         Le débordement vaut la moitié de (fenêtre − 56 rem), soit toujours
+         2 rem de MOINS que la marge libre réelle — ces 2 rem couvrent la barre
+         de défilement, que `100vw` compte et que la feuille ne voit pas. Nul
+         sous 56 rem de fenêtre : sur mobile, le bandeau reste dans sa colonne,
+         qui EST déjà la largeur de l'écran. ---- */
+  /* ---- LE RETOUR PASSE DEVANT LA MARQUE (2026-08-23) ----
+         Demandé par l'Éditeur : le bouton « ← Accueil » est le PREMIER objet du
+         bandeau, le logotype le second. Ce que ça répare tient au sens de
+         lecture — en français, l'œil et le pouce partent du coin haut-gauche,
+         et c'est là qu'on cherche la sortie d'une page de fond. La marque y
+         était assise, si bien que le geste le plus fréquent tombait DERRIÈRE le
+         logotype, à une distance qui dépend de la longueur d'un mot.
+
+         RIEN D'AUTRE NE CHANGE, et c'est le point : les deux mènent déjà à la
+         même page, le cadre et le corps du bouton restent ceux de F966, le
+         bandeau tient toujours le bord (F980). Seul l'ordre bascule.
+
+         MÊME ORDRE DANS L'ESPACE CLIENT (`kantibat-abonnements`, la feuille et
+         les portes), changé le même jour : les deux surfaces venaient à peine
+         de se rejoindre, elles ne doivent pas se remettre à diverger sur le
+         coin qu'on regarde en premier. ---- */
+  .bandeau {
+    display: flex; align-items: center; justify-content: flex-start;
+    gap: 1rem 1.5rem; flex-wrap: wrap;
+    padding: 1.5rem 0 1.25rem;
+    border-bottom: 1px solid var(--filet);
+    margin-inline: calc(-1 * clamp(0rem, (100vw - 56rem) / 2, 100rem));
+  }
+  .marque { font-size: 1.15rem; letter-spacing: .01em; color: var(--encre); text-decoration: none; }
+  .marque .eclair { color: var(--graphite); margin-right: .12em; }
+  .marque strong { color: var(--cote); font-weight: 700; }
+
+  /* Choix de langue — repris à l'identique de l'accueil (voir `site/index.html`
+     et `site/langue.js`). Masqué par défaut, révélé par le script. */
+  .langues { display: flex; }
+  .langues[hidden] { display: none; }
+  .langue {
+    font-family: var(--releve); font-size: .86rem; letter-spacing: .06em;
+    background: transparent; border: 1px solid var(--filet); border-radius: 5px;
+    color: var(--graphite); padding: .3rem .5rem; cursor: pointer;
+    transition: color .15s ease, border-color .15s ease;
+  }
+  .langue:hover { color: var(--encre); border-color: var(--filet-fort); }
+  @media (max-width: 30rem) {
+    .langue { min-height: 44px; }
+  }
+  /* ---- LE BOUTON DE RETOUR (F966) ----
+         Demandé par l'Éditeur le 2026-08-22, deux captures comparées : celle du
+         site, où « ← ACCUEIL » sortait en 0,7 rem gris, capitales espacées, à
+         l'autre bout du bandeau — et celle de l'espace client
+         (`api.kantibat.com/connexion`), où le retour est un vrai bouton bordé,
+         à GAUCHE, sous la marque. « Pourquoi le bouton retour est différent ? »
+
+         Il n'y avait aucune raison, et le petit était le mauvais : la sortie
+         d'une page de fond est le geste qu'on cherche quand on a fini de lire,
+         et il était rendu à la taille d'une mention légale, du côté où l'œil ne
+         va pas en français.
+
+         ⚠️ LA PAGE MODÈLE VIT DANS UN AUTRE DÉPÔT (`kantibat-abonnements`) :
+         c'est cette forme-ci qui la rejoint, l'inverse n'est pas possible d'ici.
+         Ce qui est repris est ce qui se voit — cadre, taille de corps, place à
+         gauche —, pas le libellé : « Le site kantibat.com » nomme un domaine
+         qu'on quitte, ce qui n'a pas de sens à l'intérieur du site.
+
+         La flèche est DÉCORATIVE (`aria-hidden`) : un lecteur d'écran annonce
+         « Accueil », et non « flèche vers la gauche Accueil ». ---- */
+  .retour-accueil {
+    display: inline-flex; align-items: center; gap: .45rem;
+    padding: .42rem .85rem;
+    background: var(--surface);
+    border: 1px solid var(--filet-fort);
+    border-radius: .35rem;
+    color: var(--encre); text-decoration: none;
+    font-size: .92rem; font-weight: 600;
+    white-space: nowrap;
+  }
+  .retour-accueil:hover { border-color: var(--cote); color: var(--cote); }
+  .retour-accueil .fleche { line-height: 1; opacity: .8; }
+
+  .entete { padding: clamp(2.6rem, 7vw, 4rem) 0 clamp(1.6rem, 4vw, 2.4rem); }
+  .surtitre {
+    font-family: var(--releve);
+    font-size: .72rem; letter-spacing: .16em; text-transform: uppercase;
+    color: var(--graphite);
+    margin: 0 0 1.1rem;
+  }
+  h1 {
+    font-family: var(--titre);
+    font-weight: 700;
+    font-size: clamp(2.1rem, 5.5vw, 3.4rem);
+    line-height: 1.02; letter-spacing: -.005em;
+    margin: 0; max-width: 20ch;
+  }
+  .chapo {
+    font-size: clamp(1.02rem, 2.2vw, 1.15rem);
+    color: #33312e;
+    margin: 1.5rem 0 0;
+  }
+
+  .corps { padding-bottom: 1rem; }
+  .bloc { padding: clamp(2rem, 4vw, 2.8rem) 0 0; }
+  .bloc h2 {
+    font-family: var(--titre);
+    font-weight: 600;
+    font-size: clamp(1.45rem, 3.2vw, 1.85rem);
+    line-height: 1.14; letter-spacing: .005em;
+    margin: 0 0 .9rem;
+    padding-top: 1.6rem;
+    border-top: 1px solid var(--filet);
+  }
+  .bloc h3 {
+    font-family: var(--titre);
+    font-weight: 600;
+    font-size: 1.12rem; letter-spacing: .005em;
+    margin: 1.8rem 0 .4rem;
+  }
+  .bloc p { margin: 0 0 1rem; }
+  .bloc ul { margin: 0 0 1rem; padding-left: 1.2rem; }
+  .bloc li { margin-bottom: .55rem; }
+  .bloc li::marker { color: var(--cote); }
+  .bloc strong { font-weight: 600; }
+  .bloc a { color: var(--cote); text-decoration-color: var(--filet-fort); text-underline-offset: 3px; }
+  .bloc a:hover { text-decoration-color: var(--cote); }
+  a:focus-visible { outline: 2px solid var(--cote); outline-offset: 3px; }
+
+  code, .releve { font-family: var(--releve); font-size: .88em; }
+  code { background: var(--papier); border: 1px solid var(--filet); border-radius: 4px; padding: .08em .32em; }
+  /* Les commandes sont données pour être COPIÉES : elles débordent plutôt
+     qu'elles ne se replient, un chemin Windows coupé au milieu se recolle
+     faux. */
+  pre {
+    font-family: var(--releve); font-size: .82rem; line-height: 1.7;
+    background: var(--papier); border: 1px solid var(--filet); border-left: 3px solid var(--cote);
+    border-radius: 8px; padding: .9rem 1.1rem; margin: 0 0 1rem;
+    overflow-x: auto;
+  }
+  pre code { background: none; border: none; padding: 0; font-size: 1em; }
+
+  .encart {
+    background: var(--papier);
+    border: 1px solid var(--filet);
+    border-left: 3px solid var(--cote);
+    border-radius: 8px;
+    padding: 1.1rem 1.25rem;
+    margin: 0 0 1rem;
+  }
+  .encart p:last-child { margin-bottom: 0; }
+  .encart .intitule-encart {
+    display: block; margin-bottom: .45rem;
+    font-family: var(--releve);
+    font-size: .66rem; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--cote);
+  }
+
+  .tableau { overflow-x: auto; margin: 1rem 0; }
+  .tableau table { border-collapse: collapse; width: 100%; font-size: .93rem; }
+  .tableau th, .tableau td {
+    border: 1px solid var(--filet); padding: .55rem .7rem; text-align: left;
+    vertical-align: top;
+  }
+  .tableau th { background: var(--papier); font-weight: 600; }
+  .tableau code { background: none; border: none; padding: 0; }
+
+  /* ══ LE TABLEAU DE CONFIGURATION — MÊME HABIT SUR LES QUATRE PAGES (F1571) ══
+     Demandé par l'Éditeur le 2026-09-27, sur deux captures de `/installer/` :
+     « on peut pas faire mieux comme tableau ? ». Cinq défauts, tous de
+     présentation, aucun de contenu :
+     - les colonnes sautaient d'un tableau à l'autre (la colonne du palier le plus haut à 622 px
+       sous Windows, vers 780 sous macOS et Linux) : trois tableaux empilés qui
+       ne tombent pas d'aplomb se lisent comme trois documents. D'où
+       `table-layout: fixed` et une première colonne à largeur fixe ;
+     - la colonne qui fait changer de machine, le palier le plus haut, ne se signalait
+       que par un « 16 Go » en gras. Elle porte maintenant un fond et un
+       filet, et ce qu'elle CHANGE passe à la couleur de la cote ;
+     - « Minimum » et « Recommandé sans IA » se répètent sur quatre lignes sur
+       six : une case identique à sa voisine de gauche s'efface (`pareil`),
+       et l'écran de 2560 × 1440 ressort comme la vraie différence ;
+     - la prose (Tahoe, Ubuntu, la carte graphique) pesait comme un chiffre :
+       elle descend d'un cran (`prose`) ;
+     - trois tableaux pour une question qui n'en demande qu'un — ce que règle
+       le sélecteur de système, plus bas, sur les pages qui les empilent.
+
+     AUCUNE CELLULE NE BOUGE : ni texte, ni `colspan`, ni ordre des lignes.
+     `site-config-requise-recopiee.test.ts` compare toujours les copies à
+     `/documentation`, la page OPPOSABLE ; ce bloc ne pose que des classes, et
+     `site-config-requise-habit.test.ts` tient qu'elles disent vrai — une case
+     `pareil` qui ne répète plus sa voisine, après un chiffre corrigé, serait
+     un chiffre grisé à tort.
+
+     RECOPIÉ À L'IDENTIQUE sur `/installer/`, `/tarifs/`, `/documentation/` et
+     `/deploiement-entreprise/` (pas de feuille partagée, LISEZMOI « Les pages
+     de fond ») : le même test compare les quatre copies. Les couleurs passent
+     par des jetons avec repli, parce que les quatre pages n'en déclarent pas
+     le même jeu. Les propriétés sont LOGIQUES (`inline-start`) : la page
+     arabe se lit de droite à gauche, et son filet doit suivre. */
+  .config-poste table { table-layout: fixed; min-width: 34rem; }
+  .config-poste thead th { white-space: normal; vertical-align: bottom; }
+  .config-poste thead th:first-child { width: 19%; }
+  .config-poste caption {
+    caption-side: top; text-align: start; padding-bottom: .5rem;
+    font-family: var(--releve); font-size: .68rem;
+    letter-spacing: .13em; text-transform: uppercase; color: var(--graphite);
+  }
+  .config-poste td { font-variant-numeric: tabular-nums; }
+  .config-poste tbody td:first-child { color: var(--graphite); }
+  .config-poste .ia {
+    background: color-mix(in srgb, var(--cote) 5%, var(--surface, #fff));
+    border-inline-start: 2px solid var(--cote);
+  }
+  .config-poste thead th.ia { background: var(--cote-doux, #e9eefc); color: var(--cote); }
+  .config-poste td.ia:not(.pareil):not(.prose) { color: var(--cote); font-weight: 600; }
+  .config-poste td.pareil { color: var(--muet, #7c818a); }
+  .config-poste td.prose { color: var(--graphite); font-size: .86rem; line-height: 1.5; }
+  .config-poste td.prose strong { color: var(--encre); }
+
+  /* Le sélecteur de système, sur les pages qui EMPILENT les trois tableaux
+     (`/installer/`, `/tarifs/`). Il naît `hidden` et c'est son script qui le
+     montre : sans script, les trois tableaux restent affichés l'un sous
+     l'autre, comme avant, et rien n'est caché. Même pastille que le
+     sélecteur « Individuel · Entreprise · École » de `/tarifs/`. */
+  .config-systemes {
+    display: inline-flex; flex-wrap: wrap; gap: .2rem; margin: .4rem 0 .2rem;
+    background: var(--papier); border: 1px solid var(--filet-fort, var(--filet));
+    border-radius: 999px; padding: .25rem;
+  }
+  .config-systemes[hidden] { display: none; }
+  .config-systemes button {
+    font: inherit; font-weight: 600; color: var(--graphite); cursor: pointer;
+    background: none; border: 0; border-radius: 999px; padding: .45rem 1.25rem;
+  }
+  .config-systemes button:hover { color: var(--encre); }
+  .config-systemes button[aria-selected="true"] {
+    background: var(--surface, #fff); color: var(--encre);
+    box-shadow: 0 0 0 1px var(--filet-fort, var(--filet));
+  }
+  .config-systemes button:focus-visible { outline: 2px solid var(--cote); outline-offset: 2px; }
+  /* Un tableau masqué reste un frère : sans cette ligne, l'écart posé entre
+     deux tableaux empilés s'appliquerait au seul tableau montré. */
+  .config-systemes:not([hidden]) ~ .tableau.config-poste { margin-top: .9rem; }
+  /* SUR TÉLÉPHONE, LE LIBELLÉ MONTE AU-DESSUS DE SA LIGNE (F1571). Demandé le
+     2026-09-27 sur la capture à 390 px : le tableau défilait de côté, et la
+     colonne du palier le plus haut — celle qui fait changer de machine — restait
+     HORS de l'écran tant qu'on ne faisait pas glisser. Choisie sur maquette
+     contre la fiche par ligne (deux fois plus longue, trois libellés de plus à
+     traduire) et le palier unique (on ne compare plus) : c'est la seule qui
+     garde la comparaison entière sur 360 px, sans toucher au HTML. Chaque ligne
+     devient une grille de trois colonnes, et son libellé en occupe toute la
+     largeur au-dessus ; les fusions se lisent sur les `colspan` existants.
+     Les filets se reposent à plat : hors du modèle de tableau, les cadres de
+     `/tarifs/` et de `/documentation/` se doubleraient. */
+  @media (max-width: 36rem) {
+    .config-poste table, .config-poste caption, .config-poste thead,
+    .config-poste tbody, .config-poste th, .config-poste td { display: block; }
+    .config-poste table { min-width: 0; }
+    .config-poste tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .config-poste thead th:first-child { display: none; }
+    .config-poste th, .config-poste td {
+      border: 0; border-bottom: 1px solid var(--filet-doux, var(--filet));
+      padding: .4rem .45rem .55rem;
+    }
+    .config-poste tbody td:first-child {
+      grid-column: 1 / -1; border-bottom: 0; padding-bottom: .1rem; font-size: .78rem;
+    }
+    .config-poste td[colspan="2"] { grid-column: span 2; }
+    .config-poste td[colspan="3"] { grid-column: 1 / -1; }
+    .config-poste .ia { border-inline-start: 2px solid var(--cote); }
+  }
+  /* ══ fin du tableau de configuration ══ */
+
+  .suite {
+    margin: clamp(2.4rem, 5vw, 3.2rem) 0 0;
+    padding-top: 1.6rem;
+    border-top: 1px solid var(--filet);
+  }
+  .suite p { margin: 0 0 .6rem; }
+
+  .pied {
+    max-width: 48rem; margin: 0 auto;
+    padding: 0 clamp(1.25rem, 4vw, 2rem) 3rem;
+    font-family: var(--releve);
+    font-size: .66rem; letter-spacing: .06em;
+    color: var(--graphite);
+    text-align: center; line-height: 1.9;
+  }
+  .pied a { color: inherit; text-decoration-color: var(--filet-fort); text-underline-offset: 3px; }
+  .pied a:hover { color: var(--encre); text-decoration-color: currentColor; }
+
+  @media (max-width: 40rem) {
+    body { font-size: 16px; }
+  }
+
+  /* ── PROPRE AUX PAGES /cli/ ET /mcp/ — les étapes numérotées, le bouton
+     « Copier », le sommaire en tuiles. Rien de ce qui précède n'est modifié. */
+  .etapes { list-style: none; padding: 0; margin: 0 0 1rem; counter-reset: etape; display: flex; flex-direction: column; gap: 1rem; }
+  .etapes > li { counter-increment: etape; display: grid; grid-template-columns: 2rem minmax(0, 1fr); column-gap: .75rem; margin: 0; }
+  .etapes > li::before {
+    content: counter(etape); grid-row: 1 / span 4; width: 1.8rem; height: 1.8rem; border-radius: 50%;
+    border: 1.5px solid var(--cote); color: var(--cote); font-family: var(--titre); font-weight: 700;
+    display: grid; place-items: center; font-size: 1rem;
+  }
+  .etapes > li > * { grid-column: 2; min-width: 0; }
+  .etapes > li > p { margin: 0 0 .4rem; }
+  .copie { display: flex; flex-direction: column; margin: 0 0 1rem; }
+  .etapes .copie { margin-bottom: .4rem; }
+  .copie pre { margin: 0; direction: ltr; text-align: left; }
+  .bouton-copier {
+    align-self: flex-end; order: -1; margin-bottom: .3rem;
+    font-family: var(--texte); font-size: .8rem; font-weight: 600;
+    background: var(--surface); color: var(--encre);
+    border: 1px solid var(--filet-fort); border-radius: .3rem; padding: .2rem .65rem; cursor: pointer;
+  }
+  .bouton-copier:hover { border-color: var(--cote); color: var(--cote); }
+  .bouton-copier:focus-visible { outline: 2px solid var(--cote); outline-offset: 2px; }
+  .bouton-copier[hidden] { display: none; }
+  .commande { border-top: 1px solid var(--filet); padding-top: 1rem; margin-top: 1rem; }
+  .commande h3 { margin-top: 0; }
+  .tableau td.code-sortie { font-family: var(--releve); font-variant-numeric: tabular-nums; text-align: center; width: 3.5rem; }
+  .tuiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: .55rem; margin: .4rem 0 1.2rem; }
+  .bloc a.tuile {
+    display: flex; flex-direction: column; gap: .1rem; padding: .7rem .85rem;
+    border: 1px solid var(--filet-fort); border-radius: .4rem; background: var(--surface);
+    color: var(--encre); text-decoration: none;
+  }
+  .bloc a.tuile:hover { border-color: var(--cote); }
+  .tuile strong { font-weight: 600; }
+  .tuile span { font-size: .82rem; color: var(--graphite); }
+  .client { border-top: 1px solid var(--filet); padding-top: 1.1rem; margin-top: 1.4rem; scroll-margin-top: 1rem; }
+  .bloc .client h3 { margin-top: 0; }
+  .source { font-size: .86rem; color: var(--graphite); }
+  .non-compatible { border: 1px dashed var(--filet-fort); border-radius: 8px; padding: .8rem 1rem; margin: 0 0 1rem; }
+
+  /* Le lien vers l'autre langue, sous le titre. DISCRET, comme sur
+     `/nouveautes/` (F2189) : une ligne en petit, grise, soulignée au survol —
+     la page parle d'abord de son sujet, pas de sa traduction. */
+  .autre-langue {
+    font-size: .85rem;
+    margin: .7rem 0 0;
+  }
+  .autre-langue a {
+    color: var(--graphite);
+    text-decoration-color: var(--filet-fort); text-underline-offset: 3px;
+  }
+  .autre-langue a:hover { color: var(--cote); text-decoration-color: var(--cote); }
+</style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://kantibat.com/cli/#article",
+      "url": "https://kantibat.com/cli/",
+      "headline": "La CLI de Kantibat",
+      "description": "La commande kantibat compte les symboles de vos plans PDF, DWG et DXF depuis un terminal : les prérequis, le premier appel en trois étapes, les commandes, les codes de sortie et l'usage avec un agent IA.",
+      "inLanguage": "fr-FR",
+      "isPartOf": {
+        "@id": "https://kantibat.com/#site"
+      },
+      "author": {
+        "@id": "https://kantibat.com/#editeur"
+      },
+      "publisher": {
+        "@id": "https://kantibat.com/#editeur"
+      },
+      "about": {
+        "@id": "https://kantibat.com/#logiciel"
+      },
+      "dateModified": "2026-11-19",
+      "articleSection": [
+        "Ce qu'il vous faut",
+        "Votre premier appel, en 3 étapes",
+        "Les commandes",
+        "Les codes de sortie",
+        "Avec un agent IA"
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://kantibat.com/#editeur",
+      "name": "Kantibat",
+      "legalName": "KANTIBAT SAS",
+      "email": "contact@kantibat.com",
+      "url": "https://kantibat.com/",
+      "founder": {
+        "@id": "https://kantibat.com/#auteur"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "147 boulevard Henri Sellier",
+        "postalCode": "92150",
+        "addressLocality": "Suresnes",
+        "addressCountry": "FR"
+      },
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "name": "SIREN",
+          "value": "108512070"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "RCS",
+          "value": "Nanterre 108 512 070"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "EUID",
+          "value": "FR9201.108512070"
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://kantibat.com/#auteur",
+      "name": "Jérôme Mougin",
+      "url": "https://kantibat.com/"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<!-- ══ LE SOCLE — LA SIGNATURE DE LA PORTE DU CLIENT, SUR TOUTES LES PAGES (F980) ══
+     Demandé par l'Éditeur le 2026-08-22, deux captures comparées : cette
+     page-ci, blanche, contre `api.kantibat.com/connexion`, qui porte le
+     dégradé papier et le filigrane du métré. « Pourquoi je n'ai pas le thème
+     Kantibat comme en PJ2 ? »
+
+     La réponse était : parce qu'il n'existait que sur `/tarifs/`. Il y avait
+     été porté au motif que c'est « la seule page du site où l'on engage de
+     l'argent » — vrai le jour où on l'a écrit, faux depuis : la page
+     d'installation est celle où l'on télécharge un exécutable que Windows va
+     signaler, et « la page a-t-elle l'air vraie » y pèse au moins autant.
+
+     RIEN N'EST CHARGÉ, et c'est la moitié de l'intérêt : le dégradé sort des
+     jetons, le filigrane est un tracé écrit dans le document. Aucune requête
+     ne part vers un tiers. ══ -->
+<div class="socle">
+  <svg class="filigrane" viewBox="0 0 320 240" fill="none"
+    stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
+    <path d="M40 200V70l70-38 70 38v130"/>
+    <path d="M110 200v-56h44v56"/>
+    <path d="M180 200V108h100v92"/>
+    <path d="M204 132h24v24h-24zM248 132h20v24h-20zM204 168h24v20h-24z"/>
+    <path d="M62 96h34v30H62z"/>
+    <path d="M20 214h280" stroke-dasharray="1 7"/>
+    <path d="M40 224v10M180 224v10M40 229h140" stroke-width="1.4"/>
+    <path d="M36 226l4 3-4 3M184 226l-4 3 4 3" stroke-width="1.4"/>
+    <path d="M306 108v92M301 108h10M301 200h10" stroke-width="1.4"/>
+  </svg>
+<div class="feuille">
+
+  <header class="bandeau">
+    <a class="retour-accueil" href="/" data-t="retourAccueil" data-t-html="1"><span class="fleche" aria-hidden="true">←</span> Accueil</a>
+    <a class="marque" href="/"><span class="eclair" aria-hidden="true">⌁</span> Kanti<strong>bat</strong></a>
+    <span class="langues" hidden>
+      <select id="langue" class="langue" data-t-aria="languesAria" aria-label="Choix de la langue">
+        <option value="fr">Français</option>
+        <option value="en">English</option>
+        <option value="de">Deutsch</option>
+        <option value="es">Español</option>
+        <option value="vi">Tiếng Việt</option>
+        <option value="zh">中文</option>
+        <option value="ko">한국어</option>
+        <option value="ar">العربية</option>
+      </select>
+    </span>
+  </header>
+
+  <div class="entete">
+    <p class="surtitre" data-t="surtitre">Documentation — automatiser</p>
+    <h1 data-t="titre">La CLI de Kantibat</h1>
+    <p class="autre-langue"><a href="/en/cli/" lang="en" hreflang="en">Read in English</a></p>
+    <p class="chapo" data-t="chapo" data-t-html="1">La CLI est la commande <code>kantibat</code>. Elle compte les symboles de vos plans PDF, DWG et DXF depuis un terminal, sans ouvrir la fenêtre de Kantibat.</p>
+  </div>
+</div>
+</div>
+
+<div class="feuille">
+<main class="corps">
+
+    <section class="bloc" id="prealables">
+      <h2 data-t="prealTitre">Ce qu'il vous faut</h2>
+      <ul>
+        <li data-t="preal1" data-t-html="1"><strong>Kantibat à jour</strong>, installé sur ce poste Windows.</li>
+        <li data-t="preal2" data-t-html="1"><strong>Une licence, ou un essai gratuit en cours.</strong></li>
+        <li data-t="preal3" data-t-html="1"><strong>La CLI activée, une fois</strong> : dans Kantibat → Paramètres → CLI, activez-la et acceptez les conditions d'utilisation.</li>
+      </ul>
+      <div class="encart">
+        <span class="intitule-encart" data-t="localTitre">Rien ne sort du poste</span>
+        <p data-t="local">La commande lit vos plans sur votre disque. Elle n'accède jamais au réseau et n'appelle aucune IA.</p>
+      </div>
+    </section>
+
+    <section class="bloc" id="premier-appel">
+      <h2 data-t="premierTitre">Votre premier appel, en 3 étapes</h2>
+      <ol class="etapes">
+        <li><p data-t="etape1" data-t-html="1"><strong>Activez la CLI</strong> dans Kantibat → Paramètres → CLI.</p></li>
+        <li><p data-t="etape2" data-t-html="1"><strong>Ouvrez un nouveau terminal</strong> : PowerShell, Windows Terminal ou l'invite de commandes. Un terminal ouvert avant l'activation ne trouve pas la commande.</p></li>
+        <li>
+          <p data-t="etape3" data-t-html="1"><strong>Demandez la légende d'un plan</strong>, en remplaçant le chemin par le vôtre :</p>
+          <div class="copie"><pre><code>kantibat legende "C:\Chantiers\Lot-elec\E-01.pdf" --format texte</code></pre><button class="bouton-copier" type="button" data-t="copier" hidden>Copier</button></div>
+          <p data-t="etape3b">Kantibat affiche les articles de la légende, chacun avec son identifiant : L1, L2… C'est cet identifiant qu'on donne ensuite pour compter.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="bloc" id="commandes">
+      <h2 data-t="commandesTitre">Les commandes</h2>
+      <p data-t="commandesIntro" data-t-html="1">Dans un terminal, chaque commande répond en texte lisible. Lue par un programme, ou écrite dans un fichier avec <code>--sortie resultat.json</code>, elle répond en JSON, un format qu'un programme ou une IA lit sans erreur. <code>--format json</code> ou <code>--format texte</code> impose l'un ou l'autre.</p>
+      <div class="commande" id="legende">
+        <h3 data-t="legendeTitre" data-t-html="1"><code>legende</code> : lire la légende</h3>
+        <p data-t="legende">Les articles de la légende de symboles du plan, chacun avec son identifiant (L1, L2…) et son libellé.</p>
+        <div class="copie"><pre><code>kantibat legende E-01.pdf</code></pre><button class="bouton-copier" type="button" data-t="copier" hidden>Copier</button></div>
+      </div>
+      <div class="commande" id="compter">
+        <h3 data-t="compterTitre" data-t-html="1"><code>compter</code> : compter un article</h3>
+        <p data-t="compter">Le compte d'un article sur une page, avec la position de chaque symbole compté. Si le moteur ne sait pas compter sûrement, la réponse est « à métrer », avec son motif.</p>
+        <div class="copie"><pre><code>kantibat compter E-01.pdf --article L1</code></pre><button class="bouton-copier" type="button" data-t="copier" hidden>Copier</button></div>
+      </div>
+      <div class="commande" id="calques">
+        <h3 data-t="calquesTitre" data-t-html="1"><code>calques</code> : lire un plan DWG ou DXF</h3>
+        <p data-t="calques" data-t-html="1">L'unité du dessin, les calques et les blocs d'un plan CAO, chaque bloc avec son nombre d'occurrences. Cette commande ne rend aucune quantité de métré : lancez-la avant <code>compter</code>.</p>
+        <div class="copie"><pre><code>kantibat calques E-01.dwg</code></pre><button class="bouton-copier" type="button" data-t="copier" hidden>Copier</button></div>
+      </div>
+      <div class="commande" id="compter-cao">
+        <h3 data-t="compterCaoTitre" data-t-html="1"><code>compter --bloc</code> : compter les blocs d'un plan DWG ou DXF</h3>
+        <p data-t="compterCao">Le nombre d'insertions de chaque bloc demandé, exact, avec la position de chaque repère. Un bloc absent du plan est « à métrer », jamais zéro.</p>
+        <div class="copie"><pre><code>kantibat compter E-01.dwg --bloc LUM-60 --bloc DET-FUMEE</code></pre><button class="bouton-copier" type="button" data-t="copier" hidden>Copier</button></div>
+        <p data-t="compterCaoApercu">La page écrite sur votre poste dessine le plan et ses repères. Si vous la confiez à un assistant en ligne, elle lui transmet le dessin du plan.</p>
+        <div class="copie"><pre><code>kantibat apercu E-01.dwg --bloc LUM-60 --html E-01-LUM.html</code></pre><button class="bouton-copier" type="button" data-t="copier" hidden>Copier</button></div>
+      </div>
+      <div class="commande" id="metrer">
+        <h3 data-t="metrerTitre" data-t-html="1"><code>metrer</code> : mesurer les longueurs et les surfaces d'un plan DWG ou DXF</h3>
+        <p data-t="metrer" data-t-html="1">La longueur tracée d'un calque (en mètres) avec <code>--calque</code>, l'aire des hachures d'un calque (en m²) avec <code>--surface</code>, chaque quantité avec son unité et sa source. Un calque absent, sans tracé ou sans hachure est « à métrer », jamais zéro ; si l'unité du dessin n'est pas déclarée, aucun mètre n'est rendu.</p>
+        <div class="copie"><pre><code>kantibat metrer E-01.dwg --calque E-CHEMIN-CABLE --surface SOL-MOQUETTE --html E-01-metre.html</code></pre><button class="bouton-copier" type="button" data-t="copier" hidden>Copier</button></div>
+      </div>
+      <div class="commande" id="metrer-tout">
+        <h3 data-t="metrerToutTitre" data-t-html="1"><code>metrer --tout</code> : le relevé complet, par profil métier</h3>
+        <p data-t="metrerTout" data-t-html="1">Le relevé complet d'un plan CAO : tous les blocs comptés, la longueur de chaque calque tracé, l'aire de chaque calque hachuré. Avec <code>--profil</code> (<code>elec</code>, <code>cvc</code> ou <code>plomberie</code>), ce que la table du profil reconnaît exactement devient une ligne de DPGF ; tout le reste est « non rattaché », avec sa quantité, jamais rangé sous la ligne la plus proche. Le total est « incomplet, à ne pas reporter tel quel au DPGF » dès qu'une ligne est « à métrer », qu'une surface est incomplète ou qu'un élément n'est pas rattaché ; <code>--tout</code> ne se combine ni avec <code>--calque</code> ni avec <code>--surface</code>.</p>
+        <div class="copie"><pre><code>kantibat metrer E-01.dwg --tout --profil elec --html E-01-releve.html</code></pre><button class="bouton-copier" type="button" data-t="copier" hidden>Copier</button></div>
+      </div>
+      <div class="commande" id="dossier">
+        <h3 data-t="dossierTitre" data-t-html="1"><code>dossier</code> : tout un lot</h3>
+        <p data-t="dossier" data-t-html="1">Les plans PDF d'un dossier (sans ses sous-dossiers) et leurs légendes. Avec <code>--article</code>, le compte de cet article plan par plan, et le total. Si un plan reste « à métrer », le total est marqué incomplet : c'est un minimum.</p>
+        <div class="copie"><pre><code>kantibat dossier "C:\Chantiers\Lot-elec" --article L1</code></pre><button class="bouton-copier" type="button" data-t="copier" hidden>Copier</button></div>
+      </div>
+      <div class="commande" id="apercu">
+        <h3 data-t="apercuTitre" data-t-html="1"><code>apercu</code> : voir ce qui a été compté</h3>
+        <p data-t="apercu">Écrit l'image du plan, avec un cadre numéroté sur chaque symbole compté. C'est la façon la plus rapide de vérifier un compte.</p>
+        <div class="copie"><pre><code>kantibat apercu E-01.pdf --article L1 --png E-01-L1.png</code></pre><button class="bouton-copier" type="button" data-t="copier" hidden>Copier</button></div>
+      </div>
+      <div class="commande" id="justificatif">
+        <h3 data-t="justificatifTitre" data-t-html="1"><code>justificatif</code> : le PDF à remettre au client</h3>
+        <p data-t="justificatif">La commande écrit le PDF de justification d'un plan : le plan annoté, avec un repère numéroté par symbole compté, puis le détail des quantités, une ligne par article avec sa quantité, son unité et son nombre de repères. Un article que le moteur ne sait pas compter sûrement est « à métrer », jamais zéro.</p>
+        <div class="copie"><pre><code>kantibat justificatif E-01.pdf --article L1 --article L2 --pdf E-01-justificatif.pdf</code></pre><button class="bouton-copier" type="button" data-t="copier" hidden>Copier</button></div>
+        <p data-t="justificatifCao" data-t-html="1">Pour un plan DWG ou DXF, donnez <code>--bloc</code> (une fois par bloc) ou <code>--tout</code> (avec <code>--profil</code> : <code>elec</code>, <code>cvc</code> ou <code>plomberie</code>, pour rattacher le relevé aux lignes de DPGF d'un profil métier), jamais les deux ; <code>--article</code> et <code>--page</code> ne s'emploient pas. Le PDF porte le dessin du plan, puis le relevé : longueurs en mètres, surfaces en m², blocs en unités. Une quantité que le dessin ne permet pas d'établir sûrement reste « à métrer », jamais zéro.</p>
+        <div class="copie"><pre><code>kantibat justificatif E-01.dwg --bloc LUM-60 --bloc DET-FUMEE --pdf E-01-justificatif.pdf</code></pre><button class="bouton-copier" type="button" data-t="copier" hidden>Copier</button></div>
+        <div class="copie"><pre><code>kantibat justificatif E-01.dwg --tout --profil elec --pdf E-01-releve.pdf</code></pre><button class="bouton-copier" type="button" data-t="copier" hidden>Copier</button></div>
+        <p data-t="justificatifPropose">Les repères et les quantités relevés par la commande ne sont validés par personne : le PDF les marque « en attente de validation », n'en additionne aucun et ne porte aucun bloc « Totaux ». La validation et les totaux restent dans Kantibat, avec « Exporter justificatif ».</p>
+        <p data-t="justificatifRemplacer" data-t-html="1">Si le fichier existe déjà, la commande s'arrête : ajoutez <code>--remplacer</code> pour le remplacer. Le nom du fichier doit finir par <code>.pdf</code>. <code>--sortie</code> garde son sens : elle redirige la réponse JSON, pas le PDF.</p>
+        <p data-t="justificatifConf">Le PDF contient l'image du plan. Il s'écrit sur votre disque et y reste. Si vous le confiez à un assistant en ligne, ou s'il le lit pour vous le montrer, il transmet l'image du plan à son fournisseur.</p>
+      </div>
+      <div class="commande" id="schema">
+        <h3 data-t="schemaTitre" data-t-html="1"><code>schema</code> : le format des réponses</h3>
+        <p data-t="schema">Le schéma JSON de toutes les réponses, pour qui écrit un programme autour de Kantibat.</p>
+        <div class="copie"><pre><code>kantibat schema</code></pre><button class="bouton-copier" type="button" data-t="copier" hidden>Copier</button></div>
+      </div>
+      <p data-t="commandesAide" data-t-html="1">La liste complète des options : <code>kantibat --help</code>.</p>
+    </section>
+
+    <section class="bloc" id="codes-de-sortie">
+      <h2 data-t="codesTitre">Les codes de sortie</h2>
+      <p data-t="codesIntro">Chaque appel se termine par un code. Un script le lit pour savoir si tout s'est bien passé.</p>
+      <div class="tableau">
+        <table>
+          <thead><tr><th data-t="colCode">Code</th><th data-t="colSens">Ce qu'il veut dire</th><th data-t="colFaire">Que faire</th></tr></thead>
+          <tbody>
+          <tr><td class="code-sortie">0</td><td data-t="sens0">Exécution menée, même si des articles sont « à métrer ».</td><td data-t="faire0">Lire la réponse.</td></tr>
+          <tr><td class="code-sortie">1</td><td data-t="sens1">Erreur interne.</td><td data-t="faire1">Relancer. Si elle revient, écrire au support avec la réponse.</td></tr>
+          <tr><td class="code-sortie">2</td><td data-t="sens2">Commande mal écrite (option, sous-commande, article ou page inconnus), ou fichier d'aperçu ou de justificatif déjà présent.</td><td data-t="faire2" data-t-html="1">Vérifier l'orthographe, ou lancer <code>kantibat --help</code>. Pour remplacer un aperçu ou un justificatif, ajouter <code>--remplacer</code>.</td></tr>
+          <tr><td class="code-sortie">3</td><td data-t="sens3">Accès refusé : CLI non activée, conditions non acceptées, interdite par l'administrateur, ou ni licence ni essai en cours.</td><td data-t="faire3">Lire le message : il dit ce qui manque. Le régler dans Kantibat, Paramètres → CLI ou la licence.</td></tr>
+          <tr><td class="code-sortie">4</td><td data-t="sens4">Fichier ou dossier introuvable ou illisible.</td><td data-t="faire4">Vérifier le chemin. S'il contient des espaces, l'entourer de guillemets.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="bloc" id="agent-ia">
+      <h2 data-t="iaTitre">Avec un agent IA</h2>
+      <p data-t="iaIntro">Un agent IA qui sait lancer une commande dans un terminal peut faire ce travail à votre place : Claude Code, Codex, Gemini CLI, Antigravity, ou un autre. Trois gestes, quel que soit l'agent.</p>
+      <ol class="etapes">
+        <li>
+          <p data-t="ia1" data-t-html="1"><strong>Donnez-lui le mode d'emploi.</strong> Dans le dossier du chantier, lancez :</p>
+          <div class="copie"><pre><code>kantibat aide-ia --sortie KANTIBAT.md</code></pre><button class="bouton-copier" type="button" data-t="copier" hidden>Copier</button></div>
+          <p data-t="ia1b" data-t-html="1">Puis dites à l'agent de lire <code>KANTIBAT.md</code> avant tout métré. Ce texte porte les règles : un nombre vient toujours de Kantibat, et « à métrer » n'est jamais zéro.</p>
+        </li>
+        <li>
+          <p data-t="ia2" data-t-html="1"><strong>Donnez-lui la commande par son chemin complet.</strong> Ainsi, un fichier du même nom déposé dans un dossier reçu d'un tiers n'est jamais lancé à sa place :</p>
+          <div class="copie"><pre><code>"C:\Users\&lt;vous&gt;\AppData\Local\Kantibat\bin\kantibat.exe"</code></pre><button class="bouton-copier" type="button" data-t="copier" hidden>Copier</button></div>
+          <p data-t="ia2b" data-t-html="1">Le plus simple : copiez cette ligne depuis Kantibat → Paramètres → CLI, votre nom d'utilisateur Windows y est déjà. Sinon, remplacez <code>&lt;vous&gt;</code> par lui.</p>
+        </li>
+        <li><p data-t="ia3" data-t-html="1"><strong>Demandez-lui le métré</strong>, par exemple : « Avec Kantibat, compte les prises de courant de tous les plans du dossier Lot-elec. »</p></li>
+      </ol>
+      <div class="encart">
+        <span class="intitule-encart" data-t="iaLitTitre">Une IA intervient</span>
+        <p data-t="iaLit">L'agent lit les réponses de Kantibat : noms de fichiers, libellés, comptes. Avec une IA distante, ces éléments partent chez l'éditeur de cette IA. Avec une IA installée sur votre poste, la vôtre, ils restent sur le poste. Aucune IA ne fixe un nombre : chaque quantité vient du moteur de comptage, ou reste « à métrer ».</p>
+      </div>
+    </section>
+
+    <div class="suite">
+      <p data-t="suite1" data-t-html="1">Votre IA ne lance pas de commande, mais elle accepte le MCP ? Voir <a href="/mcp/">brancher Kantibat en MCP</a>.</p>
+      <p data-t="suite2" data-t-html="1">Les règles que l'IA doit tenir, et le parcours du plan au tableau de quantités : <a href="/piloter-avec-une-ia/">piloter Kantibat avec une IA</a>.</p>
+    </div>
+
+  </main>
+
+</div>
+
+<footer class="pied" data-t="pied" data-t-html="1">
+  © 2026 Kantibat · Site hébergé par GitHub, Inc., San Francisco, États-Unis · Service et données hébergés par OVH SAS, 2 rue Kellermann, 59100 Roubaix, France · <a href="/tarifs/">Tarifs</a> · <a href="https://api.kantibat.com/connexion">Espace client</a> · <a href="/mentions-legales/">Mentions légales</a>
+</footer>
+
+<!-- La bulle de discussion. `defer` : elle ne retarde pas la page, et la
+     page reste entière sans elle. CHEMIN ABSOLU, et c'est ce qui compte ici :
+     depuis une page en dossier, `discussion.js` viserait
+     `/tarifs/discussion.js` — la bulle disparaîtrait sans une erreur, ni en
+     console ni ailleurs. Voir `site/discussion.js`. -->
+<script src="/discussion.js" defer></script>
+
+
+<!-- Le bandeau d'incident. Ce site est sur un autre hébergement que
+     `api.kantibat.com` : le jour où le serveur tombe, ces pages restent
+     debout tandis que chacun de leurs liens vers le serveur mène au vide.
+     Ce script le constate et le dit. `defer`, et la page reste entière sans
+     lui. Voir `site/sonde-api.js`. -->
+<script src="/sonde-api.js" defer></script>
+<script src="/audience.js" defer></script>
+<script src="/bandeau-v1.js" defer></script>
+<script src="/langue.js" defer></script>
+<script defer>
+(function () {
+  "use strict";
+  var TRADUCTIONS = {
+    "en": {
+      "retourAccueil": "<span class=\"fleche\" aria-hidden=\"true\">←</span> Home",
+      "languesAria": "Language",
+      "surtitre": "Documentation — automate",
+      "titre": "The Kantibat CLI",
+      "chapo": "The CLI is the <code>kantibat</code> command. It counts the symbols on your PDF, DWG and DXF drawings from a terminal, without opening the Kantibat window.",
+      "prealTitre": "What you need",
+      "preal1": "<strong>An up-to-date Kantibat</strong>, installed on this Windows computer.",
+      "preal2": "<strong>A licence, or a free trial in progress.</strong>",
+      "preal3": "<strong>The CLI turned on, once</strong>: in Kantibat → Settings → CLI, turn it on and accept the terms of use.",
+      "localTitre": "Nothing leaves the computer",
+      "local": "The command reads your drawings on your disk. It never goes on the network and never calls any AI.",
+      "premierTitre": "Your first call, in 3 steps",
+      "etape1": "<strong>Turn on the CLI</strong> in Kantibat → Settings → CLI.",
+      "etape2": "<strong>Open a new terminal</strong>: PowerShell, Windows Terminal or the command prompt. A terminal opened before you turned the CLI on does not find the command.",
+      "etape3": "<strong>Ask for a drawing's legend</strong>, replacing the path with yours:",
+      "etape3b": "Kantibat lists the items of the legend, each with its identifier: L1, L2… That identifier is what you give next to count.",
+      "commandesTitre": "The commands",
+      "commandesIntro": "In a terminal, every command answers in readable text. Read by a program, or written to a file with <code>--sortie resultat.json</code>, it answers in JSON, a format a program or an AI reads without error. <code>--format json</code> or <code>--format texte</code> forces one or the other.",
+      "legendeTitre": "<code>legende</code>: read the legend",
+      "legende": "The items of the drawing's symbol legend, each with its identifier (L1, L2…) and its label.",
+      "compterTitre": "<code>compter</code>: count an item",
+      "compter": "The count of one item on a page, with the position of each counted symbol. If the engine cannot count it reliably, the answer is “to be measured” (à métrer), with its reason.",
+      "calquesTitre": "<code>calques</code>: read a DWG or DXF drawing",
+      "calques": "The drawing unit, the layers and the blocks of a CAD drawing, each block with its number of occurrences. This command returns no quantity: run it before <code>compter</code>.",
+      "compterCaoTitre": "<code>compter --bloc</code>: count the blocks of a DWG or DXF drawing",
+      "compterCao": "The number of insertions of each requested block, exact, with the position of each marker. A block missing from the drawing is “to be measured” (à métrer), never zero.",
+      "compterCaoApercu": "The page written on your computer renders the drawing and its markers. If you hand it to an online assistant, it sends the drawing image to its provider.",
+      "metrerTitre": "<code>metrer</code>: measure the lengths and areas of a DWG or DXF drawing",
+      "metrer": "The drawn length of a layer (in metres) with <code>--calque</code>, the hatch area of a layer (in m²) with <code>--surface</code>, each quantity with its unit and its source. A layer that is missing, has no drawn line or no hatch is “to be measured” (à métrer), never zero; if the drawing unit is not declared, no metre is returned.",
+      "metrerToutTitre": "<code>metrer --tout</code>: the full survey, by trade profile",
+      "metrerTout": "The full survey of a CAD drawing: every block counted, the length of each drawn layer, the area of each hatched layer. With <code>--profil</code> (<code>elec</code>, <code>cvc</code> or <code>plomberie</code>), what the profile table recognises exactly becomes a bill of quantities (DPGF) line; everything else is “not attached” (non rattaché), with its quantity, never filed under the nearest line. The total is “incomplete, not to be carried over as is into the DPGF” as soon as a line is “to be measured” (à métrer), a surface is incomplete or an element is not attached; <code>--tout</code> cannot be combined with <code>--calque</code> or <code>--surface</code>.",
+      "dossierTitre": "<code>dossier</code>: a whole package",
+      "dossier": "The PDF drawings of a folder (not its subfolders) and their legends. With <code>--article</code>, the count of that item drawing by drawing, and the total. If a drawing stays “to be measured”, the total is marked incomplete: it is a minimum.",
+      "apercuTitre": "<code>apercu</code>: see what was counted",
+      "apercu": "Writes an image of the drawing with a numbered box on each counted symbol. It is the fastest way to check a count.",
+      "schemaTitre": "<code>schema</code>: the answer format",
+      "schema": "The JSON schema of every answer, for anyone writing a program around Kantibat.",
+      "commandesAide": "The full list of options: <code>kantibat --help</code>.",
+      "codesTitre": "Exit codes",
+      "codesIntro": "Every call ends with a code. A script reads it to know whether everything went well.",
+      "colCode": "Code",
+      "colSens": "What it means",
+      "colFaire": "What to do",
+      "sens0": "Run completed, even if some items are “to be measured”.",
+      "faire0": "Read the answer.",
+      "sens1": "Internal error.",
+      "faire1": "Run it again. If it comes back, write to support with the answer.",
+      "sens2": "Command written wrong (unknown option, subcommand, item or page), or preview or justification file already there.",
+      "faire2": "Check the spelling, or run <code>kantibat --help</code>. To replace a preview or a PDF record, add <code>--remplacer</code>.",
+      "sens3": "Access refused: CLI not turned on, terms not accepted, blocked by the administrator, or no licence and no trial in progress.",
+      "faire3": "Read the message: it says what is missing. Fix it in Kantibat, Settings → CLI or the licence.",
+      "sens4": "File or folder not found or unreadable.",
+      "faire4": "Check the path. If it contains spaces, put it in quotes.",
+      "iaTitre": "With an AI agent",
+      "iaIntro": "An AI agent that can run a command in a terminal can do this work for you: Claude Code, Codex, Gemini CLI, Antigravity, or another one. Three steps, whatever the agent.",
+      "ia1": "<strong>Give it the instructions.</strong> In the project folder, run:",
+      "ia1b": "Then tell the agent to read <code>KANTIBAT.md</code> before any takeoff. This text carries the rules: a number always comes from Kantibat, and “to be measured” is never zero.",
+      "ia2": "<strong>Give it the command by its full path.</strong> That way, a file with the same name dropped in a folder received from a third party is never run in its place:",
+      "ia2b": "The simplest way: copy this line from Kantibat → Settings → CLI, your Windows user name is already in it. Otherwise, replace <code>&lt;vous&gt;</code> with it.",
+      "ia3": "<strong>Ask it for the takeoff</strong>, for example: “With Kantibat, count the sockets on every drawing in the Lot-elec folder.”",
+      "iaLitTitre": "An AI is involved",
+      "iaLit": "The agent reads Kantibat's answers: file names, labels, counts. With a remote AI, this information goes to that AI's provider. With an AI installed on your computer, your own, it stays on the computer. No AI sets a number: every quantity comes from the counting engine, or stays “to be measured”.",
+      "copier": "Copy",
+      "justificatifTitre": "<code>justificatif</code>: the PDF to hand to the client",
+      "justificatif": "The command writes the PDF record of a drawing: the annotated drawing, with a numbered marker on each counted symbol, then the quantity breakdown, one line per item with its quantity, unit and number of markers. An item the engine cannot count reliably is “to be measured”, never zero.",
+      "justificatifCao": "For a DWG or DXF drawing, give <code>--bloc</code> (once per block) or <code>--tout</code> (with <code>--profil</code> set to <code>elec</code>, <code>cvc</code> or <code>plomberie</code>, to match the takeoff to the DPGF lines of a trade profile), never both; <code>--article</code> and <code>--page</code> are not used. The PDF carries the drawing, then the takeoff: lengths in metres, areas in m², blocks in units. A quantity the drawing cannot establish reliably stays “to be measured”, never zero.",
+      "justificatifPropose": "The markers and quantities taken off by the command have not been validated: the PDF marks them “awaiting validation”, adds none of them up and carries no “Totals” block. Validation and totals stay in Kantibat, with “Export PDF record”.",
+      "justificatifRemplacer": "If the file already exists, the command stops: add <code>--remplacer</code> to replace it. The file name must end in <code>.pdf</code>. <code>--sortie</code> keeps its meaning: it redirects the JSON answer, not the PDF.",
+      "justificatifConf": "The PDF contains the image of the drawing. It is written on your disk and stays there. If you hand it to an online assistant, or it reads it to show it to you, it passes the image of the drawing to that assistant's provider.",
+      "suite1": "Your AI does not run commands, but it accepts MCP? See <a href=\"/mcp/\">connecting Kantibat over MCP</a>.",
+      "suite2": "The rules the AI must follow, and the path from drawing to bill of quantities: <a href=\"/piloter-avec-une-ia/\">driving Kantibat with an AI</a> (in French).",
+      "copie": "Copied",
+      "pied": "© 2026 Kantibat · Website hosted by GitHub, Inc., San Francisco, USA · Service and data hosted by OVH SAS, 2 rue Kellermann, 59100 Roubaix, France · <a href=\"/tarifs/\">Pricing</a> · <a href=\"https://api.kantibat.com/connexion\">Client area</a> (in French) · <a href=\"/mentions-legales/\">Legal notice</a>"
+    },
+    "de": {
+      "retourAccueil": "<span class=\"fleche\" aria-hidden=\"true\">←</span> Startseite",
+      "languesAria": "Sprache",
+      "surtitre": "Dokumentation — automatisieren",
+      "titre": "Die CLI von Kantibat",
+      "chapo": "Die CLI ist der Befehl <code>kantibat</code>. Er zählt die Symbole Ihrer PDF-, DWG- und DXF-Pläne aus einem Terminal, ohne das Kantibat-Fenster zu öffnen.",
+      "prealTitre": "Was Sie brauchen",
+      "preal1": "<strong>Ein aktuelles Kantibat</strong>, installiert auf diesem Windows-Rechner.",
+      "preal2": "<strong>Eine Lizenz oder eine laufende kostenlose Testphase.</strong>",
+      "preal3": "<strong>Die CLI einmal aktiviert</strong>: in Kantibat → Einstellungen → CLI aktivieren und die Nutzungsbedingungen annehmen.",
+      "localTitre": "Nichts verlässt den Rechner",
+      "local": "Der Befehl liest Ihre Pläne auf Ihrer Festplatte. Er greift nie auf das Netzwerk zu und ruft keine KI auf.",
+      "premierTitre": "Ihr erster Aufruf, in 3 Schritten",
+      "etape1": "<strong>Aktivieren Sie die CLI</strong> in Kantibat → Einstellungen → CLI.",
+      "etape2": "<strong>Öffnen Sie ein neues Terminal</strong>: PowerShell, Windows Terminal oder die Eingabeaufforderung. Ein vor der Aktivierung geöffnetes Terminal findet den Befehl nicht.",
+      "etape3": "<strong>Fragen Sie die Legende eines Plans ab</strong> und ersetzen Sie den Pfad durch Ihren:",
+      "etape3b": "Kantibat zeigt die Positionen der Legende, jede mit ihrer Kennung: L1, L2… Diese Kennung geben Sie danach zum Zählen an.",
+      "commandesTitre": "Die Befehle",
+      "commandesIntro": "In einem Terminal antwortet jeder Befehl in lesbarem Text. Von einem Programm gelesen oder mit <code>--sortie resultat.json</code> in eine Datei geschrieben, antwortet er in JSON, einem Format, das ein Programm oder eine KI fehlerfrei liest. <code>--format json</code> oder <code>--format texte</code> erzwingt das eine oder andere.",
+      "legendeTitre": "<code>legende</code>: die Legende lesen",
+      "legende": "Die Positionen der Symbollegende des Plans, jede mit ihrer Kennung (L1, L2…) und ihrer Bezeichnung.",
+      "compterTitre": "<code>compter</code>: eine Position zählen",
+      "compter": "Die Anzahl einer Position auf einer Seite, mit der Lage jedes gezählten Symbols. Kann die Engine nicht sicher zählen, lautet die Antwort „zu messen“ (à métrer), mit Begründung.",
+      "calquesTitre": "<code>calques</code>: einen DWG- oder DXF-Plan lesen",
+      "calques": "Die Zeichnungseinheit, die Layer und die Blöcke eines CAD-Plans, jeder Block mit seiner Anzahl an Vorkommen. Dieser Befehl liefert keine Mengen: Starten Sie ihn vor <code>compter</code>.",
+      "compterCaoTitre": "<code>compter --bloc</code>: die Blöcke eines DWG- oder DXF-Plans zählen",
+      "compterCao": "Die Anzahl der Einfügungen jedes angeforderten Blocks, exakt, mit der Lage jeder Markierung. Ein im Plan fehlender Block ist „zu messen“ (à métrer), nie null.",
+      "compterCaoApercu": "Die auf Ihrem Rechner geschriebene Seite zeichnet den Plan und seine Markierungen. Geben Sie sie an einen Online-Assistenten weiter, übermittelt sie ihm die Zeichnung des Plans.",
+      "metrerTitre": "<code>metrer</code>: die Längen und Flächen eines DWG- oder DXF-Plans messen",
+      "metrer": "Die gezeichnete Länge eines Layers (in Metern) mit <code>--calque</code>, die Schraffurfläche eines Layers (in m²) mit <code>--surface</code>, jede Menge mit ihrer Einheit und ihrer Quelle. Ein fehlender Layer, ein Layer ohne Linienzug oder ohne Schraffur ist „zu messen“ (à métrer), nie null; ist die Zeichnungseinheit nicht angegeben, wird kein Meter geliefert.",
+      "metrerToutTitre": "<code>metrer --tout</code>: das vollständige Aufmaß nach Gewerkeprofil",
+      "metrerTout": "Das vollständige Aufmaß eines CAD-Plans: alle gezählten Blöcke, die Länge jedes gezeichneten Layers, die Fläche jedes schraffierten Layers. Mit <code>--profil</code> (<code>elec</code>, <code>cvc</code> oder <code>plomberie</code>) wird, was die Tabelle des Profils genau erkennt, zu einer DPGF-Zeile; alles andere ist „nicht zugeordnet“ (non rattaché), mit seiner Menge, nie unter der nächstliegenden Zeile eingeordnet. Die Summe ist „unvollständig, nicht unverändert ins DPGF zu übernehmen“, sobald eine Zeile „zu messen“ (à métrer) ist, eine Fläche unvollständig ist oder ein Element nicht zugeordnet ist; <code>--tout</code> lässt sich weder mit <code>--calque</code> noch mit <code>--surface</code> kombinieren.",
+      "dossierTitre": "<code>dossier</code>: ein ganzes Gewerk",
+      "dossier": "Die PDF-Pläne eines Ordners (ohne Unterordner) und ihre Legenden. Mit <code>--article</code> die Anzahl dieser Position Plan für Plan, und die Summe. Bleibt ein Plan „zu messen“, ist die Summe als unvollständig markiert: Sie ist ein Mindestwert.",
+      "apercuTitre": "<code>apercu</code>: sehen, was gezählt wurde",
+      "apercu": "Schreibt ein Bild des Plans mit einem nummerierten Rahmen um jedes gezählte Symbol. So prüfen Sie eine Zählung am schnellsten.",
+      "schemaTitre": "<code>schema</code>: das Antwortformat",
+      "schema": "Das JSON-Schema aller Antworten, für alle, die ein Programm um Kantibat herum schreiben.",
+      "commandesAide": "Die vollständige Liste der Optionen: <code>kantibat --help</code>.",
+      "codesTitre": "Die Exit-Codes",
+      "codesIntro": "Jeder Aufruf endet mit einem Code. Ein Skript liest ihn, um zu wissen, ob alles geklappt hat.",
+      "colCode": "Code",
+      "colSens": "Bedeutung",
+      "colFaire": "Was tun",
+      "sens0": "Ausführung abgeschlossen, auch wenn Positionen „zu messen“ sind.",
+      "faire0": "Die Antwort lesen.",
+      "sens1": "Interner Fehler.",
+      "faire1": "Erneut starten. Tritt er wieder auf, mit der Antwort an den Support schreiben.",
+      "sens2": "Befehl falsch geschrieben (unbekannte Option, Unterbefehl, Position oder Seite), oder Vorschau- oder Nachweisdatei schon vorhanden.",
+      "faire2": "Die Schreibweise prüfen oder <code>kantibat --help</code> aufrufen. Um eine Vorschau oder ein Nachweis-PDF zu ersetzen, <code>--remplacer</code> hinzufügen.",
+      "sens3": "Zugriff verweigert: CLI nicht aktiviert, Bedingungen nicht angenommen, vom Administrator gesperrt, oder weder Lizenz noch laufende Testphase.",
+      "faire3": "Die Meldung lesen: Sie sagt, was fehlt. In Kantibat beheben, Einstellungen → CLI oder die Lizenz.",
+      "sens4": "Datei oder Ordner nicht gefunden oder nicht lesbar.",
+      "faire4": "Den Pfad prüfen. Enthält er Leerzeichen, in Anführungszeichen setzen.",
+      "iaTitre": "Mit einem KI-Agenten",
+      "iaIntro": "Ein KI-Agent, der Befehle in einem Terminal ausführen kann, erledigt diese Arbeit für Sie: Claude Code, Codex, Gemini CLI, Antigravity oder ein anderer. Drei Schritte, egal welcher Agent.",
+      "ia1": "<strong>Geben Sie ihm die Anleitung.</strong> Führen Sie im Projektordner aus:",
+      "ia1b": "Sagen Sie dem Agenten dann, vor jedem Aufmaß <code>KANTIBAT.md</code> zu lesen. Dieser Text enthält die Regeln: Eine Zahl kommt immer von Kantibat, und „zu messen“ ist nie null.",
+      "ia2": "<strong>Geben Sie ihm den Befehl mit vollständigem Pfad.</strong> So wird eine gleichnamige Datei in einem von Dritten erhaltenen Ordner nie an seiner Stelle ausgeführt:",
+      "ia2b": "Am einfachsten: Kopieren Sie diese Zeile aus Kantibat → Einstellungen → CLI, Ihr Windows-Benutzername steht bereits darin. Andernfalls ersetzen Sie <code>&lt;vous&gt;</code> durch ihn.",
+      "ia3": "<strong>Bitten Sie ihn um das Aufmaß</strong>, zum Beispiel: „Zähle mit Kantibat die Steckdosen auf allen Plänen im Ordner Lot-elec.“",
+      "iaLitTitre": "Eine KI ist beteiligt",
+      "iaLit": "Der Agent liest die Antworten von Kantibat: Dateinamen, Bezeichnungen, Zählungen. Bei einer entfernten KI gehen diese Angaben an deren Anbieter. Bei einer auf Ihrem Rechner installierten KI, Ihrer eigenen, bleiben sie auf dem Rechner. Keine KI legt eine Zahl fest: Jede Menge kommt von der Zähl-Engine oder bleibt „zu messen“.",
+      "copier": "Kopieren",
+      "justificatifTitre": "<code>justificatif</code>: das PDF für den Kunden",
+      "justificatif": "Der Befehl schreibt das Nachweis-PDF eines Plans: den annotierten Plan mit einer nummerierten Markierung an jedem gezählten Symbol, danach die Mengenaufstellung, eine Zeile je Position mit Menge, Einheit und Anzahl der Markierungen. Eine Position, die die Engine nicht sicher zählen kann, ist „zu messen“, niemals null.",
+      "justificatifCao": "Für einen DWG- oder DXF-Plan geben Sie <code>--bloc</code> (einmal je Block) oder <code>--tout</code> an (mit <code>--profil</code> <code>elec</code>, <code>cvc</code> oder <code>plomberie</code>, um das Aufmaß den DPGF-Zeilen eines Gewerkeprofils zuzuordnen), niemals beides; <code>--article</code> und <code>--page</code> gelten hier nicht. Das PDF enthält die Zeichnung des Plans, danach das Aufmaß: Längen in Metern, Flächen in m², Blöcke in Stück. Eine Menge, die die Zeichnung nicht sicher ergibt, bleibt „zu messen“, niemals null.",
+      "justificatifPropose": "Die vom Befehl erfassten Markierungen und Mengen sind von niemandem geprüft: Das PDF kennzeichnet sie als „Freigabe ausstehend“, addiert keine davon und enthält keinen Block „Summen“. Prüfung und Summen bleiben in Kantibat, mit „Nachweis exportieren“.",
+      "justificatifRemplacer": "Existiert die Datei schon, bricht der Befehl ab: <code>--remplacer</code> hinzufügen, um sie zu ersetzen. Der Dateiname muss auf <code>.pdf</code> enden. <code>--sortie</code> behält seine Bedeutung: Es leitet die JSON-Antwort um, nicht das PDF.",
+      "justificatifConf": "Das PDF enthält das Bild des Plans. Es wird auf Ihre Festplatte geschrieben und bleibt dort. Geben Sie es an einen Online-Assistenten weiter oder liest dieser es, um es Ihnen zu zeigen, übermittelt es das Bild des Plans an dessen Anbieter.",
+      "suite1": "Ihre KI führt keine Befehle aus, unterstützt aber MCP? Siehe <a href=\"/mcp/\">Kantibat per MCP anbinden</a>.",
+      "suite2": "Die Regeln, die die KI einhalten muss, und der Weg vom Plan zum Mengenverzeichnis: <a href=\"/piloter-avec-une-ia/\">Kantibat mit einer KI steuern</a> (auf Französisch).",
+      "copie": "Kopiert",
+      "pied": "© 2026 Kantibat · Website gehostet von GitHub, Inc., San Francisco, USA · Dienst und Daten gehostet von OVH SAS, 2 rue Kellermann, 59100 Roubaix, Frankreich · <a href=\"/tarifs/\">Preise</a> (auf Französisch) · <a href=\"https://api.kantibat.com/connexion\">Kundenbereich</a> (auf Französisch) · <a href=\"/mentions-legales/\">Impressum</a> (auf Französisch)"
+    },
+    "es": {
+      "retourAccueil": "<span class=\"fleche\" aria-hidden=\"true\">←</span> Inicio",
+      "languesAria": "Idioma",
+      "surtitre": "Documentación — automatizar",
+      "titre": "La CLI de Kantibat",
+      "chapo": "La CLI es el comando <code>kantibat</code>. Cuenta los símbolos de sus planos PDF, DWG y DXF desde un terminal, sin abrir la ventana de Kantibat.",
+      "prealTitre": "Lo que necesita",
+      "preal1": "<strong>Kantibat actualizado</strong>, instalado en este equipo Windows.",
+      "preal2": "<strong>Una licencia, o una prueba gratuita en curso.</strong>",
+      "preal3": "<strong>La CLI activada, una vez</strong>: en Kantibat → Ajustes → CLI, actívela y acepte las condiciones de uso.",
+      "localTitre": "Nada sale del equipo",
+      "local": "El comando lee sus planos en su disco. Nunca accede a la red y no llama a ninguna IA.",
+      "premierTitre": "Su primera llamada, en 3 pasos",
+      "etape1": "<strong>Active la CLI</strong> en Kantibat → Ajustes → CLI.",
+      "etape2": "<strong>Abra un terminal nuevo</strong>: PowerShell, Windows Terminal o el símbolo del sistema. Un terminal abierto antes de la activación no encuentra el comando.",
+      "etape3": "<strong>Pida la leyenda de un plano</strong>, sustituyendo la ruta por la suya:",
+      "etape3b": "Kantibat muestra los artículos de la leyenda, cada uno con su identificador: L1, L2… Ese identificador es el que se da después para contar.",
+      "commandesTitre": "Los comandos",
+      "commandesIntro": "En un terminal, cada comando responde en texto legible. Leído por un programa, o escrito en un archivo con <code>--sortie resultat.json</code>, responde en JSON, un formato que un programa o una IA lee sin error. <code>--format json</code> o <code>--format texte</code> impone uno u otro.",
+      "legendeTitre": "<code>legende</code>: leer la leyenda",
+      "legende": "Los artículos de la leyenda de símbolos del plano, cada uno con su identificador (L1, L2…) y su texto.",
+      "compterTitre": "<code>compter</code>: contar un artículo",
+      "compter": "El recuento de un artículo en una página, con la posición de cada símbolo contado. Si el motor no puede contar con seguridad, la respuesta es «por medir» (à métrer), con su motivo.",
+      "calquesTitre": "<code>calques</code>: leer un plano DWG o DXF",
+      "calques": "La unidad del dibujo, las capas y los bloques de un plano CAD, cada bloque con su número de apariciones. Este comando no devuelve ninguna cantidad: ejecútelo antes de <code>compter</code>.",
+      "compterCaoTitre": "<code>compter --bloc</code>: contar los bloques de un plano DWG o DXF",
+      "compterCao": "El número de inserciones de cada bloque solicitado, exacto, con la posición de cada marca. Un bloque ausente del plano queda «por medir» (à métrer), nunca cero.",
+      "compterCaoApercu": "La página escrita en su equipo dibuja el plano y sus marcas. Si se la confía a un asistente en línea, le transmite el dibujo del plano.",
+      "metrerTitre": "<code>metrer</code>: medir las longitudes y las superficies de un plano DWG o DXF",
+      "metrer": "La longitud trazada de una capa (en metros) con <code>--calque</code>, el área de las tramas de una capa (en m²) con <code>--surface</code>, cada cantidad con su unidad y su fuente. Una capa ausente, sin trazado o sin trama queda «por medir» (à métrer), nunca cero; si la unidad del dibujo no está declarada, no se devuelve ningún metro.",
+      "metrerToutTitre": "<code>metrer --tout</code>: el desglose completo, por perfil de oficio",
+      "metrerTout": "El desglose completo de un plano CAD: todos los bloques contados, la longitud de cada capa trazada, el área de cada capa con tramas. Con <code>--profil</code> (<code>elec</code>, <code>cvc</code> o <code>plomberie</code>), lo que la tabla del perfil reconoce exactamente se convierte en una línea de DPGF; todo lo demás queda «sin asignar» (non rattaché), con su cantidad, nunca archivado bajo la línea más cercana. El total es «incompleto, no se traslada tal cual al DPGF» en cuanto una línea queda «por medir» (à métrer), una superficie está incompleta o un elemento no está asignado; <code>--tout</code> no se combina ni con <code>--calque</code> ni con <code>--surface</code>.",
+      "dossierTitre": "<code>dossier</code>: todo un lote",
+      "dossier": "Los planos PDF de una carpeta (sin sus subcarpetas) y sus leyendas. Con <code>--article</code>, el recuento de ese artículo plano por plano, y el total. Si un plano queda «por medir», el total se marca incompleto: es un mínimo.",
+      "apercuTitre": "<code>apercu</code>: ver lo que se ha contado",
+      "apercu": "Escribe la imagen del plano con un recuadro numerado en cada símbolo contado. Es la forma más rápida de comprobar un recuento.",
+      "schemaTitre": "<code>schema</code>: el formato de las respuestas",
+      "schema": "El esquema JSON de todas las respuestas, para quien escribe un programa en torno a Kantibat.",
+      "commandesAide": "La lista completa de opciones: <code>kantibat --help</code>.",
+      "codesTitre": "Los códigos de salida",
+      "codesIntro": "Cada llamada termina con un código. Un script lo lee para saber si todo ha ido bien.",
+      "colCode": "Código",
+      "colSens": "Qué significa",
+      "colFaire": "Qué hacer",
+      "sens0": "Ejecución completada, aunque haya artículos «por medir».",
+      "faire0": "Leer la respuesta.",
+      "sens1": "Error interno.",
+      "faire1": "Volver a lanzarlo. Si se repite, escribir al soporte con la respuesta.",
+      "sens2": "Comando mal escrito (opción, subcomando, artículo o página desconocidos), o archivo de vista previa o de justificación ya existente.",
+      "faire2": "Comprobar la ortografía, o lanzar <code>kantibat --help</code>. Para sustituir una vista previa o un PDF de justificación, añadir <code>--remplacer</code>.",
+      "sens3": "Acceso denegado: CLI no activada, condiciones no aceptadas, bloqueada por el administrador, o sin licencia ni prueba en curso.",
+      "faire3": "Leer el mensaje: dice lo que falta. Resolverlo en Kantibat, Ajustes → CLI o la licencia.",
+      "sens4": "Archivo o carpeta no encontrado o ilegible.",
+      "faire4": "Comprobar la ruta. Si contiene espacios, ponerla entre comillas.",
+      "iaTitre": "Con un agente de IA",
+      "iaIntro": "Un agente de IA capaz de lanzar un comando en un terminal puede hacer este trabajo por usted: Claude Code, Codex, Gemini CLI, Antigravity u otro. Tres pasos, sea cual sea el agente.",
+      "ia1": "<strong>Dele las instrucciones.</strong> En la carpeta de la obra, lance:",
+      "ia1b": "Después pida al agente que lea <code>KANTIBAT.md</code> antes de cualquier medición. Este texto contiene las reglas: un número viene siempre de Kantibat, y «por medir» nunca es cero.",
+      "ia2": "<strong>Dele el comando con su ruta completa.</strong> Así, un archivo con el mismo nombre dejado en una carpeta recibida de un tercero nunca se ejecuta en su lugar:",
+      "ia2b": "Lo más sencillo: copie esta línea desde Kantibat → Ajustes → CLI, su nombre de usuario de Windows ya está en ella. Si no, sustituya <code>&lt;vous&gt;</code> por él.",
+      "ia3": "<strong>Pídale la medición</strong>, por ejemplo: «Con Kantibat, cuenta los enchufes de todos los planos de la carpeta Lot-elec».",
+      "iaLitTitre": "Interviene una IA",
+      "iaLit": "El agente lee las respuestas de Kantibat: nombres de archivo, textos, recuentos. Con una IA remota, estos datos van al proveedor de esa IA. Con una IA instalada en su equipo, la suya, se quedan en el equipo. Ninguna IA fija un número: cada cantidad viene del motor de recuento, o queda «por medir».",
+      "copier": "Copiar",
+      "justificatifTitre": "<code>justificatif</code>: el PDF para entregar al cliente",
+      "justificatif": "El comando escribe el PDF de justificación de un plano: el plano anotado, con una marca numerada en cada símbolo contado, y después el detalle de las cantidades, una línea por artículo con su cantidad, su unidad y su número de marcas. Un artículo que el motor no sabe contar con seguridad queda «por medir», nunca en cero.",
+      "justificatifCao": "Para un plano DWG o DXF, indique <code>--bloc</code> (una vez por bloque) o <code>--tout</code> (con <code>--profil</code> <code>elec</code>, <code>cvc</code> o <code>plomberie</code>, para asociar el levantamiento a las líneas de DPGF de un perfil de oficio), nunca ambos; <code>--article</code> y <code>--page</code> no se usan. El PDF lleva el dibujo del plano y después el levantamiento: longitudes en metros, superficies en m², bloques en unidades. Una cantidad que el dibujo no permite establecer con seguridad queda «por medir», nunca en cero.",
+      "justificatifPropose": "Las marcas y las cantidades que levanta el comando no las ha validado nadie: el PDF las indica «pendientes de validación», no suma ninguna y no lleva ningún bloque «Totales». La validación y los totales se quedan en Kantibat, con «Exportar justificación».",
+      "justificatifRemplacer": "Si el archivo ya existe, el comando se detiene: añada <code>--remplacer</code> para sustituirlo. El nombre del archivo debe terminar en <code>.pdf</code>. <code>--sortie</code> conserva su sentido: redirige la respuesta JSON, no el PDF.",
+      "justificatifConf": "El PDF contiene la imagen del plano. Se escribe en su disco y se queda allí. Si se lo confía a un asistente en línea, o si este lo lee para mostrárselo, transmite la imagen del plano a su proveedor.",
+      "suite1": "¿Su IA no lanza comandos, pero acepta MCP? Vea <a href=\"/mcp/\">conectar Kantibat por MCP</a>.",
+      "suite2": "Las reglas que debe seguir la IA, y el recorrido del plano a la tabla de cantidades: <a href=\"/piloter-avec-une-ia/\">pilotar Kantibat con una IA</a> (en francés).",
+      "copie": "Copiado",
+      "pied": "© 2026 Kantibat · Sitio alojado por GitHub, Inc., San Francisco, EE. UU. · Servicio y datos alojados por OVH SAS, 2 rue Kellermann, 59100 Roubaix, Francia · <a href=\"/tarifs/\">Tarifas</a> (en francés) · <a href=\"https://api.kantibat.com/connexion\">Área de cliente</a> (en francés) · <a href=\"/mentions-legales/\">Aviso legal</a> (en francés)"
+    },
+    "vi": {
+      "retourAccueil": "<span class=\"fleche\" aria-hidden=\"true\">←</span> Trang chủ",
+      "languesAria": "Ngôn ngữ",
+      "surtitre": "Tài liệu — tự động hóa",
+      "titre": "CLI của Kantibat",
+      "chapo": "CLI là lệnh <code>kantibat</code>. Lệnh này đếm các ký hiệu trên bản vẽ PDF, DWG và DXF của bạn từ cửa sổ dòng lệnh, không cần mở cửa sổ Kantibat.",
+      "prealTitre": "Bạn cần có",
+      "preal1": "<strong>Kantibat bản mới nhất</strong>, cài trên máy Windows này.",
+      "preal2": "<strong>Một giấy phép, hoặc thời gian dùng thử miễn phí đang còn hiệu lực.</strong>",
+      "preal3": "<strong>Bật CLI, một lần</strong>: trong Kantibat → Cài đặt → CLI, bật lên và chấp nhận điều kiện sử dụng.",
+      "localTitre": "Không có gì rời khỏi máy",
+      "local": "Lệnh đọc bản vẽ trên ổ đĩa của bạn. Lệnh không bao giờ truy cập mạng và không gọi AI nào.",
+      "premierTitre": "Lần gọi đầu tiên, trong 3 bước",
+      "etape1": "<strong>Bật CLI</strong> trong Kantibat → Cài đặt → CLI.",
+      "etape2": "<strong>Mở một cửa sổ dòng lệnh mới</strong>: PowerShell, Windows Terminal hoặc Command Prompt. Cửa sổ mở trước khi bật CLI sẽ không tìm thấy lệnh.",
+      "etape3": "<strong>Yêu cầu chú giải của một bản vẽ</strong>, thay đường dẫn bằng đường dẫn của bạn:",
+      "etape3b": "Kantibat hiển thị các mục của chú giải, mỗi mục kèm mã nhận dạng: L1, L2… Mã này là thứ bạn đưa vào sau đó để đếm.",
+      "commandesTitre": "Các lệnh",
+      "commandesIntro": "Trong cửa sổ dòng lệnh, mỗi lệnh trả lời bằng văn bản dễ đọc. Khi được chương trình đọc, hoặc ghi vào tệp bằng <code>--sortie resultat.json</code>, lệnh trả lời bằng JSON, định dạng mà chương trình hay AI đọc không sai. <code>--format json</code> hoặc <code>--format texte</code> buộc dùng một trong hai.",
+      "legendeTitre": "<code>legende</code>: đọc chú giải",
+      "legende": "Các mục trong chú giải ký hiệu của bản vẽ, mỗi mục kèm mã nhận dạng (L1, L2…) và tên gọi.",
+      "compterTitre": "<code>compter</code>: đếm một mục",
+      "compter": "Số lượng của một mục trên một trang, kèm vị trí của từng ký hiệu đã đếm. Nếu bộ máy không đếm chắc chắn được, câu trả lời là “cần đo” (à métrer), kèm lý do.",
+      "calquesTitre": "<code>calques</code>: đọc bản vẽ DWG hoặc DXF",
+      "calques": "Đơn vị của bản vẽ, các lớp và các khối của một bản vẽ CAD, mỗi khối kèm số lần xuất hiện. Lệnh này không trả về khối lượng nào: hãy chạy nó trước <code>compter</code>.",
+      "compterCaoTitre": "<code>compter --bloc</code>: đếm các khối của bản vẽ DWG hoặc DXF",
+      "compterCao": "Số lần chèn của từng khối được yêu cầu, chính xác, kèm vị trí của từng dấu. Một khối không có trong bản vẽ là “cần đo” (à métrer), không bao giờ là số không.",
+      "compterCaoApercu": "Trang được ghi trên máy của bạn vẽ lại bản vẽ và các dấu của nó. Nếu bạn giao trang này cho một trợ lý trực tuyến, nó sẽ chuyển cho trợ lý hình vẽ của bản vẽ.",
+      "metrerTitre": "<code>metrer</code>: đo chiều dài và diện tích của bản vẽ DWG hoặc DXF",
+      "metrer": "Chiều dài đã vẽ của một lớp (tính bằng mét) với <code>--calque</code>, diện tích các vùng gạch mặt cắt của một lớp (tính bằng m²) với <code>--surface</code>, mỗi khối lượng kèm đơn vị và nguồn của nó. Một lớp vắng mặt, không có nét vẽ hoặc không có vùng gạch là “cần đo” (à métrer), không bao giờ là số không; nếu đơn vị của bản vẽ chưa được khai báo thì không trả về mét nào.",
+      "metrerToutTitre": "<code>metrer --tout</code>: bảng bóc tách đầy đủ, theo hồ sơ nghề",
+      "metrerTout": "Bảng bóc tách đầy đủ của một bản vẽ CAD: mọi khối đã đếm, chiều dài của từng lớp có nét vẽ, diện tích của từng lớp có vùng gạch. Với <code>--profil</code> (<code>elec</code>, <code>cvc</code> hoặc <code>plomberie</code>), những gì bảng của hồ sơ nhận ra chính xác sẽ trở thành một dòng DPGF; mọi thứ còn lại là “chưa gán” (non rattaché), kèm khối lượng của nó, không bao giờ được xếp vào dòng gần nhất. Tổng là “chưa đầy đủ, không được chuyển nguyên vào DPGF” ngay khi có một dòng “cần đo” (à métrer), một diện tích chưa đầy đủ hoặc một phần tử chưa được gán; <code>--tout</code> không kết hợp được với <code>--calque</code> hay <code>--surface</code>.",
+      "dossierTitre": "<code>dossier</code>: cả một gói",
+      "dossier": "Các bản vẽ PDF trong một thư mục (không gồm thư mục con) và chú giải của chúng. Với <code>--article</code>, số lượng của mục đó theo từng bản vẽ, và tổng cộng. Nếu còn bản vẽ “cần đo”, tổng được đánh dấu là chưa đủ: đó là mức tối thiểu.",
+      "apercuTitre": "<code>apercu</code>: xem những gì đã được đếm",
+      "apercu": "Ghi ra hình ảnh bản vẽ, có khung đánh số trên từng ký hiệu đã đếm. Đây là cách nhanh nhất để kiểm tra một kết quả đếm.",
+      "schemaTitre": "<code>schema</code>: định dạng câu trả lời",
+      "schema": "Lược đồ JSON của mọi câu trả lời, dành cho người viết chương trình xoay quanh Kantibat.",
+      "commandesAide": "Danh sách đầy đủ các tùy chọn: <code>kantibat --help</code>.",
+      "codesTitre": "Mã thoát",
+      "codesIntro": "Mỗi lần gọi kết thúc bằng một mã. Script đọc mã này để biết mọi thứ có ổn không.",
+      "colCode": "Mã",
+      "colSens": "Ý nghĩa",
+      "colFaire": "Cần làm gì",
+      "sens0": "Đã chạy xong, kể cả khi có mục “cần đo”.",
+      "faire0": "Đọc câu trả lời.",
+      "sens1": "Lỗi nội bộ.",
+      "faire1": "Chạy lại. Nếu lỗi lặp lại, gửi câu trả lời cho bộ phận hỗ trợ.",
+      "sens2": "Lệnh viết sai (tùy chọn, lệnh con, mục hoặc trang không xác định), hoặc tệp xem trước hoặc tệp PDF giải trình đã tồn tại.",
+      "faire2": "Kiểm tra chính tả, hoặc chạy <code>kantibat --help</code>. Để thay tệp xem trước hoặc tệp PDF giải trình, thêm <code>--remplacer</code>.",
+      "sens3": "Bị từ chối truy cập: CLI chưa bật, chưa chấp nhận điều kiện, bị quản trị viên chặn, hoặc không có giấy phép lẫn bản dùng thử còn hiệu lực.",
+      "faire3": "Đọc thông báo: nó cho biết còn thiếu gì. Khắc phục trong Kantibat, Cài đặt → CLI hoặc giấy phép.",
+      "sens4": "Không tìm thấy hoặc không đọc được tệp hay thư mục.",
+      "faire4": "Kiểm tra đường dẫn. Nếu có dấu cách, đặt trong dấu ngoặc kép.",
+      "iaTitre": "Với một tác tử AI",
+      "iaIntro": "Một tác tử AI biết chạy lệnh trong cửa sổ dòng lệnh có thể làm việc này thay bạn: Claude Code, Codex, Gemini CLI, Antigravity hoặc tác tử khác. Ba bước, dù là tác tử nào.",
+      "ia1": "<strong>Đưa cho nó hướng dẫn sử dụng.</strong> Trong thư mục công trình, chạy:",
+      "ia1b": "Sau đó bảo tác tử đọc <code>KANTIBAT.md</code> trước mọi lần bóc khối lượng. Văn bản này chứa các quy tắc: con số luôn đến từ Kantibat, và “cần đo” không bao giờ là số không.",
+      "ia2": "<strong>Đưa cho nó lệnh kèm đường dẫn đầy đủ.</strong> Như vậy, một tệp cùng tên nằm trong thư mục nhận từ bên thứ ba sẽ không bao giờ được chạy thay:",
+      "ia2b": "Cách đơn giản nhất: sao chép dòng này từ Kantibat → Cài đặt → CLI, tên người dùng Windows của bạn đã có sẵn. Nếu không, thay <code>&lt;vous&gt;</code> bằng tên đó.",
+      "ia3": "<strong>Yêu cầu nó bóc khối lượng</strong>, ví dụ: “Dùng Kantibat, đếm ổ cắm trên tất cả bản vẽ trong thư mục Lot-elec.”",
+      "iaLitTitre": "Có AI tham gia",
+      "iaLit": "Tác tử đọc các câu trả lời của Kantibat: tên tệp, tên gọi, số lượng. Với AI từ xa, các thông tin này được gửi đến nhà cung cấp AI đó. Với AI cài đặt trên máy của bạn, chính AI của bạn, chúng ở lại trên máy. Không AI nào ấn định một con số: mọi khối lượng đến từ bộ máy đếm, hoặc giữ là “cần đo”.",
+      "copier": "Sao chép",
+      "justificatifTitre": "<code>justificatif</code>: tệp PDF giao cho khách hàng",
+      "justificatif": "Lệnh ghi ra tệp PDF giải trình của một bản vẽ: bản vẽ có chú thích, với một dấu đánh số trên từng ký hiệu đã đếm, rồi đến bảng chi tiết khối lượng, mỗi mục một dòng kèm khối lượng, đơn vị và số dấu. Mục nào bộ máy đếm không thể đếm chắc chắn là “cần đo”, không bao giờ là số không.",
+      "justificatifCao": "Với bản vẽ DWG hoặc DXF, hãy dùng <code>--bloc</code> (mỗi khối một lần) hoặc <code>--tout</code> (kèm <code>--profil</code> là <code>elec</code>, <code>cvc</code> hoặc <code>plomberie</code>, để gắn bảng đo bóc vào các dòng DPGF của một hồ sơ nghề), không bao giờ dùng cả hai; <code>--article</code> và <code>--page</code> không dùng ở đây. PDF chứa hình vẽ của bản vẽ, rồi đến bảng đo bóc: chiều dài tính bằng mét, diện tích bằng m², khối tính theo đơn vị. Khối lượng mà bản vẽ không cho phép xác lập chắc chắn vẫn là “cần đo”, không bao giờ là số không.",
+      "justificatifPropose": "Các dấu và khối lượng do lệnh đo bóc chưa được ai xác nhận: PDF ghi chúng là “chờ xác nhận”, không cộng dồn mục nào và không có khối “Tổng”. Việc xác nhận và tính tổng vẫn nằm trong Kantibat, với “Xuất bản giải trình”.",
+      "justificatifRemplacer": "Nếu tệp đã tồn tại, lệnh dừng lại: thêm <code>--remplacer</code> để thay thế. Tên tệp phải kết thúc bằng <code>.pdf</code>. <code>--sortie</code> giữ nguyên ý nghĩa: nó chuyển hướng câu trả lời JSON, không phải PDF.",
+      "justificatifConf": "PDF chứa hình ảnh của bản vẽ. Tệp được ghi trên ổ đĩa của bạn và ở lại đó. Nếu bạn giao tệp cho một trợ lý trực tuyến, hoặc trợ lý đọc nó để trình bày cho bạn, hình ảnh bản vẽ được chuyển đến nhà cung cấp của trợ lý đó.",
+      "suite1": "AI của bạn không chạy lệnh nhưng hỗ trợ MCP? Xem <a href=\"/mcp/\">kết nối Kantibat qua MCP</a>.",
+      "suite2": "Các quy tắc AI phải tuân theo, và quy trình từ bản vẽ đến bảng khối lượng: <a href=\"/piloter-avec-une-ia/\">điều khiển Kantibat bằng AI</a> (tiếng Pháp).",
+      "copie": "Đã sao chép",
+      "pied": "© 2026 Kantibat · Trang web được lưu trữ bởi GitHub, Inc., San Francisco, Hoa Kỳ · Dịch vụ và dữ liệu được lưu trữ bởi OVH SAS, 2 rue Kellermann, 59100 Roubaix, Pháp · <a href=\"/tarifs/\">Bảng giá</a> (tiếng Pháp) · <a href=\"https://api.kantibat.com/connexion\">Khu vực khách hàng</a> (tiếng Pháp) · <a href=\"/mentions-legales/\">Thông tin pháp lý</a> (tiếng Pháp)"
+    },
+    "zh": {
+      "retourAccueil": "<span class=\"fleche\" aria-hidden=\"true\">←</span> 首页",
+      "languesAria": "语言",
+      "surtitre": "文档 — 自动化",
+      "titre": "Kantibat 的 CLI",
+      "chapo": "CLI 就是 <code>kantibat</code> 命令。它在终端中统计 PDF、DWG 和 DXF 图纸上的符号，无需打开 Kantibat 窗口。",
+      "prealTitre": "您需要",
+      "preal1": "<strong>最新版本的 Kantibat</strong>，安装在这台 Windows 电脑上。",
+      "preal2": "<strong>一个许可证，或正在进行的免费试用。</strong>",
+      "preal3": "<strong>启用 CLI（只需一次）</strong>：在 Kantibat → 设置 → CLI 中启用，并接受使用条款。",
+      "localTitre": "任何内容都不会离开电脑",
+      "local": "该命令读取您磁盘上的图纸。它从不访问网络，也不调用任何 AI。",
+      "premierTitre": "第一次调用，3 个步骤",
+      "etape1": "在 Kantibat → 设置 → CLI 中<strong>启用 CLI</strong>。",
+      "etape2": "<strong>打开一个新终端</strong>：PowerShell、Windows Terminal 或命令提示符。启用之前打开的终端找不到该命令。",
+      "etape3": "<strong>读取一张图纸的图例</strong>，把路径换成您自己的：",
+      "etape3b": "Kantibat 列出图例中的条目，每个条目都有标识符：L1、L2…… 之后统计时要提供的就是这个标识符。",
+      "commandesTitre": "命令",
+      "commandesIntro": "在终端中，每个命令以易读的文本回答。由程序读取，或用 <code>--sortie resultat.json</code> 写入文件时，以 JSON 回答，程序或 AI 都能准确读取。<code>--format json</code> 或 <code>--format texte</code> 可强制使用其中一种。",
+      "legendeTitre": "<code>legende</code>：读取图例",
+      "legende": "图纸符号图例中的条目，每个条目附带标识符（L1、L2……）和名称。",
+      "compterTitre": "<code>compter</code>：统计一个条目",
+      "compter": "某个条目在一页上的数量，以及每个已统计符号的位置。如果引擎无法可靠统计，回答为“待测量”（à métrer），并附原因。",
+      "calquesTitre": "<code>calques</code>：读取 DWG 或 DXF 图纸",
+      "calques": "CAD 图纸的绘图单位、图层和图块，每个图块附带其出现次数。此命令不返回任何数量：请在 <code>compter</code> 之前运行。",
+      "compterCaoTitre": "<code>compter --bloc</code>：统计 DWG 或 DXF 图纸的图块",
+      "compterCao": "统计每个所要求图块的插入次数，结果精确，并附每个标记的位置。图纸中不存在的图块为“待测量”（à métrer），绝不是零。",
+      "compterCaoApercu": "写在您电脑上的页面会绘出图纸及其标记。如果您把它交给在线助手，它会把图纸的图形传给该助手。",
+      "metrerTitre": "<code>metrer</code>：测量 DWG 或 DXF 图纸的长度和面积",
+      "metrer": "用 <code>--calque</code> 得到某个图层所绘线条的长度（米），用 <code>--surface</code> 得到某个图层填充图案的面积（m²），每个数量都附带单位和来源。图层不存在、没有线条或没有填充图案时为“待测量”（à métrer），绝不是零；若图纸单位未声明，则不返回任何米数。",
+      "metrerToutTitre": "<code>metrer --tout</code>：按专业配置给出完整清单",
+      "metrerTout": "CAD 图纸的完整清单：所有已统计的图块、每个有线条的图层的长度、每个有填充图案的图层的面积。使用 <code>--profil</code>（<code>elec</code>、<code>cvc</code> 或 <code>plomberie</code>）时，配置表能够精确识别的内容会成为一行 DPGF；其余一律为“未归入”（non rattaché），附其数量，绝不归到最接近的一行下。只要有一行“待测量”（à métrer）、有一处面积不完整或有一项未归入，总数就是“不完整，不得原样转入 DPGF”；<code>--tout</code> 不能与 <code>--calque</code> 或 <code>--surface</code> 同时使用。",
+      "dossierTitre": "<code>dossier</code>：整个分包",
+      "dossier": "一个文件夹中的 PDF 图纸（不含子文件夹）及其图例。加上 <code>--article</code>，按图纸列出该条目的数量和总数。如果有图纸仍为“待测量”，总数会标为不完整：它只是最小值。",
+      "apercuTitre": "<code>apercu</code>：查看统计了什么",
+      "apercu": "生成图纸图像，在每个已统计的符号上画一个带编号的框。这是核对统计结果最快的方法。",
+      "schemaTitre": "<code>schema</code>：回答的格式",
+      "schema": "所有回答的 JSON 模式，供围绕 Kantibat 编写程序的人使用。",
+      "commandesAide": "完整的选项列表：<code>kantibat --help</code>。",
+      "codesTitre": "退出代码",
+      "codesIntro": "每次调用都以一个代码结束。脚本读取它来判断是否一切正常。",
+      "colCode": "代码",
+      "colSens": "含义",
+      "colFaire": "怎么办",
+      "sens0": "执行完成，即使有条目为“待测量”。",
+      "faire0": "阅读回答。",
+      "sens1": "内部错误。",
+      "faire1": "重新运行。如果再次出现，请把回答发给支持团队。",
+      "sens2": "命令写错（未知的选项、子命令、条目或页面），或预览文件或计量依据 PDF 已存在。",
+      "faire2": "检查拼写，或运行 <code>kantibat --help</code>。要替换预览或计量依据 PDF，请加上 <code>--remplacer</code>。",
+      "sens3": "访问被拒：CLI 未启用、条款未接受、被管理员禁止，或既无许可证也无进行中的试用。",
+      "faire3": "阅读提示信息：它会说明缺少什么。在 Kantibat 的 设置 → CLI 或许可证中解决。",
+      "sens4": "找不到或无法读取文件或文件夹。",
+      "faire4": "检查路径。如果包含空格，请用引号括起来。",
+      "iaTitre": "配合 AI 代理使用",
+      "iaIntro": "能在终端中运行命令的 AI 代理可以替您完成这项工作：Claude Code、Codex、Gemini CLI、Antigravity 或其他代理。无论哪个代理，都只需三步。",
+      "ia1": "<strong>把使用说明交给它。</strong>在项目文件夹中运行：",
+      "ia1b": "然后告诉代理在任何算量之前先读 <code>KANTIBAT.md</code>。这段文字包含规则：数字始终来自 Kantibat，“待测量”绝不等于零。",
+      "ia2": "<strong>用完整路径把命令交给它。</strong>这样，从第三方收到的文件夹中若有同名文件，也绝不会被替代执行：",
+      "ia2b": "最简单的方法：从 Kantibat → 设置 → CLI 复制这一行，里面已经填好您的 Windows 用户名。否则，请把 <code>&lt;vous&gt;</code> 换成您的用户名。",
+      "ia3": "<strong>请它算量</strong>，例如：“用 Kantibat 统计 Lot-elec 文件夹中所有图纸上的插座。”",
+      "iaLitTitre": "有 AI 参与",
+      "iaLit": "代理会读取 Kantibat 的回答：文件名、名称、数量。使用远程 AI 时，这些信息会发送给该 AI 的提供方。使用安装在您电脑上的 AI（您自己的 AI）时，它们留在电脑上。任何 AI 都不会确定数字：每个数量都来自统计引擎，否则保持“待测量”。",
+      "copier": "复制",
+      "justificatifTitre": "<code>justificatif</code>：交给客户的 PDF",
+      "justificatif": "该命令写出图纸的计量依据 PDF：先是带标注的图纸，每个已统计的符号上有一个带编号的标记，然后是工程量明细，每个条目一行，含数量、单位和标记数。统计引擎无法可靠统计的条目显示为“待测量”，绝不会是零。",
+      "justificatifCao": "对于 DWG 或 DXF 图纸，请使用 <code>--bloc</code>（每个图块一次）或 <code>--tout</code>（可加 <code>--profil</code>，取值 <code>elec</code>、<code>cvc</code> 或 <code>plomberie</code>，将测量结果对应到某个专业配置的 DPGF 行），二者不能同时使用；此处不使用 <code>--article</code> 和 <code>--page</code>。PDF 包含图纸的图形，然后是测量明细：长度以米计，面积以 m² 计，图块以个计。图纸无法可靠确定的数量保持“待测量”，绝不会是零。",
+      "justificatifPropose": "该命令测得的标记和数量尚未经任何人确认：PDF 会将它们标为“等待确认”，不对其做任何累加，也不含“合计”部分。确认和合计仍在 Kantibat 中通过“导出计量依据”完成。",
+      "justificatifRemplacer": "如果文件已存在，命令会停止：加上 <code>--remplacer</code> 即可替换。文件名必须以 <code>.pdf</code> 结尾。<code>--sortie</code> 含义不变：它重定向的是 JSON 回答，而不是 PDF。",
+      "justificatifConf": "PDF 包含图纸的图像。它会写在您的磁盘上，并留在那里。如果您把它交给在线助手，或助手为向您展示而读取它，图纸的图像就会传给该助手的提供方。",
+      "suite1": "您的 AI 不能运行命令，但支持 MCP？请看<a href=\"/mcp/\">通过 MCP 连接 Kantibat</a>。",
+      "suite2": "AI 必须遵守的规则，以及从图纸到工程量清单的完整流程：<a href=\"/piloter-avec-une-ia/\">用 AI 操控 Kantibat</a>（法语）。",
+      "copie": "已复制",
+      "pied": "© 2026 Kantibat · 网站由 GitHub, Inc. 托管（美国旧金山） · 服务与数据由 OVH SAS 托管，2 rue Kellermann, 59100 Roubaix, 法国 · <a href=\"/tarifs/\">价格</a>（法语）· <a href=\"https://api.kantibat.com/connexion\">客户专区</a>（法语）· <a href=\"/mentions-legales/\">法律声明</a>（法语）"
+    },
+    "ko": {
+      "retourAccueil": "<span class=\"fleche\" aria-hidden=\"true\">←</span> 홈",
+      "languesAria": "언어",
+      "surtitre": "문서 — 자동화",
+      "titre": "Kantibat CLI",
+      "chapo": "CLI는 <code>kantibat</code> 명령입니다. Kantibat 창을 열지 않고 터미널에서 PDF, DWG, DXF 도면의 기호를 셉니다.",
+      "prealTitre": "필요한 것",
+      "preal1": "이 Windows PC에 설치된 <strong>최신 Kantibat</strong>.",
+      "preal2": "<strong>라이선스, 또는 진행 중인 무료 체험.</strong>",
+      "preal3": "<strong>CLI 활성화(한 번만)</strong>: Kantibat → 설정 → CLI에서 활성화하고 이용 약관에 동의합니다.",
+      "localTitre": "아무것도 PC 밖으로 나가지 않습니다",
+      "local": "이 명령은 디스크에 있는 도면을 읽습니다. 네트워크에 접속하지 않으며 어떤 AI도 호출하지 않습니다.",
+      "premierTitre": "첫 호출, 3단계",
+      "etape1": "Kantibat → 설정 → CLI에서 <strong>CLI를 활성화</strong>합니다.",
+      "etape2": "<strong>새 터미널을 엽니다</strong>: PowerShell, Windows Terminal 또는 명령 프롬프트. 활성화 전에 연 터미널은 명령을 찾지 못합니다.",
+      "etape3": "경로를 자신의 것으로 바꿔 <strong>도면의 범례를 요청</strong>합니다:",
+      "etape3b": "Kantibat이 범례 항목을 식별자와 함께 보여 줍니다: L1, L2… 이 식별자를 다음에 개수를 셀 때 지정합니다.",
+      "commandesTitre": "명령",
+      "commandesIntro": "터미널에서는 모든 명령이 읽기 쉬운 텍스트로 답합니다. 프로그램이 읽거나 <code>--sortie resultat.json</code>으로 파일에 쓰면, 프로그램이나 AI가 오류 없이 읽는 형식인 JSON으로 답합니다. <code>--format json</code> 또는 <code>--format texte</code>로 둘 중 하나를 강제합니다.",
+      "legendeTitre": "<code>legende</code>: 범례 읽기",
+      "legende": "도면 기호 범례의 항목들, 각각 식별자(L1, L2…)와 명칭을 함께 표시합니다.",
+      "compterTitre": "<code>compter</code>: 항목 세기",
+      "compter": "한 페이지에서 한 항목의 개수와, 센 기호 하나하나의 위치. 엔진이 확실하게 셀 수 없으면 답은 이유와 함께 ‘측정 필요’(à métrer)입니다.",
+      "calquesTitre": "<code>calques</code>: DWG 또는 DXF 도면 읽기",
+      "calques": "CAD 도면의 도면 단위, 레이어, 블록을 블록별 출현 횟수와 함께 보여 줍니다. 이 명령은 수량을 돌려주지 않습니다. <code>compter</code> 전에 실행하세요.",
+      "compterCaoTitre": "<code>compter --bloc</code>: DWG 또는 DXF 도면의 블록 세기",
+      "compterCao": "요청한 블록마다 삽입 횟수를 정확히 세고, 표시 하나하나의 위치를 함께 줍니다. 도면에 없는 블록은 0이 아니라 ‘측정 필요’(à métrer)입니다.",
+      "compterCaoApercu": "내 컴퓨터에 쓰인 페이지가 도면과 표시를 그립니다. 이 페이지를 온라인 어시스턴트에 넘기면 도면의 그림이 그 어시스턴트에 전달됩니다.",
+      "metrerTitre": "<code>metrer</code>: DWG 또는 DXF 도면의 길이와 면적 측정",
+      "metrer": "<code>--calque</code>로 레이어에 그려진 선의 길이(미터)를, <code>--surface</code>로 레이어의 해치 면적(m²)을 구하며, 수량마다 단위와 출처가 붙습니다. 없는 레이어, 선이 없거나 해치가 없는 레이어는 0이 아니라 ‘측정 필요’(à métrer)입니다. 도면 단위가 선언되지 않았으면 미터 값은 돌려주지 않습니다.",
+      "metrerToutTitre": "<code>metrer --tout</code>: 업종 프로필별 전체 내역",
+      "metrerTout": "CAD 도면의 전체 내역입니다. 센 블록 전부, 선이 그려진 레이어마다의 길이, 해치가 있는 레이어마다의 면적을 담습니다. <code>--profil</code>(<code>elec</code>, <code>cvc</code> 또는 <code>plomberie</code>)을 쓰면 프로필 표가 정확히 알아보는 항목은 DPGF 한 줄이 되고, 나머지는 모두 수량과 함께 ‘미연결’(non rattaché)로 남으며 가장 가까운 줄 아래에 넣지 않습니다. 한 줄이라도 ‘측정 필요’(à métrer)이거나 면적이 불완전하거나 연결되지 않은 항목이 있으면 합계는 ‘불완전, 그대로 DPGF에 옮기지 말 것’이며, <code>--tout</code>은 <code>--calque</code>나 <code>--surface</code>와 함께 쓸 수 없습니다.",
+      "dossierTitre": "<code>dossier</code>: 공종 전체",
+      "dossier": "폴더의 PDF 도면(하위 폴더 제외)과 그 범례. <code>--article</code>을 붙이면 그 항목의 도면별 개수와 합계. ‘측정 필요’로 남은 도면이 있으면 합계는 불완전으로 표시됩니다: 최솟값입니다.",
+      "apercuTitre": "<code>apercu</code>: 센 것을 눈으로 확인",
+      "apercu": "센 기호마다 번호 붙은 틀을 그린 도면 이미지를 씁니다. 개수를 확인하는 가장 빠른 방법입니다.",
+      "schemaTitre": "<code>schema</code>: 응답 형식",
+      "schema": "모든 응답의 JSON 스키마로, Kantibat을 둘러싼 프로그램을 만드는 분을 위한 것입니다.",
+      "commandesAide": "전체 옵션 목록: <code>kantibat --help</code>.",
+      "codesTitre": "종료 코드",
+      "codesIntro": "모든 호출은 코드로 끝납니다. 스크립트는 이 코드로 모든 것이 잘 됐는지 압니다.",
+      "colCode": "코드",
+      "colSens": "의미",
+      "colFaire": "할 일",
+      "sens0": "실행 완료. ‘측정 필요’ 항목이 있어도 마찬가지입니다.",
+      "faire0": "응답을 읽습니다.",
+      "sens1": "내부 오류.",
+      "faire1": "다시 실행합니다. 반복되면 응답을 첨부해 지원팀에 문의합니다.",
+      "sens2": "명령 오류(알 수 없는 옵션, 하위 명령, 항목 또는 페이지), 또는 미리보기 또는 산출근거 PDF 파일이 이미 있음.",
+      "faire2": "철자를 확인하거나 <code>kantibat --help</code>를 실행합니다. 미리보기 또는 산출근거 PDF를 바꾸려면 <code>--remplacer</code>를 붙입니다.",
+      "sens3": "접근 거부: CLI 미활성화, 약관 미동의, 관리자가 금지, 또는 라이선스도 진행 중인 체험도 없음.",
+      "faire3": "메시지를 읽습니다: 무엇이 빠졌는지 알려 줍니다. Kantibat의 설정 → CLI 또는 라이선스에서 해결합니다.",
+      "sens4": "파일 또는 폴더를 찾을 수 없거나 읽을 수 없음.",
+      "faire4": "경로를 확인합니다. 공백이 있으면 따옴표로 감쌉니다.",
+      "iaTitre": "AI 에이전트와 함께",
+      "iaIntro": "터미널에서 명령을 실행할 수 있는 AI 에이전트가 이 작업을 대신할 수 있습니다: Claude Code, Codex, Gemini CLI, Antigravity 등. 어떤 에이전트든 세 단계입니다.",
+      "ia1": "<strong>사용 설명서를 줍니다.</strong> 현장 폴더에서 실행합니다:",
+      "ia1b": "그다음 물량 산출 전에 <code>KANTIBAT.md</code>를 읽으라고 에이전트에게 알려 줍니다. 이 문서에 규칙이 있습니다: 숫자는 항상 Kantibat에서 나오고, ‘측정 필요’는 절대 0이 아닙니다.",
+      "ia2": "<strong>명령을 전체 경로로 줍니다.</strong> 그러면 제3자에게서 받은 폴더에 같은 이름의 파일이 있어도 대신 실행되지 않습니다:",
+      "ia2b": "가장 쉬운 방법: Kantibat → 설정 → CLI에서 이 줄을 복사하세요. Windows 사용자 이름이 이미 들어 있습니다. 아니면 <code>&lt;vous&gt;</code>를 사용자 이름으로 바꿉니다.",
+      "ia3": "<strong>물량 산출을 요청합니다</strong>. 예: “Kantibat으로 Lot-elec 폴더의 모든 도면에서 콘센트를 세어 줘.”",
+      "iaLitTitre": "AI가 개입합니다",
+      "iaLit": "에이전트는 Kantibat의 응답을 읽습니다: 파일 이름, 명칭, 개수. 원격 AI라면 이 정보가 해당 AI 제공자에게 전달됩니다. PC에 설치된 AI(본인의 AI)라면 PC에 남습니다. 어떤 AI도 숫자를 정하지 않습니다: 모든 수량은 계수 엔진에서 나오거나 ‘측정 필요’로 남습니다.",
+      "copier": "복사",
+      "justificatifTitre": "<code>justificatif</code>: 고객에게 전달할 PDF",
+      "justificatif": "이 명령은 도면의 산출근거 PDF를 작성합니다. 센 기호마다 번호 붙은 표시가 있는 주석 도면이 먼저 나오고, 이어서 항목마다 한 줄씩 수량, 단위, 표시 개수가 적힌 수량 내역이 나옵니다. 엔진이 확실하게 셀 수 없는 항목은 ‘측정 필요’로 표시되며 절대 0이 아닙니다.",
+      "justificatifCao": "DWG 또는 DXF 도면에는 <code>--bloc</code>(블록마다 한 번) 또는 <code>--tout</code>(<code>--profil</code>에 <code>elec</code>, <code>cvc</code>, <code>plomberie</code>를 주면 산출 결과를 해당 공종 프로필의 DPGF 행에 맞춥니다)를 사용하며, 둘을 함께 쓸 수는 없습니다. <code>--article</code>과 <code>--page</code>는 쓰지 않습니다. PDF에는 도면 그림이 들어가고 이어서 산출 내역이 나옵니다. 길이는 미터, 면적은 m², 블록은 개수로 표시됩니다. 도면으로 확실히 정할 수 없는 수량은 ‘측정 필요’로 남으며 절대 0이 아닙니다.",
+      "justificatifPropose": "명령이 산출한 표시와 수량은 아무도 검증하지 않았습니다. PDF는 이를 ‘검증 대기 중’으로 표시하고, 어느 것도 합산하지 않으며 ‘합계’ 블록도 넣지 않습니다. 검증과 합계는 Kantibat의 ‘산출근거 내보내기’에서 합니다.",
+      "justificatifRemplacer": "파일이 이미 있으면 명령이 멈춥니다. 바꾸려면 <code>--remplacer</code>를 붙입니다. 파일 이름은 <code>.pdf</code>로 끝나야 합니다. <code>--sortie</code>의 의미는 그대로입니다. JSON 응답을 리디렉션하며 PDF는 해당되지 않습니다.",
+      "justificatifConf": "PDF에는 도면 이미지가 들어갑니다. 파일은 사용자 디스크에 쓰이고 그곳에 남습니다. 온라인 어시스턴트에 넘기거나 어시스턴트가 보여 주려고 읽으면, 도면 이미지가 그 어시스턴트의 제공자에게 전달됩니다.",
+      "suite1": "AI가 명령을 실행하지는 못하지만 MCP를 지원하나요? <a href=\"/mcp/\">MCP로 Kantibat 연결하기</a>를 보세요.",
+      "suite2": "AI가 지켜야 할 규칙과 도면에서 물량표까지의 전체 과정: <a href=\"/piloter-avec-une-ia/\">AI로 Kantibat 조작하기</a>(프랑스어).",
+      "copie": "복사됨",
+      "pied": "© 2026 Kantibat · 웹사이트: GitHub, Inc.(미국 샌프란시스코) 호스팅 · 서비스 및 데이터: OVH SAS 호스팅, 2 rue Kellermann, 59100 Roubaix, 프랑스 · <a href=\"/tarifs/\">요금</a>(프랑스어) · <a href=\"https://api.kantibat.com/connexion\">고객 센터</a>(프랑스어) · <a href=\"/mentions-legales/\">법적 고지</a>(프랑스어)"
+    },
+    "ar": {
+      "retourAccueil": "<span class=\"fleche\" aria-hidden=\"true\">←</span> الرئيسية",
+      "languesAria": "اللغة",
+      "surtitre": "التوثيق — الأتمتة",
+      "titre": "واجهة سطر الأوامر (CLI) في Kantibat",
+      "chapo": "واجهة سطر الأوامر هي الأمر <code>kantibat</code>. يعدّ الرموز على مخططات PDF وDWG وDXF من نافذة طرفية، دون فتح نافذة Kantibat.",
+      "prealTitre": "ما تحتاج إليه",
+      "preal1": "<strong>Kantibat محدَّث</strong>، مثبَّت على جهاز Windows هذا.",
+      "preal2": "<strong>ترخيص، أو فترة تجربة مجانية جارية.</strong>",
+      "preal3": "<strong>تفعيل واجهة سطر الأوامر مرة واحدة</strong>: في Kantibat ← الإعدادات ← CLI، فعِّلها واقبل شروط الاستخدام.",
+      "localTitre": "لا شيء يغادر الجهاز",
+      "local": "يقرأ الأمر مخططاتك على قرصك. لا يتصل بالشبكة أبدًا ولا يستدعي أي ذكاء اصطناعي.",
+      "premierTitre": "استدعاؤك الأول، في 3 خطوات",
+      "etape1": "<strong>فعِّل واجهة سطر الأوامر</strong> في Kantibat ← الإعدادات ← CLI.",
+      "etape2": "<strong>افتح نافذة طرفية جديدة</strong>: PowerShell أو Windows Terminal أو موجّه الأوامر. النافذة المفتوحة قبل التفعيل لا تجد الأمر.",
+      "etape3": "<strong>اطلب مفتاح رموز مخطط</strong>، مع استبدال المسار بمسارك:",
+      "etape3b": "يعرض Kantibat بنود مفتاح الرموز، لكل بند معرّفه: L1، L2… هذا المعرّف هو ما تعطيه بعد ذلك للعدّ.",
+      "commandesTitre": "الأوامر",
+      "commandesIntro": "في نافذة طرفية، يجيب كل أمر بنص مقروء. وإذا قرأه برنامج، أو كُتب في ملف بالخيار <code>--sortie resultat.json</code>، يجيب بصيغة JSON، وهي صيغة يقرؤها البرنامج أو الذكاء الاصطناعي دون خطأ. يفرض <code>--format json</code> أو <code>--format texte</code> إحداهما.",
+      "legendeTitre": "<code>legende</code>: قراءة مفتاح الرموز",
+      "legende": "بنود مفتاح رموز المخطط، لكل بند معرّفه (L1، L2…) وتسميته.",
+      "compterTitre": "<code>compter</code>: عدّ بند",
+      "compter": "عدد بند واحد في صفحة، مع موضع كل رمز معدود. إذا لم يستطع المحرك العدّ بثقة، تكون الإجابة «بحاجة إلى قياس» (à métrer) مع سببها.",
+      "calquesTitre": "<code>calques</code>: قراءة مخطط DWG أو DXF",
+      "calques": "وحدة الرسم والطبقات والكتل في مخطط CAD، مع عدد مرات ظهور كل كتلة. لا يُرجع هذا الأمر أي كمية: شغّله قبل <code>compter</code>.",
+      "compterCaoTitre": "<code>compter --bloc</code>: عدّ كتل مخطط DWG أو DXF",
+      "compterCao": "عدد مرات إدراج كل كتلة مطلوبة، بدقة، مع موضع كل علامة. الكتلة الغائبة عن المخطط «بحاجة إلى قياس» (à métrer)، وليست صفرًا أبدًا.",
+      "compterCaoApercu": "تَرسم الصفحة المكتوبة على جهازك المخطط وعلاماته. وإذا سلّمتها إلى مساعد عبر الإنترنت، فإنها تنقل إليه رسم المخطط.",
+      "metrerTitre": "<code>metrer</code>: قياس أطوال ومساحات مخطط DWG أو DXF",
+      "metrer": "الطول المرسوم لطبقة (بالمتر) مع <code>--calque</code>، ومساحة التهشير في طبقة (بالمتر المربع) مع <code>--surface</code>، وكل كمية معها وحدتها ومصدرها. الطبقة الغائبة أو التي بلا رسم أو بلا تهشير «بحاجة إلى قياس» (à métrer)، وليست صفرًا أبدًا؛ وإذا لم تكن وحدة الرسم معلنة فلا يُرجَع أي متر.",
+      "metrerToutTitre": "<code>metrer --tout</code>: الجرد الكامل بحسب ملف المهنة",
+      "metrerTout": "الجرد الكامل لمخطط CAD: كل الكتل المعدودة، وطول كل طبقة مرسومة، ومساحة كل طبقة مهشَّرة. مع <code>--profil</code> (<code>elec</code> أو <code>cvc</code> أو <code>plomberie</code>) يصبح ما يتعرّف عليه جدول الملف تمامًا سطرًا في DPGF؛ وكل ما عدا ذلك «غير مرتبط» (non rattaché) مع كميته، ولا يوضع أبدًا تحت أقرب سطر. يكون الإجمالي «غير مكتمل، لا يُنقل كما هو إلى DPGF» ما إن يكون سطر «بحاجة إلى قياس» (à métrer) أو مساحة غير مكتملة أو عنصر غير مرتبط؛ ولا يمكن الجمع بين <code>--tout</code> وكل من <code>--calque</code> و<code>--surface</code>.",
+      "dossierTitre": "<code>dossier</code>: حزمة كاملة",
+      "dossier": "مخططات PDF في مجلد (دون مجلداته الفرعية) ومفاتيح رموزها. مع <code>--article</code>، عدد ذلك البند مخططًا مخططًا، والمجموع. إذا بقي مخطط «بحاجة إلى قياس»، يُعلَّم المجموع بأنه ناقص: إنه حد أدنى.",
+      "apercuTitre": "<code>apercu</code>: رؤية ما عُدّ",
+      "apercu": "يكتب صورة المخطط مع إطار مرقَّم على كل رمز معدود. إنها أسرع طريقة للتحقق من عدّ.",
+      "schemaTitre": "<code>schema</code>: صيغة الإجابات",
+      "schema": "مخطط JSON لكل الإجابات، لمن يكتب برنامجًا حول Kantibat.",
+      "commandesAide": "القائمة الكاملة للخيارات: <code>kantibat --help</code>.",
+      "codesTitre": "رموز الخروج",
+      "codesIntro": "ينتهي كل استدعاء برمز. يقرؤه السكربت ليعرف هل جرى كل شيء على ما يرام.",
+      "colCode": "الرمز",
+      "colSens": "معناه",
+      "colFaire": "ما العمل",
+      "sens0": "اكتمل التنفيذ، حتى لو كانت بعض البنود «بحاجة إلى قياس».",
+      "faire0": "اقرأ الإجابة.",
+      "sens1": "خطأ داخلي.",
+      "faire1": "أعد التشغيل. إن تكرر، راسل الدعم مرفقًا الإجابة.",
+      "sens2": "أمر مكتوب خطأ (خيار أو أمر فرعي أو بند أو صفحة غير معروفة)، أو ملف معاينة أو ملف PDF مسوّغ موجود مسبقًا.",
+      "faire2": "تحقق من الكتابة، أو شغّل <code>kantibat --help</code>. لاستبدال معاينة أو ملف PDF مسوّغ، أضف <code>--remplacer</code>.",
+      "sens3": "رُفض الوصول: واجهة سطر الأوامر غير مفعّلة، أو الشروط غير مقبولة، أو حظرها المسؤول، أو لا ترخيص ولا تجربة جارية.",
+      "faire3": "اقرأ الرسالة: فهي تقول ما الناقص. عالجه في Kantibat، الإعدادات ← CLI أو الترخيص.",
+      "sens4": "ملف أو مجلد غير موجود أو غير قابل للقراءة.",
+      "faire4": "تحقق من المسار. إن احتوى على مسافات، ضعه بين علامتي اقتباس.",
+      "iaTitre": "مع وكيل ذكاء اصطناعي",
+      "iaIntro": "وكيل ذكاء اصطناعي يعرف تشغيل أمر في نافذة طرفية يمكنه القيام بهذا العمل عنك: Claude Code أو Codex أو Gemini CLI أو Antigravity أو غيرها. ثلاث خطوات، أيًّا كان الوكيل.",
+      "ia1": "<strong>أعطه دليل الاستخدام.</strong> في مجلد المشروع، شغّل:",
+      "ia1b": "ثم اطلب من الوكيل قراءة <code>KANTIBAT.md</code> قبل أي حصر كميات. يحمل هذا النص القواعد: الرقم يأتي دائمًا من Kantibat، و«بحاجة إلى قياس» ليست صفرًا أبدًا.",
+      "ia2": "<strong>أعطه الأمر بمساره الكامل.</strong> هكذا لا يُشغَّل مكانه أبدًا ملف بالاسم نفسه موضوع في مجلد مستلَم من طرف ثالث:",
+      "ia2b": "الأسهل: انسخ هذا السطر من Kantibat ← الإعدادات ← CLI، ففيه اسم مستخدم Windows الخاص بك. وإلا فاستبدل <code>&lt;vous&gt;</code> به.",
+      "ia3": "<strong>اطلب منه حصر الكميات</strong>، مثلًا: «باستخدام Kantibat، عُدّ المقابس في كل مخططات المجلد Lot-elec».",
+      "iaLitTitre": "يتدخّل ذكاء اصطناعي",
+      "iaLit": "يقرأ الوكيل إجابات Kantibat: أسماء الملفات والتسميات والأعداد. مع ذكاء اصطناعي بعيد، تذهب هذه العناصر إلى مزوّده. مع ذكاء اصطناعي مثبّت على جهازك، أي ذكائك الخاص، تبقى على الجهاز. لا يحدد أي ذكاء اصطناعي رقمًا: كل كمية تأتي من محرك العدّ، أو تبقى «بحاجة إلى قياس».",
+      "copier": "نسخ",
+      "justificatifTitre": "<code>justificatif</code>: ملف PDF لتسليمه إلى العميل",
+      "justificatif": "يكتب الأمر ملف PDF المسوّغ لمخطط: المخطط المؤشَّر عليه مع علامة مرقَّمة على كل رمز معدود، ثم تفصيل الكميات، سطر لكل بند مع كميته ووحدته وعدد علاماته. البند الذي لا يستطيع المحرك عدّه بثقة يكون «بحاجة إلى قياس»، وليس صفرًا أبدًا.",
+      "justificatifCao": "بالنسبة إلى مخطط DWG أو DXF، حدّد <code>--bloc</code> (مرة لكل كتلة) أو <code>--tout</code> (مع <code>--profil</code> بقيمة <code>elec</code> أو <code>cvc</code> أو <code>plomberie</code> لربط الحصر ببنود DPGF لملف حرفة)، ولا تجمع بينهما أبدًا؛ لا يُستخدم <code>--article</code> ولا <code>--page</code> هنا. يحمل ملف PDF رسم المخطط ثم الحصر: الأطوال بالأمتار والمساحات بالمتر المربع والكتل بالوحدات. الكمية التي لا يتيح الرسم تحديدها بثقة تبقى «بحاجة إلى قياس»، وليست صفرًا أبدًا.",
+      "justificatifPropose": "العلامات والكميات التي يحصرها الأمر لم يعتمدها أحد: يُشير ملف PDF إليها بعبارة «في انتظار الاعتماد»، ولا يجمع أيًّا منها، ولا يتضمن كتلة «الإجماليات». يبقى الاعتماد والإجماليات داخل Kantibat، عبر «تصدير المسوّغ».",
+      "justificatifRemplacer": "إذا كان الملف موجودًا، يتوقف الأمر: أضف <code>--remplacer</code> لاستبداله. يجب أن ينتهي اسم الملف بـ <code>.pdf</code>. يحتفظ <code>--sortie</code> بمعناه: فهو يعيد توجيه إجابة JSON، لا ملف PDF.",
+      "justificatifConf": "يحتوي ملف PDF على صورة المخطط. يُكتب على قرصك ويبقى فيه. وإذا سلّمته إلى مساعد عبر الإنترنت، أو قرأه ليعرضه عليك، فإنه ينقل صورة المخطط إلى مزوّده.",
+      "suite1": "ذكاؤك الاصطناعي لا يشغّل الأوامر لكنه يقبل MCP؟ انظر <a href=\"/mcp/\">ربط Kantibat عبر MCP</a>.",
+      "suite2": "القواعد التي يجب أن يلتزم بها الذكاء الاصطناعي، والمسار من المخطط إلى جدول الكميات: <a href=\"/piloter-avec-une-ia/\">قيادة Kantibat بالذكاء الاصطناعي</a> (بالفرنسية).",
+      "copie": "تم النسخ",
+      "pied": "© 2026 Kantibat · استضافة الموقع لدى GitHub, Inc.، سان فرانسيسكو، الولايات المتحدة · استضافة الخدمة والبيانات لدى OVH SAS، 2 rue Kellermann, 59100 Roubaix، فرنسا · <a href=\"/tarifs/\">الأسعار</a> (بالفرنسية) · <a href=\"https://api.kantibat.com/connexion\">مساحة العميل</a> (بالفرنسية) · <a href=\"/mentions-legales/\">إشعار قانوني</a> (بالفرنسية)"
+    }
+  };
+  var HORS_DOM = {"copie":"Copié"};
+  var outil = null;
+  function demarrer() { outil = window.KantibatLangue.init(TRADUCTIONS, HORS_DOM); }
+  if (window.KantibatLangue) { demarrer(); }
+  else { document.addEventListener("DOMContentLoaded", demarrer); }
+
+  // « Copier » : le bouton n'existe qu'avec le script. Sans presse-papiers, le
+  // texte du bloc est sélectionné, prêt pour Ctrl+C.
+  function selectionner(code) {
+    var plage = document.createRange();
+    plage.selectNodeContents(code);
+    var sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(plage);
+  }
+  document.querySelectorAll(".bouton-copier").forEach(function (bouton) {
+    bouton.hidden = false;
+    bouton.addEventListener("click", function () {
+      var code = bouton.parentNode.querySelector("code");
+      var texte = code.textContent;
+      function fait() {
+        var avant = bouton.textContent;
+        bouton.textContent = outil ? outil.mot("copie") : HORS_DOM.copie;
+        setTimeout(function () { bouton.textContent = avant; }, 1600);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(texte).then(fait, function () { selectionner(code); });
+      } else {
+        selectionner(code);
+      }
+    });
+  });
+})();
+</script>
+
+</body>
+</html>

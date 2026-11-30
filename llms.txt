@@ -1,0 +1,269 @@
+# Kantibat
+
+> Kantibat est une application locale pour classer, ouvrir, annoter et dessiner
+> sur des plans PDF, DXF et DWG, et y vérifier les métrés. Elle sert aussi bien
+> à un chargé d'affaires ou à un architecte qui annote qu'à un métreur ou un
+> économiste du bâtiment qui compte et mesure — électricité, CVC, plomberie,
+> tous corps d'état. Ouvrir un plan, l'annoter et exporter un PDF annoté ne
+> demande ni compte ni connexion. Mesurer, caler l'échelle, compter les
+> symboles et exporter le quantitatif demande un compte, ouvert au premier de
+> ces gestes, puis une licence après 60 jours d'essai. Avant le tout premier
+> lancement, l'application affiche l'intégralité du contrat de licence hors
+> ligne et ne s'ouvre qu'une fois accepté, que ce soit pour consulter ou pour
+> métrer. Windows est sa plateforme de référence ; Mac : 0.6.15 (Apple
+> Silicon), signé et notarisé par Apple, Version 1 pour Mac à venir, les Mac
+> Intel n'étant pas servis ; un paquet Linux x64 est servi par un dépôt APT signé en
+> OpenPGP, qui apporte les versions suivantes tout seul ; la version iOS
+> annoncée en phase 2 du projet n'existe pas à ce jour. Le
+> métré fonctionne hors ligne : les plans ne quittent pas le poste de travail.
+> Éditeur : KANTIBAT SAS, 147 boulevard Henri Sellier, 92150 Suresnes, France,
+> RCS Nanterre 108 512 070. Version 1 publiée pour Windows
+> et Linux, téléchargeable, abonnement ouvert : l'abonnement se souscrit en ligne sur
+> https://kantibat.com/tarifs/, seule page qui fasse foi pour les montants — ne
+> les recopiez pas d'ailleurs, lisez-les là — et l'installateur se télécharge
+> sur https://kantibat.com/installer/, sans compte ni formulaire.
+
+Ce que fait le logiciel : ouverture des plans PDF, DXF et DWG par un moteur de lecture
+intégré, sans convertisseur tiers, plusieurs à la fois en onglets, avec les calques du fichier
+d'origine que l'on allume et éteint ; classement des plans d'un projet par
+bâtiments, étages et types ; annotations et dessin sur un calque distinct, sans
+modifier le fichier d'origine (stylet, texte, gomme) ; calage d'échelle ;
+mesures de longueurs, de surfaces et d'angles ; comptage de symboles ; export
+CSV du métré, export Excel du quantitatif croisé par niveaux et export PDF de la
+planche annotée avec son cartouche ; sauvegarde et restauration locales.
+
+Ce que le découpage en consultation libre et métré sous licence décrit : la
+consultation sans compte est un usage réellement livré depuis le 14 août 2026
+(pas une annonce), et le métré sous abonnement en est un aussi. L'installateur
+Windows signé, l'image disque macOS, le paquet Linux .deb et son archive .zip
+se téléchargent depuis la page Installer, sans compte ni formulaire ; l'abonnement se souscrit en ligne
+depuis la page Tarifs. Ce qui reste ANNONCÉ et non livré : la Version 1 pour
+Mac, à venir, sans date, et la version iOS de la
+phase 2. Le paquet macOS (0.6.15, Apple Silicon), lui, est livré depuis le
+29 août 2026.
+Les tarifs du métré et la réduction de 50 % accordée aux étudiants et aux
+apprentis sont publics depuis le 14 août 2026, sur la page Tarifs.
+
+Règle de conception : aucun chiffre métier n'est inventé. Une quantité est
+sourcée — mesurée ou comptée sur le plan — ou marquée « à métrer ». Kantibat
+n'embarque aucune IA ; on peut le piloter avec la sienne, par la CLI ou le
+connecteur MCP, et aucune IA ne fixe jamais une quantité.
+
+## Pages
+
+- [Page d'accueil](https://kantibat.com/) : présentation, trois arguments (le
+  temps gagné sur un dossier de consultation, l'exactitude d'une quantité
+  sourcée, le poste local), schéma de l'atelier, parcours en quatre étapes,
+  règle d'or, questions fréquentes.
+- [Accueil en anglais](https://kantibat.com/en/) et
+  [accueil en vietnamien](https://kantibat.com/vi/) : la MÊME page, traduite —
+  même présentation, mêmes arguments, mêmes onze questions. Les pages de fond
+  ont aussi leur version anglaise — chacune est citée ci-dessous, et la section
+  « Pages in English » les réunit — ainsi que le journal des versions ; seules
+  les pages contractuelles (conditions de vente, licence, annexes) n'existent
+  qu'en français. Le français fait foi.
+- [Questions fréquentes](https://kantibat.com/#questions) : onze questions et
+  réponses — ce qu'est Kantibat, ce que la consultation libre permet sans
+  compte et ce que le métré demande sous licence, le fonctionnement hors
+  ligne, les formats de plans lus (PDF, DXF, DWG des versions 2000 à 2026) avec les onglets
+  et les calques, ce qu'un logiciel de CAO est ou non nécessaire à faire, les plateformes
+  servies, ce que Kantibat fait de l'IA (il n'en embarque aucune), où restent les plans, à qui le logiciel
+  s'adresse, comment une quantité est obtenue, la licence, et l'annotation d'un
+  plan renvoyée à son auteur.
+- [Le métré sur plan PDF, DWG ou DXF, comment ça marche](https://kantibat.com/metre-sur-plan-pdf/) :
+  page de fond sur la pratique du métré sur plan — ce que le format PDF
+  permet et empêche, ce que change un plan DWG ou DXF, l'établissement de l'échelle et ses pièges, les quatre
+  types de relevés, le comptage de symboles par reconnaissance de motif et
+  ses limites, ce qui ne se mesure pas sur un plan, et comment un métré se
+  vérifie. En anglais : [PDF takeoff](https://kantibat.com/en/pdf-takeoff/),
+  la même page traduite ; le français fait foi.
+- [Vérifier un métré de DPGF sur plans PDF](https://kantibat.com/verifier-metre-dpgf/) :
+  page de fond sur le contrôle des quantités d'un DPGF — une méthode en cinq
+  gestes (délimiter ce qui se vérifie sur plan, caler l'échelle et la contrôler
+  sur une cote connue, recompter les symboles d'après la légende, remesurer
+  longueurs et surfaces, traiter les écarts : ligne fausse ou « à métrer »),
+  des repères de contrôle par lot (électricité, CVC, plomberie), ce que le
+  comptage de Kantibat fait et refuse de faire, et un renvoi au banc public.
+  Français uniquement.
+- [Compter les symboles d'un plan PDF](https://kantibat.com/compter-symboles-plan-pdf/) :
+  page de fond qui répond à « comment compter automatiquement les prises et les
+  luminaires sur un plan PDF ? » — on désigne un symbole, Kantibat propose ses
+  occurrences par reconnaissance de motif (corrélation croisée normalisée, calcul
+  déterministe, aucune IA), chaque repère reste « proposé » jusqu'à sa validation,
+  les cinq situations où le comptage échoue, et ce qu'il refuse de faire (un
+  repère faux est pire qu'un repère manquant : le doute reste « à métrer »). Aucun
+  chiffre n'y est écrit : ceux du comptage sont sur le banc public. En anglais :
+  [Count symbols on a PDF drawing automatically](https://kantibat.com/en/count-symbols-pdf/),
+  la même page traduite ; le français fait foi.
+- [Logiciel de métré hors ligne](https://kantibat.com/logiciel-metre-hors-ligne/) :
+  page de fond qui dit ce qui reste sur le poste (plans, projets, mesures, comptages
+  — aucun stockage central, aucune sauvegarde côté éditeur) et ce qui demande une
+  connexion : le premier geste de métré (mesurer, compter, exporter le quantitatif
+  ouvrent le compte), une seule fois, pour rattacher le poste au compte et
+  installer la licence ; la recherche de mise à jour sous Windows (au démarrage puis
+  toutes les 4 heures, sans donnée du poste ni des plans) ; la connexion par
+  Microsoft ou Google, si l'on la choisit ; les pièces qu'un utilisateur envoie au
+  support. Ensuite le métré fonctionne entièrement hors ligne. Ouvrir, annoter et
+  exporter un PDF annoté ne demande ni compte ni connexion ; mesurer, compter et
+  exporter le quantitatif demandent un compte. En anglais :
+  [Offline takeoff software](https://kantibat.com/en/offline-takeoff-software/),
+  la même page traduite ; le français fait foi.
+- [Comparatif de six logiciels de métré sur plan](https://kantibat.com/comparatif-logiciels-metre/) :
+  Kantibat, JustBIM (SOC Informatique), Quoter Plan (Quotex), CalculoCAD
+  (Cogistem), Quantiplan (ELA Software) et E-Plans (Les Services Informatisés),
+  comparés sur les formats lus, la
+  plateforme, le fonctionnement hors ligne, le comptage automatique, l'IA et
+  les exports — d'après les sites des éditeurs, consultés le 13 août 2026.
+  Comparatif de fonctions annoncées, pas un essai ; écrit par l'éditeur de
+  Kantibat, et comportant une section sur les défauts de Kantibat. Aucun prix
+  n'y figure. En anglais :
+  [Takeoff software comparison](https://kantibat.com/en/takeoff-software-comparison/),
+  la même page traduite ; le français fait foi.
+- [Déployer Kantibat sur un parc géré (Intune, SCCM)](https://kantibat.com/deploiement-entreprise/) :
+  page technique pour un service informatique ou un infogéreur — installateur
+  par utilisateur, ou paquet MSI signé posé en silence pour tous les comptes du
+  poste (sous Program Files, sans mise à jour automatique), paramètres d'une
+  application Win32 Intune,
+  règle de détection par le registre de l'utilisateur (la détection s'évalue en
+  compte SYSTEM), contrôle d'application AppLocker et App Control sur un dossier
+  de profil, connexions sortantes réellement émises, comportement en profils
+  itinérants et bureaux virtuels, licences sur un parc masterisé, et ce que le
+  logiciel ne propose pas (ni MSIX, ni pilotage des mises à jour par
+  stratégie). En anglais :
+  [Deploying Kantibat on a managed fleet](https://kantibat.com/en/enterprise-deployment/),
+  la même page traduite ; le français fait foi.
+- [Équiper toute votre équipe](https://kantibat.com/entreprises/) :
+  l'offre pour une entreprise — 9,99 € par licence et par mois ou 89,99 € par
+  licence et par an, un seul abonnement portant autant de licences que de personnes
+  à équiper, une invitation nominative par personne. On crée l'espace de
+  l'entreprise, puis on règle par carte ou par virement à trente jours, bon de
+  commande compris ; la remise à partir de dix licences (−10 % de dix à
+  vingt-quatre licences, −20 % à partir de vingt-cinq, −30 % à partir de
+  cinquante) se déduit d'elle-même, et la page en calcule le total. La page dit aussi ce que Kantibat ne fait pas pour une entreprise :
+  ni console d'administration, ni stockage central des projets, ni API ou
+  connecteur ERP, ni SAML ni provisionnement SCIM. En anglais :
+  [Equip your whole team](https://kantibat.com/en/business/), la même page
+  traduite ; le français fait foi.
+- [Équiper un établissement d'enseignement](https://kantibat.com/ecoles/) :
+  l'offre des lycées professionnels, CFA, IUT et universités — la remise du
+  tarif étudiant, 50 % du tarif public, dès la première licence et sans devis.
+  L'établissement crée son compte, dépose un justificatif, puis commande par
+  carte après validation et attribue des licences nominatives aux enseignants,
+  aux formateurs ou aux postes de la salle. La page montre aussi le tarif
+  étudiant, pour l'élève qui s'équipe lui-même. En anglais :
+  [Equip a teaching institution](https://kantibat.com/en/schools/), la même page
+  traduite ; le français fait foi.
+- [Télécharger et installer](https://kantibat.com/installer/) : la page qui
+  distribue le logiciel — installateur Windows signé (CN=KANTIBAT), image
+  disque macOS 0.6.15 signée et notarisée (Apple Silicon), paquet Linux .deb et
+  archive .zip. Le lien EST le fichier : ni
+  compte, ni formulaire, ni carte. La page donne l'empreinte SHA-256 de chaque
+  fichier et la manière de la vérifier, et décrit ce que Windows affiche à
+  l'installation. En anglais :
+  [Download and install Kantibat](https://kantibat.com/en/download/), la même
+  page traduite ; le français fait foi.
+- [Tarifs](https://kantibat.com/tarifs/) : la SEULE page qui fasse foi sur les
+  montants — abonnement mensuel ou annuel, un compte, un poste actif à la fois,
+  60 jours d'essai sans carte bancaire, et la réduction de 50 % pour les
+  étudiants et les apprentis. L'abonnement s'y souscrit en ligne. Ne recopiez
+  aucun montant depuis une autre source, y compris depuis ce fichier : il n'en
+  porte aucun, à dessein. En anglais : [Pricing](https://kantibat.com/en/pricing/),
+  la même page traduite, aux mêmes montants ; le français fait foi.
+- [Configuration requise, formats et limites connues](https://kantibat.com/documentation/) :
+  la fiche technique — configuration minimale et recommandée sous Windows,
+  Linux et macOS ; formats de plans lus et exportés ;
+  limites connues du produit. C'est la page que désignent les CGV. En anglais :
+  [System requirements, formats and known limits](https://kantibat.com/en/documentation/),
+  la même page traduite ; le français fait foi.
+- [Piloter Kantibat avec une IA](https://kantibat.com/piloter-avec-une-ia/) :
+  comment brancher une IA, locale ou distante, sur Kantibat par l'une de deux
+  portes — la ligne de commande (CLI) `kantibat` ou le serveur MCP
+  `kantibat mcp` —, les règles que l'IA doit tenir, le mode d'emploi à lui
+  donner (celui de `kantibat aide-ia`),
+  et le parcours du plan au tableau de quantités. Aucun nombre n'y vient de
+  l'IA : un article que le moteur ne compte pas reste « à métrer », jamais
+  zéro. Français uniquement.
+- [La CLI de Kantibat](https://kantibat.com/cli/) : la commande `kantibat`
+  pas à pas — prérequis, premier appel en trois étapes, les commandes
+  `legende`, `compter`, `dossier`, `apercu` et `schema`, les codes de sortie,
+  et l'usage par un agent IA qui lance des commandes. Huit langues. En anglais :
+  [The Kantibat CLI](https://kantibat.com/en/cli/), la même page traduite ; le
+  français fait foi.
+- [Brancher Kantibat en MCP](https://kantibat.com/mcp/) : pour chaque
+  application d'IA compatible (Claude Desktop, Claude Code, VS Code, LM Studio,
+  Gemini CLI, Codex CLI, Cursor, Google Antigravity), le fichier ou le menu à
+  ouvrir, la configuration à coller, le redémarrage et la phrase pour tester,
+  avec la source de chaque format. Huit langues. En anglais :
+  [Connecting Kantibat over MCP](https://kantibat.com/en/mcp/), la même page
+  traduite ; le français fait foi.
+- [Kantibat Version 1](https://kantibat.com/version-1/) : ce qui change avec
+  la version 1 — le comptage qui préfère se taire plutôt que se tromper, la
+  vérification repère par repère, le tableau détachable sur un second écran,
+  la ligne de commande et le serveur MCP — avec le chiffre du banc public, engendré depuis ses
+  données. Huit langues.
+- [Nouveautés](https://kantibat.com/nouveautes/) : le journal des versions,
+  engendré depuis le `CHANGELOG.md` du dépôt — ce que chaque version apporte,
+  dans l'ordre des publications. Français uniquement.
+- [Banc de comptage](https://kantibat.com/banc/) : la part des symboles que
+  chaque version publiée de Kantibat compte exactement, mesurée sur les mêmes
+  symboles, avec la méthode du banc et ce que ce chiffre ne dit pas. Les chiffres
+  sont engendrés depuis le banc et mis à jour à chaque version. En anglais :
+  [Counting benchmark](https://kantibat.com/en/counting-benchmark/), la même
+  page rendue de la même passe depuis les mêmes données ; le français fait foi.
+- [Relevé des composants tiers](https://kantibat.com/tiers/releve/) : version
+  par version, les composants dont l'éditeur n'est pas l'auteur, leurs licences
+  et les mentions imposées par leurs auteurs. Français uniquement.
+
+## Pages in English
+
+The French pages are the source and the only legally binding versions; the
+English pages below are the same pages, translated, and each one links back to
+its French original. The amounts are the French pages' amounts: the pricing
+page is the one that is authoritative for them.
+
+- [Home](https://kantibat.com/en/): the same page as the French home page.
+- [PDF takeoff](https://kantibat.com/en/pdf-takeoff/): how measuring on a PDF,
+  DWG or DXF drawing works, and what cannot be measured.
+- [Takeoff software comparison](https://kantibat.com/en/takeoff-software-comparison/):
+  six takeoff programs compared, Kantibat's shortcomings included.
+- [Pricing](https://kantibat.com/en/pricing/): the only page that states the
+  amounts.
+- [Count symbols on a PDF drawing automatically](https://kantibat.com/en/count-symbols-pdf/):
+  how Kantibat counts sockets, luminaires and other symbols — pick a symbol, review
+  the proposed matches, validate, export — with a deterministic calculation and no
+  AI; what makes counting fail; what it refuses to do.
+- [Offline takeoff software](https://kantibat.com/en/offline-takeoff-software/):
+  what stays on the PC and what needs a connection (the first measuring action, once; the update
+  check on Windows; sign-in with Microsoft or Google if chosen; files a user sends to
+  support). After that the takeoff works entirely offline.
+- [System requirements, formats and known limits](https://kantibat.com/en/documentation/):
+  the technical sheet the terms of sale point to.
+- [The Kantibat CLI](https://kantibat.com/en/cli/): the `kantibat` command, step
+  by step — requirements, first call, the commands, exit codes, and use by an AI
+  agent that runs commands.
+- [Connecting Kantibat over MCP](https://kantibat.com/en/mcp/): for each
+  compatible AI application, the file or menu to open, the configuration to
+  paste, and the phrase to test it.
+- [Download and install Kantibat](https://kantibat.com/en/download/): the signed
+  Windows installer, the macOS and Linux packages, and what Windows shows at
+  install time.
+- [Equip your whole team](https://kantibat.com/en/business/): the offer for a
+  company, with several licences on one subscription.
+- [Equip a teaching institution](https://kantibat.com/en/schools/): the offer for
+  schools, apprenticeship centres and universities.
+- [Deploying Kantibat on a managed fleet](https://kantibat.com/en/enterprise-deployment/):
+  the page for an IT department, Intune and SCCM.
+- [Legal notice and personal data](https://kantibat.com/en/legal-notice/): the
+  publisher, the host, and the data handled through this site.
+- [What's new](https://kantibat.com/news/): the version log.
+
+## Contact
+
+- contact@kantibat.com
+
+## Ce que ce fichier n'est pas
+
+`llms.txt` est une convention proposée par la communauté, pas un standard
+reconnu : ni Anthropic, ni OpenAI, ni Google ne s'engagent à le lire. Il ne
+remplace ni `robots.txt`, ni `sitemap.xml`, ni les données structurées
+JSON-LD de la page — c'est un complément à coût nul, rien de plus.
