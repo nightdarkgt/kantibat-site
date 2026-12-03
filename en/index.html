@@ -702,7 +702,7 @@
      119 px, et le titre à 224. Mesuré, pas estimé.
 
      ❶ LE BADGE D'ÉTAT SORT, et ce qui se perd est nommé : « Version 1 en
-     préparation » n'est pas ce que dit le surtitre du héros — « Bêta 1.0.8,
+     préparation » n'est pas ce que dit le surtitre du héros — « Bêta 1.0.9,
      disponible maintenant » —, et les deux se lisaient à 46 px d'écart.
      C'est la ligne que la piste choisie sacrifie ; au-dessus de 30rem elle
      revient intacte, à sa place.
@@ -1345,6 +1345,40 @@
   }
   .etape-texte { margin: 0; color: var(--encre-2); font-size: 1.05rem; }
 
+  /* ── Avis clients ────────────────────────────────────────────────────
+     Les notes et les nombres d'avis que des plateformes TIERCES publient
+     (décision C313a). Rangées sur filets, comme la FAQ : aucune carte. La note
+     se lit sur une ligne de cote (le signe du héros), jamais en étoiles. */
+  .avis-vide {
+    max-width: 44rem; margin: 0 auto; padding: 1.5rem 1.4rem;
+    border: 1px dashed var(--filet-fort); border-radius: 8px; background: var(--papier);
+  }
+  .avis-vide[hidden], .avis-liste[hidden], .avis-liens[hidden] { display: none; }
+  .avis-vide-titre { font-family: var(--titre); font-weight: 700; font-size: 1.55rem; line-height: 1.15; margin: 0 0 .5rem; }
+  .avis-vide p { margin: 0 0 .7rem; color: var(--encre-2); font-size: 1.05rem; }
+  .avis-vide p:last-child { margin-bottom: 0; }
+  .avis-liens { display: flex; flex-wrap: wrap; gap: .4rem 1.6rem; font-weight: 600; font-size: .98rem; }
+  .avis-liste { max-width: 50rem; margin: 0 auto; }
+  .avis-plateforme { padding: 1.3rem 0 1.4rem; border-top: 1px solid var(--filet); display: grid; gap: .55rem; }
+  .avis-plateforme-nom { font-family: var(--titre); font-weight: 700; font-size: 1.45rem; line-height: 1.1; margin: 0; }
+  .avis-ligne { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem 1.1rem; }
+  .avis-nombre { font-weight: 600; }
+  .avis-releve { font-family: var(--releve); font-size: .75rem; letter-spacing: .02em; color: var(--graphite); }
+  .avis-note { display: inline-flex; align-items: center; gap: .6rem; }
+  .avis-note b { font-family: var(--releve); font-weight: 400; font-size: .84rem; letter-spacing: .04em; color: var(--encre); white-space: nowrap; }
+  .avis-piste { position: relative; width: 5.6rem; height: .75rem; flex: none;
+    border-inline: 1.5px solid var(--encre);
+    background: linear-gradient(var(--filet-fort), var(--filet-fort)) center / 100% 1px no-repeat; }
+  .avis-piste::after { content: ""; position: absolute; inset: 0;
+    background: repeating-linear-gradient(90deg, transparent 0 calc(20% - 1px), var(--filet-fort) calc(20% - 1px) 20%); }
+  .avis-piste i { position: absolute; inset-inline-start: 0; top: 50%; height: 3px; transform: translateY(-50%); background: var(--cote); z-index: 1; }
+  .avis-extraits { display: grid; gap: .9rem; margin: .4rem 0 .2rem; }
+  .avis-extrait { margin: 0; padding: .2rem 0 .2rem 1rem; border-inline-start: 3px solid var(--filet-fort); display: grid; gap: .35rem; }
+  .avis-extrait blockquote { margin: 0; color: var(--encre-2); font-size: 1.05rem; max-width: 62ch; white-space: pre-line; overflow-wrap: anywhere; }
+  .avis-mention { margin: 0; font-size: .88rem; color: var(--graphite); }
+  .avis-methode { max-width: 50rem; margin: 1.8rem auto 0; padding-top: 1.1rem; border-top: 1px solid var(--filet); font-size: .95rem; color: var(--encre-2); }
+  .avis-methode strong { color: var(--encre); }
+
   /* ── Règle d'or ──────────────────────────────────────────────────────── */
   .regle { text-align: center; }
   .regle::before {
@@ -1723,7 +1757,7 @@
                étant le repère qu'il cherche, dans la langue de la page. La
                laisser sur le numéro de /installer/ : `site-version-annoncee.test.ts`
                le tient, huit langues comprises. -->
-          <p class="hero-version"><span data-t="versionCourante">Version 1.0.8 · Windows and Linux</span> <span data-t="nouveauCli" data-t-html="1">New: <a href="/en/cli/">CLI</a> and <a href="/en/mcp/">MCP</a></span> <a href="/version-1/" data-t="appelV1">What changes with V1 →</a></p>
+          <p class="hero-version"><span data-t="versionCourante">Version 1.0.9 · Windows and Linux</span> <span data-t="nouveauCli" data-t-html="1">New: <a href="/en/cli/">CLI</a> and <a href="/en/mcp/">MCP</a></span> <a href="/version-1/" data-t="appelV1">What changes with V1 →</a></p>
 
           <!-- Quatre gages, à la place où les pages concurrentes posent des
                logos de clients. Aucun n'est nouveau : les quatre sont dits
@@ -1977,6 +2011,54 @@
         </blockquote>
         <p data-t="regleTexte">This is the rule that holds the product together: where a talkative tool would give a plausible number, Kantibat says what it does not know. You remain solely responsible for the quantities carried into your contractual documents.</p>
       </div>
+    </section>
+
+    <!-- ── Avis clients (F2413) ──────────────────────────────────────────
+         DÉCISION DE L'ÉDITEUR C313a (2026-12-02), qui remplace C309b : Kantibat
+         ne recueille ni ne modère aucun avis sur son site, et n'appelle plus
+         `/avis.json`. La section affiche ce que des plateformes TIERCES publient
+         (Capterra, G2, Google) : leur note, leur nombre d'avis, la date du
+         relevé et le lien de la fiche, rien d'autre. Aucun script tiers, aucune
+         requête au chargement : les données sont le bloc JSON ci-dessous,
+         remplies à la main.
+
+         ⛔ PAS D'EXTRAIT RECOPIÉ, SAUF DE CAPTERRA ET À SES CONDITIONS. Celles de G2
+         n'ont pas pu être lues (note, nombre et lien seulement) ; celles de Google
+         ne disent ni oui ni non (un seul mécanisme officiel : le lien direct vers
+         l'avis). Pour Capterra seulement, le chef d'orchestre a relayé sa
+         politique de contenus (capterra.fr/legal/content-policy), que la session
+         n'a PAS pu relire elle-même : attribution à Capterra, avis de moins de
+         12 mois, texte verbatim et en entier, lien vers l'avis, mention
+         obligatoire, jamais l'avis d'un concurrent ni contre un concurrent.
+         `site-avis-clients` refuse tout autre extrait, et tout nom d'auteur.
+
+         Sans aucune donnée : l'état « aucun avis » ci-dessous, écrit dans le
+         HTML pour que la page reste vraie sans JavaScript. Une plateforme dont
+         on n'a que le lien « donner un avis » ne donne lieu qu'à ce lien. Jamais
+         de note sans fiche, jamais de moyenne calculée ici, jamais d'étoiles. -->
+    <section class="section" id="avis" aria-labelledby="avis-titre">
+      <h2 class="intitule" id="avis-titre" data-t="avisTitre">Customer reviews</h2>
+      <div class="avis-vide" id="avis-vide">
+        <h3 class="avis-vide-titre" data-t="avisVideTitre">No reviews published yet.</h3>
+        <p data-t="avisVideTexte">Kantibat shows only the ratings and review counts published by independent platforms (Capterra, G2, Google), which collect and verify the reviews. Until there are any, this section shows no rating and no stars.</p>
+        <p><a href="/en/download/" data-t="avisVideLien">Try Kantibat free for 60 days, no credit card</a></p>
+        <p class="avis-liens" id="avis-invites" hidden=""></p>
+      </div>
+      <div class="avis-liste" id="avis-liste" hidden=""></div>
+      <p class="avis-methode" data-t="avisMethode" data-t-html="1"><strong>Where these reviews come from.</strong> They are collected and verified by the platforms named, under their own rules: Kantibat does not moderate them, offers no reward for a review, and negative reviews count in the ratings like any other. Each rating is the platform's own, as of the date shown; Kantibat calculates none. <a href="/avis/">Learn more (in French)</a></p>
+      <!-- Les données, à remplir à la main. `plateformes` : une entrée par plateforme,
+           `{ "nom", "fiche", "donner_avis", "note", "echelle", "nombre_avis", "releve" }`.
+           `fiche` et `donner_avis` sont des adresses https ; `note`, `echelle`, `nombre_avis`
+           (entier d'au moins 1) et `releve` (AAAA-MM-JJ) vont ensemble, et sont ceux que la
+           plateforme affiche le jour du relevé. Sans `note`, la plateforme ne donne lieu qu'au
+           lien « donner un avis ».
+           CAPTERRA SEULEMENT (`"id": "capterra"`) : `conditions` (adresse https de sa politique)
+           et `extraits`, une liste de `{ "texte", "date_avis", "lien", "non_concurrent": true }`,
+           plus `date_experience` si Capterra l'affiche. `texte` est celui de l'avis, VERBATIM et
+           EN ENTIER, sans paraphrase ; `date_avis` a au plus 12 mois à la date du relevé (et la
+           page écarte seule un avis qui dépasse 12 mois à la date du jour) ; `lien` mène à l'avis ;
+           `non_concurrent: true` atteste que l'auteur n'est pas un concurrent. Aucun nom d'auteur. -->
+      <script type="application/json" id="avis-donnees">{"version":1,"plateformes":[]}</script>
     </section>
 
     <!-- ── Questions fréquentes ──────────────────────────────────────────
@@ -2242,7 +2324,7 @@
           "resumePosteIntitule": "Où",
           "resumePosteValeur": "Tout se passe sur votre poste",
           "appel": "Télécharger Kantibat",
-          "versionCourante": "Version 1.0.8 · Windows et Linux",
+          "versionCourante": "Version 1.0.9 · Windows et Linux",
           "nouveauCli": "Nouveau : <a href=\"/cli/\">CLI</a> et <a href=\"/mcp/\">MCP</a>",
           "appelV1": "Ce qui change avec la V1 →",
           "gages": "\n            <li>PDF · DXF · DWG</li>\n            <li>Sans licence CAO</li>\n            <li>Rien ne quitte le poste</li>\n            <li>Consultation gratuite</li>\n          ",
@@ -2288,6 +2370,11 @@
           "regleTitre": "Règle d'or",
           "regleCitation": "« Aucun chiffre métier inventé : une quantité est sourcée — mesurée, comptée — ou marquée à métrer. »",
           "regleTexte": "\n          C'est la règle qui tient le produit : là où un outil bavard donnerait un nombre plausible,\n          Kantibat dit ce qu'il ne sait pas. Vous restez seul responsable des quantités reportées\n          dans vos documents contractuels.\n        ",
+          "avisTitre": "Avis clients",
+          "avisVideTitre": "Aucun avis publié pour l'instant.",
+          "avisVideTexte": "Kantibat n'affiche que les notes et le nombre d'avis publiés par des plateformes indépendantes (Capterra, G2, Google), qui recueillent et vérifient les avis. Tant qu'il n'y en a pas, cette section n'affiche ni note ni étoiles.",
+          "avisVideLien": "Essayer Kantibat 60 jours, sans carte bancaire",
+          "avisMethode": "<strong>D'où viennent ces avis.</strong> Ils sont recueillis et vérifiés par les plateformes citées, selon leurs propres règles : Kantibat ne les modère pas, n'offre aucune contrepartie pour un avis, et les avis négatifs comptent dans les notes comme les autres. Chaque note est celle de la plateforme, relevée à la date indiquée ; Kantibat n'en calcule aucune. <a href=\"/avis/\">En savoir plus</a>",
           "faqTitre": "Questions fréquentes",
           "q1": "Qu'est-ce que Kantibat ?",
           "r1": "Kantibat sert à classer et ouvrir vos plans PDF, DXF et DWG, à les annoter et à dessiner dessus, et à en vérifier le métré — utile à un chargé d'affaires comme à un métreur. Ouvrir un plan, l'annoter et exporter un PDF annoté ne demande ni compte ni connexion. Mesurer, caler l'échelle, compter les symboles et exporter le quantitatif en CSV et en Excel demande un compte, puis une licence après 60 jours d'essai. La version 1 est sortie.",
@@ -2322,7 +2409,19 @@
           "pied": "\n  <div class=\"pied-cols\">\n  <nav aria-labelledby=\"pied-produit\"><h3 id=\"pied-produit\">Produit</h3><ul>\n  <li><a href=\"/metre-sur-plan-pdf/\">Métré sur plan PDF</a></li>\n  <li><a href=\"/nouveautes/\">Nouveautés</a></li>\n  <li><a href=\"/tarifs/\">Tarifs</a></li>\n  <li><a href=\"/documentation/\">Documentation</a></li>\n  </ul></nav>\n  <nav aria-labelledby=\"pied-aide\"><h3 id=\"pied-aide\">Entreprises et aide</h3><ul>\n  <li><a href=\"/entreprises/\">Équiper une équipe</a></li>\n  <li><a href=\"/deploiement-entreprise/\">Déploiement entreprise</a></li>\n  <li><a href=\"/support/\">Support et réversibilité</a></li>\n  <li><a href=\"https://api.kantibat.com/connexion\">Espace client</a></li>\n  </ul></nav>\n  <nav aria-labelledby=\"pied-legal\"><h3 id=\"pied-legal\">Légal</h3><ul>\n  <li><a href=\"/cgv/\">CGV</a></li>\n  <li><a href=\"/cluf/\">CLUF</a></li>\n  <li><a href=\"/confidentialite/\">Confidentialité</a></li>\n  <li><a href=\"/traitement/\">Traitement des données</a></li>\n  <li><a href=\"/transfert/\">Transfert de poste</a></li>\n  <li><a href=\"/tiers/\">Composants tiers</a></li>\n  <li><a href=\"/mentions-legales/\">Mentions légales</a></li>\n  </ul></nav>\n  </div>\n  <p class=\"pied-bas\">© 2026 Kantibat · Site hébergé par GitHub, Inc., San Francisco, États-Unis · Service et données hébergés par OVH SAS, 2 rue Kellermann, 59100 Roubaix, France · Mise à jour septembre 2026</p>\n",
           "languesAria": "Choix de la langue",
           "videoAria": "Regarder la bande-annonce officielle de Kantibat, 3 minutes 26",
-          "coteMesuree": "{n} px · mesuré à l'écran"
+          "coteMesuree": "{n} px · mesuré à l'écran",
+          "avisUn": "1 avis",
+          "avisPlusieurs": "{n} avis",
+          "avisNote": "{note} sur {echelle}",
+          "avisReleve": "relevé le {date}",
+          "avisVoirFiche": "Voir la fiche sur {plateforme}",
+          "avisDonner": "Donnez votre avis sur {plateforme}",
+          "avisClasses": "Classés du plus récent au plus ancien.",
+          "avisPublieSur": "Avis publié sur {plateforme}",
+          "avisDateAvis": "Avis du {date}",
+          "avisExperience": "Date de l'expérience : {date}",
+          "avisLireSur": "Lire l'avis sur {plateforme}",
+          "avisMentionCapterra": "Les avis Capterra reflètent l'opinion subjective d'utilisateurs et ne représentent pas l'avis de Capterra ou de ses affiliés."
     },
     en: {
       etat: "Version 1",
@@ -2335,6 +2434,18 @@
       titre: "Count, measure, draw, sort and annotate on your drawings.",
       coteVide: "— · to be measured",
       coteMesuree: "{n} px · measured on screen",
+      avisUn: "1 review",
+      avisPlusieurs: "{n} reviews",
+      avisNote: "{note} out of {echelle}",
+      avisReleve: "as of {date}",
+      avisVoirFiche: "See the {plateforme} page",
+      avisDonner: "Leave your review on {plateforme}",
+      avisClasses: "Listed from most recent to oldest.",
+      avisPublieSur: "Review published on {plateforme}",
+      avisDateAvis: "Review of {date}",
+      avisExperience: "Date of experience: {date}",
+      avisLireSur: "Read the review on {plateforme}",
+      avisMentionCapterra: "Capterra reviews reflect the subjective opinions of individual users and do not represent the views of Capterra or its affiliates.",
       resumeLegende: "What Kantibat does with your drawings",
       resumePlansIntitule: "Your drawings",
       resumePlansValeur: "PDF, DXF, DWG, scans and photos (TIFF, PNG, JPEG)",
@@ -2350,7 +2461,7 @@
       resumePosteValeur: "Everything happens on your own PC",
       appel: "Download Kantibat",
       appelV1: "What changes with V1 →",
-      versionCourante: "Version 1.0.8 · Windows and Linux",
+      versionCourante: "Version 1.0.9 · Windows and Linux",
       nouveauCli: "New: <a href=\"/en/cli/\">CLI</a> and <a href=\"/en/mcp/\">MCP</a>",
       gages: "<li>PDF · DXF · DWG</li><li>No CAD licence</li><li>Nothing leaves your PC</li><li>Free to browse</li>",
       atout1Titre: "Time",
@@ -2397,6 +2508,11 @@
         + "plausible number, Kantibat says what it does not know. You remain solely responsible for the "
         + "quantities carried into your contractual documents.",
       faqTitre: "Frequently asked questions",
+      avisTitre: "Customer reviews",
+      avisVideTexte: "Kantibat shows only the ratings and review counts published by independent platforms (Capterra, G2, Google), which collect and verify the reviews. Until there are any, this section shows no rating and no stars.",
+      avisMethode: "<strong>Where these reviews come from.</strong> They are collected and verified by the platforms named, under their own rules: Kantibat does not moderate them, offers no reward for a review, and negative reviews count in the ratings like any other. Each rating is the platform's own, as of the date shown; Kantibat calculates none. <a href=\"/avis/\">Learn more (in French)</a>",
+      avisVideTitre: "No reviews published yet.",
+      avisVideLien: "Try Kantibat free for 60 days, no credit card",
       q1: "What is Kantibat?",
       r1: "Kantibat is first a tool to organise and open your PDF, DXF and DWG drawings, annotate them and draw on them, and to check the takeoff — useful for a project manager as much as a quantity surveyor. Opening a drawing, annotating it and exporting an annotated PDF needs no account and no connection. Measuring, calibrating scale, counting symbols and exporting the quantities to CSV and Excel needs an account, then a licence after a 60-day trial. Version 1 is out.",
       q2: "Does Kantibat work offline?",
@@ -2445,6 +2561,18 @@
       titre: "Zählen, messen, zeichnen, ordnen und kommentieren Sie auf Ihren Plänen.",
       coteVide: "— · aufzumessen",
       coteMesuree: "{n} px · am Bildschirm gemessen",
+      avisUn: "1 Bewertung",
+      avisPlusieurs: "{n} Bewertungen",
+      avisNote: "{note} von {echelle}",
+      avisReleve: "Stand: {date}",
+      avisVoirFiche: "{plateforme}-Seite ansehen",
+      avisDonner: "Bewertung auf {plateforme} abgeben",
+      avisClasses: "Vom neuesten zum ältesten sortiert.",
+      avisPublieSur: "Auf {plateforme} veröffentlichte Bewertung",
+      avisDateAvis: "Bewertung vom {date}",
+      avisExperience: "Datum der Erfahrung: {date}",
+      avisLireSur: "Bewertung auf {plateforme} lesen",
+      avisMentionCapterra: "Capterra-Bewertungen geben die subjektive Meinung einzelner Nutzer wieder und stellen nicht die Meinung von Capterra oder seinen Partnerunternehmen dar.",
       resumeLegende: "Was Kantibat mit Ihren Plänen macht",
       resumePlansIntitule: "Ihre Pläne",
       resumePlansValeur: "PDF, DXF, DWG, Scans und Fotos (TIFF, PNG, JPEG)",
@@ -2460,7 +2588,7 @@
       resumePosteValeur: "Alles geschieht auf Ihrem Rechner",
       appel: "Kantibat herunterladen",
       appelV1: "Was sich mit V1 ändert →",
-      versionCourante: "Version 1.0.8 · Windows und Linux",
+      versionCourante: "Version 1.0.9 · Windows und Linux",
       nouveauCli: "Neu: <a href=\"/cli/\">CLI</a> und <a href=\"/mcp/\">MCP</a>",
       gages: "<li>PDF · DXF · DWG</li><li>Ohne CAD-Lizenz</li><li>Nichts verlässt den Rechner</li><li>Ansehen ist kostenlos</li>",
       atout1Titre: "Die Zeit",
@@ -2507,6 +2635,11 @@
         + "plausible Zahl liefern würde, sagt Kantibat, was es nicht weiß. Für die in Ihre "
         + "Vertragsunterlagen übernommenen Mengen bleiben allein Sie verantwortlich.",
       faqTitre: "Häufige Fragen",
+      avisTitre: "Kundenbewertungen",
+      avisVideTexte: "Kantibat zeigt nur die Noten und Bewertungszahlen unabhängiger Plattformen (Capterra, G2, Google), die die Bewertungen sammeln und prüfen. Solange es keine gibt, zeigt dieser Bereich weder eine Note noch Sterne.",
+      avisMethode: "<strong>Woher diese Bewertungen stammen.</strong> Sie werden von den genannten Plattformen nach deren eigenen Regeln gesammelt und geprüft: Kantibat moderiert sie nicht, bietet keine Gegenleistung für eine Bewertung, und negative Bewertungen zählen wie alle anderen in die Noten. Jede Note ist die der Plattform, Stand des angegebenen Datums; Kantibat berechnet keine. <a href=\"/avis/\">Mehr erfahren (auf Französisch)</a>",
+      avisVideTitre: "Noch keine Bewertung veröffentlicht.",
+      avisVideLien: "Kantibat 60 Tage testen, ohne Kreditkarte",
       q1: "Was ist Kantibat?",
       r1: "Kantibat dient zunächst dazu, Ihre PDF-, DXF- und DWG-Pläne zu ordnen und zu öffnen, sie zu kommentieren und darauf zu zeichnen, und die Mengenermittlung zu prüfen — nützlich für einen Bauleiter ebenso wie für einen Mengenermittler. Einen Plan zu öffnen, zu kommentieren und ein kommentiertes PDF zu exportieren setzt weder ein Konto noch eine Verbindung voraus. Messen, den Maßstab kalibrieren, Symbole zählen und die Mengen nach CSV und Excel exportieren setzt ein Konto voraus, danach eine Lizenz nach 60 Tagen Test. Version 1 ist erschienen.",
       q2: "Arbeitet Kantibat offline?",
@@ -2554,6 +2687,18 @@
       titre: "Cuente, mida, dibuje, ordene y anote sobre sus planos.",
       coteVide: "— · por medir",
       coteMesuree: "{n} px · medido en pantalla",
+      avisUn: "1 opinión",
+      avisPlusieurs: "{n} opiniones",
+      avisNote: "{note} sobre {echelle}",
+      avisReleve: "a fecha de {date}",
+      avisVoirFiche: "Ver la ficha en {plateforme}",
+      avisDonner: "Deje su opinión en {plateforme}",
+      avisClasses: "Ordenadas de la más reciente a la más antigua.",
+      avisPublieSur: "Opinión publicada en {plateforme}",
+      avisDateAvis: "Opinión del {date}",
+      avisExperience: "Fecha de la experiencia: {date}",
+      avisLireSur: "Leer la opinión en {plateforme}",
+      avisMentionCapterra: "Las opiniones de Capterra reflejan la opinión subjetiva de los usuarios y no representan la opinión de Capterra ni de sus afiliados.",
       resumeLegende: "Lo que Kantibat hace con sus planos",
       resumePlansIntitule: "Sus planos",
       resumePlansValeur: "PDF, DXF, DWG, escaneados y fotografiados (TIFF, PNG, JPEG)",
@@ -2569,7 +2714,7 @@
       resumePosteValeur: "Todo ocurre en su propio equipo",
       appel: "Descargar Kantibat",
       appelV1: "Qué cambia con la V1 →",
-      versionCourante: "Versión 1.0.8 · Windows y Linux",
+      versionCourante: "Versión 1.0.9 · Windows y Linux",
       nouveauCli: "Nuevo: <a href=\"/cli/\">CLI</a> y <a href=\"/mcp/\">MCP</a>",
       gages: "<li>PDF · DXF · DWG</li><li>Sin licencia CAD</li><li>Nada sale de su equipo</li><li>Consulta gratuita</li>",
       atout1Titre: "El tiempo",
@@ -2616,6 +2761,11 @@
         + "plausible, Kantibat dice lo que no sabe. Usted sigue siendo el único responsable de las "
         + "cantidades trasladadas a sus documentos contractuales.",
       faqTitre: "Preguntas frecuentes",
+      avisTitre: "Opiniones de clientes",
+      avisVideTexte: "Kantibat solo muestra las puntuaciones y el número de opiniones publicados por plataformas independientes (Capterra, G2, Google), que recogen y verifican las opiniones. Mientras no haya ninguna, esta sección no muestra puntuación ni estrellas.",
+      avisMethode: "<strong>De dónde vienen estas opiniones.</strong> Las recogen y verifican las plataformas citadas, según sus propias reglas: Kantibat no las modera, no ofrece ninguna contrapartida por una opinión, y las opiniones negativas cuentan en las puntuaciones como las demás. Cada puntuación es la de la plataforma, a la fecha indicada; Kantibat no calcula ninguna. <a href=\"/avis/\">Más información (en francés)</a>",
+      avisVideTitre: "Aún no hay opiniones publicadas.",
+      avisVideLien: "Probar Kantibat 60 días, sin tarjeta bancaria",
       q1: "¿Qué es Kantibat?",
       r1: "Kantibat sirve ante todo para organizar y abrir sus planos PDF, DXF y DWG, anotarlos y dibujar sobre ellos, y para comprobar la medición — útil tanto para un jefe de obra como para un medidor. Abrir un plano, anotarlo y exportar un PDF anotado no exige cuenta ni conexión. Medir, calibrar la escala, contar símbolos y exportar el cuantitativo a CSV y Excel exige una cuenta, y después una licencia tras 60 días de prueba. La versión 1 ya está disponible.",
       q2: "¿Kantibat funciona sin conexión?",
@@ -2663,6 +2813,18 @@
       titre: "Đếm, đo, vẽ, sắp xếp và ghi chú ngay trên bản vẽ.",
       coteVide: "— · cần đo",
       coteMesuree: "{n} px · đo trên màn hình",
+      avisUn: "1 đánh giá",
+      avisPlusieurs: "{n} đánh giá",
+      avisNote: "{note} trên {echelle}",
+      avisReleve: "tính đến {date}",
+      avisVoirFiche: "Xem trang trên {plateforme}",
+      avisDonner: "Để lại đánh giá trên {plateforme}",
+      avisClasses: "Sắp xếp từ mới nhất đến cũ nhất.",
+      avisPublieSur: "Đánh giá đăng trên {plateforme}",
+      avisDateAvis: "Đánh giá ngày {date}",
+      avisExperience: "Ngày trải nghiệm: {date}",
+      avisLireSur: "Đọc đánh giá trên {plateforme}",
+      avisMentionCapterra: "Các đánh giá trên Capterra phản ánh ý kiến chủ quan của người dùng và không đại diện cho quan điểm của Capterra hoặc các công ty liên kết.",
       resumeLegende: "Kantibat làm gì với bản vẽ của bạn",
       resumePlansIntitule: "Bản vẽ của bạn",
       resumePlansValeur: "PDF, DXF, DWG, bản quét và bản chụp ảnh (TIFF, PNG, JPEG)",
@@ -2678,7 +2840,7 @@
       resumePosteValeur: "Tất cả chạy trên máy của bạn",
       appel: "Tải Kantibat",
       appelV1: "Điều thay đổi với V1 →",
-      versionCourante: "Phiên bản 1.0.8 · Windows và Linux",
+      versionCourante: "Phiên bản 1.0.9 · Windows và Linux",
       nouveauCli: "Mới: <a href=\"/cli/\">CLI</a> và <a href=\"/mcp/\">MCP</a>",
       gages: "<li>PDF · DXF · DWG</li><li>Không cần bản quyền CAD</li><li>Không gì rời khỏi máy</li><li>Xem bản vẽ miễn phí</li>",
       atout1Titre: "Thời gian",
@@ -2725,6 +2887,11 @@
         + "số nghe có lý, Kantibat nói rõ điều nó không biết. Bạn vẫn là người duy nhất chịu trách "
         + "nhiệm về khối lượng ghi vào hồ sơ hợp đồng của mình.",
       faqTitre: "Câu hỏi thường gặp",
+      avisTitre: "Đánh giá của khách hàng",
+      avisVideTexte: "Kantibat chỉ hiển thị điểm số và số lượng đánh giá do các nền tảng độc lập (Capterra, G2, Google) công bố; các nền tảng này thu thập và xác minh đánh giá. Khi chưa có đánh giá nào, mục này không hiển thị điểm số hay ngôi sao.",
+      avisMethode: "<strong>Các đánh giá này đến từ đâu.</strong> Chúng được các nền tảng nêu trên thu thập và xác minh theo quy tắc riêng của họ: Kantibat không kiểm duyệt, không đền đáp cho bất kỳ đánh giá nào, và các đánh giá tiêu cực được tính vào điểm số như mọi đánh giá khác. Mỗi điểm số là của nền tảng, tính đến ngày nêu; Kantibat không tự tính điểm nào. <a href=\"/avis/\">Tìm hiểu thêm (bằng tiếng Pháp)</a>",
+      avisVideTitre: "Chưa có đánh giá nào được đăng.",
+      avisVideLien: "Dùng thử Kantibat 60 ngày, không cần thẻ ngân hàng",
       q1: "Kantibat là gì?",
       r1: "Kantibat trước hết dùng để sắp xếp và mở bản vẽ PDF, DXF và DWG của bạn, ghi chú và vẽ lên đó, và để kiểm tra khối lượng bóc tách — hữu ích cho cả phụ trách công trình lẫn kỹ sư tiên lượng. Mở một bản vẽ, ghi chú lên đó và xuất ra PDF ghi chú không cần tài khoản cũng không cần kết nối. Đo, căn tỉ lệ, đếm ký hiệu và xuất khối lượng ra CSV và Excel cần một tài khoản, sau đó cần giấy phép sau 60 ngày dùng thử. Phiên bản 1 đã ra mắt.",
       q2: "Kantibat có chạy được khi không có mạng không?",
@@ -2772,6 +2939,18 @@
       titre: "在您的图纸上计数、测量、绘图、整理并标注。",
       coteVide: "— · 待测量",
       coteMesuree: "{n} px · 屏幕实测",
+      avisUn: "1 条评价",
+      avisPlusieurs: "{n} 条评价",
+      avisNote: "{note} / {echelle}",
+      avisReleve: "截至 {date}",
+      avisVoirFiche: "在 {plateforme} 上查看",
+      avisDonner: "在 {plateforme} 上留下您的评价",
+      avisClasses: "按时间从新到旧排列。",
+      avisPublieSur: "发布于 {plateforme} 的评价",
+      avisDateAvis: "{date} 的评价",
+      avisExperience: "体验日期：{date}",
+      avisLireSur: "在 {plateforme} 上阅读该评价",
+      avisMentionCapterra: "Capterra 上的评价反映的是用户的主观意见，并不代表 Capterra 或其关联公司的观点。",
       resumeLegende: "Kantibat 如何处理您的图纸",
       resumePlansIntitule: "您的图纸",
       resumePlansValeur: "PDF、DXF、DWG，以及扫描或拍摄的图纸（TIFF、PNG、JPEG）",
@@ -2787,7 +2966,7 @@
       resumePosteValeur: "一切都在您自己的电脑上完成",
       appel: "下载 Kantibat",
       appelV1: "V1 带来了什么变化 →",
-      versionCourante: "版本 1.0.8 · Windows 和 Linux",
+      versionCourante: "版本 1.0.9 · Windows 和 Linux",
       nouveauCli: "新增：<a href=\"/cli/\">CLI</a> 和 <a href=\"/mcp/\">MCP</a>",
       gages: "<li>PDF · DXF · DWG</li><li>无需 CAD 授权</li><li>数据不离开本机</li><li>查阅免费</li>",
       atout1Titre: "时间",
@@ -2833,6 +3012,11 @@
       regleTexte: "这条规则支撑着整个产品：换作一个多话的工具，它会给出一个看似合理的数字；而 Kantibat "
         + "会说明自己不知道什么。写入合同文件的工程量，责任仍然完全在您。",
       faqTitre: "常见问题",
+      avisTitre: "客户评价",
+      avisVideTexte: "Kantibat 只展示独立平台（Capterra、G2、Google）发布的评分和评价数量，这些平台负责收集并核实评价。在此之前，本栏目不显示评分或星级。",
+      avisMethode: "<strong>这些评价从何而来。</strong>评价由上述平台按其自身规则收集并核实：Kantibat 不对其进行审核，也不为评价提供任何回报，负面评价与其他评价一样计入评分。每个评分均为平台自身的评分，截至所示日期；Kantibat 不自行计算任何评分。<a href=\"/avis/\">了解更多（法文）</a>",
+      avisVideTitre: "目前尚无已发布的评价。",
+      avisVideLien: "免费试用 Kantibat 60 天，无需银行卡",
       q1: "Kantibat 是什么？",
       r1: "Kantibat 首先用于整理并打开您的 PDF、DXF 和 DWG 图纸，对其进行批注并在上面绘图，并核对工程量——对项目负责人和工程量测算人员都很实用。打开图纸、进行批注并导出批注版 PDF 都不需要账号也不需要联网。测量、标定比例、统计符号并将工程量导出为 CSV 和 Excel 需要账号，之后在试用 60 天后需要许可证。第 1 版已发布。",
       q2: "Kantibat 能离线使用吗？",
@@ -2880,6 +3064,18 @@
       titre: "도면 위에서 세고, 재고, 그림을 그리고, 정리하고, 메모하세요.",
       coteVide: "— · 측정 필요",
       coteMesuree: "{n} px · 화면에서 측정",
+      avisUn: "후기 1건",
+      avisPlusieurs: "후기 {n}건",
+      avisNote: "{echelle}점 만점에 {note}점",
+      avisReleve: "{date} 기준",
+      avisVoirFiche: "{plateforme}에서 보기",
+      avisDonner: "{plateforme}에 후기 남기기",
+      avisClasses: "최신순으로 정렬됩니다.",
+      avisPublieSur: "{plateforme}에 게시된 후기",
+      avisDateAvis: "{date} 후기",
+      avisExperience: "이용 날짜: {date}",
+      avisLireSur: "{plateforme}에서 후기 읽기",
+      avisMentionCapterra: "Capterra 후기는 사용자의 주관적인 의견을 반영하며 Capterra 또는 그 계열사의 의견을 대변하지 않습니다.",
       resumeLegende: "Kantibat이 도면으로 하는 일",
       resumePlansIntitule: "도면 형식",
       resumePlansValeur: "PDF, DXF, DWG, 스캔·촬영 도면(TIFF, PNG, JPEG)",
@@ -2895,7 +3091,7 @@
       resumePosteValeur: "모든 작업은 사용자의 PC에서 이루어집니다",
       appel: "Kantibat 내려받기",
       appelV1: "V1에서 달라지는 점 →",
-      versionCourante: "버전 1.0.8 · Windows와 Linux",
+      versionCourante: "버전 1.0.9 · Windows와 Linux",
       nouveauCli: "신규: <a href=\"/cli/\">CLI</a>와 <a href=\"/mcp/\">MCP</a>",
       gages: "<li>PDF · DXF · DWG</li><li>CAD 라이선스 불필요</li><li>PC 밖으로 나가지 않음</li><li>열람은 무료</li>",
       atout1Titre: "시간",
@@ -2942,6 +3138,11 @@
         + "Kantibat은 자신이 모르는 것을 밝힙니다. 계약 문서에 옮겨 적는 물량에 대한 책임은 여전히 "
         + "전적으로 사용자에게 있습니다.",
       faqTitre: "자주 묻는 질문",
+      avisTitre: "고객 후기",
+      avisVideTexte: "Kantibat은 후기를 수집하고 검증하는 독립 플랫폼(Capterra, G2, Google)이 게시한 평점과 후기 수만 표시합니다. 후기가 생기기 전까지 이 섹션에는 평점도 별점도 표시되지 않습니다.",
+      avisMethode: "<strong>이 후기는 어디서 오는가.</strong> 위에 명시된 플랫폼이 자체 규칙에 따라 수집·검증한 후기입니다. Kantibat은 후기를 중재하지 않고, 후기에 대한 보상도 제공하지 않으며, 부정적인 후기도 다른 후기와 똑같이 평점에 반영됩니다. 각 평점은 플랫폼 자체의 평점이며 표시된 날짜 기준입니다. Kantibat은 어떤 평점도 직접 계산하지 않습니다. <a href=\"/avis/\">자세히 알아보기(프랑스어)</a>",
+      avisVideTitre: "아직 게시된 후기가 없습니다.",
+      avisVideLien: "카드 없이 Kantibat을 60일간 무료로 체험하기",
       q1: "Kantibat은 무엇인가요?",
       r1: "Kantibat은 우선 PDF, DXF, DWG 도면을 정리하고 열어, 주석을 달고 그 위에 그림을 그리며, 물량 산출을 확인하는 데 사용됩니다 — 현장 담당자와 적산 담당자 모두에게 유용합니다. 도면을 열고 주석을 달아 주석 PDF로 내보내는 데에는 계정도 연결도 필요하지 않습니다. 측정하고, 축척을 보정하고, 심볼을 세고, 물량을 CSV·Excel로 내보내려면 계정이 필요하며, 60일 체험 후에는 라이선스가 필요합니다. 버전 1이 출시되었습니다.",
       q2: "Kantibat은 인터넷 없이 동작하나요?",
@@ -2992,6 +3193,18 @@
       titre: "عُدّ وقِس وارسم ورتّب وعلّق على مخططاتك.",
       coteVide: "— · بحاجة إلى قياس",
       coteMesuree: "{n} px · مقاس على الشاشة",
+      avisUn: "رأي واحد",
+      avisPlusieurs: "{n} آراء",
+      avisNote: "{note} من {echelle}",
+      avisReleve: "حتى تاريخ {date}",
+      avisVoirFiche: "عرض الصفحة على {plateforme}",
+      avisDonner: "اترك رأيك على {plateforme}",
+      avisClasses: "مرتّبة من الأحدث إلى الأقدم.",
+      avisPublieSur: "رأي منشور على {plateforme}",
+      avisDateAvis: "رأي بتاريخ {date}",
+      avisExperience: "تاريخ التجربة: {date}",
+      avisLireSur: "اقرأ الرأي على {plateforme}",
+      avisMentionCapterra: "تعكس آراء Capterra الآراء الشخصية للمستخدمين ولا تمثل رأي Capterra أو الشركات التابعة لها.",
       resumeLegende: "ما يفعله Kantibat بمخططاتك",
       resumePlansIntitule: "مخططاتك",
       resumePlansValeur: "PDF وDXF وDWG والممسوحة ضوئيًا أو المصوَّرة (TIFF وPNG وJPEG)",
@@ -3007,7 +3220,7 @@
       resumePosteValeur: "كل ذلك يجري على جهازك",
       appel: "تنزيل Kantibat",
       appelV1: "ما الذي يتغيّر مع V1 ←",
-      versionCourante: "الإصدار 1.0.8 · Windows وLinux",
+      versionCourante: "الإصدار 1.0.9 · Windows وLinux",
       nouveauCli: "جديد: <a href=\"/cli/\">CLI</a> و<a href=\"/mcp/\">MCP</a>",
       gages: "<li>PDF · DXF · DWG</li><li>بدون رخصة CAD</li><li>لا شيء يغادر جهازك</li><li>الاطّلاع مجاني</li>",
       atout1Titre: "الوقت",
@@ -3053,6 +3266,11 @@
       regleTexte: "هذه هي القاعدة التي يقوم عليها المنتج: حيث تعطي أداة ثرثارة رقمًا يبدو معقولًا، "
         + "يقول Kantibat ما لا يعرفه. وتبقى وحدك المسؤول عن الكميات المنقولة إلى وثائقك التعاقدية.",
       faqTitre: "الأسئلة الشائعة",
+      avisTitre: "آراء العملاء",
+      avisVideTexte: "لا يعرض Kantibat إلا التقييمات وأعداد الآراء التي تنشرها منصات مستقلة (Capterra وG2 وGoogle)، وهي التي تجمع الآراء وتتحقق منها. وإلى أن يوجد رأي، لا يعرض هذا القسم أي تقييم ولا نجوم.",
+      avisMethode: "<strong>من أين تأتي هذه الآراء.</strong> تجمعها المنصات المذكورة وتتحقق منها وفق قواعدها الخاصة: لا يراجعها Kantibat ولا يقدّم أي مكافأة مقابل كتابة رأي، وتُحتسب الآراء السلبية في التقييمات مثل غيرها. كل تقييم هو تقييم المنصة نفسها، حتى التاريخ المبيّن، ولا يحسب Kantibat أي تقييم بنفسه. <a href=\"/avis/\">لمعرفة المزيد (بالفرنسية)</a>",
+      avisVideTitre: "لم يُنشر أي رأي بعد.",
+      avisVideLien: "جرّب Kantibat مجانًا لمدة 60 يومًا دون بطاقة مصرفية",
       q1: "ما هو Kantibat؟",
       r1: "يُستخدم Kantibat أولًا لتنظيم وفتح مخططاتك بصيغ PDF وDXF وDWG، وإضافة ملاحظات عليها والرسم فوقها، والتحقق من حصر الكميات — وهو مفيد لمسؤول المشروع كما هو مفيد لحاصر الكميات. فتح مخطط والتعليق عليه وتصدير ملف PDF معلَّق عليه لا يتطلب حسابًا ولا اتصالًا. أما القياس ومعايرة مقياس الرسم وعدّ الرموز وتصدير الكميات إلى CSV وExcel فيتطلب حسابًا، ثم ترخيصًا بعد ستين يومًا من التجربة. صدر الإصدار 1.",
       q2: "هل يعمل Kantibat دون اتصال بالإنترنت؟",
@@ -3105,7 +3323,19 @@
      (Les quatre messages du formulaire d'inscription en sont partis avec lui,
      le 2026-11-22.) */
   var HORS_DOM = {
-    coteMesuree: "{n} px · measured on screen"
+    coteMesuree: "{n} px · measured on screen",
+    avisUn: "1 review",
+    avisPlusieurs: "{n} reviews",
+    avisNote: "{note} out of {echelle}",
+    avisReleve: "as of {date}",
+    avisVoirFiche: "See the {plateforme} page",
+    avisDonner: "Leave your review on {plateforme}",
+    avisClasses: "Listed from most recent to oldest.",
+    avisPublieSur: "Review published on {plateforme}",
+    avisDateAvis: "Review of {date}",
+    avisExperience: "Date of experience: {date}",
+    avisLireSur: "Read the review on {plateforme}",
+    avisMentionCapterra: "Capterra reviews reflect the subjective opinions of individual users and do not represent the views of Capterra or its affiliates."
   };
 
   /* La langue de la source vient du HTML : on la relève au démarrage pour
@@ -3154,6 +3384,7 @@
     var choix = document.getElementById("langue");
     if (choix && choix.value !== langue) choix.value = langue;
     relever();
+    afficherAvis();
   }
 
   /* On n'enregistre QUE ce que le visiteur a choisi. Persister aussi la langue
@@ -3265,6 +3496,161 @@
     }
   }
 
+  /* ── Avis clients (F2413) ─────────────────────────────────────────────
+     Décision C313a : le site n'appelle plus aucun serveur pour les avis. Il lit
+     le bloc `#avis-donnees`, écrit à la main, et n'affiche que ce que des
+     plateformes tierces publient : note, nombre d'avis, date du relevé, lien.
+     Une donnée mal formée est écartée seule. Sans plateforme qui porte une note
+     et sa fiche, la page garde l'état « aucun avis » que son HTML porte déjà.
+     Tout est posé par `textContent`, et les adresses doivent être en https. */
+  var avisTiers = null;
+
+  function texteSur(valeur, max) {
+    return typeof valeur === "string" && valeur.replace(/\s+/g, "").length > 0 && valeur.length <= max;
+  }
+  function dateSur(valeur) {
+    return typeof valeur === "string" && /^\d{4}-\d{2}-\d{2}$/.test(valeur) && !isNaN(Date.parse(valeur));
+  }
+  function urlSure(valeur) {
+    return typeof valeur === "string" && /^https:\/\/[^\s"<>]+$/.test(valeur);
+  }
+  /* Un extrait n'est repris que s'il a moins de 12 mois À LA DATE DU JOUR : la
+     page reste en ligne, et un avis qui vieillit sort de lui-même. */
+  function ageSur(iso) {
+    var limite = new Date();
+    limite.setUTCMonth(limite.getUTCMonth() - 12);
+    var jour = Date.parse(iso + "T00:00:00Z");
+    return jour >= limite.getTime() && jour <= Date.now() + 86400000;
+  }
+  function extraitValide(x) {
+    if (!x || typeof x !== "object" || x.non_concurrent !== true) return null;
+    if (!texteSur(x.texte, 2000) || !dateSur(x.date_avis) || !urlSure(x.lien) || !ageSur(x.date_avis)) return null;
+    return { texte: x.texte, date: x.date_avis, lien: x.lien, experience: dateSur(x.date_experience) ? x.date_experience : "" };
+  }
+  function plateformeValide(p) {
+    if (!p || typeof p !== "object" || !texteSur(p.nom, 40)) return null;
+    var fiche = urlSure(p.fiche) ? p.fiche : "";
+    var donner = urlSure(p.donner_avis) ? p.donner_avis : "";
+    if (!fiche && !donner) return null;
+    var avis = null;
+    if (fiche && typeof p.note === "number" && typeof p.echelle === "number" && p.echelle > 0 &&
+        p.note > 0 && p.note <= p.echelle && typeof p.nombre_avis === "number" &&
+        p.nombre_avis % 1 === 0 && p.nombre_avis >= 1 && dateSur(p.releve)) {
+      avis = { note: p.note, echelle: p.echelle, nombre: p.nombre_avis, releve: p.releve };
+    }
+    var extraits = [];
+    if (avis && p.id === "capterra" && urlSure(p.conditions) && Array.isArray(p.extraits)) {
+      for (var i = 0; i < p.extraits.length; i++) {
+        var x = extraitValide(p.extraits[i]);
+        if (x) extraits.push(x);
+      }
+      extraits.sort(function (a, b) { return a.date < b.date ? 1 : (a.date > b.date ? -1 : 0); });
+    }
+    return { nom: p.nom, fiche: fiche, donner: donner, avis: avis, extraits: extraits };
+  }
+  function lireAvisTiers() {
+    if (avisTiers) return avisTiers;
+    avisTiers = [];
+    var bloc = document.getElementById("avis-donnees");
+    if (!bloc) return avisTiers;
+    var donnees = null;
+    try { donnees = JSON.parse(bloc.textContent); } catch (e) { return avisTiers; }
+    if (!donnees || donnees.version !== 1 || !Array.isArray(donnees.plateformes)) return avisTiers;
+    for (var i = 0; i < donnees.plateformes.length; i++) {
+      var p = plateformeValide(donnees.plateformes[i]);
+      if (p) avisTiers.push(p);
+    }
+    return avisTiers;
+  }
+  function dateLue(iso) {
+    try {
+      return new Date(iso + "T12:00:00Z").toLocaleDateString(langue, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+    } catch (e) { return iso; }
+  }
+  function nombreLu(n) {
+    try { return n.toLocaleString(langue); } catch (e) { return String(n); }
+  }
+  function noeud(balise, classe, texte) {
+    var el = document.createElement(balise);
+    if (classe) el.className = classe;
+    if (texte !== undefined) el.textContent = texte;
+    return el;
+  }
+  function lienSur(texte, url) {
+    var a = noeud("a", "", texte);
+    a.href = url;
+    a.rel = "noopener";
+    return a;
+  }
+  function noteDessinee(avis) {
+    var texte = mot("avisNote").replace("{note}", nombreLu(avis.note)).replace("{echelle}", nombreLu(avis.echelle));
+    var s = noeud("span", "avis-note");
+    s.setAttribute("role", "img");
+    s.setAttribute("aria-label", texte);
+    var piste = noeud("span", "avis-piste");
+    var rempli = noeud("i");
+    rempli.style.width = Math.min(100, Math.max(0, avis.note / avis.echelle * 100)) + "%";
+    piste.appendChild(rempli);
+    s.appendChild(piste);
+    s.appendChild(noeud("b", "", texte));
+    return s;
+  }
+  function extraitsRendus(p) {
+    var bloc = noeud("div", "avis-extraits");
+    bloc.appendChild(noeud("p", "avis-releve", mot("avisClasses")));
+    p.extraits.forEach(function (x) {
+      var fig = noeud("figure", "avis-extrait");
+      var citation = noeud("blockquote", "", x.texte);
+      citation.setAttribute("dir", "auto");
+      fig.appendChild(citation);
+      var legende = noeud("figcaption", "avis-releve", mot("avisPublieSur").replace("{plateforme}", p.nom) + " · " +
+        mot("avisDateAvis").replace("{date}", dateLue(x.date)) +
+        (x.experience ? " · " + mot("avisExperience").replace("{date}", dateLue(x.experience)) : "") + " · ");
+      legende.appendChild(lienSur(mot("avisLireSur").replace("{plateforme}", p.nom), x.lien));
+      fig.appendChild(legende);
+      bloc.appendChild(fig);
+    });
+    bloc.appendChild(noeud("p", "avis-mention", mot("avisMentionCapterra")));
+    return bloc;
+  }
+  function rangeePlateforme(p) {
+    var r = noeud("article", "avis-plateforme");
+    r.appendChild(noeud("h3", "avis-plateforme-nom", p.nom));
+    var ligne = noeud("div", "avis-ligne");
+    ligne.appendChild(noteDessinee(p.avis));
+    ligne.appendChild(noeud("span", "avis-nombre", p.avis.nombre === 1 ? mot("avisUn") : mot("avisPlusieurs").replace("{n}", nombreLu(p.avis.nombre))));
+    ligne.appendChild(noeud("span", "avis-releve", mot("avisReleve").replace("{date}", dateLue(p.avis.releve))));
+    r.appendChild(ligne);
+    if (p.extraits.length) r.appendChild(extraitsRendus(p));
+    var liens = noeud("div", "avis-liens");
+    liens.appendChild(lienSur(mot("avisVoirFiche").replace("{plateforme}", p.nom), p.fiche));
+    if (p.donner) liens.appendChild(lienSur(mot("avisDonner").replace("{plateforme}", p.nom), p.donner));
+    r.appendChild(liens);
+    return r;
+  }
+  function afficherAvis() {
+    var vide = document.getElementById("avis-vide");
+    var liste = document.getElementById("avis-liste");
+    if (!vide || !liste) return;
+    var plateformes = lireAvisTiers();
+    var notees = plateformes.filter(function (p) { return p.avis; });
+    var enListe = notees.length > 0;
+    vide.hidden = enListe;
+    liste.hidden = !enListe;
+    var invites = document.getElementById("avis-invites");
+    if (invites) {
+      invites.textContent = "";
+      if (!enListe) {
+        plateformes.forEach(function (p) {
+          if (p.donner) invites.appendChild(lienSur(mot("avisDonner").replace("{plateforme}", p.nom), p.donner));
+        });
+      }
+      invites.hidden = invites.childNodes.length === 0;
+    }
+    liste.textContent = "";
+    notees.forEach(function (p) { liste.appendChild(rangeePlateforme(p)); });
+  }
+
   /* ── La cote ────────────────────────────────────────────────────────────
      Le script LIT le trait, il ne le dimensionne pas : une seule source pour
      une seule grandeur, donc le nombre écrit ne peut pas contredire ce qu'on
@@ -3295,6 +3681,7 @@
     choisie = SOURCE;
   }
   appliquer(choisie);
+  afficherAvis();
   if (aProposer) proposerLangue(aProposer);
 
   var choixLangue = document.getElementById("langue");

@@ -1646,10 +1646,13 @@
       <p class="paiement-suite" data-t="paiementSuiteEditeur" data-t-html="1">Kantibat is published by KANTIBAT SAS, based in Suresnes, registered with the Nanterre Trade and Companies Register. Your rights — access, rectification, erasure, portability — are exercised by writing to us, and we reply within a month: see the <a href="/confidentialite/">privacy page</a> and the <a href="/en/legal-notice/">legal notice</a>.</p>
     </div>
 
-    <!-- MASQUÉ DANS LE DOCUMENT, ET RALLUMÉ PAR LE SCRIPT si plus aucune caisse
-         n'est ouverte — l'inverse de ce qui était écrit ici jusqu'au
-         2026-08-23. Le raisonnement est au pied de la page, avec le script. -->
-    <p class="repli" id="repli-contact" hidden="" data-t="repliContact" data-t-html="1">Online payment is not open yet. Write to us at <a href="mailto:contact@kantibat.com">contact@kantibat.com</a>: we will reply with a quote and a way to pay.</p>
+    <!-- LA PHRASE DE REPLI N'EST PAS DANS CE DOCUMENT (F2411, 2026-12-02). Elle
+         y était, masquée par `hidden` ; or les outils qui convertissent la page
+         en texte ignorent `hidden`, lisaient la phrase de repli et en concluaient
+         que la vente était fermée. Le script
+         de pied de page la CRÉE, juste après le bloc ci-dessus, et seulement
+         quand les deux boutons de paiement sont inutilisables. Son texte est
+         dans `HORS_DOM` (clé `repliContact`), traduit dans les huit langues. -->
 
     <!-- ══ « VOTRE MACHINE SUFFIT-ELLE ? » — JUSTE APRÈS LE PRIX (F965) ══
          Demandé par l'Éditeur le 2026-08-22, capture à l'appui. Cette section
@@ -1917,14 +1920,30 @@
    * ce qu'on veut faire lire.
    *
    * L'ÉTAT PAR DÉFAUT EST DONC INVERSÉ : les boutons naissent visibles, le
-   * repli naît masqué, et ce script ne fait plus qu'ÉTEINDRE ce qui ne tient
-   * pas. La garde ne change pas de nature — un `href` vide, une note laissée
+   * repli n'existe pas (il naissait masqué jusqu'au 2026-12-02 : voir plus bas),
+   * et ce script ne fait plus qu'ÉTEINDRE ce qui ne tient pas. La garde ne change pas de nature — un `href` vide, une note laissée
    * en place ou un copier-coller tronqué font toujours disparaître le bouton
    * plutôt que d'en laisser un qui n'ouvre rien —, elle change de sens de
    * marche. Le prix de l'inversion est connu et accepté : si le script ne
    * s'exécutait pas ET qu'un lien était cassé, un bouton mort resterait à
    * l'écran. C'est moins grave qu'annoncer aux moteurs une vente fermée, et
    * T757 garde les `href` du document pour que ce cas reste théorique.
+   *
+   * LE REPLI N'EST PLUS DANS LE DOCUMENT (2026-12-02). L'inversion du
+   * 2026-08-23 laissait la phrase de repli dans le HTML, masquée par `hidden`.
+   * Or les outils qui convertissent une page en texte — dont l'outil de lecture
+   * d'une IA — ignorent `hidden` : ils lisaient « Le paiement en ligne n'est
+   * pas encore ouvert », concluaient que la vente était fermée, et trouvaient
+   * la page en contradiction avec l'accueil. Un état masqué reste un état écrit.
+   * La phrase n'est donc plus servie : ce script CRÉE le paragraphe quand les
+   * deux boutons de paiement sont inutilisables (même garde, `utilisable()`),
+   * et son texte vit dans `HORS_DOM`, au pied de la page, où `langue.js` le
+   * traduit. Un script en chaîne de caractères n'est pas du texte de page pour
+   * ces outils, qui le jettent avec le reste du code.
+   * ⚠️ Prix de ce choix : si `langue.js` ne se chargeait pas ET que les deux
+   * boutons étaient cassés, le paragraphe créé resterait vide. Les deux pannes
+   * ensemble sont le seul cas ; une phrase de plus à tenir à deux endroits en
+   * coûterait davantage.
    *
    * DEUX BOUTONS SEULEMENT COMMANDENT LE REPLI. Le troisième ouvre le
    * formulaire du tarif étudiant, pas une caisse : il peut très bien être
@@ -1953,8 +1972,24 @@
     // Le tarif étudiant : MÊME GARDE, COMPTAGE À PART — voir l'en-tête.
     var etudiant = document.getElementById("tarif-etudiant");
     if (etudiant && !utilisable(etudiant)) etudiant.hidden = true;
-    // Le repli ne reparaît que si PLUS AUCUNE caisse n'est ouverte.
-    if (ouverts === 0) document.getElementById("repli-contact").hidden = false;
+    // Le repli n'EXISTE que si PLUS AUCUNE caisse n'est ouverte : il est créé
+    // ici, jamais masqué dans le document — voir « LE REPLI N'EST PLUS DANS LE
+    // DOCUMENT » en tête. Il naît VIDE : son texte, dans la langue du visiteur,
+    // lui est posé par `langue.js` (`data-t`, `HORS_DOM`), au chargement comme à
+    // chaque changement de langue.
+    // APRÈS LE DERNIER bloc `.paiement-sur` (celui de l'éditeur), là où le
+    // paragraphe se trouvait dans le document : le premier est le bloc Stripe, et
+    // s'y insérer couperait en deux les deux encadrés de réassurance.
+    var blocs = document.querySelectorAll(".paiement-sur");
+    var caisse = blocs.length ? blocs[blocs.length - 1] : null;
+    if (ouverts === 0 && caisse && !document.getElementById("repli-contact")) {
+      var repli = document.createElement("p");
+      repli.className = "repli";
+      repli.id = "repli-contact";
+      repli.setAttribute("data-t", "repliContact");
+      repli.setAttribute("data-t-html", "1");
+      caisse.insertAdjacentElement("afterend", repli);
+    }
   })();
 </script>
 
@@ -2068,7 +2103,6 @@
           "preuveSauvegarde": "<strong>Sauvegardé chaque jour</strong> — sauvegardes chiffrées, et une alerte si\n          l'une manque.",
           "preuvePublicite": "<strong>Ni publicité, ni profilage, ni revente</strong> — vos données ne sont\n          transmises à personne à des fins de prospection.",
           "paiementSuiteEditeur": "Kantibat est édité par KANTIBAT SAS, à Suresnes, immatriculée au\n        RCS de Nanterre. Vos droits — accès, rectification, effacement, portabilité — s'exercent\n        en nous écrivant, et nous répondons sous un mois : voir la\n        <a href=\"/confidentialite/\">page de confidentialité</a> et les\n        <a href=\"/mentions-legales/\">mentions légales</a>.",
-          "repliContact": "\n      Le paiement en ligne n'est pas encore ouvert.\n      Écrivez-nous à <a href=\"mailto:contact@kantibat.com\">contact@kantibat.com</a> :\n      nous répondons avec le devis et le moyen de paiement.\n    ",
           "configTitre": "Configuration recommandée",
           "captionWindows": "Poste utilisateur — Windows",
           "colMinimum": "Minimum",
@@ -2127,7 +2161,8 @@
           "pied": "\n  © 2026 Kantibat · Site hébergé par GitHub, Inc., San Francisco, États-Unis · Service et données hébergés par OVH SAS, 2 rue Kellermann, 59100 Roubaix, France · <a href=\"/tarifs/\">Tarifs</a> · <a href=\"https://api.kantibat.com/connexion\">Espace client</a> · <a href=\"/mentions-legales/\">Mentions légales</a> · Mise à jour septembre 2026\n",
           "languesAria": "Choix de la langue",
           "publicAria": "Pour qui",
-          "cpl21": "KANTIBAT SAS au capital de 1 000 €"
+          "cpl21": "KANTIBAT SAS au capital de 1 000 €",
+          "repliContact": "Le paiement en ligne n'est pas encore ouvert. Écrivez-nous à <a href=\"mailto:contact@kantibat.com\">contact@kantibat.com</a> : nous répondons avec le devis et le moyen de paiement."
     },
     en: {
       accueil: "Home",
@@ -2844,7 +2879,10 @@
       publicEcole: "مدرسة",
     }
   };
-  var HORS_DOM = {};
+  // La phrase de repli n'est pas dans le document (voir le script de garde des
+  // boutons de paiement) : elle est ICI, dans la langue de la source, et c'est
+  // `langue.js` qui la pose dans le paragraphe que ce script a créé.
+  var HORS_DOM = {"repliContact":"Online payment is not open yet. Write to us at <a href=\"mailto:contact@kantibat.com\">contact@kantibat.com</a>: we will reply with a quote and a way to pay."};
   function demarrer() { window.KantibatLangue.init(TRADUCTIONS, HORS_DOM); }
   if (window.KantibatLangue) { demarrer(); }
   else { document.addEventListener("DOMContentLoaded", demarrer); }

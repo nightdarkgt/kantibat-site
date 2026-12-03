@@ -507,11 +507,24 @@
       <p>Depuis la version 1.0.4, Kantibat n'embarque aucune intelligence artificielle. Les entrées plus anciennes de ce journal parlent d'une IA locale expérimentale et d'une connexion à un serveur d'IA d'entreprise : ces deux options ont été retirées, et chaque entrée dit ce qui était vrai à sa date.</p>
     </div>
 
+    <section class="version bloc" id="v1.0.9">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 1.0.9</h2>
+        <time class="version-date" datetime="2026-12-02">2 décembre 2026</time>
+        <span class="version-derniere">Dernière version</span>
+      </div>
+      <ul class="entrees">
+        <li><code>kantibat dossier</code> ne dit plus « total complet » quand il a laissé des fichiers de côté : dès qu'un plan CAO ou un sous-dossier n'a pas été lu, le drapeau <code>total_complet</code> est faux et le texte écrit « au moins N ».</li>
+        <li><code>kantibat dossier</code> se pilote mieux depuis un programme ou une IA : <code>--article</code> se répète, et une seule passe compte plusieurs articles, avec un total PAR article (jamais un total unique de symboles différents) ; avec un seul article, la sortie reste celle d'avant, aux mentions ci-dessous près.</li>
+        <li>Le serveur MCP borne les paramètres <code>profil</code> et <code>article</code> de ses outils, et chaque outil annonce la forme de sa réponse (<code>outputSchema</code>), pour qu'un programme qui les appelle écrive contre des types connus plutôt que devinés.</li>
+        <li>Linux : cette version déplace elle-même la source du dépôt APT, de <code>https://kantibat.com/apt/</code> vers <code>https://kantibat.fr/apt/</code>.</li>
+      </ul>
+    </section>
+
     <section class="version bloc" id="v1.0.8">
       <div class="version-entete">
         <h2 class="version-numero">Version 1.0.8</h2>
         <time class="version-date" datetime="2026-11-29T13:45">29 novembre 2026 à 13 h 45</time>
-        <span class="version-derniere">Dernière version</span>
       </div>
       <ul class="entrees">
         <li>Le tableau des quantitatifs perd les colonnes « Chute » et « Qté nette » : la quantité d'une ligne est la quantité mesurée sur le plan, et c'est elle qui part au report et aux documents.</li>

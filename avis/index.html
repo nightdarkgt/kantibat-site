@@ -6,20 +6,36 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>try{if(window.top!==window.self){window.top.location=window.self.location}}catch(e){document.documentElement.style.display='none'}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Composants tiers — version 1.0.5 — Kantibat</title>
-<meta name="description" content="Relevé des composants tiers incorporés à la version 1.0.5 de Kantibat : dénomination, version, licence et mentions imposées par leurs auteurs.">
+<title>Nos avis : d'où ils viennent</title>
+<meta name="description" content="Les avis affichés par Kantibat sont recueillis et vérifiés par des plateformes indépendantes (Capterra, G2, Google). Kantibat ne les modère pas, n'offre aucune contrepartie et n'écarte aucun avis négatif.">
 <meta name="theme-color" content="#ffffff">
-<link rel="canonical" href="https://kantibat.com/tiers/releve/1.0.5/">
-<meta property="og:title" content="Composants tiers — version 1.0.5">
-<meta property="og:description" content="Relevé des composants tiers incorporés à la version 1.0.5 de Kantibat : dénomination, version, licence et mentions imposées par leurs auteurs.">
-<meta property="og:type" content="article">
-<meta property="og:url" content="https://kantibat.com/tiers/releve/1.0.5/">
+<link rel="canonical" href="https://kantibat.com/avis/">
+<link rel="alternate" hreflang="fr" href="https://kantibat.com/avis/">
+<link rel="alternate" hreflang="x-default" href="https://kantibat.com/avis/">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta property="og:title" content="Nos avis : d'où ils viennent">
+<meta property="og:description" content="Qui recueille et vérifie les avis affichés par Kantibat, et ce que Kantibat en affiche.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kantibat.com/avis/">
 <meta property="og:site_name" content="Kantibat">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:image" content="https://kantibat.com/images/kantibat-512.png">
 <meta property="og:image:alt" content="Icône de Kantibat : un plan et sa ligne de cote entre deux points de mesure.">
 <meta name="twitter:image" content="https://kantibat.com/images/kantibat-512.png">
 <meta name="twitter:card" content="summary">
+
+<!-- ── L'icône du site ──────────────────────────────────────────────────
+     Un FICHIER, jamais un `data:image/svg+xml` inline — c'est ce que la page
+     portait, et c'est pourquoi kantibat.com sortait sous le globe gris dans
+     Google : le robot qui compose l'icône d'un résultat va CHERCHER un fichier
+     à une adresse, il ne lit pas une image écrite dans le HTML. Les navigateurs
+     s'en accommodaient, la recherche non, et rien ne le signalait.
+
+     Le dessin vient de `scripts/generer-icone.mjs`, seule source de l'icône
+     produit : celui recopié ici avait déjà divergé de l'application (sa ligne
+     de cote y était bleue, terracotta dans le produit). `/favicon.ico` porte
+     les sept tailles, le PNG de 180 px l'écran d'accueil iOS.
+     ────────────────────────────────────────────────────────────────────── -->
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/images/kantibat-180.png">
 <style>
@@ -52,52 +68,52 @@
      ────────────────────────────────────────────────────────────────────── */
   @font-face {
     font-family: "Barlow"; font-style: normal; font-weight: 400; font-display: swap;
-    src: url("/polices/Barlow-400-latin.woff2") format("woff2");
+    src: url("../polices/Barlow-400-latin.woff2") format("woff2");
     unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
   }
   @font-face {
     font-family: "Barlow"; font-style: normal; font-weight: 400; font-display: swap;
-    src: url("/polices/Barlow-400-vietnamese.woff2") format("woff2");
+    src: url("../polices/Barlow-400-vietnamese.woff2") format("woff2");
     unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
   }
   @font-face {
     font-family: "Barlow"; font-style: normal; font-weight: 600; font-display: swap;
-    src: url("/polices/Barlow-600-latin.woff2") format("woff2");
+    src: url("../polices/Barlow-600-latin.woff2") format("woff2");
     unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
   }
   @font-face {
     font-family: "Barlow"; font-style: normal; font-weight: 600; font-display: swap;
-    src: url("/polices/Barlow-600-vietnamese.woff2") format("woff2");
+    src: url("../polices/Barlow-600-vietnamese.woff2") format("woff2");
     unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
   }
   @font-face {
     font-family: "Barlow"; font-style: normal; font-weight: 700; font-display: swap;
-    src: url("/polices/Barlow-700-latin.woff2") format("woff2");
+    src: url("../polices/Barlow-700-latin.woff2") format("woff2");
     unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
   }
   @font-face {
     font-family: "Barlow"; font-style: normal; font-weight: 700; font-display: swap;
-    src: url("/polices/Barlow-700-vietnamese.woff2") format("woff2");
+    src: url("../polices/Barlow-700-vietnamese.woff2") format("woff2");
     unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
   }
   @font-face {
     font-family: "Barlow Condensed"; font-style: normal; font-weight: 700; font-display: swap;
-    src: url("/polices/BarlowCondensed-700-latin.woff2") format("woff2");
+    src: url("../polices/BarlowCondensed-700-latin.woff2") format("woff2");
     unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
   }
   @font-face {
     font-family: "Barlow Condensed"; font-style: normal; font-weight: 700; font-display: swap;
-    src: url("/polices/BarlowCondensed-700-vietnamese.woff2") format("woff2");
+    src: url("../polices/BarlowCondensed-700-vietnamese.woff2") format("woff2");
     unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
   }
   @font-face {
     font-family: "JetBrains Mono"; font-style: normal; font-weight: 400; font-display: swap;
-    src: url("/polices/JetBrainsMono-400-latin.woff2") format("woff2");
+    src: url("../polices/JetBrainsMono-400-latin.woff2") format("woff2");
     unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
   }
   @font-face {
     font-family: "JetBrains Mono"; font-style: normal; font-weight: 400; font-display: swap;
-    src: url("/polices/JetBrainsMono-400-vietnamese.woff2") format("woff2");
+    src: url("../polices/JetBrainsMono-400-vietnamese.woff2") format("woff2");
     unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
   }
 
@@ -236,8 +252,20 @@
   .marque { font-size: 1.15rem; letter-spacing: .01em; color: var(--encre); text-decoration: none; }
   .marque .eclair { color: var(--graphite); margin-right: .12em; }
   .marque strong { color: var(--cote); font-weight: 700; }
-  /* Pas de sélecteur de langue ici : cette page n'existe qu'en français, et
-     un contrôle qui ne changerait rien est pire qu'absent. */
+  /* Le sélecteur de langue, repris de l'accueil (F1200) : mêmes règles,
+     poussé au bord droit du bandeau par la marge automatique. */
+  .langues { display: flex; margin-left: auto; }
+  .langues[hidden] { display: none; }
+  .langue {
+    font-family: var(--releve); font-size: .86rem; letter-spacing: .06em;
+    background: transparent; border: 1px solid var(--filet); border-radius: 5px;
+    color: var(--graphite); padding: .3rem .5rem; cursor: pointer;
+    transition: color .15s ease, border-color .15s ease;
+  }
+  .langue:hover { color: var(--encre); border-color: var(--filet-fort); }
+  @media (max-width: 30rem) {
+    .langue { min-height: 44px; }
+  }
   /* ---- LE BOUTON DE RETOUR (F966) ----
          Demandé par l'Éditeur le 2026-08-22, deux captures comparées : celle du
          site, où « ← ACCUEIL » sortait en 0,7 rem gris, capitales espacées, à
@@ -404,61 +432,31 @@
     .champ { border-right: none; }
   }
 
-  /* Choix de langue — repris à l'identique de l'accueil (`site/index.html`,
-     autour de la ligne 635) : sélecteur natif, masqué tant que le script ne
-     l'a pas révélé, chaque langue nommée dans sa propre langue. */
-  .langues { display: flex; }
-  .langues[hidden] { display: none; }
-  .langue {
-    font-family: var(--releve); font-size: .86rem; letter-spacing: .06em;
-    background: transparent; border: 1px solid var(--filet); border-radius: 5px;
-    color: var(--graphite); padding: .3rem .5rem; cursor: pointer;
-    transition: color .15s ease, border-color .15s ease;
-  }
-  .langue:hover { color: var(--encre); border-color: var(--filet-fort); }
-  @media (max-width: 30rem) {
-    .langue { min-height: 44px; }
-  }
-
-  .avis-traduction {
-    font-size: .86rem; color: var(--graphite);
-    border-left: 3px solid var(--filet-fort);
-    padding: .3rem 0 .3rem .9rem;
-    margin: 0 0 1.6rem;
-  }
-
-  /* Le lien vers l'autre langue, sous le titre. DISCRET, comme sur
-     `/nouveautes/` (F2189) : une ligne en petit, grise, soulignée au survol —
-     la page parle d'abord de son sujet, pas de sa traduction. */
-  .autre-langue {
-    font-size: .85rem;
-    margin: .7rem 0 0;
-  }
-  .autre-langue a {
-    color: var(--graphite);
-    text-decoration-color: var(--filet-fort); text-underline-offset: 3px;
-  }
-  .autre-langue a:hover { color: var(--cote); text-decoration-color: var(--cote); }
-</style>
-<style>
-  /* Le releve est posé TEL QUEL : chasse fixe, retour à la ligne conservé, et
-     défilement horizontal plutôt que repli — replier une ligne de tableau la
-     rend illisible, et l'alignement de ces tableaux EST l'information. */
-  .releve {
-    margin: 1.5rem 0 0; padding: 1.25rem;
-    border: 1px solid var(--filet, #e6e2d8); border-radius: 6px;
-    background: var(--papier, #f4f2ed);
-    font-family: ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, monospace;
-    font-size: .85rem; line-height: 1.55;
-    white-space: pre; overflow-x: auto; tab-size: 4;
-  }
-  .versions { margin: 1.25rem 0 0; padding: 0; list-style: none; }
-  .versions li { margin: 0 0 .6rem; }
-  .versions .encours { font-weight: 600; }
+  /* Le lien vers l'autre langue : une ligne sous le chapô, discrète. */
+  .autre-langue { margin: 1.1rem 0 0; font-size: .9rem; color: var(--graphite); }
+  .autre-langue a { color: var(--cote); text-decoration-color: var(--filet-fort); text-underline-offset: 3px; }
+  .bloc dl.repere { margin: 0 0 1rem; }
+  .bloc dl.repere dt { font-weight: 600; margin-top: .8rem; }
+  .bloc dl.repere dd { margin: .15rem 0 0; }
 </style>
 </head>
 <body>
 
+<!-- ══ LE SOCLE — LA SIGNATURE DE LA PORTE DU CLIENT, SUR TOUTES LES PAGES (F980) ══
+     Demandé par l'Éditeur le 2026-08-22, deux captures comparées : cette
+     page-ci, blanche, contre `api.kantibat.com/connexion`, qui porte le
+     dégradé papier et le filigrane du métré. « Pourquoi je n'ai pas le thème
+     Kantibat comme en PJ2 ? »
+
+     La réponse était : parce qu'il n'existait que sur `/tarifs/`. Il y avait
+     été porté au motif que c'est « la seule page du site où l'on engage de
+     l'argent » — vrai le jour où on l'a écrit, faux depuis : la page
+     d'installation est celle où l'on télécharge un exécutable que Windows va
+     signaler, et « la page a-t-elle l'air vraie » y pèse au moins autant.
+
+     RIEN N'EST CHARGÉ, et c'est la moitié de l'intérêt : le dégradé sort des
+     jetons, le filigrane est un tracé écrit dans le document. Aucune requête
+     ne part vers un tiers. ══ -->
 <div class="socle">
   <svg class="filigrane" viewBox="0 0 320 240" fill="none"
     stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
@@ -474,166 +472,128 @@
   </svg>
 <div class="feuille">
 
-<header class="bandeau">
-    <a class="retour-accueil" href="/"><span class="fleche" aria-hidden="true">←</span> <span data-t="retourAccueil">Accueil</span></a>
+  <header class="bandeau">
+    <a class="retour-accueil" href="/"><span class="fleche" aria-hidden="true">←</span> Accueil</a>
     <a class="marque" href="/"><span class="eclair" aria-hidden="true">⌁</span> Kanti<strong>bat</strong></a>
-    <span class="langues" hidden>
-      <select id="langue" class="langue" data-t-aria="languesAria" aria-label="Choix de la langue">
-        <option value="fr">Français</option>
-        <option value="en">English</option>
-        <option value="de">Deutsch</option>
-        <option value="es">Español</option>
-        <option value="vi">Tiếng Việt</option>
-        <option value="zh">中文</option>
-        <option value="ko">한국어</option>
-        <option value="ar">العربية</option>
-      </select>
-    </span>
   </header>
 
   <div class="entete">
-    <p class="surtitre">Composants tiers</p>
-    <h1>Version 1.0.5</h1>
-    <p class="chapo">Relevé des composants dont l'Éditeur n'est pas l'auteur, tel qu'il est livré avec cette version.</p>
+    <p class="surtitre">Méthode</p>
+    <h1>Nos avis : d'où ils viennent</h1>
+    <p class="chapo">
+      Kantibat ne recueille ni ne modère aucun avis sur son site. La section « Avis clients » de
+      l'accueil reprend seulement la note, le nombre d'avis et le lien de fiche que des plateformes
+      indépendantes publient — Capterra, G2, Google —, avec la date du relevé. Aucune contrepartie n'est
+      offerte pour un avis, et les avis négatifs comptent dans les notes comme les autres.
+    </p>
   </div>
 </div>
 </div>
 
 <div class="feuille">
+<main class="corps">
 
-  <main class="corps">
-
-    <section class="bloc">
-      <h2>Ce que vous lisez</h2>
+    <section class="bloc" id="qui">
+      <h2>Qui recueille et vérifie les avis</h2>
       <p>
-        Ce releve est reproduit <strong>tel qu'il est livré</strong> avec la version 1.0.5
-        du logiciel : le même texte, aux mêmes octets, que le fichier posé par l'installateur dans
-        <code>resources\licences-tierces</code> et que l'écran « Mentions légales » de l'application
-        affiche. Rien n'y est reformulé, et les adresses y figurent en clair plutôt qu'en liens :
-        une licence qui exige d'être reproduite l'est mot pour mot ou ne l'est pas.
+        Les plateformes elles-mêmes — Capterra, G2 et Google —, selon leurs propres règles. Kantibat n'a
+        aucune part dans cette vérification : il ne recueille aucun avis sur son site, n'en modère aucun, et
+        ne peut ni en publier ni en retirer un sur ces plateformes.
       </p>
-      <p>
-        L'<a href="/tiers/">annexe composants tiers</a> du contrat dit ce à quoi l'Éditeur
-        s'engage sur ce releve — son contenu, son exactitude, son délai de correction — et ce que
-        vous pouvez faire de ces composants.
-      </p>
-      <pre class="releve"># Licences tierces — Kantibat
-
-Kantibat intègre des composants open source, distribués sous leurs licences
-respectives. Les droits accordés par ces licences prévalent sur toute restriction
-incompatible du CLUF pour les composants concernés. Le code propre à Kantibat
-reste régi par son contrat, sous réserve des obligations des licences tierces.
-Ce relevé ne dispense pas de vérifier les licences et notices du paquet exact
-redistribué, y compris ses dépendances transitives.
-
-Les textes complets des licences citées ci-dessous sont livrés à côté du présent
-inventaire, dans le dossier `resources\licences-tierces` de l'installation.
-
-## Composants embarqués dans le produit livré
-
-| Composant | Version | Licence | Rôle |
-|---|---|---|---|
-| [React](https://react.dev) | 19.3.0 | MIT | Interface |
-| [React DOM](https://react.dev) | 19.3.0 | MIT | Rendu de l'interface |
-| [Next.js](https://nextjs.org) | 16.3.8 | MIT | Application web `/outil` |
-| [Electron](https://www.electronjs.org) | 43.7.7 | MIT | Client lourd Windows |
-| [pdfjs-dist](https://mozilla.github.io/pdf.js/) | 6.3.289 | Apache-2.0 | Lecture et rendu des plans PDF |
-| [ExcelJS](https://github.com/exceljs/exceljs) | ^4.4.0 | MIT | Export quantitatif Excel |
-| [Noble Ciphers](https://github.com/paulmillr/noble-ciphers) | 2.4.0 | MIT | Chiffrement authentifié des transferts de projets |
-| [PGlite](https://pglite.dev) | 0.5.8 | Apache-2.0 | Base locale du poste |
-
-Electron embarque lui-même Chromium et Node.js ; les avis de licence de leurs
-composants sont livrés dans le même dossier.
-
-**llama.cpp et le runtime OpenMP LLVM ne sont plus redistribués** depuis la
-désactivation de l'IA locale (2026-11-25) : l'installeur ne contient plus de
-moteur d'inférence, donc plus d'obligation de mention pour ces deux composants.
-Les versions publiées avant cette date les portaient (llama.cpp b10107, MIT ;
-runtime OpenMP LLVM, Apache-2.0 avec exception LLVM) : leurs avis restent dus
-pour ces versions.
-
-Les outils de développement (TypeScript, Vitest, ESLint, Electron Forge…) ne
-sont pas redistribués avec le produit et ne figurent pas dans ce tableau.
-
-## Poids de modèles — téléchargés par l'utilisateur, non redistribués
-
-*Depuis le 2026-11-25 l'IA locale est désactivée : plus aucun poids ne se
-télécharge. La section décrit les versions antérieures et le code conservé.*
-
-Les poids des modèles vision ne sont **pas** empaquetés dans l'installeur : ils
-sont téléchargés depuis leur dépôt d'origine, à l'initiative explicite de
-l'utilisateur, et vérifiés par empreinte SHA-256. Kantibat reste pleinement
-utilisable sans eux (le métré déterministe ne dépend d'aucun modèle).
-
-| Modèle | Licence | Source |
-|---|---|---|
-| SmolVLM-500M-Instruct (GGUF Q8_0) | Apache-2.0 | [ggml-org](https://huggingface.co/ggml-org/SmolVLM-500M-Instruct-GGUF) |
-| Qwen2-VL-2B-Instruct (GGUF Q4_K_M) | Apache-2.0 | [ggml-org](https://huggingface.co/ggml-org/Qwen2-VL-2B-Instruct-GGUF) |
-
-Le catalogue est **restreint aux modèles dont les conditions sont compatibles
-avec le parcours de téléchargement et l'usage proposé**. Les modèles **Gemma**
-(Google) en sont exclus : les *Gemma Terms of Use* ne sont pas une licence OSI,
-imposent de répercuter les restrictions d'usage comme provision opposable dans
-le contrat qui gouverne l'usage en aval, et réservent à Google le droit de
-restreindre l'usage à distance — incompatible avec la distribution hors ligne du
-produit sous le contrat de licence de l'éditeur.
-
-## Composants NON redistribués, appelés s'ils sont installés par le Client
-
-- **ODA File Converter** (Open Design Alliance) — conversion DWG → DXF, en
-  **repli seulement** : le convertisseur DWG intégré ouvre les versions reçues
-  en pratique, et le produit ne demande plus au Client de l'installer ni de le
-  désigner. S'il se trouve déjà sur le poste, Kantibat se contente de l'appeler
-  pour ce que le lecteur intégré ne sait pas lire. Rien n'est redistribué ni
-  revendu.
-- **Ollama**, **Claude Code**, **Codex CLI** — fournisseurs d'IA optionnels,
-  installés et gérés par le Client sous leurs propres conditions. Depuis
-  l'introduction du moteur embarqué, Kantibat **ne les installe plus et ne les
-  pilote plus** : il se contente de les appeler s'ils sont sélectionnés et
-  présents.
-
-## Lecture DWG intégrée : implémentation propre (clean-room)
-
-Le lecteur DWG intégré est une **implémentation originale de l'éditeur**,
-écrite d'après la **description publique** du format (spécification DWG ouverte
-publiée par l'Open Design Alliance, notes de rétro-ingénierie publiques). Il
-**ne contient ni ne lie** aucun composant tiers — en particulier ni
-**LibreDWG** (GPL v3) ni le **SDK ODA**. Rien n'est redistribué : ce module ne
-fait donc jouer aucune licence tierce et n'entre pas dans le tableau ci-dessus.
-La rétro-ingénierie d'un format aux fins d'**interopérabilité** est permise
-(directive UE 2009/24 art. 6 ; art. L122-6-1 du code de la propriété
-intellectuelle).
-
-## Accès aux sources et obligations de redistribution
-
-Les textes des licences applicables font foi pour les destinataires de l'offre,
-sa durée, son support et les éléments à remettre. Lorsqu'une licence exige que
-les sources accompagnent le binaire, une simple adresse de contact ne remplace
-pas cette remise. Une durée commerciale indicative de réponse ne peut réduire
-un droit d'accès aux sources. L'offre et les notices doivent correspondre au
-paquet effectivement redistribué et à sa version.
-</pre>
     </section>
 
-    <section class="bloc">
-      <h2>Autres versions</h2>
-      <ul class="versions">
-        <li><a href="/tiers/releve/1.0.8/">Version 1.0.8</a></li>
-        <li><a href="/tiers/releve/1.0.7/">Version 1.0.7</a></li>
+    <section class="bloc" id="affiche">
+      <h2>Ce que Kantibat affiche</h2>
+      <ul>
+        <li>le nom de la plateforme ;</li>
+        <li>la note que la plateforme affiche, avec son échelle, sur une ligne de cote ;</li>
+        <li>le nombre d'avis qu'elle affiche ;</li>
+        <li>la date du relevé, c'est-à-dire du jour où ces chiffres ont été lus sur la fiche ;</li>
+        <li>le lien vers la fiche de Kantibat sur la plateforme.</li>
       </ul>
+      <p>
+        Kantibat n'affiche <strong>ni moyenne calculée par lui, ni étoiles, ni nom d'auteur</strong>. Il ne
+        reprend le texte d'un avis que de Capterra, aux conditions de cette plateforme : un avis de moins de
+        12 mois, cité tel quel et en entier, avec l'attribution à Capterra, un lien vers l'avis et la mention
+        que Capterra exige ; jamais l'avis d'un concurrent, et jamais pour dire du mal d'un concurrent. Une plateforme sans avis n'a pas de note affichée, et tant qu'aucune n'en a, la
+        section dit « Aucun avis publié pour l'instant ». Les chiffres sont relevés à la main à la date
+        indiquée : ils ont pu changer depuis, et la fiche de la plateforme fait foi.
+      </p>
+    </section>
+
+    <section class="bloc" id="contrepartie">
+      <h2>Contrepartie et sollicitation</h2>
+      <p>
+        <strong>Aucune contrepartie.</strong> Kantibat n'offre ni remise, ni cadeau, ni avantage en échange
+        d'un avis, sur aucune plateforme. Le lien « Donnez votre avis » est proposé à tout visiteur, sans tri :
+        Kantibat ne sollicite pas seulement les clients satisfaits.
+      </p>
+    </section>
+
+    <section class="bloc" id="negatifs">
+      <h2>Les avis négatifs</h2>
+      <p>
+        La note affichée est celle de la plateforme, avis négatifs compris. Kantibat n'écarte aucun avis de
+        ce qu'il affiche et n'en calcule aucune note à sa place.
+      </p>
+    </section>
+
+    <section class="bloc" id="signaler">
+      <h2>Signaler un doute</h2>
+      <p>
+        Un avis dont l'authenticité semble douteuse se signale à la plateforme qui le publie, seule à
+        pouvoir le contrôler. Pour toute question sur cette page, écrire à
+        <a href="mailto:contact@kantibat.com">contact@kantibat.com</a>.
+      </p>
+    </section>
+
+    <section class="bloc" id="cadre">
+      <h2>Le cadre</h2>
+      <p>
+        Cette page informe sur l'origine des avis affichés, comme le demandent l'article L. 111-7-2 du Code
+        de la consommation et les articles D. 111-16 à D. 111-19, issus du décret n° 2017-1436 du
+        29 septembre 2017, à qui diffuse des avis de consommateurs : existence ou non d'un contrôle et qui
+        l'exerce, contrepartie, absence de tri.
+      </p>
+    </section>
+
+    <section aria-labelledby="cartouche-titre">
+      <div class="cartouche">
+        <p class="cartouche-titre" id="cartouche-titre">Cartouche</p>
+        <dl class="cartouche-grille">
+          <div class="champ">
+            <dt>Document</dt>
+            <dd>Nos avis : d'où ils viennent</dd>
+          </div>
+          <div class="champ">
+            <dt>Éditeur</dt>
+            <dd>KANTIBAT SAS — 147 boulevard Henri Sellier, 92150 Suresnes</dd>
+          </div>
+          <div class="champ">
+            <dt>Contact</dt>
+            <dd><a href="mailto:contact@kantibat.com">contact@kantibat.com</a></dd>
+          </div>
+          <div class="champ">
+            <dt>Mise à jour</dt>
+            <dd>2 décembre 2026</dd>
+          </div>
+        </dl>
+      </div>
     </section>
 
   </main>
 
 </div>
 
-<footer class="pied" data-t="pied" data-t-html="1">
-  © 2026 Kantibat · Site hébergé par GitHub, Inc., San Francisco, États-Unis · Service et données hébergés par OVH SAS, 2 rue Kellermann, 59100 Roubaix, France · <a href="/tarifs/">Tarifs</a> · <a href="https://api.kantibat.com/connexion">Espace client</a> · <a href="/mentions-legales/">Mentions légales</a> · Mise à jour août 2026
+<footer class="pied">
+  © 2026 Kantibat · Site hébergé par GitHub, Inc., San Francisco, États-Unis · Service et données hébergés par OVH SAS, 2 rue Kellermann, 59100 Roubaix, France · <a href="/tarifs/">Tarifs</a> · <a href="https://api.kantibat.com/connexion">Espace client</a> · <a href="/mentions-legales/">Mentions légales</a> · Mise à jour novembre 2026
 </footer>
 
-<!-- La bulle de discussion, empruntée au donneur comme le style et le pied.
-     En defer : elle ne retarde pas la page, et la page reste entière sans elle. -->
+<!-- Page statique, en français seulement : ni sélecteur de langue, ni dictionnaire. La bulle de discussion, le
+     bandeau d'incident et la mesure d'audience, en chemin ABSOLU comme sur les autres pages en dossier. -->
 <script src="/discussion.js" defer></script>
-
+<script src="/sonde-api.js" defer></script>
+<script src="/audience.js" defer></script>
+<script src="/bandeau-v1.js" defer></script>
 </body>
 </html>
