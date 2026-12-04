@@ -668,7 +668,7 @@
     <section class="bloc" id="prealables">
       <h2 data-t="prealTitre">Ce qu'il vous faut</h2>
       <ul>
-        <li data-t="preal1" data-t-html="1"><strong>Kantibat à jour</strong>, installé sur ce poste Windows.</li>
+        <li data-t="preal1" data-t-html="1"><strong>Kantibat à jour</strong>, installé sur ce poste (Windows, macOS ou Linux).</li>
         <li data-t="preal2" data-t-html="1"><strong>Une licence, ou un essai gratuit en cours.</strong></li>
         <li data-t="preal3" data-t-html="1"><strong>La CLI activée, une fois</strong> : dans Kantibat → Paramètres → CLI, activez-la et acceptez les conditions d'utilisation.</li>
       </ul>
@@ -676,6 +676,23 @@
         <span class="intitule-encart" data-t="localTitre">Rien ne sort du poste</span>
         <p data-t="local">La commande lit vos plans sur votre disque. Elle n'accède jamais au réseau et n'appelle aucune IA.</p>
       </div>
+    </section>
+
+    <section class="bloc" id="macos">
+      <h2 data-t="macTitre">Sur Mac</h2>
+      <p data-t="macIntro" data-t-html="1"><strong>Sur un Mac</strong>, la CLI s'installe depuis Kantibat → Paramètres → CLI : « Installer la commande « kantibat »… ». Kantibat pose un lien dans <code>/usr/local/bin</code> (macOS peut alors demander le mot de passe d'un administrateur, après une explication de Kantibat), sinon dans <code>~/.local/bin</code>.</p>
+      <p data-t="macTerminal" data-t-html="1">Ouvrez ensuite <strong>un nouveau Terminal</strong>. Si « kantibat » reste introuvable, Kantibat vous donne la ligne à ajouter à <code>~/.zshrc</code>. Les commandes sont les mêmes que sous Windows :</p>
+      <div class="copie"><pre><code>kantibat legende ~/Chantiers/Lot-elec/E-01.pdf --format texte</code></pre><button class="bouton-copier" type="button" data-t="copier" hidden>Copier</button></div>
+      <p data-t="macDesinstaller" data-t-html="1">« Désinstaller la commande » retire le lien, et lui seul : un fichier nommé <code>kantibat</code> qui n'est pas à Kantibat n'est jamais touché.</p>
+    </section>
+
+    <section class="bloc" id="linux">
+      <h2 data-t="linuxTitre">Sur Linux</h2>
+      <p data-t="linuxIntro" data-t-html="1"><strong>Sous Debian ou Ubuntu</strong>, la CLI vient avec le paquet : une fois Kantibat installé (<code>sudo apt install kantibat</code>, ou le fichier <code>.deb</code>), la commande <code>kantibat</code> est dans le PATH. Activez-la une fois dans Kantibat → Paramètres → CLI : Kantibat ne pose aucun lien, il recueille votre accord.</p>
+      <p data-t="linuxTerminal" data-t-html="1">Ouvrez ensuite <strong>un nouveau terminal</strong>. Les commandes sont les mêmes que sous Windows, et elles marchent aussi sans bureau, par SSH :</p>
+      <div class="copie"><pre><code>kantibat legende ~/Chantiers/Lot-elec/E-01.pdf --format texte</code></pre><button class="bouton-copier" type="button" data-t="copier" hidden>Copier</button></div>
+      <p data-t="linuxZip" data-t-html="1">Avec l'archive <code>.zip</code>, il n'y a pas de commande <code>kantibat</code> dans le PATH : lancez <code>resources/lanceur-linux/kantibat-commande</code>, dans le dossier décompressé, par son chemin complet, sans déplacer le dossier.</p>
+      <p data-t="linuxRetrait" data-t-html="1"><code>sudo apt remove kantibat</code> retire le paquet et la commande avec lui. « Désactiver » dans Kantibat ne retire que votre accord.</p>
     </section>
 
     <section class="bloc" id="premier-appel">
@@ -835,7 +852,16 @@
       "titre": "The Kantibat CLI",
       "chapo": "The CLI is the <code>kantibat</code> command. It counts the symbols on your PDF, DWG and DXF drawings from a terminal, without opening the Kantibat window.",
       "prealTitre": "What you need",
-      "preal1": "<strong>An up-to-date Kantibat</strong>, installed on this Windows computer.",
+      "macTitre": "On Mac",
+      "macIntro": "<strong>On a Mac</strong>, the CLI is installed from Kantibat → Settings → CLI: “Install the ‘kantibat’ command…”. Kantibat places a link in <code>/usr/local/bin</code> (macOS may then ask for an administrator password, after an explanation from Kantibat), otherwise in <code>~/.local/bin</code>.",
+      "macTerminal": "Then open <strong>a new Terminal</strong>. If “kantibat” is still not found, Kantibat gives you the line to add to <code>~/.zshrc</code>. The commands are the same as on Windows:",
+      "macDesinstaller": "“Uninstall the command” removes the link, and only that: a file named <code>kantibat</code> that does not belong to Kantibat is never touched.",
+      "linuxTitre": "On Linux",
+      "linuxIntro": "<strong>On Debian or Ubuntu</strong>, the CLI comes with the package: once Kantibat is installed (<code>sudo apt install kantibat</code>, or the <code>.deb</code> file), the <code>kantibat</code> command is in the PATH. Turn it on once in Kantibat → Settings → CLI: Kantibat creates no link, it only collects your consent.",
+      "linuxTerminal": "Then open <strong>a new terminal</strong>. The commands are the same as on Windows, and they also work without a desktop, over SSH:",
+      "linuxZip": "With the <code>.zip</code> archive there is no <code>kantibat</code> command in the PATH: run <code>resources/lanceur-linux/kantibat-commande</code>, in the unpacked folder, by its full path, without moving the folder.",
+      "linuxRetrait": "<code>sudo apt remove kantibat</code> removes the package and the command with it. “Disable” in Kantibat only withdraws your consent.",
+      "preal1": "<strong>An up-to-date Kantibat</strong>, installed on this computer (Windows, macOS or Linux).",
       "preal2": "<strong>A licence, or a free trial in progress.</strong>",
       "preal3": "<strong>The CLI turned on, once</strong>: in Kantibat → Settings → CLI, turn it on and accept the terms of use.",
       "localTitre": "Nothing leaves the computer",
@@ -910,7 +936,16 @@
       "titre": "Die CLI von Kantibat",
       "chapo": "Die CLI ist der Befehl <code>kantibat</code>. Er zählt die Symbole Ihrer PDF-, DWG- und DXF-Pläne aus einem Terminal, ohne das Kantibat-Fenster zu öffnen.",
       "prealTitre": "Was Sie brauchen",
-      "preal1": "<strong>Ein aktuelles Kantibat</strong>, installiert auf diesem Windows-Rechner.",
+      "macTitre": "Auf dem Mac",
+      "macIntro": "<strong>Auf einem Mac</strong> wird die CLI über Kantibat → Einstellungen → CLI installiert: „Befehl ‚kantibat‘ installieren …“. Kantibat legt einen Link in <code>/usr/local/bin</code> an (macOS fragt dann nach dem Passwort eines Administrators, nach einer Erklärung von Kantibat), sonst in <code>~/.local/bin</code>.",
+      "macTerminal": "Öffnen Sie danach <strong>ein neues Terminal</strong>. Wird „kantibat“ weiterhin nicht gefunden, nennt Ihnen Kantibat die Zeile, die Sie zu <code>~/.zshrc</code> hinzufügen. Die Befehle sind dieselben wie unter Windows:",
+      "macDesinstaller": "„Befehl deinstallieren“ entfernt den Link und nur ihn: Eine Datei namens <code>kantibat</code>, die nicht zu Kantibat gehört, wird nie angetastet.",
+      "linuxTitre": "Unter Linux",
+      "linuxIntro": "<strong>Unter Debian oder Ubuntu</strong> kommt die CLI mit dem Paket: Ist Kantibat installiert (<code>sudo apt install kantibat</code> oder die <code>.deb</code>-Datei), steht der Befehl <code>kantibat</code> im PATH. Aktivieren Sie ihn einmal in Kantibat → Einstellungen → CLI: Kantibat legt keinen Link an, es holt nur Ihre Zustimmung ein.",
+      "linuxTerminal": "Öffnen Sie danach <strong>ein neues Terminal</strong>. Die Befehle sind dieselben wie unter Windows, und sie funktionieren auch ohne Desktop, per SSH:",
+      "linuxZip": "Beim <code>.zip</code>-Archiv gibt es keinen Befehl <code>kantibat</code> im PATH: Starten Sie <code>resources/lanceur-linux/kantibat-commande</code> im entpackten Ordner über seinen vollständigen Pfad, ohne den Ordner zu verschieben.",
+      "linuxRetrait": "<code>sudo apt remove kantibat</code> entfernt das Paket und damit den Befehl. „Deaktivieren“ in Kantibat nimmt nur Ihre Zustimmung zurück.",
+      "preal1": "<strong>Ein aktuelles Kantibat</strong>, installiert auf diesem Rechner (Windows, macOS oder Linux).",
       "preal2": "<strong>Eine Lizenz oder eine laufende kostenlose Testphase.</strong>",
       "preal3": "<strong>Die CLI einmal aktiviert</strong>: in Kantibat → Einstellungen → CLI aktivieren und die Nutzungsbedingungen annehmen.",
       "localTitre": "Nichts verlässt den Rechner",
@@ -985,7 +1020,16 @@
       "titre": "La CLI de Kantibat",
       "chapo": "La CLI es el comando <code>kantibat</code>. Cuenta los símbolos de sus planos PDF, DWG y DXF desde un terminal, sin abrir la ventana de Kantibat.",
       "prealTitre": "Lo que necesita",
-      "preal1": "<strong>Kantibat actualizado</strong>, instalado en este equipo Windows.",
+      "macTitre": "En Mac",
+      "macIntro": "<strong>En un Mac</strong>, la CLI se instala desde Kantibat → Ajustes → CLI: «Instalar el comando ‹kantibat›…». Kantibat coloca un enlace en <code>/usr/local/bin</code> (macOS puede pedir entonces la contraseña de un administrador, tras una explicación de Kantibat) o, si no, en <code>~/.local/bin</code>.",
+      "macTerminal": "Abra después <strong>una Terminal nueva</strong>. Si «kantibat» sigue sin encontrarse, Kantibat le da la línea que debe añadir a <code>~/.zshrc</code>. Los comandos son los mismos que en Windows:",
+      "macDesinstaller": "«Desinstalar el comando» quita el enlace, y solo él: un archivo llamado <code>kantibat</code> que no es de Kantibat nunca se toca.",
+      "linuxTitre": "En Linux",
+      "linuxIntro": "<strong>En Debian o Ubuntu</strong>, la CLI viene con el paquete: una vez instalado Kantibat (<code>sudo apt install kantibat</code>, o el archivo <code>.deb</code>), el comando <code>kantibat</code> está en el PATH. Actívela una vez en Kantibat → Ajustes → CLI: Kantibat no crea ningún enlace, solo recoge su consentimiento.",
+      "linuxTerminal": "Abra después <strong>un terminal nuevo</strong>. Los comandos son los mismos que en Windows, y también funcionan sin escritorio, por SSH:",
+      "linuxZip": "Con el archivo <code>.zip</code> no hay comando <code>kantibat</code> en el PATH: ejecute <code>resources/lanceur-linux/kantibat-commande</code>, en la carpeta descomprimida, con su ruta completa, sin mover la carpeta.",
+      "linuxRetrait": "<code>sudo apt remove kantibat</code> quita el paquete y, con él, el comando. «Desactivar» en Kantibat solo retira su consentimiento.",
+      "preal1": "<strong>Kantibat actualizado</strong>, instalado en este equipo (Windows, macOS o Linux).",
       "preal2": "<strong>Una licencia, o una prueba gratuita en curso.</strong>",
       "preal3": "<strong>La CLI activada, una vez</strong>: en Kantibat → Ajustes → CLI, actívela y acepte las condiciones de uso.",
       "localTitre": "Nada sale del equipo",
@@ -1060,7 +1104,16 @@
       "titre": "CLI của Kantibat",
       "chapo": "CLI là lệnh <code>kantibat</code>. Lệnh này đếm các ký hiệu trên bản vẽ PDF, DWG và DXF của bạn từ cửa sổ dòng lệnh, không cần mở cửa sổ Kantibat.",
       "prealTitre": "Bạn cần có",
-      "preal1": "<strong>Kantibat bản mới nhất</strong>, cài trên máy Windows này.",
+      "macTitre": "Trên Mac",
+      "macIntro": "<strong>Trên máy Mac</strong>, CLI được cài đặt từ Kantibat → Cài đặt → CLI: “Cài đặt lệnh ‘kantibat’…”. Kantibat tạo một liên kết trong <code>/usr/local/bin</code> (khi đó macOS có thể yêu cầu mật khẩu quản trị viên, sau lời giải thích của Kantibat), nếu không thì trong <code>~/.local/bin</code>.",
+      "macTerminal": "Sau đó hãy mở <strong>một Terminal mới</strong>. Nếu vẫn không tìm thấy “kantibat”, Kantibat sẽ cho bạn dòng cần thêm vào <code>~/.zshrc</code>. Các lệnh giống như trên Windows:",
+      "macDesinstaller": "“Gỡ cài đặt lệnh” chỉ xóa liên kết đó: tệp tên <code>kantibat</code> không thuộc về Kantibat sẽ không bao giờ bị động đến.",
+      "linuxTitre": "Trên Linux",
+      "linuxIntro": "<strong>Trên Debian hoặc Ubuntu</strong>, CLI đi kèm với gói cài đặt: sau khi cài Kantibat (<code>sudo apt install kantibat</code>, hoặc tệp <code>.deb</code>), lệnh <code>kantibat</code> đã có trong PATH. Hãy bật nó một lần trong Kantibat → Cài đặt → CLI: Kantibat không tạo liên kết nào, chỉ ghi nhận sự đồng ý của bạn.",
+      "linuxTerminal": "Sau đó hãy mở <strong>một cửa sổ dòng lệnh mới</strong>. Các lệnh giống như trên Windows, và cũng chạy được khi không có màn hình nền, qua SSH:",
+      "linuxZip": "Với tệp nén <code>.zip</code>, PATH không có lệnh <code>kantibat</code>: hãy chạy <code>resources/lanceur-linux/kantibat-commande</code> trong thư mục đã giải nén bằng đường dẫn đầy đủ, và đừng di chuyển thư mục.",
+      "linuxRetrait": "<code>sudo apt remove kantibat</code> gỡ gói và gỡ luôn lệnh. “Tắt” trong Kantibat chỉ thu hồi sự đồng ý của bạn.",
+      "preal1": "<strong>Kantibat bản mới nhất</strong>, cài trên máy này (Windows, macOS hoặc Linux).",
       "preal2": "<strong>Một giấy phép, hoặc thời gian dùng thử miễn phí đang còn hiệu lực.</strong>",
       "preal3": "<strong>Bật CLI, một lần</strong>: trong Kantibat → Cài đặt → CLI, bật lên và chấp nhận điều kiện sử dụng.",
       "localTitre": "Không có gì rời khỏi máy",
@@ -1135,7 +1188,16 @@
       "titre": "Kantibat 的 CLI",
       "chapo": "CLI 就是 <code>kantibat</code> 命令。它在终端中统计 PDF、DWG 和 DXF 图纸上的符号，无需打开 Kantibat 窗口。",
       "prealTitre": "您需要",
-      "preal1": "<strong>最新版本的 Kantibat</strong>，安装在这台 Windows 电脑上。",
+      "macTitre": "在 Mac 上",
+      "macIntro": "<strong>在 Mac 上</strong>，从 Kantibat → 设置 → CLI 安装 CLI：“安装‘kantibat’命令…”。Kantibat 会在 <code>/usr/local/bin</code> 中放置一个链接（此时 macOS 可能会在 Kantibat 说明之后要求管理员密码），否则放在 <code>~/.local/bin</code>。",
+      "macTerminal": "然后打开<strong>一个新的终端</strong>。如果仍然找不到“kantibat”，Kantibat 会告诉您要添加到 <code>~/.zshrc</code> 的那一行。命令与 Windows 上相同：",
+      "macDesinstaller": "“卸载命令”只会移除这个链接：名为 <code>kantibat</code> 但不属于 Kantibat 的文件绝不会被改动。",
+      "linuxTitre": "在 Linux 上",
+      "linuxIntro": "<strong>在 Debian 或 Ubuntu 上</strong>，CLI 随软件包一起提供：安装 Kantibat 后（<code>sudo apt install kantibat</code>，或使用 <code>.deb</code> 文件），<code>kantibat</code> 命令就在 PATH 中。请在 Kantibat → 设置 → CLI 中启用一次：Kantibat 不会创建任何链接，只会征得您的同意。",
+      "linuxTerminal": "然后打开<strong>一个新的终端</strong>。命令与 Windows 上相同，在没有桌面的环境中也能通过 SSH 使用：",
+      "linuxZip": "使用 <code>.zip</code> 压缩包时，PATH 中没有 <code>kantibat</code> 命令：请在解压后的文件夹中，用完整路径运行 <code>resources/lanceur-linux/kantibat-commande</code>，且不要移动该文件夹。",
+      "linuxRetrait": "<code>sudo apt remove kantibat</code> 会移除软件包，命令也随之移除。Kantibat 中的“停用”只会撤回您的同意。",
+      "preal1": "<strong>最新版本的 Kantibat</strong>，安装在这台电脑上（Windows、macOS 或 Linux）。",
       "preal2": "<strong>一个许可证，或正在进行的免费试用。</strong>",
       "preal3": "<strong>启用 CLI（只需一次）</strong>：在 Kantibat → 设置 → CLI 中启用，并接受使用条款。",
       "localTitre": "任何内容都不会离开电脑",
@@ -1210,7 +1272,16 @@
       "titre": "Kantibat CLI",
       "chapo": "CLI는 <code>kantibat</code> 명령입니다. Kantibat 창을 열지 않고 터미널에서 PDF, DWG, DXF 도면의 기호를 셉니다.",
       "prealTitre": "필요한 것",
-      "preal1": "이 Windows PC에 설치된 <strong>최신 Kantibat</strong>.",
+      "macTitre": "Mac에서",
+      "macIntro": "<strong>Mac에서는</strong> Kantibat → 설정 → CLI에서 CLI를 설치합니다: “‘kantibat’ 명령 설치…”. Kantibat이 <code>/usr/local/bin</code>에 링크를 만들고(이때 macOS가 Kantibat의 설명 뒤에 관리자 암호를 요청할 수 있습니다), 그렇지 않으면 <code>~/.local/bin</code>에 만듭니다.",
+      "macTerminal": "그런 다음 <strong>새 터미널</strong>을 여십시오. 그래도 “kantibat”을 찾을 수 없으면 Kantibat이 <code>~/.zshrc</code>에 추가할 줄을 알려 줍니다. 명령은 Windows와 같습니다:",
+      "macDesinstaller": "“명령 제거”는 링크만 제거합니다. Kantibat의 것이 아닌 <code>kantibat</code>라는 이름의 파일은 절대 건드리지 않습니다.",
+      "linuxTitre": "Linux에서",
+      "linuxIntro": "<strong>Debian 또는 Ubuntu에서는</strong> CLI가 패키지와 함께 제공됩니다. Kantibat을 설치하면(<code>sudo apt install kantibat</code> 또는 <code>.deb</code> 파일) <code>kantibat</code> 명령이 PATH에 있습니다. Kantibat → 설정 → CLI에서 한 번 활성화하십시오. Kantibat은 링크를 만들지 않고 동의만 받습니다.",
+      "linuxTerminal": "그런 다음 <strong>새 터미널</strong>을 여십시오. 명령은 Windows와 같으며, 데스크톱이 없어도 SSH로 사용할 수 있습니다:",
+      "linuxZip": "<code>.zip</code> 압축 파일에는 PATH에 <code>kantibat</code> 명령이 없습니다. 압축을 푼 폴더의 <code>resources/lanceur-linux/kantibat-commande</code>를 전체 경로로 실행하고, 폴더를 옮기지 마십시오.",
+      "linuxRetrait": "<code>sudo apt remove kantibat</code>은 패키지와 함께 명령도 제거합니다. Kantibat의 “비활성화”는 동의만 철회합니다.",
+      "preal1": "이 컴퓨터(Windows, macOS 또는 Linux)에 설치된 <strong>최신 Kantibat</strong>.",
       "preal2": "<strong>라이선스, 또는 진행 중인 무료 체험.</strong>",
       "preal3": "<strong>CLI 활성화(한 번만)</strong>: Kantibat → 설정 → CLI에서 활성화하고 이용 약관에 동의합니다.",
       "localTitre": "아무것도 PC 밖으로 나가지 않습니다",
@@ -1285,7 +1356,16 @@
       "titre": "واجهة سطر الأوامر (CLI) في Kantibat",
       "chapo": "واجهة سطر الأوامر هي الأمر <code>kantibat</code>. يعدّ الرموز على مخططات PDF وDWG وDXF من نافذة طرفية، دون فتح نافذة Kantibat.",
       "prealTitre": "ما تحتاج إليه",
-      "preal1": "<strong>Kantibat محدَّث</strong>، مثبَّت على جهاز Windows هذا.",
+      "macTitre": "على Mac",
+      "macIntro": "<strong>على جهاز Mac</strong> يُثبَّت CLI من Kantibat ← الإعدادات ← CLI: «تثبيت الأمر ‹kantibat›…». يضع Kantibat رابطًا في <code>/usr/local/bin</code> (وقد يطلب macOS حينها كلمة مرور مسؤول، بعد شرح من Kantibat)، وإلا ففي <code>~/.local/bin</code>.",
+      "macTerminal": "ثم افتح <strong>نافذة Terminal جديدة</strong>. إذا ظل «kantibat» غير موجود، يعطيك Kantibat السطر الذي تضيفه إلى <code>~/.zshrc</code>. الأوامر هي نفسها على Windows:",
+      "macDesinstaller": "«إلغاء تثبيت الأمر» يزيل الرابط وحده: لا يُمَس أبدًا ملف اسمه <code>kantibat</code> لا يخص Kantibat.",
+      "linuxTitre": "على Linux",
+      "linuxIntro": "<strong>على Debian أو Ubuntu</strong> تأتي CLI مع الحزمة: بعد تثبيت Kantibat (<code>sudo apt install kantibat</code>، أو ملف <code>.deb</code>) يكون الأمر <code>kantibat</code> في PATH. فعّله مرة واحدة في Kantibat ← الإعدادات ← CLI: لا ينشئ Kantibat أي رابط، بل يأخذ موافقتك فقط.",
+      "linuxTerminal": "ثم افتح <strong>نافذة طرفية جديدة</strong>. الأوامر هي نفسها على Windows، وتعمل أيضًا بدون سطح مكتب، عبر SSH:",
+      "linuxZip": "مع أرشيف <code>.zip</code> لا يوجد الأمر <code>kantibat</code> في PATH: شغّل <code>resources/lanceur-linux/kantibat-commande</code> في المجلد المفكوك بمساره الكامل، دون نقل المجلد.",
+      "linuxRetrait": "<code>sudo apt remove kantibat</code> يزيل الحزمة ومعها الأمر. «إلغاء التفعيل» في Kantibat يسحب موافقتك فقط.",
+      "preal1": "<strong>Kantibat محدَّث</strong>، مثبَّت على هذا الجهاز (Windows أو macOS أو Linux).",
       "preal2": "<strong>ترخيص، أو فترة تجربة مجانية جارية.</strong>",
       "preal3": "<strong>تفعيل واجهة سطر الأوامر مرة واحدة</strong>: في Kantibat ← الإعدادات ← CLI، فعِّلها واقبل شروط الاستخدام.",
       "localTitre": "لا شيء يغادر الجهاز",
