@@ -1,0 +1,681 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.kantibat.com; media-src 'self' https://api.kantibat.com; font-src 'self'; frame-src 'none'; form-action 'self'; base-uri 'self'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script>try{if(window.top!==window.self){window.top.location=window.self.location}}catch(e){document.documentElement.style.display='none'}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nos excuses pour la version 1.0.12 — Kantibat</title>
+<meta name="description" content="La version 1.0.12 ne s'ouvrait pas sur les données existantes. Vos données sont intactes : voici comment reprendre.">
+<meta name="theme-color" content="#ffffff">
+<!-- F2461 — LA PAGE DES EXCUSES DE LA VERSION 1.0.12 (décision de l'Éditeur C370a,
+     2026-12-05). La 1.0.12 embarquait une nouvelle version majeure de la base de données
+     intégrée et ne rouvrait pas les données créées par les versions précédentes. Les données
+     n'ont pas bougé. La version a été retirée le soir même ; la 1.0.13 remet l'ancienne version
+     de la base et sait aussi ouvrir une base créée par la nouvelle.
+
+     LE DÉROULEMENT ET « CE QUE NOUS N'AVONS PAS VU » sont écrits à la demande de l'Éditeur
+     (2026-12-05) : « il faut noter le déroulement de l'incident dans la page incident du site
+     web ». Heures de Paris. La publication de la 1.0.12 est donnée en fourchette, parce que
+     le run de publication a duré de 19 h 38 à 20 h 36 et que la release n'est devenue publique
+     qu'à la fin de la construction (20 h 27). AUCUNE HEURE n'est donnée pour la 1.0.13.
+     ⚠️ « Fait » et « en cours de mise en place » (section « Ce que nous changeons ») doivent
+     rester VRAIS : ne déplacer une ligne vers « Fait » qu'une fois livrée.
+     Ni nom de personne, ni numéro de PR, ni nom de dépendance sur la page.
+
+     POURQUOI UNE PAGE ET PAS SEULEMENT UN BANDEAU : un client bloqué a une fenêtre
+     d'erreur, pas un journal des versions. Une mention courte de la page
+     d'installation (carte Windows, `avis-1-0-12.js`) l'attend près du bouton, et mène ICI, où tient la marche à
+     suivre. ⚠️ Elle dit « Quitter » et non « Restaurer » : la restauration met les
+     données saines de côté pour repartir d'une archive plus ancienne, ce qui
+     ressemble à une perte.
+
+     PAS DE `canonical`, PAS DE SITEMAP, ET `noindex`, comme `incident.html` : une
+     page d'excuses ne doit pas ressortir des mois plus tard devant quelqu'un qui n'a
+     jamais installé la 1.0.12. C'est donc un FICHIER DE RACINE, déposé par
+     `RACINE_FIXE` (`scripts/site-manifeste.mjs`), et écarté d'IndexNow.
+
+     PAS DE BALISE D'AUDIENCE : le serveur n'accepte les vues que pour les pages que
+     le dépôt d'abonnement déclare (`PAGES_SITE_VITRINE`), et déclarer celle-ci
+     là-bas est un second dépôt pour une page temporaire.
+
+     La mention se retire seule le 2027-01-05 (en-tête de `avis-1-0-12.js`) ; cette page reste en
+     ligne, sans date de fin, pour qui retrouve le lien plus tard (décision du chef, 2026-12-05). -->
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/images/kantibat-180.png">
+<style>
+  /* Le bloc `:root` et les dix déclarations de police sont recopiés de
+     `incident.html`, à l'identique (voir LISEZMOI, « Les pages de fond ») : le
+     thème se tient à dix, `site-theme-partage.test.ts`. Aucune ressource externe. */
+  @font-face {
+    font-family: "Barlow"; font-style: normal; font-weight: 400; font-display: swap;
+    src: url("polices/Barlow-400-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  @font-face {
+    font-family: "Barlow"; font-style: normal; font-weight: 400; font-display: swap;
+    src: url("polices/Barlow-400-vietnamese.woff2") format("woff2");
+    unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+  }
+  @font-face {
+    font-family: "Barlow"; font-style: normal; font-weight: 600; font-display: swap;
+    src: url("polices/Barlow-600-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  @font-face {
+    font-family: "Barlow"; font-style: normal; font-weight: 600; font-display: swap;
+    src: url("polices/Barlow-600-vietnamese.woff2") format("woff2");
+    unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+  }
+  @font-face {
+    font-family: "Barlow"; font-style: normal; font-weight: 700; font-display: swap;
+    src: url("polices/Barlow-700-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  @font-face {
+    font-family: "Barlow"; font-style: normal; font-weight: 700; font-display: swap;
+    src: url("polices/Barlow-700-vietnamese.woff2") format("woff2");
+    unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+  }
+  @font-face {
+    font-family: "Barlow Condensed"; font-style: normal; font-weight: 700; font-display: swap;
+    src: url("polices/BarlowCondensed-700-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  @font-face {
+    font-family: "Barlow Condensed"; font-style: normal; font-weight: 700; font-display: swap;
+    src: url("polices/BarlowCondensed-700-vietnamese.woff2") format("woff2");
+    unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+  }
+  @font-face {
+    font-family: "JetBrains Mono"; font-style: normal; font-weight: 400; font-display: swap;
+    src: url("polices/JetBrainsMono-400-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  @font-face {
+    font-family: "JetBrains Mono"; font-style: normal; font-weight: 400; font-display: swap;
+    src: url("polices/JetBrainsMono-400-vietnamese.woff2") format("woff2");
+    unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+  }
+
+  :root {
+    color-scheme: light;
+    --surface: #ffffff;
+    --papier: #f4f2ed;
+    --encre: #16181c;
+    --graphite: #5f636b;
+    --filet: #e6e2d8;
+    --filet-fort: #dcd8cf;
+    --cote: #1f4fd0;
+    --surligneur: #f7e05a;
+    --marine: #16181c;
+    --titre: "Barlow Condensed", "Bahnschrift", "DIN Alternate", "Arial Narrow", ui-sans-serif, system-ui, sans-serif;
+    --texte: "Barlow", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --releve: "JetBrains Mono", ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+
+  *, *::before, *::after { box-sizing: border-box; }
+  /* La courbe de la racine, identique aux autres pages (voir `incident.html`). */
+  html {
+    -webkit-text-size-adjust: 100%;
+    font-size: clamp(16px, .55vw + 5.4px, 24px);
+  }
+  body {
+    margin: 0;
+    background: var(--surface);
+    color: var(--encre);
+    font-family: var(--texte);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+
+  .feuille { max-width: 44rem; margin: 0 auto; padding: 0 clamp(1.25rem, 4vw, 2rem); }
+
+  a:focus-visible, select:focus-visible { outline: 2px solid var(--cote); outline-offset: 3px; }
+
+  .bandeau {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 1rem 1.5rem; flex-wrap: wrap;
+    padding: 1.5rem 0 1.25rem;
+    border-bottom: 1px solid var(--filet);
+  }
+  .marque { font-size: 1.15rem; letter-spacing: .01em; color: var(--encre); text-decoration: none; }
+  .marque .eclair { color: var(--graphite); margin-inline-end: .12em; }
+  .marque strong { color: var(--cote); font-weight: 700; }
+  .retour-accueil {
+    font-family: var(--releve);
+    font-size: .7rem; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--graphite); text-decoration: none;
+  }
+  .retour-accueil:hover { color: var(--encre); }
+
+  /* Choix de langue — repris à l'identique de l'accueil (`site/langue.js`). */
+  .langues { display: flex; }
+  .langues[hidden] { display: none; }
+  .langue {
+    font-family: var(--releve); font-size: .86rem; letter-spacing: .06em;
+    background: transparent; border: 1px solid var(--filet); border-radius: 5px;
+    color: var(--graphite); padding: .3rem .5rem; cursor: pointer;
+    transition: color .15s ease, border-color .15s ease;
+  }
+  .langue:hover { color: var(--encre); border-color: var(--filet-fort); }
+  @media (max-width: 30rem) { .langue { min-height: 44px; } }
+
+  .entete { padding: clamp(2.6rem, 7vw, 4rem) 0 clamp(1.6rem, 4vw, 2.4rem); }
+  .surtitre {
+    font-family: var(--releve);
+    font-size: .72rem; letter-spacing: .16em; text-transform: uppercase;
+    color: var(--graphite);
+    margin: 0 0 1.1rem;
+  }
+  h1 {
+    font-family: var(--titre);
+    font-weight: 700;
+    font-size: clamp(2.1rem, 5.5vw, 3.4rem);
+    line-height: 1.02; letter-spacing: -.005em;
+    margin: 0; max-width: 20ch;
+  }
+  .chapo { font-size: clamp(1.02rem, 2.2vw, 1.15rem); color: #33312e; margin: 1.5rem 0 0; }
+
+  /* Le rassurement d'abord, encadré : c'est la phrase que le client inquiet
+     cherche, et la seule qu'il lira peut-être. */
+  .rassurance {
+    margin: 2rem 0 0;
+    padding: 1.2rem 1.4rem;
+    background: var(--papier);
+    border-inline-start: 3px solid var(--cote);
+  }
+  .rassurance p { margin: 0; }
+  .rassurance p + p { margin-top: .8rem; }
+
+  .corps { padding-bottom: 1rem; }
+  .bloc { padding: clamp(2rem, 4vw, 2.8rem) 0 0; }
+  .bloc h2 {
+    font-family: var(--titre);
+    font-weight: 600;
+    font-size: clamp(1.45rem, 3.2vw, 1.85rem);
+    line-height: 1.14; letter-spacing: .005em;
+    margin: 0 0 .9rem;
+    padding-top: 1.6rem;
+    border-top: 1px solid var(--filet);
+  }
+  .bloc p { margin: 0 0 1rem; }
+  .bloc ol { margin: 0 0 1.2rem; padding-inline-start: 1.4rem; }
+  .bloc li { margin: 0 0 .6rem; padding-inline-start: .2rem; }
+  .bloc a { color: var(--cote); text-decoration-color: var(--filet-fort); text-underline-offset: 3px; }
+  .bloc a:hover { text-decoration-color: currentColor; }
+  code { font-family: var(--releve); font-size: .92em; }
+  .bloc ul { margin: 0 0 1rem; padding-inline-start: 1.3rem; }
+  .bloc ul li { margin: 0 0 .55rem; }
+  /* Le déroulement : l'heure à gauche, ce qui s'est passé à droite ; empilés sur téléphone. */
+  .bloc ul.deroulement { list-style: none; padding: 0; }
+  .bloc ul.deroulement li {
+    display: grid; grid-template-columns: 10.5rem 1fr; gap: .15rem 1.2rem;
+    padding: .7rem 0; margin: 0; border-top: 1px solid var(--filet);
+  }
+  .bloc ul.deroulement li:last-child { border-bottom: 1px solid var(--filet); }
+  .heure { font-family: var(--releve); font-size: .8rem; font-weight: 400; letter-spacing: .03em; color: var(--graphite); padding-top: .2rem; }
+  @media (max-width: 40rem) { .bloc ul.deroulement li { grid-template-columns: 1fr; } }
+
+  /* Le bouton mène à la page d'installation : creux, comme celui d'`incident.html`
+     (`.bloc .reprise`, et non `.reprise` seul — la règle `.bloc a` l'emporterait). */
+  .bloc .vers-installer {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 2.75rem;
+    margin: 0 0 1.4rem;
+    padding: 0 1.4rem;
+    border: 1px solid var(--cote); border-radius: .35rem;
+    background: none; color: var(--cote);
+    font-weight: 600; text-decoration: none;
+  }
+  .bloc .vers-installer:hover { background: var(--papier); }
+  @media (max-width: 40rem) { .bloc .vers-installer { display: flex; } }
+
+  .pied {
+    max-width: 44rem; margin: 0 auto;
+    padding: 0 clamp(1.25rem, 4vw, 2rem) 3rem;
+    font-family: var(--releve);
+    font-size: .66rem; letter-spacing: .06em;
+    color: var(--graphite);
+    text-align: center; line-height: 1.9;
+  }
+  .pied a { color: inherit; text-decoration-color: var(--filet-fort); text-underline-offset: 3px; }
+  .pied a:hover { color: var(--encre); text-decoration-color: currentColor; }
+
+  @media (max-width: 40rem) { body { font-size: 16px; } }
+</style>
+</head>
+<body>
+
+<div class="feuille">
+
+  <header class="bandeau">
+    <a class="marque" href="/"><span class="eclair" aria-hidden="true">⌁</span> Kanti<strong>bat</strong></a>
+    <a class="retour-accueil" href="/" data-t="retourAccueil">← Accueil</a>
+    <span class="langues" hidden>
+      <select id="langue" class="langue" data-t-aria="languesAria" aria-label="Choix de la langue">
+        <option value="fr">Français</option>
+        <option value="en">English</option>
+        <option value="de">Deutsch</option>
+        <option value="es">Español</option>
+        <option value="vi">Tiếng Việt</option>
+        <option value="zh">中文</option>
+        <option value="ko">한국어</option>
+        <option value="ar">العربية</option>
+      </select>
+    </span>
+  </header>
+
+  <div class="entete">
+    <p class="surtitre" data-t="surtitre">Version 1.0.12</p>
+    <h1 data-t="titre">Nos excuses, et comment reprendre</h1>
+    <p class="chapo" data-t="chapo">Si Kantibat n'a pas pu ouvrir vos données après la mise à jour du 5 décembre, c'est notre faute, et nous en sommes sincèrement désolés. La version 1.0.13, disponible dès maintenant, corrige le problème.</p>
+
+    <div class="rassurance">
+      <p><strong data-t="rassuranceTitre">Vos données sont intactes.</strong></p>
+      <p data-t="rassuranceTexte">Rien n'a été supprimé ni modifié. La version corrigée les rouvre telles quelles.</p>
+    </div>
+  </div>
+
+  <main class="corps">
+
+    <section class="bloc">
+      <h2 data-t="causeTitre">Ce qui s'est passé</h2>
+      <p data-t="causeTexte">La version 1.0.12 embarquait une nouvelle version de la base de données interne. Elle ne savait pas relire les données créées avec les versions précédentes, et Kantibat affichait « Kantibat n'a pas pu ouvrir vos données ». Nous l'avons retirée le 5 décembre 2026.</p>
+    </section>
+
+    <section class="bloc" id="reprendre">
+      <h2 data-t="faireTitre">Pour reprendre, sous Windows</h2>
+      <ol>
+        <li data-t="etape1" data-t-html="1">Dans la fenêtre d'erreur, cliquez sur « <strong>Quitter</strong> » (et non sur « Restaurer une sauvegarde »).</li>
+        <li data-t="etape2" data-t-html="1">Téléchargez Kantibat 1.0.13 sur <strong>kantibat.com/installer</strong>.</li>
+        <li data-t="etape3" data-t-html="1">Ouvrez <code>Kantibat-Setup.exe</code>. La 1.0.13 s'installe par-dessus la précédente : vos projets, votre licence et vos réglages sont conservés.</li>
+      </ol>
+      <a class="vers-installer" href="/installer/" data-t="boutonInstaller">Aller à la page d'installation</a>
+      <p data-t="pourquoiTexte">Pourquoi pas la mise à jour automatique ? La 1.0.12 s'arrête avant d'aller la chercher. Il faut installer la 1.0.13 une fois à la main ; ensuite, les mises à jour reprennent d'elles-mêmes.</p>
+    </section>
+
+    <section class="bloc">
+      <h2 data-t="deroulementTitre">Déroulement</h2>
+      <p data-t="deroulementIntro">Le 5 décembre 2026, heure de Paris.</p>
+      <ul class="deroulement">
+        <li><strong class="heure" data-t="d1h">15 h 06</strong> <span data-t="d1t">Une mise à jour automatique d'un composant, la base de données intégrée, est acceptée dans notre code. Elle change le format des données. Nous ne l'avons pas vu.</span></li>
+        <li><strong class="heure" data-t="d2h">Entre 19 h 40 et 20 h 30 environ</strong> <span data-t="d2t">La version 1.0.12 est publiée et part par la mise à jour automatique.</span></li>
+        <li><strong class="heure" data-t="d3h">Vers 21 h 05</strong> <span data-t="d3t">En essayant la mise à jour sur un Mac, nous constatons que la 1.0.12 n'ouvre plus les données existantes.</span></li>
+        <li><strong class="heure" data-t="d4h">Vers 21 h 10</strong> <span data-t="d4t">La cause est trouvée et reproduite. Les données ne sont pas modifiées.</span></li>
+        <li><strong class="heure" data-t="d5h">Vers 21 h 15</strong> <span data-t="d5t">La 1.0.12 est retirée de la mise à jour automatique. Environ six postes Windows l'avaient reçue.</span></li>
+        <li><strong class="heure" data-t="d6h">Ensuite</strong> <span data-t="d6t">La version 1.0.13 corrige le problème.</span></li>
+      </ul>
+    </section>
+
+    <section class="bloc">
+      <h2 data-t="vuTitre">Ce que nous n'avons pas vu</h2>
+      <ul>
+        <li data-t="vu1">Nous avons accepté la mise à jour sans vérifier qu'elle relisait les données existantes.</li>
+        <li data-t="vu2">Nos essais partaient toujours de données neuves.</li>
+        <li data-t="vu3">Un poste bloqué ne pouvait pas recevoir la correction tout seul, d'où l'installation à la main.</li>
+      </ul>
+    </section>
+
+    <section class="bloc">
+      <h2 data-t="changeTitre">Ce que nous changeons</h2>
+      <p><strong data-t="changeFait">Fait, dans la 1.0.13 :</strong></p>
+      <ul>
+        <li data-t="change1">la version de la base de données intégrée est bloquée : une mise à jour automatique ne peut plus la changer sans que nous le décidions ;</li>
+        <li data-t="change2">un test ouvre une base créée par l'ancienne version et vérifie que les données se relisent.</li>
+      </ul>
+      <p><strong data-t="changeCours">En cours de mise en place :</strong></p>
+      <ul>
+        <li data-t="change3">un contrôle, avant chaque publication, qui vérifie que vos données s'ouvrent avec la nouvelle version ;</li>
+        <li data-t="change4">la recherche de mises à jour même quand les données ne s'ouvrent pas, pour qu'un poste bloqué reçoive la correction tout seul.</li>
+      </ul>
+    </section>
+
+    <section class="bloc">
+      <h2 data-t="autresTitre">Sur Mac ou sous Linux</h2>
+      <p data-t="autresTexte">Si Kantibat affiche la même erreur sur un Mac ou sous Linux, écrivez-nous.</p>
+      <p><span data-t="contactTexte">Une question, un doute sur vos données :</span> <a href="mailto:support@kantibat.com">support@kantibat.com</a></p>
+    </section>
+
+  </main>
+
+</div>
+
+<footer class="pied">
+  © 2026 Kantibat · Site hébergé par GitHub, Inc., San Francisco, États-Unis · Service et données hébergés par OVH SAS, 2 rue Kellermann, 59100 Roubaix, France · <a href="/tarifs/">Tarifs</a> · <a href="https://api.kantibat.com/connexion">Espace client</a> · <a href="/mentions-legales/">Mentions légales</a>
+</footer>
+
+<script src="/langue.js" defer></script>
+<script defer>
+(function () {
+  "use strict";
+  /* Le français est celui du document ; les sept autres langues sont ici. La
+     fenêtre d'erreur de l'application est écrite en français : son texte est donc
+     cité tel quel, avec sa traduction entre parenthèses. */
+  var TRADUCTIONS = {
+    en: {
+      retourAccueil: "← Home",
+      languesAria: "Choose a language",
+      surtitre: "Version 1.0.12",
+      titre: "Our apologies, and how to get going again",
+      chapo: "If Kantibat could not open your data after the update of 5 December, that is our fault, and we are sincerely sorry. Version 1.0.13, available now, fixes the problem.",
+      rassuranceTitre: "Your data is intact.",
+      rassuranceTexte: "Nothing was deleted or changed. The fixed version opens it exactly as it was.",
+      causeTitre: "What happened",
+      causeTexte: "Version 1.0.12 shipped with a new version of the internal database. It could not read data created by earlier versions, and Kantibat showed « Kantibat n'a pas pu ouvrir vos données » (“Kantibat could not open your data”). We withdrew it on 5 December 2026.",
+      faireTitre: "To get going again, on Windows",
+      etape1: "In the error window, click « <strong>Quitter</strong> » (Quit), not « Restaurer une sauvegarde » (Restore a backup).",
+      etape2: "Download Kantibat 1.0.13 from <strong>kantibat.com/installer</strong>.",
+      etape3: "Open <code>Kantibat-Setup.exe</code>. Version 1.0.13 installs over the previous one: your projects, your licence and your settings are kept.",
+      boutonInstaller: "Go to the installation page",
+      pourquoiTexte: "Why not the automatic update? Version 1.0.12 stops before it looks for one. You need to install 1.0.13 by hand once; after that, updates resume on their own.",
+      changeTitre: "What we are changing",
+      autresTitre: "On Mac or Linux",
+      autresTexte: "If Kantibat shows the same error on a Mac or on Linux, write to us.",
+      contactTexte: "A question, or a doubt about your data:",
+      deroulementTitre: "What happened, hour by hour",
+      deroulementIntro: "5 December 2026, Paris time.",
+      d1h: "15:06",
+      d1t: "An automatic update of one component, the built-in database, is accepted into our code. It changes the format of the data. We did not notice.",
+      d2h: "Between about 19:40 and 20:30",
+      d2t: "Version 1.0.12 is published and goes out through the automatic update.",
+      d3h: "About 21:05",
+      d3t: "Trying the update on a Mac, we find that 1.0.12 no longer opens existing data.",
+      d4h: "About 21:10",
+      d4t: "The cause is found and reproduced. The data is not changed.",
+      d5h: "About 21:15",
+      d5t: "1.0.12 is withdrawn from the automatic update. About six Windows computers had received it.",
+      d6h: "Then",
+      d6t: "Version 1.0.13 fixes the problem.",
+      vuTitre: "What we did not see",
+      vu1: "We accepted the update without checking that it could still read existing data.",
+      vu2: "Our tests always started from new data.",
+      vu3: "A blocked computer could not receive the fix by itself, which is why you have to install it by hand.",
+      changeFait: "Done, in 1.0.13:",
+      change1: "the version of the built-in database is locked: an automatic update can no longer change it without our decision;",
+      change2: "a test opens a database created by the previous version and checks that the data can be read again.",
+      changeCours: "Being put in place:",
+      change3: "a check, before every release, that your data opens with the new version;",
+      change4: "looking for updates even when the data does not open, so that a blocked computer receives the fix by itself."
+    },
+    de: {
+      retourAccueil: "← Startseite",
+      languesAria: "Sprache wählen",
+      surtitre: "Version 1.0.12",
+      titre: "Wir bitten um Entschuldigung – und so geht es weiter",
+      chapo: "Wenn Kantibat nach dem Update vom 5. Dezember Ihre Daten nicht öffnen konnte, ist das unser Fehler. Es tut uns aufrichtig leid. Version 1.0.13, ab sofort verfügbar, behebt das Problem.",
+      rassuranceTitre: "Ihre Daten sind unversehrt.",
+      rassuranceTexte: "Es wurde nichts gelöscht oder verändert. Die korrigierte Version öffnet sie genau so, wie sie waren.",
+      causeTitre: "Was passiert ist",
+      causeTexte: "Version 1.0.12 enthielt eine neue Version der internen Datenbank. Sie konnte Daten früherer Versionen nicht mehr lesen, und Kantibat zeigte « Kantibat n'a pas pu ouvrir vos données » („Kantibat konnte Ihre Daten nicht öffnen“) an. Wir haben sie am 5. Dezember 2026 zurückgezogen.",
+      faireTitre: "So geht es weiter – unter Windows",
+      etape1: "Klicken Sie im Fehlerfenster auf « <strong>Quitter</strong> » (Beenden), nicht auf « Restaurer une sauvegarde » (Sicherung wiederherstellen).",
+      etape2: "Laden Sie Kantibat 1.0.13 von <strong>kantibat.com/installer</strong> herunter.",
+      etape3: "Öffnen Sie <code>Kantibat-Setup.exe</code>. Version 1.0.13 wird über die vorherige installiert: Ihre Projekte, Ihre Lizenz und Ihre Einstellungen bleiben erhalten.",
+      boutonInstaller: "Zur Installationsseite",
+      pourquoiTexte: "Warum nicht das automatische Update? Version 1.0.12 bricht ab, bevor sie danach sucht. Sie müssen 1.0.13 einmal von Hand installieren; danach laufen die Updates wieder von selbst.",
+      changeTitre: "Was wir ändern",
+      autresTitre: "Auf dem Mac oder unter Linux",
+      autresTexte: "Zeigt Kantibat auf einem Mac oder unter Linux denselben Fehler, schreiben Sie uns.",
+      contactTexte: "Eine Frage oder Zweifel an Ihren Daten:",
+      deroulementTitre: "Was wann geschah",
+      deroulementIntro: "5. Dezember 2026, Pariser Zeit.",
+      d1h: "15:06 Uhr",
+      d1t: "Eine automatische Aktualisierung einer Komponente, der integrierten Datenbank, wird in unseren Code übernommen. Sie ändert das Datenformat. Das haben wir nicht bemerkt.",
+      d2h: "Zwischen etwa 19:40 und 20:30 Uhr",
+      d2t: "Version 1.0.12 wird veröffentlicht und geht über das automatische Update hinaus.",
+      d3h: "Gegen 21:05 Uhr",
+      d3t: "Beim Ausprobieren des Updates auf einem Mac stellen wir fest, dass 1.0.12 vorhandene Daten nicht mehr öffnet.",
+      d4h: "Gegen 21:10 Uhr",
+      d4t: "Die Ursache ist gefunden und nachgestellt. Die Daten sind nicht verändert.",
+      d5h: "Gegen 21:15 Uhr",
+      d5t: "Version 1.0.12 wird aus dem automatischen Update genommen. Etwa sechs Windows-Rechner hatten sie erhalten.",
+      d6h: "Danach",
+      d6t: "Version 1.0.13 behebt das Problem.",
+      vuTitre: "Was wir nicht gesehen haben",
+      vu1: "Wir haben das Update übernommen, ohne zu prüfen, ob es vorhandene Daten noch lesen kann.",
+      vu2: "Unsere Tests gingen immer von neuen Daten aus.",
+      vu3: "Ein blockierter Rechner konnte die Korrektur nicht von selbst erhalten, deshalb ist die Installation von Hand nötig.",
+      changeFait: "Erledigt, in 1.0.13:",
+      change1: "Die Version der integrierten Datenbank ist festgelegt: Ein automatisches Update kann sie nicht mehr ändern, ohne dass wir es entscheiden;",
+      change2: "ein Test öffnet eine von der vorherigen Version erstellte Datenbank und prüft, dass die Daten wieder lesbar sind.",
+      changeCours: "In Arbeit:",
+      change3: "eine Prüfung vor jeder Veröffentlichung, ob sich Ihre Daten mit der neuen Version öffnen lassen;",
+      change4: "die Suche nach Updates auch dann, wenn die Daten sich nicht öffnen lassen, damit ein blockierter Rechner die Korrektur von selbst erhält."
+    },
+    es: {
+      retourAccueil: "← Inicio",
+      languesAria: "Elegir el idioma",
+      surtitre: "Versión 1.0.12",
+      titre: "Nuestras disculpas, y cómo retomar el trabajo",
+      chapo: "Si Kantibat no pudo abrir sus datos tras la actualización del 5 de diciembre, es culpa nuestra y lo sentimos sinceramente. La versión 1.0.13, disponible ahora, corrige el problema.",
+      rassuranceTitre: "Sus datos están intactos.",
+      rassuranceTexte: "No se ha borrado ni modificado nada. La versión corregida los abre tal como estaban.",
+      causeTitre: "Lo que ocurrió",
+      causeTexte: "La versión 1.0.12 incluía una nueva versión de la base de datos interna. No sabía leer los datos creados con versiones anteriores, y Kantibat mostraba « Kantibat n'a pas pu ouvrir vos données » («Kantibat no pudo abrir sus datos»). La retiramos el 5 de diciembre de 2026.",
+      faireTitre: "Para retomar el trabajo, en Windows",
+      etape1: "En la ventana de error, haga clic en « <strong>Quitter</strong> » (Salir), y no en « Restaurer une sauvegarde » (Restaurar una copia de seguridad).",
+      etape2: "Descargue Kantibat 1.0.13 en <strong>kantibat.com/installer</strong>.",
+      etape3: "Abra <code>Kantibat-Setup.exe</code>. La 1.0.13 se instala sobre la anterior: se conservan sus proyectos, su licencia y sus ajustes.",
+      boutonInstaller: "Ir a la página de instalación",
+      pourquoiTexte: "¿Por qué no la actualización automática? La 1.0.12 se detiene antes de buscarla. Hay que instalar la 1.0.13 a mano una vez; después, las actualizaciones se reanudan solas.",
+      changeTitre: "Lo que cambiamos",
+      autresTitre: "En Mac o en Linux",
+      autresTexte: "Si Kantibat muestra el mismo error en un Mac o en Linux, escríbanos.",
+      contactTexte: "Una pregunta o una duda sobre sus datos:",
+      deroulementTitre: "Cronología",
+      deroulementIntro: "5 de diciembre de 2026, hora de París.",
+      d1h: "15:06",
+      d1t: "Se acepta en nuestro código una actualización automática de un componente, la base de datos integrada. Cambia el formato de los datos. No nos dimos cuenta.",
+      d2h: "Entre las 19:40 y las 20:30 aproximadamente",
+      d2t: "Se publica la versión 1.0.12, que se distribuye por la actualización automática.",
+      d3h: "Hacia las 21:05",
+      d3t: "Al probar la actualización en un Mac, comprobamos que la 1.0.12 ya no abre los datos existentes.",
+      d4h: "Hacia las 21:10",
+      d4t: "Se encuentra y se reproduce la causa. Los datos no se han modificado.",
+      d5h: "Hacia las 21:15",
+      d5t: "La 1.0.12 se retira de la actualización automática. Unos seis equipos con Windows la habían recibido.",
+      d6h: "Después",
+      d6t: "La versión 1.0.13 corrige el problema.",
+      vuTitre: "Lo que no vimos",
+      vu1: "Aceptamos la actualización sin comprobar que seguía leyendo los datos existentes.",
+      vu2: "Nuestras pruebas partían siempre de datos nuevos.",
+      vu3: "Un equipo bloqueado no podía recibir la corrección por sí solo, por eso hay que instalarla a mano.",
+      changeFait: "Hecho, en la 1.0.13:",
+      change1: "la versión de la base de datos integrada está bloqueada: una actualización automática ya no puede cambiarla sin que nosotros lo decidamos;",
+      change2: "una prueba abre una base creada por la versión anterior y comprueba que los datos se vuelven a leer.",
+      changeCours: "En proceso de implantación:",
+      change3: "un control, antes de cada publicación, que verifique que sus datos se abren con la nueva versión;",
+      change4: "la búsqueda de actualizaciones incluso cuando los datos no se abren, para que un equipo bloqueado reciba la corrección por sí solo."
+    },
+    vi: {
+      retourAccueil: "← Trang chủ",
+      languesAria: "Chọn ngôn ngữ",
+      surtitre: "Phiên bản 1.0.12",
+      titre: "Chúng tôi xin lỗi, và đây là cách tiếp tục",
+      chapo: "Nếu Kantibat không mở được dữ liệu của bạn sau bản cập nhật ngày 5 tháng 12, đó là lỗi của chúng tôi và chúng tôi thành thật xin lỗi. Phiên bản 1.0.13, có sẵn ngay bây giờ, đã khắc phục sự cố.",
+      rassuranceTitre: "Dữ liệu của bạn còn nguyên vẹn.",
+      rassuranceTexte: "Không có gì bị xóa hay bị thay đổi. Phiên bản đã sửa mở lại dữ liệu đúng như cũ.",
+      causeTitre: "Điều đã xảy ra",
+      causeTexte: "Phiên bản 1.0.12 mang theo một phiên bản mới của cơ sở dữ liệu nội bộ. Nó không đọc được dữ liệu tạo bởi các phiên bản trước, và Kantibat hiển thị « Kantibat n'a pas pu ouvrir vos données » (“Kantibat không mở được dữ liệu của bạn”). Chúng tôi đã gỡ bản này ngày 5 tháng 12 năm 2026.",
+      faireTitre: "Để tiếp tục, trên Windows",
+      etape1: "Trong cửa sổ báo lỗi, nhấp « <strong>Quitter</strong> » (Thoát), không nhấp « Restaurer une sauvegarde » (Khôi phục bản sao lưu).",
+      etape2: "Tải Kantibat 1.0.13 tại <strong>kantibat.com/installer</strong>.",
+      etape3: "Mở <code>Kantibat-Setup.exe</code>. Bản 1.0.13 được cài đè lên bản trước: dự án, giấy phép và cài đặt của bạn được giữ nguyên.",
+      boutonInstaller: "Đến trang cài đặt",
+      pourquoiTexte: "Vì sao không dùng cập nhật tự động? Bản 1.0.12 dừng lại trước khi tìm cập nhật. Bạn cần cài bản 1.0.13 thủ công một lần; sau đó các bản cập nhật sẽ tự chạy lại.",
+      changeTitre: "Chúng tôi thay đổi gì",
+      autresTitre: "Trên Mac hoặc Linux",
+      autresTexte: "Nếu Kantibat báo cùng lỗi trên Mac hoặc Linux, hãy viết cho chúng tôi.",
+      contactTexte: "Câu hỏi hoặc lo ngại về dữ liệu của bạn:",
+      deroulementTitre: "Diễn biến",
+      deroulementIntro: "Ngày 5 tháng 12 năm 2026, giờ Paris.",
+      d1h: "15:06",
+      d1t: "Một bản cập nhật tự động của một thành phần, cơ sở dữ liệu tích hợp, được chấp nhận vào mã của chúng tôi. Bản này thay đổi định dạng dữ liệu. Chúng tôi đã không nhận ra.",
+      d2h: "Khoảng từ 19:40 đến 20:30",
+      d2t: "Phiên bản 1.0.12 được phát hành và đến người dùng qua cập nhật tự động.",
+      d3h: "Khoảng 21:05",
+      d3t: "Khi thử cập nhật trên một chiếc Mac, chúng tôi phát hiện bản 1.0.12 không còn mở được dữ liệu hiện có.",
+      d4h: "Khoảng 21:10",
+      d4t: "Nguyên nhân được tìm ra và tái hiện. Dữ liệu không bị thay đổi.",
+      d5h: "Khoảng 21:15",
+      d5t: "Bản 1.0.12 được gỡ khỏi cập nhật tự động. Khoảng sáu máy Windows đã nhận được bản này.",
+      d6h: "Sau đó",
+      d6t: "Phiên bản 1.0.13 khắc phục sự cố.",
+      vuTitre: "Điều chúng tôi đã không thấy",
+      vu1: "Chúng tôi chấp nhận bản cập nhật mà không kiểm tra xem nó có còn đọc được dữ liệu hiện có hay không.",
+      vu2: "Các bài kiểm tra của chúng tôi luôn bắt đầu từ dữ liệu mới.",
+      vu3: "Một máy bị chặn không thể tự nhận bản sửa, vì vậy bạn phải cài thủ công.",
+      changeFait: "Đã làm, trong 1.0.13:",
+      change1: "phiên bản cơ sở dữ liệu tích hợp được khóa cố định: một bản cập nhật tự động không thể thay đổi nó nếu chúng tôi không quyết định;",
+      change2: "một bài kiểm tra mở cơ sở dữ liệu do phiên bản trước tạo ra và xác nhận dữ liệu đọc lại được.",
+      changeCours: "Đang triển khai:",
+      change3: "một bước kiểm tra, trước mỗi lần phát hành, xác nhận dữ liệu của bạn mở được với phiên bản mới;",
+      change4: "tìm cập nhật ngay cả khi dữ liệu không mở được, để máy bị chặn tự nhận được bản sửa."
+    },
+    zh: {
+      retourAccueil: "← 首页",
+      languesAria: "选择语言",
+      surtitre: "1.0.12 版",
+      titre: "我们深表歉意，以下是恢复使用的方法",
+      chapo: "如果 12 月 5 日更新后 Kantibat 无法打开您的数据，这是我们的过错，我们由衷抱歉。1.0.13 版现已发布，已修复该问题。",
+      rassuranceTitre: "您的数据完好无损。",
+      rassuranceTexte: "没有任何内容被删除或修改。修复后的版本会原样重新打开这些数据。",
+      causeTitre: "发生了什么",
+      causeTexte: "1.0.12 版内置了新版本的内部数据库，无法读取早期版本创建的数据，Kantibat 因此显示“Kantibat n'a pas pu ouvrir vos données”（“Kantibat 无法打开您的数据”）。我们已于 2026 年 12 月 5 日撤回该版本。",
+      faireTitre: "在 Windows 上恢复使用",
+      etape1: "在错误窗口中点击“<strong>Quitter</strong>”（退出），不要点击“Restaurer une sauvegarde”（恢复备份）。",
+      etape2: "在 <strong>kantibat.com/installer</strong> 下载 Kantibat 1.0.13。",
+      etape3: "打开 <code>Kantibat-Setup.exe</code>。1.0.13 会覆盖安装在旧版本之上：您的项目、许可证和设置都会保留。",
+      boutonInstaller: "前往安装页面",
+      pourquoiTexte: "为什么不能自动更新？1.0.12 在检查更新之前就已停止。您需要手动安装一次 1.0.13；之后更新会自行恢复。",
+      changeTitre: "我们的改进",
+      autresTitre: "在 Mac 或 Linux 上",
+      autresTexte: "如果 Kantibat 在 Mac 或 Linux 上显示相同的错误，请联系我们。",
+      contactTexte: "有疑问，或担心数据：",
+      deroulementTitre: "事情经过",
+      deroulementIntro: "2026 年 12 月 5 日，巴黎时间。",
+      d1h: "15:06",
+      d1t: "我们的代码接受了一个组件（内置数据库）的自动更新。它改变了数据的格式。我们没有注意到。",
+      d2h: "约 19:40 至 20:30 之间",
+      d2t: "1.0.12 版发布，并通过自动更新推送。",
+      d3h: "约 21:05",
+      d3t: "在 Mac 上试用该更新时，我们发现 1.0.12 无法再打开已有的数据。",
+      d4h: "约 21:10",
+      d4t: "找到并复现了原因。数据没有被修改。",
+      d5h: "约 21:15",
+      d5t: "1.0.12 从自动更新中撤下。大约有六台 Windows 电脑已经收到。",
+      d6h: "随后",
+      d6t: "1.0.13 版修复了该问题。",
+      vuTitre: "我们没有注意到的",
+      vu1: "我们接受了这次更新，却没有检查它是否仍能读取已有的数据。",
+      vu2: "我们的测试总是从全新的数据开始。",
+      vu3: "被卡住的电脑无法自行收到修复，所以才需要手动安装。",
+      changeFait: "已完成，在 1.0.13 中：",
+      change1: "内置数据库的版本已被锁定：未经我们决定，自动更新不能再更改它；",
+      change2: "新增一项测试：打开由旧版本创建的数据库，并确认数据可以重新读取。",
+      changeCours: "正在落实：",
+      change3: "每次发布之前的检查，确认您的数据能用新版本打开；",
+      change4: "即使数据无法打开也会检查更新，让被卡住的电脑能自行收到修复。"
+    },
+    ko: {
+      retourAccueil: "← 홈",
+      languesAria: "언어 선택",
+      surtitre: "버전 1.0.12",
+      titre: "사과드리며, 다시 시작하는 방법을 안내합니다",
+      chapo: "12월 5일 업데이트 이후 Kantibat이 데이터를 열지 못했다면, 저희의 잘못입니다. 진심으로 사과드립니다. 지금 받을 수 있는 버전 1.0.13에서 이 문제가 해결되었습니다.",
+      rassuranceTitre: "데이터는 그대로입니다.",
+      rassuranceTexte: "삭제되거나 변경된 것은 없습니다. 수정된 버전은 데이터를 있는 그대로 다시 엽니다.",
+      causeTitre: "무슨 일이 있었나요",
+      causeTexte: "버전 1.0.12에는 내부 데이터베이스의 새 버전이 들어 있었습니다. 이전 버전에서 만든 데이터를 읽지 못했고, Kantibat은 “Kantibat n'a pas pu ouvrir vos données”(“Kantibat이 데이터를 열 수 없습니다”)라고 표시했습니다. 저희는 2026년 12월 5일에 이 버전을 회수했습니다.",
+      faireTitre: "Windows에서 다시 시작하려면",
+      etape1: "오류 창에서 “Restaurer une sauvegarde”(백업 복원)가 아니라 “<strong>Quitter</strong>”(종료)를 클릭하세요.",
+      etape2: "<strong>kantibat.com/installer</strong>에서 Kantibat 1.0.13을 내려받으세요.",
+      etape3: "<code>Kantibat-Setup.exe</code>를 여세요. 1.0.13은 이전 버전 위에 설치되며, 프로젝트와 라이선스, 설정은 그대로 유지됩니다.",
+      boutonInstaller: "설치 페이지로 이동",
+      pourquoiTexte: "자동 업데이트를 쓸 수 없는 이유: 1.0.12는 업데이트를 확인하기 전에 멈춥니다. 1.0.13을 한 번 직접 설치해야 하며, 그 후에는 업데이트가 다시 자동으로 진행됩니다.",
+      changeTitre: "저희가 바꾸는 것",
+      autresTitre: "Mac 또는 Linux에서",
+      autresTexte: "Mac이나 Linux에서 Kantibat에 같은 오류가 나타나면 저희에게 알려 주세요.",
+      contactTexte: "문의나 데이터에 대한 걱정:",
+      deroulementTitre: "경과",
+      deroulementIntro: "2026년 12월 5일, 파리 시각 기준입니다.",
+      d1h: "15:06",
+      d1t: "구성 요소 중 하나인 내장 데이터베이스의 자동 업데이트가 저희 코드에 반영되었습니다. 이 업데이트는 데이터 형식을 바꿉니다. 저희는 이를 알아차리지 못했습니다.",
+      d2h: "19:40~20:30경",
+      d2t: "버전 1.0.12가 배포되어 자동 업데이트로 전달됩니다.",
+      d3h: "21:05경",
+      d3t: "Mac에서 업데이트를 시험해 보다가, 1.0.12가 기존 데이터를 더 이상 열지 못한다는 것을 확인했습니다.",
+      d4h: "21:10경",
+      d4t: "원인을 찾아 재현했습니다. 데이터는 변경되지 않았습니다.",
+      d5h: "21:15경",
+      d5t: "1.0.12를 자동 업데이트에서 내렸습니다. 약 여섯 대의 Windows PC가 이미 받은 상태였습니다.",
+      d6h: "이후",
+      d6t: "버전 1.0.13이 문제를 해결합니다.",
+      vuTitre: "저희가 놓친 것",
+      vu1: "업데이트가 기존 데이터를 계속 읽을 수 있는지 확인하지 않은 채 받아들였습니다.",
+      vu2: "저희 시험은 항상 새 데이터에서 시작했습니다.",
+      vu3: "멈춘 PC는 수정본을 스스로 받을 수 없었고, 그래서 직접 설치해야 합니다.",
+      changeFait: "완료됨, 1.0.13에서:",
+      change1: "내장 데이터베이스의 버전을 고정했습니다. 저희가 결정하지 않는 한 자동 업데이트가 이를 바꿀 수 없습니다.",
+      change2: "이전 버전이 만든 데이터베이스를 여는 시험을 추가해, 데이터를 다시 읽을 수 있는지 확인합니다.",
+      changeCours: "도입을 진행 중:",
+      change3: "매 배포 전에, 데이터가 새 버전에서 열리는지 확인하는 점검.",
+      change4: "데이터가 열리지 않을 때도 업데이트를 확인해, 멈춘 PC가 수정본을 스스로 받도록 하는 기능."
+    },
+    ar: {
+      retourAccueil: "← الرئيسية",
+      languesAria: "اختيار اللغة",
+      surtitre: "الإصدار 1.0.12",
+      titre: "نعتذر إليكم، وهذه خطوات استئناف العمل",
+      chapo: "إذا تعذّر على Kantibat فتح بياناتكم بعد تحديث 5 ديسمبر، فالخطأ خطؤنا ونعتذر عنه بصدق. الإصدار 1.0.13، المتاح الآن، يعالج المشكلة.",
+      rassuranceTitre: "بياناتكم سليمة.",
+      rassuranceTexte: "لم يُحذف شيء ولم يتغيّر شيء. النسخة المصحَّحة تفتحها كما كانت تمامًا.",
+      causeTitre: "ما الذي حدث",
+      causeTexte: "حمل الإصدار 1.0.12 نسخة جديدة من قاعدة البيانات الداخلية. لم تكن قادرة على قراءة البيانات التي أنشأتها الإصدارات السابقة، فعرض Kantibat الرسالة « Kantibat n'a pas pu ouvrir vos données » («تعذّر على Kantibat فتح بياناتكم»). وقد سحبناه في 5 ديسمبر 2026.",
+      faireTitre: "لاستئناف العمل على Windows",
+      etape1: "في نافذة الخطأ، انقروا « <strong>Quitter</strong> » (إنهاء)، وليس « Restaurer une sauvegarde » (استعادة نسخة احتياطية).",
+      etape2: "نزّلوا Kantibat 1.0.13 من <strong>kantibat.com/installer</strong>.",
+      etape3: "افتحوا <code>Kantibat-Setup.exe</code>. يُثبَّت الإصدار 1.0.13 فوق السابق: تبقى مشاريعكم وترخيصكم وإعداداتكم كما هي.",
+      boutonInstaller: "الانتقال إلى صفحة التثبيت",
+      pourquoiTexte: "لماذا لا يكفي التحديث التلقائي؟ يتوقف الإصدار 1.0.12 قبل أن يبحث عنه. عليكم تثبيت 1.0.13 يدويًا مرة واحدة؛ بعدها تعود التحديثات من تلقاء نفسها.",
+      changeTitre: "ما الذي نغيّره",
+      autresTitre: "على Mac أو Linux",
+      autresTexte: "إذا ظهر الخطأ نفسه في Kantibat على Mac أو Linux، فراسلونا.",
+      contactTexte: "سؤال أو شك بشأن بياناتكم:",
+      deroulementTitre: "التسلسل الزمني",
+      deroulementIntro: "5 ديسمبر 2026، بتوقيت باريس.",
+      d1h: "15:06",
+      d1t: "قُبل في شيفرتنا تحديث تلقائي لأحد المكوّنات، وهو قاعدة البيانات المدمجة. يغيّر هذا التحديث صيغة البيانات. ولم نلاحظ ذلك.",
+      d2h: "بين 19:40 و20:30 تقريبًا",
+      d2t: "يُنشر الإصدار 1.0.12 ويصل عبر التحديث التلقائي.",
+      d3h: "حوالي 21:05",
+      d3t: "عند تجربة التحديث على جهاز Mac، لاحظنا أن الإصدار 1.0.12 لم يعد يفتح البيانات الموجودة.",
+      d4h: "حوالي 21:10",
+      d4t: "عُثر على السبب وأُعيد إنتاجه. لم تتغيّر البيانات.",
+      d5h: "حوالي 21:15",
+      d5t: "سُحب الإصدار 1.0.12 من التحديث التلقائي. وكان نحو ستة أجهزة Windows قد تلقّته.",
+      d6h: "بعد ذلك",
+      d6t: "يعالج الإصدار 1.0.13 المشكلة.",
+      vuTitre: "ما لم نلاحظه",
+      vu1: "قبلنا التحديث دون التحقق من أنه ما زال يقرأ البيانات الموجودة.",
+      vu2: "كانت اختباراتنا تنطلق دائمًا من بيانات جديدة.",
+      vu3: "لم يكن الجهاز المتعثّر قادرًا على تلقّي الإصلاح بنفسه، ولهذا يلزم التثبيت يدويًا.",
+      changeFait: "تم، في الإصدار 1.0.13:",
+      change1: "ثُبّت إصدار قاعدة البيانات المدمجة: لم يعد التحديث التلقائي قادرًا على تغييره دون قرار منا؛",
+      change2: "اختبار يفتح قاعدة بيانات أنشأها الإصدار السابق ويتحقق من إمكان قراءة البيانات من جديد.",
+      changeCours: "قيد الإنجاز:",
+      change3: "فحص، قبل كل إصدار، يتحقق من أن بياناتكم تُفتح بالنسخة الجديدة؛",
+      change4: "البحث عن التحديثات حتى عندما لا تُفتح البيانات، ليتلقّى الجهاز المتعثّر الإصلاح بنفسه."
+    }
+  };
+  var HORS_DOM = {};
+  function demarrer() { window.KantibatLangue.init(TRADUCTIONS, HORS_DOM); }
+  if (window.KantibatLangue) { demarrer(); }
+  else { document.addEventListener("DOMContentLoaded", demarrer); }
+})();
+</script>
+
+</body>
+</html>

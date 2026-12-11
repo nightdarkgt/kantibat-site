@@ -507,11 +507,38 @@
       <p>Depuis la version 1.0.4, Kantibat n'embarque aucune intelligence artificielle. Les entrées plus anciennes de ce journal parlent d'une IA locale expérimentale et d'une connexion à un serveur d'IA d'entreprise : ces deux options ont été retirées, et chaque entrée dit ce qui était vrai à sa date.</p>
     </div>
 
+    <section class="version bloc" id="v1.0.13">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 1.0.13</h2>
+        <time class="version-date" datetime="2026-12-06T13:50">6 décembre 2026 à 13 h 50</time>
+        <span class="version-derniere">Dernière version</span>
+      </div>
+      <ul class="entrees">
+        <li>Le site annonce le Mac comme livré : « Mac : 1.0.10 (Apple Silicon) » sur l'installateur, l'accueil, les tarifs, la documentation, le déploiement en entreprise, le comparatif, la page Version 1 et le fichier des assistants (<code>llms.txt</code>), dans les huit langues.</li>
+        <li>Les données enregistrées avant la 1.0.12 s'ouvrent de nouveau.</li>
+        <li>Les données créées par la 1.0.12 sont converties automatiquement à l'ouverture, sans perte ; l'original est conservé à côté du dossier de données.</li>
+      </ul>
+    </section>
+
+    <section class="version bloc" id="v1.0.11">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 1.0.11</h2>
+        <time class="version-date" datetime="2026-12-05">5 décembre 2026</time>
+      </div>
+      <ul class="entrees">
+        <li>Sur Mac, les entrées du menu qui concernent l'application — « À propos de Kantibat », « Paramètres… », l'accueil, les projets, le signalement, les mentions légales — sont de nouveau actives : elles restaient grisées.</li>
+        <li>Sur Mac, « Quitter Kantibat » ferme l'application, y compris si la fenêtre ne répond plus ; le dernier état du plan est toujours enregistré avant de sortir quand la fenêtre répond.</li>
+        <li>Sur Mac, quand le système refuse à Kantibat la lecture du Bureau, de Documents ou de Téléchargements, l'explorateur de plans n'affiche plus l'erreur technique « EPERM … scandir » : il explique que l'accès est refusé et propose « Parcourir… » ou Réglages Système › Confidentialité et sécurité › Fichiers et dossiers, dans la langue de l'écran.</li>
+        <li>Sous macOS, la commande <code>kantibat</code> appelée par son nom ne doit plus entourer sa réponse de messages d'erreur internes (<code>FATAL</code>, « GPU process exited unexpectedly », « Network service crashed ») : lancée par le lien, elle se relance par le chemin de l'application.</li>
+        <li>Sous macOS et Linux, un message qui cite un fichier de votre dossier personnel l'écrit <code>~/…</code> au lieu d'une variable propre à Windows, toujours sans nommer votre compte.</li>
+        <li>Sur Mac, l'application et le volume du fichier <code>.dmg</code> portent l'icône de Kantibat, et la fenêtre d'installation son propre fond.</li>
+      </ul>
+    </section>
+
     <section class="version bloc" id="v1.0.10">
       <div class="version-entete">
         <h2 class="version-numero">Version 1.0.10</h2>
         <time class="version-date" datetime="2026-12-04T15:55">4 décembre 2026 à 15 h 55</time>
-        <span class="version-derniere">Dernière version</span>
       </div>
       <ul class="entrees">
         <li>L'aperçu avant export n'affiche plus les contradictions entre lots : l'encadré « N contradictions entre lots — à vérifier avant export » est retiré.</li>

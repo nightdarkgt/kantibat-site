@@ -10,8 +10,8 @@
 > ces gestes, puis une licence après 60 jours d'essai. Avant le tout premier
 > lancement, l'application affiche l'intégralité du contrat de licence hors
 > ligne et ne s'ouvre qu'une fois accepté, que ce soit pour consulter ou pour
-> métrer. Windows est sa plateforme de référence ; Mac : 0.6.15 (Apple
-> Silicon), signé et notarisé par Apple, Version 1 pour Mac à venir, les Mac
+> métrer. Windows est sa plateforme de référence ; Mac : 1.0.13 (Apple
+> Silicon), signé et notarisé par Apple, les Mac
 > Intel n'étant pas servis ; un paquet Linux x64 est servi par un dépôt APT signé en
 > OpenPGP, qui apporte les versions suivantes tout seul ; la version iOS
 > annoncée en phase 2 du projet n'existe pas à ce jour. Le
@@ -37,9 +37,8 @@ consultation sans compte est un usage réellement livré depuis le 14 août 2026
 (pas une annonce), et le métré sous abonnement en est un aussi. L'installateur
 Windows signé, l'image disque macOS, le paquet Linux .deb et son archive .zip
 se téléchargent depuis la page Installer, sans compte ni formulaire ; l'abonnement se souscrit en ligne
-depuis la page Tarifs. Ce qui reste ANNONCÉ et non livré : la Version 1 pour
-Mac, à venir, sans date, et la version iOS de la
-phase 2. Le paquet macOS (0.6.15, Apple Silicon), lui, est livré depuis le
+depuis la page Tarifs. Ce qui reste ANNONCÉ et non livré : la version iOS de la
+phase 2. Le paquet macOS (1.0.13, Apple Silicon), lui, est livré depuis le
 29 août 2026.
 Les tarifs du métré et la réduction de 50 % accordée aux étudiants et aux
 apprentis sont publics depuis le 14 août 2026, sur la page Tarifs.
@@ -155,7 +154,7 @@ connecteur MCP, et aucune IA ne fixe jamais une quantité.
   traduite ; le français fait foi.
 - [Télécharger et installer](https://kantibat.com/installer/) : la page qui
   distribue le logiciel — installateur Windows signé (CN=KANTIBAT), image
-  disque macOS 0.6.15 signée et notarisée (Apple Silicon), paquet Linux .deb et
+  disque macOS 1.0.13 signée et notarisée (Apple Silicon), paquet Linux .deb et
   archive .zip. Le lien EST le fichier : ni
   compte, ni formulaire, ni carte. La page donne l'empreinte SHA-256 de chaque
   fichier et la manière de la vérifier, et décrit ce que Windows affiche à
