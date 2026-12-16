@@ -15,8 +15,8 @@
 #    fichier. Ne pas y voir un levier de référencement : aucun robot ne vient
 #    parce qu'il est cité ici.
 #
-# Le seul refus concerne `envoyer.php` : un point d'entrée POST, sans contenu
-# à lire, qui n'a aucune raison d'apparaître dans un index.
+# Aucun refus : `envoyer.php`, seul point d'entrée POST que ce fichier écartait,
+# ne part plus depuis la bascule sur GitHub Pages (C277 b) et rend 404.
 #
 # ⚠️ `incident.html` N'EST PAS REFUSÉE ICI, ET C'EST VOLONTAIRE. Cette page dit
 # « nos serveurs ne répondent pas » et ne doit pas s'afficher dans les résultats
@@ -30,7 +30,6 @@
 
 User-agent: *
 Allow: /
-Disallow: /envoyer.php
 
 # ── Robots d'IA, par éditeur ──────────────────────────────────────────────
 # OpenAI : GPTBot (collecte), OAI-SearchBot (index de recherche de ChatGPT),

@@ -7,7 +7,7 @@
 <script>try{if(window.top!==window.self){window.top.location=window.self.location}}catch(e){document.documentElement.style.display='none'}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nouveautés — Kantibat</title>
-<meta name="description" content="Journal des versions de Kantibat : ce que chaque version apporte, dans l'ordre des publications.">
+<meta name="description" content="Journal des versions de Kantibat : ce que chaque version apporte, dans l'ordre des publications. Toutes les versions sont listées, une par une.">
 <meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://kantibat.com/nouveautes/">
 <link rel="alternate" hreflang="fr" href="https://kantibat.com/nouveautes/">
@@ -17,7 +17,7 @@
      ne sait pas de quel domaine elle vient, et un chemin relatif ne lui donne
      aucune image. -->
 <meta property="og:title" content="Nouveautés de Kantibat">
-<meta property="og:description" content="Ce que chaque version de Kantibat apporte, dans l'ordre des publications.">
+<meta property="og:description" content="Journal des versions de Kantibat : ce que chaque version apporte, dans l'ordre des publications. Toutes les versions sont listées, une par une.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://kantibat.com/nouveautes/">
 <meta property="og:site_name" content="Kantibat">
@@ -507,11 +507,51 @@
       <p>Depuis la version 1.0.4, Kantibat n'embarque aucune intelligence artificielle. Les entrées plus anciennes de ce journal parlent d'une IA locale expérimentale et d'une connexion à un serveur d'IA d'entreprise : ces deux options ont été retirées, et chaque entrée dit ce qui était vrai à sa date.</p>
     </div>
 
+    <section class="version bloc" id="v1.0.14">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 1.0.14</h2>
+        <time class="version-date" datetime="2026-12-15T17:14">15 décembre 2026 à 17 h 14</time>
+        <span class="version-derniere">Dernière version</span>
+      </div>
+      <ul class="entrees">
+        <li><code>kantibat ouvrir</code> ne ferme plus l'application : lancée par la commande alors qu'elle n'était pas ouverte, elle se fermait seule environ sept secondes après son démarrage.</li>
+        <li>Le contrat de licence (version 1.7) dit désormais tout ce que votre assistant IA peut lire et faire quand vous le branchez à Kantibat par la ligne de commande ou le connecteur MCP : noms de calques et de blocs, positions et mesures, texte recherché sur le plan, lignes du justificatif, image du plan jointe à sa demande, fichiers écrits sur votre poste, ouverture de l'application avec des plans, symbole ou tracé qu'il désigne.</li>
+        <li>Les pages qui expliquent le pilotage de Kantibat par une IA, et l'avertissement affiché dans les réglages, disent maintenant tout ce que l'IA reçoit et fait : en plus des noms de fichiers, des libellés et des comptes, elle lit les noms de calques et de blocs, les points et mesures du PDF, le texte recherché sur le plan et les lignes du justificatif, et peut recevoir l'image du plan.</li>
+        <li>Votre assistant d'IA (ou un script) peut montrer des plans à Kantibat : la commande <code>kantibat ouvrir</code> et l'outil <code>ouvrir</code> du connecteur MCP passent des plans, seuls ou en dossier, à l'application, lancée comme par le clic droit « Ouvrir avec » sous Windows, qui s'ouvre sur l'écran de rangement.</li>
+        <li>Kantibat se met à jour même quand vous n'ouvrez pas sa fenêtre : la sauvegarde automatique du jour cherche et télécharge la nouvelle version en arrière-plan, une fois par jour au plus, sans rien vous demander ni redémarrer votre poste.</li>
+        <li>La ligne de commande et le serveur MCP indiquent « version X disponible » quand une nouvelle version est déjà téléchargée sur le poste.</li>
+        <li>Barre de comptage : le bouton « ⛶ Ajuster auto » disparaît.</li>
+        <li>Derrière un proxy d'entreprise, l'IA distante et la vérification de version suivent désormais, comme le reste de Kantibat, le proxy et le magasin de certificats du système.</li>
+        <li>Kantibat fonctionne désormais derrière le proxy d'une entreprise : la connexion au compte, l'activation, la licence, les tarifs et la connexion Microsoft ou Google suivent le proxy réglé dans Windows (réglage manuel ou script de configuration automatique) avec l'authentification intégrée du système, et se fient au magasin de certificats de Windows, comme le navigateur du poste.</li>
+        <li>Une case « Nettoyer le symbole », décochée par défaut, s'offre à côté de « Scanner un symbole » : cochée, le mur, le câble ou la cote qui traversent le cadre que vous avez tracé n'entrent plus dans le modèle cherché sur le plan.</li>
+        <li>Le comptage reconnaît la légende d'un plan même quand son titre « LÉGENDE… » est écrit à part, au-dessus du tableau : le symbole de la légende n'est plus compté comme un repère du plan.</li>
+        <li>Le bouton « Compter » d'une ligne du tableau des quantitatifs porte désormais une flèche circulaire, le dessin habituel de « relancer », à la place de la feuille et de ses points.</li>
+        <li>Dans la fenêtre « Compter où ? », la touche Entrée lance enfin « Sur ce plan » : la fenêtre prend le clavier dès qu'elle s'ouvre, Échap l'annule comme le bouton « Annuler », et Tab passe d'un bouton à l'autre.</li>
+        <li>La désinstallation retire à coup sûr l'entrée « Ouvrir avec » de Kantibat : elle est effacée en premier, avant les gestes lents que Windows pouvait interrompre.</li>
+        <li>Une copie de développement, ou le paquet de recette, ne prend plus le lien <code>kantibat://</code> du poste : le bouton « Activer Kantibat » de l'email ouvre toujours l'application installée.</li>
+        <li>Quand un repère du comptage tombe dans le cadre que vous avez détouré — par exemple le symbole de la légende, que Kantibat n'a pas reconnue —, la ligne le dit sous son nombre.</li>
+        <li>Ligne de commande et MCP : <code>kantibat metrer</code> mesure maintenant un plan PDF — la longueur d'une polyligne (<code>--trace "nom=x,y;x,y"</code>) et l'aire d'un contour fermé automatiquement (<code>--contour "nom=x,y;x,y;x,y"</code>), points en millimètres de page.</li>
+        <li>Ligne de commande et MCP : <code>kantibat justificatif</code> écrit aussi le PDF d'un plan mesuré (<code>--trace</code>, <code>--contour</code>, <code>--cote</code>) : la planche avec les tracés et contours chiffrés, puis le détail des quantités, « en attente de validation » et sans total, avec l'échelle confirmée citée au cartouche.</li>
+        <li>Ligne de commande et MCP : <code>kantibat echelle</code> lit l'échelle d'une page de plan PDF — « confirmée » seulement quand le cartouche ET une cote que vous désignez (<code>--cote</code>, deux points en millimètres de page et la valeur en mètres) concordent.</li>
+        <li>Un plan DWG ou DXF s'aperçoit aussi en image PNG, blocs comptés numérotés (<code>kantibat apercu plan.dwg --bloc LUM --png apercu.png</code>), et le serveur MCP peut joindre l'image de l'aperçu d'un plan à sa réponse (paramètre <code>voir</code>, sur demande explicite de l'assistant : l'image part alors chez le fournisseur de l'IA, ou reste sur votre ordinateur si l'IA y est installée).</li>
+        <li>La ligne de commande et le MCP savent désormais compter sur un plan dont la légende n'a pas de titre : vous (ou votre IA) désignez la légende (<code>--legende x,y,l,h</code>), un symbole (<code>--cadre x,y,l,h</code>) ou une ligne de légende par son texte (<code>--symbole-de "Prise 16A"</code>), les cadres étant en millimètres de la page, origine en haut à gauche.</li>
+        <li>L'aperçu de la ligne de commande et du MCP montre maintenant le plan sous une grille graduée en millimètres (<code>kantibat apercu plan.pdf --grille --png grille.png</code>, avec <code>--zone x,y,l,h</code> pour agrandir une région et <code>--pas</code> pour imposer le pas) : c'est sur cette grille que vous (ou votre IA) lisez les cadres à désigner.</li>
+        <li>Dans la fenêtre « Tableau » détachée, les cellules de la colonne Équipement (et les marges, l'unité, l'icône) se modifient de nouveau sur les lignes qui portent une icône ou une unité : elles étaient refusées à tort avec « Cette ligne a été modifiée entre-temps ».</li>
+        <li>Quand Kantibat ne peut pas ouvrir vos données, un écran de secours dit d'abord ce qui a été vérifié (dossier présent, copie d'avant la mise à jour, cause), puis propose un seul geste recommandé, les autres options restant repliées — dans les huit langues.</li>
+        <li>À la première ouverture d'une nouvelle version, Kantibat garde une copie de votre dossier de données d'avant la mise à jour — deux copies au plus, et seulement si l'espace disque le permet.</li>
+        <li>La remise en forme des données des postes installés en 1.0.12 ne manque plus de mémoire sur une base volumineuse, et le démarrage indique que la conversion avance au lieu de rester muet.</li>
+        <li>Mac : la mise à jour ne reste plus bloquée en silence quand le serveur MCP de Claude Desktop (ou une commande kantibat) tourne. « Redémarrer » liste ces processus et demande avant de les fermer ; au lancement, rien n'est fermé et la mise à jour reste prête.</li>
+        <li>Le bandeau « Version v… prête » n'affiche plus « vv ».</li>
+        <li>La page de connexion de Google s'ouvre désormais dans la langue choisie dans Kantibat.</li>
+        <li>L'icône de Kantibat pour Mac est redessinée pour remplir sa tuile, avec le cadre anthracite qui en prend la forme.</li>
+        <li>Ardoise Android : la connexion à votre compte se fait désormais par l'adresse de votre compte et le code reçu par courriel, sans page web.</li>
+      </ul>
+    </section>
+
     <section class="version bloc" id="v1.0.13">
       <div class="version-entete">
         <h2 class="version-numero">Version 1.0.13</h2>
         <time class="version-date" datetime="2026-12-06T13:50">6 décembre 2026 à 13 h 50</time>
-        <span class="version-derniere">Dernière version</span>
       </div>
       <ul class="entrees">
         <li>Le site annonce le Mac comme livré : « Mac : 1.0.10 (Apple Silicon) » sur l'installateur, l'accueil, les tarifs, la documentation, le déploiement en entreprise, le comparatif, la page Version 1 et le fichier des assistants (<code>llms.txt</code>), dans les huit langues.</li>

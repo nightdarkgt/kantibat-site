@@ -16,7 +16,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://kantibat.com/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -52,7 +52,7 @@
        page qui se périme toute seule doit être revisitée plus souvent. -->
   <url>
     <loc>https://kantibat.com/comparatif-logiciels-metre/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -73,7 +73,7 @@
        `npm run site:version-1` ; ses chiffres du banc viennent de `config/banc-public.json`. -->
   <url>
     <loc>https://kantibat.com/version-1/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -85,7 +85,7 @@
        veut savoir ce qu'apporte la version qu'on lui propose d'installer. -->
   <url>
     <loc>https://kantibat.com/nouveautes/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -100,7 +100,7 @@
   </url>
   <url>
     <loc>https://kantibat.com/banc/</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -109,7 +109,7 @@
        même raison d'être. -->
   <url>
     <loc>https://kantibat.com/en/counting-benchmark/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -120,7 +120,7 @@
        référencement anglophone. -->
   <url>
     <loc>https://kantibat.com/news/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -176,7 +176,7 @@
   </url>
   <url>
     <loc>https://kantibat.com/tarifs/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <!-- `monthly` ET NON `yearly` : cette page porte des prix, et un prix bouge
          plus souvent qu'une mention légale. C'est la seule page du site qui en
          affiche, et le catalogue Stripe fait foi devant elle. -->
@@ -219,7 +219,13 @@
   <!-- DÉBUT RELEVÉ TIERS -->
   <url>
     <loc>https://kantibat.com/tiers/releve/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://kantibat.com/tiers/releve/1.0.14/</loc>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.2</priority>
   </url>
@@ -232,12 +238,6 @@
   <url>
     <loc>https://kantibat.com/tiers/releve/1.0.11/</loc>
     <lastmod>2026-12-05</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  <url>
-    <loc>https://kantibat.com/tiers/releve/1.0.10/</loc>
-    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.2</priority>
   </url>
@@ -262,7 +262,7 @@
        qui s'adresse à qui achète pour une équipe. -->
   <url>
     <loc>https://kantibat.com/entreprises/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -283,7 +283,7 @@
        c'est celle qui décide d'un déploiement d'entreprise. -->
   <url>
     <loc>https://kantibat.com/deploiement-entreprise/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -302,7 +302,7 @@
        demande si sa machine suffit, et celle vers laquelle pointe le contrat. -->
   <url>
     <loc>https://kantibat.com/documentation/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -311,7 +311,7 @@
        d'IA qui changent chez leur éditeur, et porte une date visible. -->
   <url>
     <loc>https://kantibat.com/piloter-avec-une-ia/</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -320,13 +320,13 @@
        les réglages d'applications d'IA qui changent chez leur éditeur. -->
   <url>
     <loc>https://kantibat.com/cli/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://kantibat.com/mcp/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -354,7 +354,7 @@
        l'accueil, dont cette page suit chaque modification. -->
   <url>
     <loc>https://kantibat.com/en/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -370,13 +370,13 @@
   </url>
   <url>
     <loc>https://kantibat.com/en/takeoff-software-comparison/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://kantibat.com/en/pricing/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -388,25 +388,25 @@
        elles partent avec leurs sources. -->
   <url>
     <loc>https://kantibat.com/en/documentation/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://kantibat.com/en/download/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://kantibat.com/en/business/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://kantibat.com/en/enterprise-deployment/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -424,13 +424,13 @@
   </url>
   <url>
     <loc>https://kantibat.com/en/cli/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://kantibat.com/en/mcp/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -451,14 +451,14 @@
        existait, elle n'était lue par aucun moteur. -->
   <url>
     <loc>https://kantibat.com/vi/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
 
   <url>
     <loc>https://kantibat.com/installer/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>

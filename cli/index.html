@@ -550,7 +550,7 @@
       "about": {
         "@id": "https://kantibat.com/#logiciel"
       },
-      "dateModified": "2026-11-19",
+      "dateModified": "2026-12-14",
       "articleSection": [
         "Ce qu'il vous faut",
         "Votre premier appel, en 3 étapes",
@@ -743,6 +743,13 @@
         <p data-t="metrerTout" data-t-html="1">Le relevé complet d'un plan CAO : tous les blocs comptés, la longueur de chaque calque tracé, l'aire de chaque calque hachuré. Avec <code>--profil</code> (<code>elec</code>, <code>cvc</code> ou <code>plomberie</code>), ce que la table du profil reconnaît exactement devient une ligne de DPGF ; tout le reste est « non rattaché », avec sa quantité, jamais rangé sous la ligne la plus proche. Le total est « incomplet, à ne pas reporter tel quel au DPGF » dès qu'une ligne est « à métrer », qu'une surface est incomplète ou qu'un élément n'est pas rattaché ; <code>--tout</code> ne se combine ni avec <code>--calque</code> ni avec <code>--surface</code>.</p>
         <div class="copie"><pre><code>kantibat metrer E-01.dwg --tout --profil elec --html E-01-releve.html</code></pre><button class="bouton-copier" type="button" data-t="copier" hidden>Copier</button></div>
       </div>
+      <div class="commande" id="ouvrir">
+        <h3 data-t="ouvrirTitre" data-t-html="1"><code>ouvrir</code> : montrer des plans à l'application</h3>
+        <p data-t="ouvrir" data-t-html="1">Passe des plans — seuls, en dossier ou mêlés — à l'application Kantibat, par le même chemin que le clic droit « Ouvrir avec » : elle démarre ou se réveille, et vous rangez les plans vous-même sur l'écran de rangement. Rien n'est importé sans votre validation, et la réponse dit les plans <em>transmis</em> et ceux qui sont écartés, jamais « importé ». Un dossier ne donne que ses fichiers directs ; <code>--sous-dossiers</code> descend de six niveaux. Au plus 500 plans par appel. Disponible sous Windows.</p>
+        <div class="copie"><pre><code>kantibat ouvrir E-01.pdf E-02.dwg "C:\Chantiers\Lot-elec"</code></pre><button class="bouton-copier" type="button" data-t="copier" hidden>Copier</button></div>
+        <p data-t="ouvrirProjet" data-t-html="1">Avec <code>--projet</code>, l'écran de rangement s'ouvre déjà rempli : le projet existant est présélectionné, ou un nouveau projet portant ce nom. Un nom proche d'un projet existant (casse, accents, articles) est signalé au lieu de créer un doublon ; vous validez d'un clic.</p>
+        <div class="copie"><pre><code>kantibat ouvrir "C:\Chantiers\Lot-elec" --sous-dossiers --projet "Résidence Les Tilleuls"</code></pre><button class="bouton-copier" type="button" data-t="copier" hidden>Copier</button></div>
+      </div>
       <div class="commande" id="dossier">
         <h3 data-t="dossierTitre" data-t-html="1"><code>dossier</code> : tout un lot</h3>
         <p data-t="dossier" data-t-html="1">Les plans PDF d'un dossier (sans ses sous-dossiers) et leurs légendes. Avec <code>--article</code>, le compte de cet article plan par plan, et le total. Si un plan reste « à métrer », le total est marqué incomplet : c'est un minimum.</p>
@@ -768,6 +775,23 @@
         <h3 data-t="schemaTitre" data-t-html="1"><code>schema</code> : le format des réponses</h3>
         <p data-t="schema">Le schéma JSON de toutes les réponses, pour qui écrit un programme autour de Kantibat.</p>
         <div class="copie"><pre><code>kantibat schema</code></pre><button class="bouton-copier" type="button" data-t="copier" hidden>Copier</button></div>
+      </div>
+      <div class="commande" id="cadre-libre">
+        <h3 data-t="cadreTitre" data-t-html="1"><code>--cadre</code>, <code>--legende</code>, <code>--symbole-de</code> : quand la légende n'a pas de titre</h3>
+        <p data-t="cadreIntro" data-t-html="1">Kantibat ne trouve la légende d'un plan que si un texte la nomme (« légende », « nomenclature »…). Sinon, vous désignez vous-même ce qui sert de modèle, ou une IA le fait en lisant une image. Un cadre se donne en <strong>millimètres de la page</strong> (pas ceux du chantier), origine en haut à gauche, <code>x</code> vers la droite, <code>y</code> vers le bas : <code>x,y,l,h</code>, en nombres à point décimal.</p>
+        <p data-t="cadreGrille" data-t-html="1">Commencez par voir le plan sous une grille graduée : l'origine, les axes et le pas sont écrits sur l'image. <code>--zone</code> agrandit une région pour viser un petit symbole.</p>
+        <div class="copie"><pre><code>kantibat apercu E-01.pdf --grille --png grille.png</code></pre><button class="bouton-copier" type="button" data-t="copier" hidden>Copier</button></div>
+        <div class="copie"><pre><code>kantibat apercu E-01.pdf --grille --zone 236,20,60,40 --png zone.png</code></pre><button class="bouton-copier" type="button" data-t="copier" hidden>Copier</button></div>
+        <p data-t="cadreLegende" data-t-html="1"><code>--legende</code> lit la légende dans le cadre donné, à la place de la détection automatique. Les identifiants (<code>L1</code>, <code>L2</code>…) sont ceux de ce cadre, et la sortie le dit.</p>
+        <div class="copie"><pre><code>kantibat legende E-01.pdf --legende 243,20,50,35</code></pre><button class="bouton-copier" type="button" data-t="copier" hidden>Copier</button></div>
+        <div class="copie"><pre><code>kantibat compter E-01.pdf --article L1 --legende 243,20,50,35</code></pre><button class="bouton-copier" type="button" data-t="copier" hidden>Copier</button></div>
+        <p data-t="cadreSymbole" data-t-html="1"><code>--cadre</code> compte le symbole contenu dans un cadre ; <code>--symbole-de</code> compte le dessin écrit à gauche d'un texte.</p>
+        <div class="copie"><pre><code>kantibat compter E-01.pdf --cadre 244,24.5,7,7 --legende 243,20,50,35</code></pre><button class="bouton-copier" type="button" data-t="copier" hidden>Copier</button></div>
+        <div class="copie"><pre><code>kantibat compter E-01.pdf --symbole-de "Prise de courant" --legende 243,20,50,35</code></pre><button class="bouton-copier" type="button" data-t="copier" hidden>Copier</button></div>
+        <p data-t="cadreConsigne" data-t-html="1"><code>--symbole-de</code> vise une <strong>ligne de légende</strong> (un texte écrit une fois, avec son symbole à sa gauche) ; <code>--cadre</code> désigne un <strong>symbole du plan</strong>. Si le texte est écrit plusieurs fois, la commande refuse et liste les occurrences, chacune avec le <code>--cadre</code> à relancer : elle n'en choisit jamais une. Avec <code>--cadre</code>, <code>--legende</code> sert à ne jamais compter la légende elle-même.</p>
+        <p data-t="cadreAMetrer">Un cadre sans dessin, un texte introuvable ou un plan scanné sans couche texte sont « à métrer » avec leur motif, jamais zéro. L'aperçu surligne le cadre qui a servi de modèle : vérifiez-le avant de reporter un nombre.</p>
+        <p data-t="cadreLimites" data-t-html="1">Ces options s'appliquent aux plans PDF, avec <code>legende</code>, <code>compter</code>, <code>apercu</code> et <code>justificatif</code> (pour <code>justificatif</code>, <code>--cadre</code> et <code>--symbole-de</code> se répètent, une seule sorte par commande). <code>dossier</code> et les plans DWG ou DXF ne les prennent pas.</p>
+        <p data-t="cadreCaoPng" data-t-html="1">Pour un plan DWG ou DXF, <code>apercu --bloc</code> écrit aussi une image PNG (<code>--png</code>, plus grand côté 1 568 px) : les blocs comptés y sont numérotés, un par insertion. Pas de grille ni de désignation à un endroit pour l'instant : un plan DWG ou DXF se désigne par le nom de ses blocs.</p>
       </div>
       <p data-t="commandesAide" data-t-html="1">La liste complète des options : <code>kantibat --help</code>.</p>
     </section>
@@ -807,7 +831,7 @@
       </ol>
       <div class="encart">
         <span class="intitule-encart" data-t="iaLitTitre">Une IA intervient</span>
-        <p data-t="iaLit">L'agent lit les réponses de Kantibat : noms de fichiers, libellés, comptes. Avec une IA distante, ces éléments partent chez l'éditeur de cette IA. Avec une IA installée sur votre poste, la vôtre, ils restent sur le poste. Aucune IA ne fixe un nombre : chaque quantité vient du moteur de comptage, ou reste « à métrer ».</p>
+        <p data-t="iaLit">L'agent lit les réponses de Kantibat : noms de fichiers, libellés, comptes et positions des repères ; pour un plan DWG ou DXF, noms de calques et de blocs et mesures ; chemins des fichiers écrits et lignes du justificatif. Avec une IA distante, ces éléments partent chez l'éditeur de cette IA. Avec une IA installée sur votre poste, la vôtre, ils restent sur le poste. L'IA désigne ce qui est compté et fait écrire des fichiers sur votre poste (aperçu, métré, justificatif). Aucune IA ne fixe un nombre : chaque quantité vient du moteur de comptage, ou reste « à métrer ». L'agent reçoit aussi des extraits du texte recherché sur le plan, l'échelle d'une page PDF et les points et les mesures des tracés dessinés sur un plan PDF (en attente de votre validation) ; il peut aussi vous passer des plans avec « ouvrir ».</p>
       </div>
     </section>
 
@@ -886,6 +910,9 @@
       "metrer": "The drawn length of a layer (in metres) with <code>--calque</code>, the hatch area of a layer (in m²) with <code>--surface</code>, each quantity with its unit and its source. A layer that is missing, has no drawn line or no hatch is “to be measured” (à métrer), never zero; if the drawing unit is not declared, no metre is returned.",
       "metrerToutTitre": "<code>metrer --tout</code>: the full survey, by trade profile",
       "metrerTout": "The full survey of a CAD drawing: every block counted, the length of each drawn layer, the area of each hatched layer. With <code>--profil</code> (<code>elec</code>, <code>cvc</code> or <code>plomberie</code>), what the profile table recognises exactly becomes a bill of quantities (DPGF) line; everything else is “not attached” (non rattaché), with its quantity, never filed under the nearest line. The total is “incomplete, not to be carried over as is into the DPGF” as soon as a line is “to be measured” (à métrer), a surface is incomplete or an element is not attached; <code>--tout</code> cannot be combined with <code>--calque</code> or <code>--surface</code>.",
+      "ouvrirTitre": "<code>ouvrir</code>: show drawings to the application",
+      "ouvrir": "Passes drawings — single, in a folder or mixed — to the Kantibat application, by the same path as the right-click “Open with”: it starts or wakes up, and you file the drawings yourself on the filing screen. Nothing is imported without your validation, and the reply lists the drawings <em>passed on</em> and those set aside, never “imported”. A folder gives only its direct files; <code>--sous-dossiers</code> goes down six levels. At most 500 drawings per call. Available on Windows.",
+      "ouvrirProjet": "With <code>--projet</code>, the filing screen opens already filled in: the existing project is preselected, or a new project with this name. A name close to an existing project (case, accents, articles) is flagged instead of creating a duplicate; you confirm with one click.",
       "dossierTitre": "<code>dossier</code>: a whole package",
       "dossier": "The PDF drawings of a folder (not its subfolders) and their legends. With <code>--article</code>, the count of that item drawing by drawing, and the total. If a drawing stays “to be measured”, the total is marked incomplete: it is a minimum.",
       "apercuTitre": "<code>apercu</code>: see what was counted",
@@ -916,7 +943,7 @@
       "ia2b": "The simplest way: copy this line from Kantibat → Settings → CLI, your Windows user name is already in it. Otherwise, replace <code>&lt;vous&gt;</code> with it.",
       "ia3": "<strong>Ask it for the takeoff</strong>, for example: “With Kantibat, count the sockets on every drawing in the Lot-elec folder.”",
       "iaLitTitre": "An AI is involved",
-      "iaLit": "The agent reads Kantibat's answers: file names, labels, counts. With a remote AI, this information goes to that AI's provider. With an AI installed on your computer, your own, it stays on the computer. No AI sets a number: every quantity comes from the counting engine, or stays “to be measured”.",
+      "iaLit": "The agent reads Kantibat's answers: file names, labels, counts and marker positions; for a DWG or DXF plan, layer and block names and measurements; paths of the files written and lines of the justification file. With a remote AI, this information goes to that AI's provider. With an AI installed on your computer, your own, it stays on the computer. The AI chooses what is counted and has files written on your computer (preview, takeoff, PDF record). No AI sets a number: every quantity comes from the counting engine, or stays “to be measured”. The agent also receives excerpts of the text searched for on the plan, the scale of a PDF page and the points and measurements of lines traced on a PDF plan (awaiting your validation); it can also pass plans to you with “ouvrir”.",
       "copier": "Copy",
       "justificatifTitre": "<code>justificatif</code>: the PDF to hand to the client",
       "justificatif": "The command writes the PDF record of a drawing: the annotated drawing, with a numbered marker on each counted symbol, then the quantity breakdown, one line per item with its quantity, unit and number of markers. An item the engine cannot count reliably is “to be measured”, never zero.",
@@ -924,6 +951,15 @@
       "justificatifPropose": "The markers and quantities taken off by the command have not been validated: the PDF marks them “awaiting validation”, adds none of them up and carries no “Totals” block. Validation and totals stay in Kantibat, with “Export PDF record”.",
       "justificatifRemplacer": "If the file already exists, the command stops: add <code>--remplacer</code> to replace it. The file name must end in <code>.pdf</code>. <code>--sortie</code> keeps its meaning: it redirects the JSON answer, not the PDF.",
       "justificatifConf": "The PDF contains the image of the drawing. It is written on your disk and stays there. If you hand it to an online assistant, or it reads it to show it to you, it passes the image of the drawing to that assistant's provider.",
+      "cadreTitre": "<code>--cadre</code>, <code>--legende</code>, <code>--symbole-de</code>: when the legend has no title",
+      "cadreIntro": "Kantibat only finds a drawing's legend when a text names it (“legend”, “schedule”…). Otherwise you point out what serves as the model yourself, or an AI does it by reading an image. A frame is given in <strong>millimetres of the page</strong> (not those of the site), origin at the top left, <code>x</code> to the right, <code>y</code> downwards: <code>x,y,l,h</code>, as numbers with a decimal point.",
+      "cadreGrille": "Start by seeing the drawing under a graduated grid: the origin, the axes and the step are written on the image. <code>--zone</code> enlarges a region so you can aim at a small symbol.",
+      "cadreLegende": "<code>--legende</code> reads the legend inside the given frame, instead of the automatic detection. The identifiers (<code>L1</code>, <code>L2</code>…) are those of this frame, and the output says so.",
+      "cadreSymbole": "<code>--cadre</code> counts the symbol inside a frame; <code>--symbole-de</code> counts the drawing to the left of a text.",
+      "cadreConsigne": "<code>--symbole-de</code> targets a <strong>legend line</strong> (a text written once, with its symbol to its left); <code>--cadre</code> designates a <strong>symbol of the drawing</strong>. If the text is written several times, the command refuses and lists the occurrences, each with the <code>--cadre</code> to run again: it never picks one. With <code>--cadre</code>, <code>--legende</code> is used so that the legend itself is never counted.",
+      "cadreAMetrer": "A frame with no drawing, a text that cannot be found or a scanned drawing with no text layer are “to be measured” with their reason, never zero. The preview highlights the frame that served as the model: check it before reporting a number.",
+      "cadreLimites": "These options apply to PDF drawings, with <code>legende</code>, <code>compter</code>, <code>apercu</code> and <code>justificatif</code> (for <code>justificatif</code>, <code>--cadre</code> and <code>--symbole-de</code> are repeatable, one kind per command). <code>dossier</code> and DWG or DXF drawings do not take them.",
+      "cadreCaoPng": "For a DWG or DXF drawing, <code>apercu --bloc</code> also writes a PNG image (<code>--png</code>, longest side 1,568 px): the counted blocks are numbered on it, one per insertion. No grid and no pointing at a place yet: a DWG or DXF drawing is designated by the names of its blocks.",
       "suite1": "Your AI does not run commands, but it accepts MCP? See <a href=\"/mcp/\">connecting Kantibat over MCP</a>.",
       "suite2": "The rules the AI must follow, and the path from drawing to bill of quantities: <a href=\"/piloter-avec-une-ia/\">driving Kantibat with an AI</a> (in French).",
       "copie": "Copied",
@@ -970,6 +1006,9 @@
       "metrer": "Die gezeichnete Länge eines Layers (in Metern) mit <code>--calque</code>, die Schraffurfläche eines Layers (in m²) mit <code>--surface</code>, jede Menge mit ihrer Einheit und ihrer Quelle. Ein fehlender Layer, ein Layer ohne Linienzug oder ohne Schraffur ist „zu messen“ (à métrer), nie null; ist die Zeichnungseinheit nicht angegeben, wird kein Meter geliefert.",
       "metrerToutTitre": "<code>metrer --tout</code>: das vollständige Aufmaß nach Gewerkeprofil",
       "metrerTout": "Das vollständige Aufmaß eines CAD-Plans: alle gezählten Blöcke, die Länge jedes gezeichneten Layers, die Fläche jedes schraffierten Layers. Mit <code>--profil</code> (<code>elec</code>, <code>cvc</code> oder <code>plomberie</code>) wird, was die Tabelle des Profils genau erkennt, zu einer DPGF-Zeile; alles andere ist „nicht zugeordnet“ (non rattaché), mit seiner Menge, nie unter der nächstliegenden Zeile eingeordnet. Die Summe ist „unvollständig, nicht unverändert ins DPGF zu übernehmen“, sobald eine Zeile „zu messen“ (à métrer) ist, eine Fläche unvollständig ist oder ein Element nicht zugeordnet ist; <code>--tout</code> lässt sich weder mit <code>--calque</code> noch mit <code>--surface</code> kombinieren.",
+      "ouvrirTitre": "<code>ouvrir</code>: der Anwendung Pläne zeigen",
+      "ouvrir": "Übergibt Pläne — einzeln, als Ordner oder gemischt — auf demselben Weg wie der Rechtsklick „Öffnen mit“ an die Kantibat-Anwendung: sie startet oder wird geweckt, und Sie legen die Pläne selbst auf dem Ablagebildschirm ab. Nichts wird ohne Ihre Bestätigung importiert, und die Antwort nennt die <em>übergebenen</em> und die ausgeschlossenen Pläne, nie „importiert“. Ein Ordner liefert nur seine direkten Dateien; <code>--sous-dossiers</code> geht sechs Ebenen tief. Höchstens 500 Pläne pro Aufruf. Unter Windows verfügbar.",
+      "ouvrirProjet": "Mit <code>--projet</code> öffnet sich der Ablagebildschirm bereits ausgefüllt: das bestehende Projekt ist vorausgewählt, oder ein neues Projekt mit diesem Namen. Ein Name, der einem bestehenden Projekt nahekommt (Groß-/Kleinschreibung, Akzente, Artikel), wird angezeigt, statt ein Duplikat zu erzeugen; Sie bestätigen mit einem Klick.",
       "dossierTitre": "<code>dossier</code>: ein ganzes Gewerk",
       "dossier": "Die PDF-Pläne eines Ordners (ohne Unterordner) und ihre Legenden. Mit <code>--article</code> die Anzahl dieser Position Plan für Plan, und die Summe. Bleibt ein Plan „zu messen“, ist die Summe als unvollständig markiert: Sie ist ein Mindestwert.",
       "apercuTitre": "<code>apercu</code>: sehen, was gezählt wurde",
@@ -1000,7 +1039,7 @@
       "ia2b": "Am einfachsten: Kopieren Sie diese Zeile aus Kantibat → Einstellungen → CLI, Ihr Windows-Benutzername steht bereits darin. Andernfalls ersetzen Sie <code>&lt;vous&gt;</code> durch ihn.",
       "ia3": "<strong>Bitten Sie ihn um das Aufmaß</strong>, zum Beispiel: „Zähle mit Kantibat die Steckdosen auf allen Plänen im Ordner Lot-elec.“",
       "iaLitTitre": "Eine KI ist beteiligt",
-      "iaLit": "Der Agent liest die Antworten von Kantibat: Dateinamen, Bezeichnungen, Zählungen. Bei einer entfernten KI gehen diese Angaben an deren Anbieter. Bei einer auf Ihrem Rechner installierten KI, Ihrer eigenen, bleiben sie auf dem Rechner. Keine KI legt eine Zahl fest: Jede Menge kommt von der Zähl-Engine oder bleibt „zu messen“.",
+      "iaLit": "Der Agent liest die Antworten von Kantibat: Dateinamen, Bezeichnungen, Zählungen und Positionen der Markierungen; bei einem DWG- oder DXF-Plan Layer- und Blocknamen sowie Messungen; Pfade der geschriebenen Dateien und Zeilen der Nachweisdatei. Bei einer entfernten KI gehen diese Angaben an deren Anbieter. Bei einer auf Ihrem Rechner installierten KI, Ihrer eigenen, bleiben sie auf dem Rechner. Die KI bestimmt, was gezählt wird, und lässt Dateien auf Ihrem Rechner schreiben (Vorschau, Aufmaß, Nachweis). Keine KI legt eine Zahl fest: Jede Menge kommt von der Zähl-Engine oder bleibt „zu messen“. Der Agent erhält außerdem Auszüge des auf dem Plan gesuchten Textes, den Maßstab einer PDF-Seite sowie die Punkte und Messungen der auf einem PDF-Plan gezeichneten Linienzüge (bis zu Ihrer Bestätigung ausstehend); außerdem kann er Ihnen Pläne mit „ouvrir“ übergeben.",
       "copier": "Kopieren",
       "justificatifTitre": "<code>justificatif</code>: das PDF für den Kunden",
       "justificatif": "Der Befehl schreibt das Nachweis-PDF eines Plans: den annotierten Plan mit einer nummerierten Markierung an jedem gezählten Symbol, danach die Mengenaufstellung, eine Zeile je Position mit Menge, Einheit und Anzahl der Markierungen. Eine Position, die die Engine nicht sicher zählen kann, ist „zu messen“, niemals null.",
@@ -1008,6 +1047,15 @@
       "justificatifPropose": "Die vom Befehl erfassten Markierungen und Mengen sind von niemandem geprüft: Das PDF kennzeichnet sie als „Freigabe ausstehend“, addiert keine davon und enthält keinen Block „Summen“. Prüfung und Summen bleiben in Kantibat, mit „Nachweis exportieren“.",
       "justificatifRemplacer": "Existiert die Datei schon, bricht der Befehl ab: <code>--remplacer</code> hinzufügen, um sie zu ersetzen. Der Dateiname muss auf <code>.pdf</code> enden. <code>--sortie</code> behält seine Bedeutung: Es leitet die JSON-Antwort um, nicht das PDF.",
       "justificatifConf": "Das PDF enthält das Bild des Plans. Es wird auf Ihre Festplatte geschrieben und bleibt dort. Geben Sie es an einen Online-Assistenten weiter oder liest dieser es, um es Ihnen zu zeigen, übermittelt es das Bild des Plans an dessen Anbieter.",
+      "cadreTitre": "<code>--cadre</code>, <code>--legende</code>, <code>--symbole-de</code>: wenn die Legende keinen Titel hat",
+      "cadreIntro": "Kantibat findet die Legende eines Plans nur, wenn ein Text sie benennt („Legende“, „Stückliste“ …). Andernfalls bestimmen Sie selbst, was als Vorlage dient, oder eine KI tut es, indem sie ein Bild liest. Ein Rahmen wird in <strong>Millimetern der Seite</strong> angegeben (nicht in denen der Baustelle), Ursprung oben links, <code>x</code> nach rechts, <code>y</code> nach unten: <code>x,y,l,h</code>, als Zahlen mit Dezimalpunkt.",
+      "cadreGrille": "Sehen Sie sich den Plan zuerst unter einem skalierten Raster an: Ursprung, Achsen und Schrittweite werden auf das Bild geschrieben. <code>--zone</code> vergrößert einen Bereich, damit Sie ein kleines Symbol anpeilen können.",
+      "cadreLegende": "<code>--legende</code> liest die Legende im angegebenen Rahmen, anstelle der automatischen Erkennung. Die Kennungen (<code>L1</code>, <code>L2</code> …) sind die dieses Rahmens, und die Ausgabe sagt es.",
+      "cadreSymbole": "<code>--cadre</code> zählt das Symbol, das in einem Rahmen liegt; <code>--symbole-de</code> zählt die Zeichnung, die links von einem Text steht.",
+      "cadreConsigne": "<code>--symbole-de</code> zielt auf eine <strong>Legendenzeile</strong> (ein einmal geschriebener Text mit seinem Symbol links davon); <code>--cadre</code> bezeichnet ein <strong>Symbol des Plans</strong>. Steht der Text mehrfach, lehnt der Befehl ab und listet die Fundstellen auf, jede mit dem erneut auszuführenden <code>--cadre</code>: Er wählt nie eine davon aus. Mit <code>--cadre</code> sorgt <code>--legende</code> dafür, dass die Legende selbst nie mitgezählt wird.",
+      "cadreAMetrer": "Ein Rahmen ohne Zeichnung, ein nicht auffindbarer Text oder ein gescannter Plan ohne Textebene sind mit ihrer Begründung „zu messen“, niemals null. Die Vorschau hebt den Rahmen hervor, der als Vorlage gedient hat: Prüfen Sie ihn, bevor Sie eine Zahl übernehmen.",
+      "cadreLimites": "Diese Optionen gelten für PDF-Pläne, mit <code>legende</code>, <code>compter</code>, <code>apercu</code> und <code>justificatif</code> (bei <code>justificatif</code> können <code>--cadre</code> und <code>--symbole-de</code> wiederholt werden, eine Art je Befehl). <code>dossier</code> und DWG- oder DXF-Pläne nehmen sie nicht an.",
+      "cadreCaoPng": "Für einen DWG- oder DXF-Plan schreibt <code>apercu --bloc</code> auch ein PNG-Bild (<code>--png</code>, längste Seite 1.568 px): Die gezählten Blöcke sind darauf nummeriert, einer je Einfügung. Noch kein Raster und kein Anpeilen einer Stelle: Ein DWG- oder DXF-Plan wird über die Namen seiner Blöcke bezeichnet.",
       "suite1": "Ihre KI führt keine Befehle aus, unterstützt aber MCP? Siehe <a href=\"/mcp/\">Kantibat per MCP anbinden</a>.",
       "suite2": "Die Regeln, die die KI einhalten muss, und der Weg vom Plan zum Mengenverzeichnis: <a href=\"/piloter-avec-une-ia/\">Kantibat mit einer KI steuern</a> (auf Französisch).",
       "copie": "Kopiert",
@@ -1054,6 +1102,9 @@
       "metrer": "La longitud trazada de una capa (en metros) con <code>--calque</code>, el área de las tramas de una capa (en m²) con <code>--surface</code>, cada cantidad con su unidad y su fuente. Una capa ausente, sin trazado o sin trama queda «por medir» (à métrer), nunca cero; si la unidad del dibujo no está declarada, no se devuelve ningún metro.",
       "metrerToutTitre": "<code>metrer --tout</code>: el desglose completo, por perfil de oficio",
       "metrerTout": "El desglose completo de un plano CAD: todos los bloques contados, la longitud de cada capa trazada, el área de cada capa con tramas. Con <code>--profil</code> (<code>elec</code>, <code>cvc</code> o <code>plomberie</code>), lo que la tabla del perfil reconoce exactamente se convierte en una línea de DPGF; todo lo demás queda «sin asignar» (non rattaché), con su cantidad, nunca archivado bajo la línea más cercana. El total es «incompleto, no se traslada tal cual al DPGF» en cuanto una línea queda «por medir» (à métrer), una superficie está incompleta o un elemento no está asignado; <code>--tout</code> no se combina ni con <code>--calque</code> ni con <code>--surface</code>.",
+      "ouvrirTitre": "<code>ouvrir</code>: mostrar planos a la aplicación",
+      "ouvrir": "Pasa planos — sueltos, en carpeta o mezclados — a la aplicación Kantibat, por el mismo camino que el clic derecho «Abrir con»: arranca o se despierta, y usted archiva los planos en la pantalla de archivado. Nada se importa sin su validación, y la respuesta dice los planos <em>transmitidos</em> y los descartados, nunca «importado». Una carpeta solo da sus archivos directos; <code>--sous-dossiers</code> baja seis niveles. Como máximo 500 planos por llamada. Disponible en Windows.",
+      "ouvrirProjet": "Con <code>--projet</code>, la pantalla de archivado se abre ya rellena: el proyecto existente queda preseleccionado, o un proyecto nuevo con ese nombre. Un nombre cercano a un proyecto existente (mayúsculas, acentos, artículos) se señala en lugar de crear un duplicado; usted valida con un clic.",
       "dossierTitre": "<code>dossier</code>: todo un lote",
       "dossier": "Los planos PDF de una carpeta (sin sus subcarpetas) y sus leyendas. Con <code>--article</code>, el recuento de ese artículo plano por plano, y el total. Si un plano queda «por medir», el total se marca incompleto: es un mínimo.",
       "apercuTitre": "<code>apercu</code>: ver lo que se ha contado",
@@ -1084,7 +1135,7 @@
       "ia2b": "Lo más sencillo: copie esta línea desde Kantibat → Ajustes → CLI, su nombre de usuario de Windows ya está en ella. Si no, sustituya <code>&lt;vous&gt;</code> por él.",
       "ia3": "<strong>Pídale la medición</strong>, por ejemplo: «Con Kantibat, cuenta los enchufes de todos los planos de la carpeta Lot-elec».",
       "iaLitTitre": "Interviene una IA",
-      "iaLit": "El agente lee las respuestas de Kantibat: nombres de archivo, textos, recuentos. Con una IA remota, estos datos van al proveedor de esa IA. Con una IA instalada en su equipo, la suya, se quedan en el equipo. Ninguna IA fija un número: cada cantidad viene del motor de recuento, o queda «por medir».",
+      "iaLit": "El agente lee las respuestas de Kantibat: nombres de archivo, textos, recuentos y posiciones de las marcas; para un plano DWG o DXF, nombres de capas y de bloques y mediciones; rutas de los archivos escritos y líneas del archivo de justificación. Con una IA remota, estos datos van al proveedor de esa IA. Con una IA instalada en su equipo, la suya, se quedan en el equipo. La IA designa lo que se cuenta y hace escribir archivos en su equipo (vista previa, medición, justificante). Ninguna IA fija un número: cada cantidad viene del motor de recuento, o queda «por medir». El agente recibe además extractos del texto buscado en el plano, la escala de una página PDF y los puntos y las mediciones de los trazados dibujados en un plano PDF (pendientes de su validación); también puede pasarle planos con «ouvrir».",
       "copier": "Copiar",
       "justificatifTitre": "<code>justificatif</code>: el PDF para entregar al cliente",
       "justificatif": "El comando escribe el PDF de justificación de un plano: el plano anotado, con una marca numerada en cada símbolo contado, y después el detalle de las cantidades, una línea por artículo con su cantidad, su unidad y su número de marcas. Un artículo que el motor no sabe contar con seguridad queda «por medir», nunca en cero.",
@@ -1092,6 +1143,15 @@
       "justificatifPropose": "Las marcas y las cantidades que levanta el comando no las ha validado nadie: el PDF las indica «pendientes de validación», no suma ninguna y no lleva ningún bloque «Totales». La validación y los totales se quedan en Kantibat, con «Exportar justificación».",
       "justificatifRemplacer": "Si el archivo ya existe, el comando se detiene: añada <code>--remplacer</code> para sustituirlo. El nombre del archivo debe terminar en <code>.pdf</code>. <code>--sortie</code> conserva su sentido: redirige la respuesta JSON, no el PDF.",
       "justificatifConf": "El PDF contiene la imagen del plano. Se escribe en su disco y se queda allí. Si se lo confía a un asistente en línea, o si este lo lee para mostrárselo, transmite la imagen del plano a su proveedor.",
+      "cadreTitre": "<code>--cadre</code>, <code>--legende</code>, <code>--symbole-de</code>: cuando la leyenda no tiene título",
+      "cadreIntro": "Kantibat solo encuentra la leyenda de un plano si un texto la nombra («leyenda», «nomenclatura»…). Si no, usted indica qué sirve de modelo, o lo hace una IA leyendo una imagen. Un recuadro se da en <strong>milímetros de la página</strong> (no en los de la obra), con origen arriba a la izquierda, <code>x</code> hacia la derecha, <code>y</code> hacia abajo: <code>x,y,l,h</code>, en números con punto decimal.",
+      "cadreGrille": "Empiece por ver el plano bajo una cuadrícula graduada: el origen, los ejes y el paso se escriben en la imagen. <code>--zone</code> amplía una región para apuntar a un símbolo pequeño.",
+      "cadreLegende": "<code>--legende</code> lee la leyenda dentro del recuadro indicado, en lugar de la detección automática. Los identificadores (<code>L1</code>, <code>L2</code>…) son los de ese recuadro, y la salida lo dice.",
+      "cadreSymbole": "<code>--cadre</code> cuenta el símbolo contenido en un recuadro; <code>--symbole-de</code> cuenta el dibujo situado a la izquierda de un texto.",
+      "cadreConsigne": "<code>--symbole-de</code> apunta a una <strong>línea de leyenda</strong> (un texto escrito una sola vez, con su símbolo a la izquierda); <code>--cadre</code> designa un <strong>símbolo del plano</strong>. Si el texto está escrito varias veces, el comando se niega y enumera las apariciones, cada una con el <code>--cadre</code> que hay que volver a lanzar: nunca elige una. Con <code>--cadre</code>, <code>--legende</code> sirve para no contar nunca la propia leyenda.",
+      "cadreAMetrer": "Un recuadro sin dibujo, un texto que no se encuentra o un plano escaneado sin capa de texto quedan «por medir» con su motivo, nunca en cero. La vista previa resalta el recuadro que ha servido de modelo: compruébelo antes de anotar una cifra.",
+      "cadreLimites": "Estas opciones se aplican a los planos PDF, con <code>legende</code>, <code>compter</code>, <code>apercu</code> y <code>justificatif</code> (en <code>justificatif</code>, <code>--cadre</code> y <code>--symbole-de</code> se pueden repetir, un solo tipo por comando). <code>dossier</code> y los planos DWG o DXF no las aceptan.",
+      "cadreCaoPng": "Para un plano DWG o DXF, <code>apercu --bloc</code> también escribe una imagen PNG (<code>--png</code>, lado mayor 1568 px): los bloques contados aparecen numerados en ella, uno por inserción. Todavía sin cuadrícula ni indicación de un lugar: un plano DWG o DXF se designa por los nombres de sus bloques.",
       "suite1": "¿Su IA no lanza comandos, pero acepta MCP? Vea <a href=\"/mcp/\">conectar Kantibat por MCP</a>.",
       "suite2": "Las reglas que debe seguir la IA, y el recorrido del plano a la tabla de cantidades: <a href=\"/piloter-avec-une-ia/\">pilotar Kantibat con una IA</a> (en francés).",
       "copie": "Copiado",
@@ -1138,6 +1198,9 @@
       "metrer": "Chiều dài đã vẽ của một lớp (tính bằng mét) với <code>--calque</code>, diện tích các vùng gạch mặt cắt của một lớp (tính bằng m²) với <code>--surface</code>, mỗi khối lượng kèm đơn vị và nguồn của nó. Một lớp vắng mặt, không có nét vẽ hoặc không có vùng gạch là “cần đo” (à métrer), không bao giờ là số không; nếu đơn vị của bản vẽ chưa được khai báo thì không trả về mét nào.",
       "metrerToutTitre": "<code>metrer --tout</code>: bảng bóc tách đầy đủ, theo hồ sơ nghề",
       "metrerTout": "Bảng bóc tách đầy đủ của một bản vẽ CAD: mọi khối đã đếm, chiều dài của từng lớp có nét vẽ, diện tích của từng lớp có vùng gạch. Với <code>--profil</code> (<code>elec</code>, <code>cvc</code> hoặc <code>plomberie</code>), những gì bảng của hồ sơ nhận ra chính xác sẽ trở thành một dòng DPGF; mọi thứ còn lại là “chưa gán” (non rattaché), kèm khối lượng của nó, không bao giờ được xếp vào dòng gần nhất. Tổng là “chưa đầy đủ, không được chuyển nguyên vào DPGF” ngay khi có một dòng “cần đo” (à métrer), một diện tích chưa đầy đủ hoặc một phần tử chưa được gán; <code>--tout</code> không kết hợp được với <code>--calque</code> hay <code>--surface</code>.",
+      "ouvrirTitre": "<code>ouvrir</code>: đưa bản vẽ cho ứng dụng",
+      "ouvrir": "Chuyển bản vẽ — riêng lẻ, theo thư mục hoặc trộn lẫn — cho ứng dụng Kantibat bằng cùng đường đi với nhấp chuột phải “Mở bằng”: ứng dụng khởi động hoặc được đánh thức, và chính bạn sắp xếp bản vẽ trên màn hình sắp xếp. Không có gì được nhập nếu bạn chưa xác nhận, và phản hồi nêu các bản vẽ <em>đã chuyển</em> cùng các bản vẽ bị loại, không bao giờ nói “đã nhập”. Một thư mục chỉ cho các tệp trực tiếp của nó; <code>--sous-dossiers</code> đi xuống sáu cấp. Tối đa 500 bản vẽ mỗi lần gọi. Dùng được trên Windows.",
+      "ouvrirProjet": "Với <code>--projet</code>, màn hình sắp xếp mở ra đã điền sẵn: dự án đã có được chọn sẵn, hoặc một dự án mới mang tên này. Tên gần giống một dự án đã có (hoa thường, dấu, mạo từ) được báo thay vì tạo bản trùng; bạn xác nhận bằng một cú nhấp.",
       "dossierTitre": "<code>dossier</code>: cả một gói",
       "dossier": "Các bản vẽ PDF trong một thư mục (không gồm thư mục con) và chú giải của chúng. Với <code>--article</code>, số lượng của mục đó theo từng bản vẽ, và tổng cộng. Nếu còn bản vẽ “cần đo”, tổng được đánh dấu là chưa đủ: đó là mức tối thiểu.",
       "apercuTitre": "<code>apercu</code>: xem những gì đã được đếm",
@@ -1168,7 +1231,7 @@
       "ia2b": "Cách đơn giản nhất: sao chép dòng này từ Kantibat → Cài đặt → CLI, tên người dùng Windows của bạn đã có sẵn. Nếu không, thay <code>&lt;vous&gt;</code> bằng tên đó.",
       "ia3": "<strong>Yêu cầu nó bóc khối lượng</strong>, ví dụ: “Dùng Kantibat, đếm ổ cắm trên tất cả bản vẽ trong thư mục Lot-elec.”",
       "iaLitTitre": "Có AI tham gia",
-      "iaLit": "Tác tử đọc các câu trả lời của Kantibat: tên tệp, tên gọi, số lượng. Với AI từ xa, các thông tin này được gửi đến nhà cung cấp AI đó. Với AI cài đặt trên máy của bạn, chính AI của bạn, chúng ở lại trên máy. Không AI nào ấn định một con số: mọi khối lượng đến từ bộ máy đếm, hoặc giữ là “cần đo”.",
+      "iaLit": "Tác tử đọc các câu trả lời của Kantibat: tên tệp, tên gọi, số lượng và vị trí các dấu; với bản vẽ DWG hoặc DXF, tên lớp và tên khối cùng các số đo; đường dẫn các tệp đã ghi và các dòng của tệp PDF giải trình. Với AI từ xa, các thông tin này được gửi đến nhà cung cấp AI đó. Với AI cài đặt trên máy của bạn, chính AI của bạn, chúng ở lại trên máy. AI chỉ định thứ được đếm và yêu cầu ghi tệp trên máy của bạn (bản xem trước, bảng tiên lượng, tệp PDF giao khách). Không AI nào ấn định một con số: mọi khối lượng đến từ bộ máy đếm, hoặc giữ là “cần đo”. Tác tử còn nhận thêm các trích đoạn văn bản được tìm trên bản vẽ, tỷ lệ của một trang PDF cùng các điểm và số đo của những đường vẽ trên bản vẽ PDF (chờ bạn xác nhận); tác tử cũng có thể chuyển bản vẽ cho bạn bằng “ouvrir”.",
       "copier": "Sao chép",
       "justificatifTitre": "<code>justificatif</code>: tệp PDF giao cho khách hàng",
       "justificatif": "Lệnh ghi ra tệp PDF giải trình của một bản vẽ: bản vẽ có chú thích, với một dấu đánh số trên từng ký hiệu đã đếm, rồi đến bảng chi tiết khối lượng, mỗi mục một dòng kèm khối lượng, đơn vị và số dấu. Mục nào bộ máy đếm không thể đếm chắc chắn là “cần đo”, không bao giờ là số không.",
@@ -1176,6 +1239,15 @@
       "justificatifPropose": "Các dấu và khối lượng do lệnh đo bóc chưa được ai xác nhận: PDF ghi chúng là “chờ xác nhận”, không cộng dồn mục nào và không có khối “Tổng”. Việc xác nhận và tính tổng vẫn nằm trong Kantibat, với “Xuất bản giải trình”.",
       "justificatifRemplacer": "Nếu tệp đã tồn tại, lệnh dừng lại: thêm <code>--remplacer</code> để thay thế. Tên tệp phải kết thúc bằng <code>.pdf</code>. <code>--sortie</code> giữ nguyên ý nghĩa: nó chuyển hướng câu trả lời JSON, không phải PDF.",
       "justificatifConf": "PDF chứa hình ảnh của bản vẽ. Tệp được ghi trên ổ đĩa của bạn và ở lại đó. Nếu bạn giao tệp cho một trợ lý trực tuyến, hoặc trợ lý đọc nó để trình bày cho bạn, hình ảnh bản vẽ được chuyển đến nhà cung cấp của trợ lý đó.",
+      "cadreTitre": "<code>--cadre</code>, <code>--legende</code>, <code>--symbole-de</code>: khi chú giải không có tiêu đề",
+      "cadreIntro": "Kantibat chỉ tìm thấy chú giải của một bản vẽ khi có một văn bản gọi tên nó (“chú giải”, “bảng kê”…). Nếu không, bạn tự chỉ ra phần dùng làm mẫu, hoặc một AI làm việc đó bằng cách đọc một hình ảnh. Một khung được cho bằng <strong>milimét trên trang</strong> (không phải trên công trường), gốc ở góc trên bên trái, <code>x</code> sang phải, <code>y</code> xuống dưới: <code>x,y,l,h</code>, là các số có dấu chấm thập phân.",
+      "cadreGrille": "Hãy bắt đầu bằng việc xem bản vẽ dưới một lưới chia độ: gốc, các trục và bước được ghi lên hình ảnh. <code>--zone</code> phóng to một vùng để nhắm vào một ký hiệu nhỏ.",
+      "cadreLegende": "<code>--legende</code> đọc chú giải trong khung đã cho, thay cho việc phát hiện tự động. Các mã nhận dạng (<code>L1</code>, <code>L2</code>…) là của khung này, và kết quả đầu ra nói rõ điều đó.",
+      "cadreSymbole": "<code>--cadre</code> đếm ký hiệu nằm trong một khung; <code>--symbole-de</code> đếm hình vẽ nằm bên trái một văn bản.",
+      "cadreConsigne": "<code>--symbole-de</code> nhắm vào một <strong>dòng chú giải</strong> (một văn bản chỉ viết một lần, với ký hiệu của nó ở bên trái); <code>--cadre</code> chỉ định một <strong>ký hiệu của bản vẽ</strong>. Nếu văn bản được viết nhiều lần, lệnh từ chối và liệt kê các lần xuất hiện, mỗi lần kèm <code>--cadre</code> cần chạy lại: lệnh không bao giờ tự chọn một lần. Với <code>--cadre</code>, <code>--legende</code> dùng để không bao giờ đếm chính chú giải.",
+      "cadreAMetrer": "Một khung không có hình vẽ, một văn bản không tìm thấy hoặc một bản vẽ quét không có lớp văn bản là “cần đo” kèm lý do, không bao giờ là số không. Bản xem trước làm nổi bật khung đã dùng làm mẫu: hãy kiểm tra nó trước khi ghi một con số.",
+      "cadreLimites": "Các tùy chọn này áp dụng cho bản vẽ PDF, cùng với <code>legende</code>, <code>compter</code>, <code>apercu</code> và <code>justificatif</code> (với <code>justificatif</code>, <code>--cadre</code> và <code>--symbole-de</code> có thể lặp lại, mỗi lệnh chỉ một loại). <code>dossier</code> và các bản vẽ DWG hoặc DXF không nhận chúng.",
+      "cadreCaoPng": "Với bản vẽ DWG hoặc DXF, <code>apercu --bloc</code> cũng ghi một hình ảnh PNG (<code>--png</code>, cạnh dài nhất 1.568 px): các khối đã đếm được đánh số trên đó, mỗi lần chèn một số. Hiện chưa có lưới và chưa chỉ định được một vị trí: bản vẽ DWG hoặc DXF được chỉ định bằng tên các khối của nó.",
       "suite1": "AI của bạn không chạy lệnh nhưng hỗ trợ MCP? Xem <a href=\"/mcp/\">kết nối Kantibat qua MCP</a>.",
       "suite2": "Các quy tắc AI phải tuân theo, và quy trình từ bản vẽ đến bảng khối lượng: <a href=\"/piloter-avec-une-ia/\">điều khiển Kantibat bằng AI</a> (tiếng Pháp).",
       "copie": "Đã sao chép",
@@ -1222,6 +1294,9 @@
       "metrer": "用 <code>--calque</code> 得到某个图层所绘线条的长度（米），用 <code>--surface</code> 得到某个图层填充图案的面积（m²），每个数量都附带单位和来源。图层不存在、没有线条或没有填充图案时为“待测量”（à métrer），绝不是零；若图纸单位未声明，则不返回任何米数。",
       "metrerToutTitre": "<code>metrer --tout</code>：按专业配置给出完整清单",
       "metrerTout": "CAD 图纸的完整清单：所有已统计的图块、每个有线条的图层的长度、每个有填充图案的图层的面积。使用 <code>--profil</code>（<code>elec</code>、<code>cvc</code> 或 <code>plomberie</code>）时，配置表能够精确识别的内容会成为一行 DPGF；其余一律为“未归入”（non rattaché），附其数量，绝不归到最接近的一行下。只要有一行“待测量”（à métrer）、有一处面积不完整或有一项未归入，总数就是“不完整，不得原样转入 DPGF”；<code>--tout</code> 不能与 <code>--calque</code> 或 <code>--surface</code> 同时使用。",
+      "ouvrirTitre": "<code>ouvrir</code>：把图纸交给应用",
+      "ouvrir": "把图纸（单张、文件夹或混合）通过与右键“打开方式”相同的途径交给 Kantibat 应用：应用启动或被唤醒，由您自己在整理界面中归档图纸。未经您确认，不会导入任何内容；返回结果会说明<em>已传递</em>和被排除的图纸，绝不说“已导入”。文件夹只给出其直接包含的文件；<code>--sous-dossiers</code> 向下进入六层。每次调用最多 500 张图纸。适用于 Windows。",
+      "ouvrirProjet": "使用 <code>--projet</code> 时，整理界面打开即已填好：预先选中已有项目，或使用此名称的新项目。与已有项目相近的名称（大小写、重音、冠词）会被提示，而不是创建重复项目；您一次点击即可确认。",
       "dossierTitre": "<code>dossier</code>：整个分包",
       "dossier": "一个文件夹中的 PDF 图纸（不含子文件夹）及其图例。加上 <code>--article</code>，按图纸列出该条目的数量和总数。如果有图纸仍为“待测量”，总数会标为不完整：它只是最小值。",
       "apercuTitre": "<code>apercu</code>：查看统计了什么",
@@ -1252,7 +1327,7 @@
       "ia2b": "最简单的方法：从 Kantibat → 设置 → CLI 复制这一行，里面已经填好您的 Windows 用户名。否则，请把 <code>&lt;vous&gt;</code> 换成您的用户名。",
       "ia3": "<strong>请它算量</strong>，例如：“用 Kantibat 统计 Lot-elec 文件夹中所有图纸上的插座。”",
       "iaLitTitre": "有 AI 参与",
-      "iaLit": "代理会读取 Kantibat 的回答：文件名、名称、数量。使用远程 AI 时，这些信息会发送给该 AI 的提供方。使用安装在您电脑上的 AI（您自己的 AI）时，它们留在电脑上。任何 AI 都不会确定数字：每个数量都来自统计引擎，否则保持“待测量”。",
+      "iaLit": "代理会读取 Kantibat 的回答：文件名、名称、数量和标记位置；对于 DWG 或 DXF 图纸，还有图层名和图块名以及测量值；已写入文件的路径和计量依据 PDF 的各行。使用远程 AI 时，这些信息会发送给该 AI 的提供方。使用安装在您电脑上的 AI（您自己的 AI）时，它们留在电脑上。AI 会指定要统计的对象，并让文件写入您的电脑（预览、算量、凭证）。任何 AI 都不会确定数字：每个数量都来自统计引擎，否则保持“待测量”。代理还会收到在图纸上搜索的文字摘录、PDF 页面的比例，以及在 PDF 图纸上描绘的线条的点和测量值（待您确认）；它还能用“ouvrir”把图纸交给您。",
       "copier": "复制",
       "justificatifTitre": "<code>justificatif</code>：交给客户的 PDF",
       "justificatif": "该命令写出图纸的计量依据 PDF：先是带标注的图纸，每个已统计的符号上有一个带编号的标记，然后是工程量明细，每个条目一行，含数量、单位和标记数。统计引擎无法可靠统计的条目显示为“待测量”，绝不会是零。",
@@ -1260,6 +1335,15 @@
       "justificatifPropose": "该命令测得的标记和数量尚未经任何人确认：PDF 会将它们标为“等待确认”，不对其做任何累加，也不含“合计”部分。确认和合计仍在 Kantibat 中通过“导出计量依据”完成。",
       "justificatifRemplacer": "如果文件已存在，命令会停止：加上 <code>--remplacer</code> 即可替换。文件名必须以 <code>.pdf</code> 结尾。<code>--sortie</code> 含义不变：它重定向的是 JSON 回答，而不是 PDF。",
       "justificatifConf": "PDF 包含图纸的图像。它会写在您的磁盘上，并留在那里。如果您把它交给在线助手，或助手为向您展示而读取它，图纸的图像就会传给该助手的提供方。",
+      "cadreTitre": "<code>--cadre</code>、<code>--legende</code>、<code>--symbole-de</code>：当图例没有标题时",
+      "cadreIntro": "只有当某段文字点明图例时（“图例”“明细表”……），Kantibat 才能找到图纸的图例。否则，由您自己指出哪一部分作为样本，或由 AI 通过读取图像来完成。框以<strong>页面的毫米</strong>为单位给出（不是工地上的毫米），原点在左上角，<code>x</code> 向右，<code>y</code> 向下：<code>x,y,l,h</code>，数字使用小数点。",
+      "cadreGrille": "先在带刻度的网格下查看图纸：原点、坐标轴和间距写在图像上。<code>--zone</code> 放大一个区域，以便瞄准较小的符号。",
+      "cadreLegende": "<code>--legende</code> 读取所给框内的图例，而不是自动检测。标识符（<code>L1</code>、<code>L2</code>……）是该框内的标识符，输出中也会说明这一点。",
+      "cadreSymbole": "<code>--cadre</code> 统计框内包含的符号；<code>--symbole-de</code> 统计位于某段文字左侧的图形。",
+      "cadreConsigne": "<code>--symbole-de</code> 针对<strong>图例行</strong>（只写一次的文字，其符号在它的左侧）；<code>--cadre</code> 指定<strong>图纸上的符号</strong>。如果该文字写了多次，命令拒绝执行并列出各处出现的位置，每处都附带需要重新运行的 <code>--cadre</code>：它绝不会自行选择其中一处。与 <code>--cadre</code> 一起使用时，<code>--legende</code> 用来确保绝不统计图例本身。",
+      "cadreAMetrer": "没有图形的框、找不到的文字，或没有文字层的扫描图纸，显示为“待测量”并附原因，绝不会是零。预览高亮作为样本的框：在采用某个数字之前请先核对。",
+      "cadreLimites": "这些选项适用于 PDF 图纸，可与 <code>legende</code>、<code>compter</code>、<code>apercu</code> 和 <code>justificatif</code> 搭配使用（对于 <code>justificatif</code>，<code>--cadre</code> 和 <code>--symbole-de</code> 可重复使用，每条命令只用一种）。<code>dossier</code> 以及 DWG 或 DXF 图纸不接受这些选项。",
+      "cadreCaoPng": "对于 DWG 或 DXF 图纸，<code>apercu --bloc</code> 还会写出一张 PNG 图像（<code>--png</code>，长边 1,568 px）：已统计的图块在图上编号，每个插入一个编号。目前还没有网格，也不能指定某个位置：DWG 或 DXF 图纸通过其图块名称来指定。",
       "suite1": "您的 AI 不能运行命令，但支持 MCP？请看<a href=\"/mcp/\">通过 MCP 连接 Kantibat</a>。",
       "suite2": "AI 必须遵守的规则，以及从图纸到工程量清单的完整流程：<a href=\"/piloter-avec-une-ia/\">用 AI 操控 Kantibat</a>（法语）。",
       "copie": "已复制",
@@ -1306,6 +1390,9 @@
       "metrer": "<code>--calque</code>로 레이어에 그려진 선의 길이(미터)를, <code>--surface</code>로 레이어의 해치 면적(m²)을 구하며, 수량마다 단위와 출처가 붙습니다. 없는 레이어, 선이 없거나 해치가 없는 레이어는 0이 아니라 ‘측정 필요’(à métrer)입니다. 도면 단위가 선언되지 않았으면 미터 값은 돌려주지 않습니다.",
       "metrerToutTitre": "<code>metrer --tout</code>: 업종 프로필별 전체 내역",
       "metrerTout": "CAD 도면의 전체 내역입니다. 센 블록 전부, 선이 그려진 레이어마다의 길이, 해치가 있는 레이어마다의 면적을 담습니다. <code>--profil</code>(<code>elec</code>, <code>cvc</code> 또는 <code>plomberie</code>)을 쓰면 프로필 표가 정확히 알아보는 항목은 DPGF 한 줄이 되고, 나머지는 모두 수량과 함께 ‘미연결’(non rattaché)로 남으며 가장 가까운 줄 아래에 넣지 않습니다. 한 줄이라도 ‘측정 필요’(à métrer)이거나 면적이 불완전하거나 연결되지 않은 항목이 있으면 합계는 ‘불완전, 그대로 DPGF에 옮기지 말 것’이며, <code>--tout</code>은 <code>--calque</code>나 <code>--surface</code>와 함께 쓸 수 없습니다.",
+      "ouvrirTitre": "<code>ouvrir</code>: 응용 프로그램에 도면 보여 주기",
+      "ouvrir": "마우스 오른쪽 버튼의 “연결 프로그램”과 같은 경로로 도면(단일, 폴더, 또는 혼합)을 Kantibat 응용 프로그램에 넘깁니다. 응용 프로그램이 시작되거나 깨어나고, 정리 화면에서 직접 도면을 정리합니다. 확인 없이는 아무것도 가져오지 않으며, 응답은 <em>넘긴</em> 도면과 제외한 도면을 알릴 뿐 “가져옴”이라고 말하지 않습니다. 폴더는 바로 아래 파일만 줍니다. <code>--sous-dossiers</code>는 여섯 단계까지 내려갑니다. 호출당 최대 500장. Windows에서 사용할 수 있습니다.",
+      "ouvrirProjet": "<code>--projet</code>을 쓰면 정리 화면이 이미 채워진 채 열립니다. 기존 프로젝트가 미리 선택되거나, 이 이름의 새 프로젝트가 선택됩니다. 기존 프로젝트와 비슷한 이름(대소문자, 악센트, 관사)은 중복을 만들지 않고 알려 주며, 한 번 클릭으로 확인합니다.",
       "dossierTitre": "<code>dossier</code>: 공종 전체",
       "dossier": "폴더의 PDF 도면(하위 폴더 제외)과 그 범례. <code>--article</code>을 붙이면 그 항목의 도면별 개수와 합계. ‘측정 필요’로 남은 도면이 있으면 합계는 불완전으로 표시됩니다: 최솟값입니다.",
       "apercuTitre": "<code>apercu</code>: 센 것을 눈으로 확인",
@@ -1336,7 +1423,7 @@
       "ia2b": "가장 쉬운 방법: Kantibat → 설정 → CLI에서 이 줄을 복사하세요. Windows 사용자 이름이 이미 들어 있습니다. 아니면 <code>&lt;vous&gt;</code>를 사용자 이름으로 바꿉니다.",
       "ia3": "<strong>물량 산출을 요청합니다</strong>. 예: “Kantibat으로 Lot-elec 폴더의 모든 도면에서 콘센트를 세어 줘.”",
       "iaLitTitre": "AI가 개입합니다",
-      "iaLit": "에이전트는 Kantibat의 응답을 읽습니다: 파일 이름, 명칭, 개수. 원격 AI라면 이 정보가 해당 AI 제공자에게 전달됩니다. PC에 설치된 AI(본인의 AI)라면 PC에 남습니다. 어떤 AI도 숫자를 정하지 않습니다: 모든 수량은 계수 엔진에서 나오거나 ‘측정 필요’로 남습니다.",
+      "iaLit": "에이전트는 Kantibat의 응답을 읽습니다: 파일 이름, 명칭, 개수와 표식 위치; DWG 또는 DXF 도면의 경우 레이어와 블록 이름 및 측정값; 기록된 파일의 경로와 산출근거 PDF의 각 줄. 원격 AI라면 이 정보가 해당 AI 제공자에게 전달됩니다. PC에 설치된 AI(본인의 AI)라면 PC에 남습니다. AI는 계수할 대상을 지정하고, PC에 파일을 쓰게 합니다(미리보기, 물량 산출, 증빙 PDF). 어떤 AI도 숫자를 정하지 않습니다: 모든 수량은 계수 엔진에서 나오거나 ‘측정 필요’로 남습니다. 에이전트는 도면에서 검색한 텍스트 발췌, PDF 페이지의 축척, PDF 도면에 그린 선의 점과 측정값(사용자의 확인 대기 중)도 받습니다. 또한 ‘ouvrir’로 도면을 사용자에게 넘길 수 있습니다.",
       "copier": "복사",
       "justificatifTitre": "<code>justificatif</code>: 고객에게 전달할 PDF",
       "justificatif": "이 명령은 도면의 산출근거 PDF를 작성합니다. 센 기호마다 번호 붙은 표시가 있는 주석 도면이 먼저 나오고, 이어서 항목마다 한 줄씩 수량, 단위, 표시 개수가 적힌 수량 내역이 나옵니다. 엔진이 확실하게 셀 수 없는 항목은 ‘측정 필요’로 표시되며 절대 0이 아닙니다.",
@@ -1344,6 +1431,15 @@
       "justificatifPropose": "명령이 산출한 표시와 수량은 아무도 검증하지 않았습니다. PDF는 이를 ‘검증 대기 중’으로 표시하고, 어느 것도 합산하지 않으며 ‘합계’ 블록도 넣지 않습니다. 검증과 합계는 Kantibat의 ‘산출근거 내보내기’에서 합니다.",
       "justificatifRemplacer": "파일이 이미 있으면 명령이 멈춥니다. 바꾸려면 <code>--remplacer</code>를 붙입니다. 파일 이름은 <code>.pdf</code>로 끝나야 합니다. <code>--sortie</code>의 의미는 그대로입니다. JSON 응답을 리디렉션하며 PDF는 해당되지 않습니다.",
       "justificatifConf": "PDF에는 도면 이미지가 들어갑니다. 파일은 사용자 디스크에 쓰이고 그곳에 남습니다. 온라인 어시스턴트에 넘기거나 어시스턴트가 보여 주려고 읽으면, 도면 이미지가 그 어시스턴트의 제공자에게 전달됩니다.",
+      "cadreTitre": "<code>--cadre</code>, <code>--legende</code>, <code>--symbole-de</code>: 범례에 제목이 없을 때",
+      "cadreIntro": "Kantibat은 어떤 텍스트가 이름을 붙여 줄 때(‘범례’, ‘명세표’…)에만 도면의 범례를 찾습니다. 그렇지 않으면 견본으로 쓸 부분을 직접 지정하며, AI가 이미지를 읽어 지정할 수도 있습니다. 틀은 <strong>페이지의 밀리미터</strong>(현장의 밀리미터가 아님)로 지정하며, 원점은 왼쪽 위, <code>x</code>는 오른쪽으로, <code>y</code>는 아래쪽으로 갑니다: <code>x,y,l,h</code>, 소수점이 있는 숫자로 씁니다.",
+      "cadreGrille": "먼저 눈금이 있는 격자 아래에서 도면을 살펴보세요. 원점, 축, 간격이 이미지에 표시됩니다. <code>--zone</code>은 작은 기호를 겨냥할 수 있도록 한 영역을 확대합니다.",
+      "cadreLegende": "<code>--legende</code>는 자동 검출 대신 지정한 틀 안에서 범례를 읽습니다. 식별자(<code>L1</code>, <code>L2</code>…)는 그 틀의 식별자가 되며, 출력에도 그렇게 표시됩니다.",
+      "cadreSymbole": "<code>--cadre</code>는 틀 안에 든 기호를 세고, <code>--symbole-de</code>는 텍스트 왼쪽에 있는 그림을 셉니다.",
+      "cadreConsigne": "<code>--symbole-de</code>는 <strong>범례 줄</strong>(한 번만 쓰인 텍스트와 그 왼쪽의 기호)을 겨냥하고, <code>--cadre</code>는 <strong>도면의 기호</strong>를 지정합니다. 텍스트가 여러 번 쓰였으면 명령은 거부하고 나타난 곳을 모두 나열하며, 각각 다시 실행할 <code>--cadre</code>를 함께 알려 줍니다. 하나를 임의로 고르는 일은 없습니다. <code>--cadre</code>와 함께 쓰면 <code>--legende</code>는 범례 자체를 절대 세지 않도록 해 줍니다.",
+      "cadreAMetrer": "그림이 없는 틀, 찾을 수 없는 텍스트, 텍스트 레이어가 없는 스캔 도면은 이유와 함께 ‘측정 필요’가 되며 절대 0이 아닙니다. 미리보기는 견본으로 쓰인 틀을 강조 표시합니다. 숫자를 옮기기 전에 확인하세요.",
+      "cadreLimites": "이 옵션들은 PDF 도면에 적용되며, <code>legende</code>, <code>compter</code>, <code>apercu</code>, <code>justificatif</code>와 함께 쓸 수 있습니다(<code>justificatif</code>에서는 <code>--cadre</code>와 <code>--symbole-de</code>를 반복할 수 있으며, 명령마다 한 종류만 씁니다). <code>dossier</code>와 DWG 또는 DXF 도면은 이 옵션을 받지 않습니다.",
+      "cadreCaoPng": "DWG 또는 DXF 도면에서는 <code>apercu --bloc</code>가 PNG 이미지도 함께 씁니다(<code>--png</code>, 긴 변 1,568 px). 세어진 블록에는 삽입마다 하나씩 번호가 매겨집니다. 아직 격자도, 한 지점을 지정하는 기능도 없습니다. DWG 또는 DXF 도면은 블록 이름으로 지정합니다.",
       "suite1": "AI가 명령을 실행하지는 못하지만 MCP를 지원하나요? <a href=\"/mcp/\">MCP로 Kantibat 연결하기</a>를 보세요.",
       "suite2": "AI가 지켜야 할 규칙과 도면에서 물량표까지의 전체 과정: <a href=\"/piloter-avec-une-ia/\">AI로 Kantibat 조작하기</a>(프랑스어).",
       "copie": "복사됨",
@@ -1390,6 +1486,9 @@
       "metrer": "الطول المرسوم لطبقة (بالمتر) مع <code>--calque</code>، ومساحة التهشير في طبقة (بالمتر المربع) مع <code>--surface</code>، وكل كمية معها وحدتها ومصدرها. الطبقة الغائبة أو التي بلا رسم أو بلا تهشير «بحاجة إلى قياس» (à métrer)، وليست صفرًا أبدًا؛ وإذا لم تكن وحدة الرسم معلنة فلا يُرجَع أي متر.",
       "metrerToutTitre": "<code>metrer --tout</code>: الجرد الكامل بحسب ملف المهنة",
       "metrerTout": "الجرد الكامل لمخطط CAD: كل الكتل المعدودة، وطول كل طبقة مرسومة، ومساحة كل طبقة مهشَّرة. مع <code>--profil</code> (<code>elec</code> أو <code>cvc</code> أو <code>plomberie</code>) يصبح ما يتعرّف عليه جدول الملف تمامًا سطرًا في DPGF؛ وكل ما عدا ذلك «غير مرتبط» (non rattaché) مع كميته، ولا يوضع أبدًا تحت أقرب سطر. يكون الإجمالي «غير مكتمل، لا يُنقل كما هو إلى DPGF» ما إن يكون سطر «بحاجة إلى قياس» (à métrer) أو مساحة غير مكتملة أو عنصر غير مرتبط؛ ولا يمكن الجمع بين <code>--tout</code> وكل من <code>--calque</code> و<code>--surface</code>.",
+      "ouvrirTitre": "<code>ouvrir</code>: عرض المخططات على التطبيق",
+      "ouvrir": "يمرّر المخططات — مفردة أو في مجلد أو مختلطة — إلى تطبيق Kantibat بالمسار نفسه الذي يسلكه النقر بالزر الأيمن «فتح باستخدام»: يبدأ التطبيق أو يستيقظ، وترتّب المخططات بنفسك في شاشة الترتيب. لا يُستورد شيء دون مصادقتك، ويذكر الرد المخططات <em>المُمرَّرة</em> والمستبعدة، ولا يقول «مستورد» أبدًا. يعطي المجلد ملفاته المباشرة فقط؛ وينزل <code>--sous-dossiers</code> ستة مستويات. 500 مخطط على الأكثر في كل استدعاء. متاح على Windows.",
+      "ouvrirProjet": "مع <code>--projet</code> تُفتح شاشة الترتيب وقد مُلئت مسبقًا: يُحدَّد المشروع القائم، أو مشروع جديد بهذا الاسم. يُنبَّه إلى الاسم القريب من مشروع قائم (حالة الأحرف، التشكيل، أدوات التعريف) بدل إنشاء نسخة مكررة؛ وتصادق بنقرة واحدة.",
       "dossierTitre": "<code>dossier</code>: حزمة كاملة",
       "dossier": "مخططات PDF في مجلد (دون مجلداته الفرعية) ومفاتيح رموزها. مع <code>--article</code>، عدد ذلك البند مخططًا مخططًا، والمجموع. إذا بقي مخطط «بحاجة إلى قياس»، يُعلَّم المجموع بأنه ناقص: إنه حد أدنى.",
       "apercuTitre": "<code>apercu</code>: رؤية ما عُدّ",
@@ -1420,7 +1519,7 @@
       "ia2b": "الأسهل: انسخ هذا السطر من Kantibat ← الإعدادات ← CLI، ففيه اسم مستخدم Windows الخاص بك. وإلا فاستبدل <code>&lt;vous&gt;</code> به.",
       "ia3": "<strong>اطلب منه حصر الكميات</strong>، مثلًا: «باستخدام Kantibat، عُدّ المقابس في كل مخططات المجلد Lot-elec».",
       "iaLitTitre": "يتدخّل ذكاء اصطناعي",
-      "iaLit": "يقرأ الوكيل إجابات Kantibat: أسماء الملفات والتسميات والأعداد. مع ذكاء اصطناعي بعيد، تذهب هذه العناصر إلى مزوّده. مع ذكاء اصطناعي مثبّت على جهازك، أي ذكائك الخاص، تبقى على الجهاز. لا يحدد أي ذكاء اصطناعي رقمًا: كل كمية تأتي من محرك العدّ، أو تبقى «بحاجة إلى قياس».",
+      "iaLit": "يقرأ الوكيل إجابات Kantibat: أسماء الملفات والتسميات والأعداد ومواضع العلامات؛ وفي مخطط DWG أو DXF، أسماء الطبقات والكتل والقياسات؛ ومسارات الملفات المكتوبة وأسطر ملف PDF المسوِّغ. مع ذكاء اصطناعي بعيد، تذهب هذه العناصر إلى مزوّده. مع ذكاء اصطناعي مثبّت على جهازك، أي ذكائك الخاص، تبقى على الجهاز. يحدّد الذكاء الاصطناعي ما يُعدّ ويطلب كتابة ملفات على جهازك (المعاينة والحصر وملف PDF للعميل). لا يحدد أي ذكاء اصطناعي رقمًا: كل كمية تأتي من محرك العدّ، أو تبقى «بحاجة إلى قياس». يتلقى الوكيل أيضًا مقتطفات من النص المبحوث عنه على المخطط، ومقياس صفحة PDF، ونقاط وقياسات الخطوط المرسومة على مخطط PDF (بانتظار تأكيدك)؛ كما يتمكن من تمرير المخططات إليك بالأمر «ouvrir».",
       "copier": "نسخ",
       "justificatifTitre": "<code>justificatif</code>: ملف PDF لتسليمه إلى العميل",
       "justificatif": "يكتب الأمر ملف PDF المسوّغ لمخطط: المخطط المؤشَّر عليه مع علامة مرقَّمة على كل رمز معدود، ثم تفصيل الكميات، سطر لكل بند مع كميته ووحدته وعدد علاماته. البند الذي لا يستطيع المحرك عدّه بثقة يكون «بحاجة إلى قياس»، وليس صفرًا أبدًا.",
@@ -1428,6 +1527,15 @@
       "justificatifPropose": "العلامات والكميات التي يحصرها الأمر لم يعتمدها أحد: يُشير ملف PDF إليها بعبارة «في انتظار الاعتماد»، ولا يجمع أيًّا منها، ولا يتضمن كتلة «الإجماليات». يبقى الاعتماد والإجماليات داخل Kantibat، عبر «تصدير المسوّغ».",
       "justificatifRemplacer": "إذا كان الملف موجودًا، يتوقف الأمر: أضف <code>--remplacer</code> لاستبداله. يجب أن ينتهي اسم الملف بـ <code>.pdf</code>. يحتفظ <code>--sortie</code> بمعناه: فهو يعيد توجيه إجابة JSON، لا ملف PDF.",
       "justificatifConf": "يحتوي ملف PDF على صورة المخطط. يُكتب على قرصك ويبقى فيه. وإذا سلّمته إلى مساعد عبر الإنترنت، أو قرأه ليعرضه عليك، فإنه ينقل صورة المخطط إلى مزوّده.",
+      "cadreTitre": "<code>--cadre</code> و<code>--legende</code> و<code>--symbole-de</code>: حين لا يكون لمفتاح الرموز عنوان",
+      "cadreIntro": "لا يجد Kantibat مفتاح رموز المخطط إلا إذا سمّاه نص («مفتاح الرموز»، «جدول البنود»…). وإلا فتحدد أنت بنفسك ما يُستخدم نموذجًا، أو يفعل ذلك ذكاء اصطناعي بقراءة صورة. يُعطى الإطار بـ<strong>مليمترات الصفحة</strong> (لا مليمترات الموقع)، والأصل في أعلى اليسار، و<code>x</code> نحو اليمين، و<code>y</code> نحو الأسفل: <code>x,y,l,h</code>، بأرقام ذات فاصلة عشرية نقطية.",
+      "cadreGrille": "ابدأ برؤية المخطط تحت شبكة مدرَّجة: تُكتب نقطة الأصل والمحوران والخطوة على الصورة. ويكبّر <code>--zone</code> منطقةً لتستهدف رمزًا صغيرًا.",
+      "cadreLegende": "يقرأ <code>--legende</code> مفتاح الرموز داخل الإطار المعطى، بدلًا من الكشف التلقائي. وتكون المعرّفات (<code>L1</code> و<code>L2</code>…) هي معرّفات هذا الإطار، ويذكر الخرج ذلك.",
+      "cadreSymbole": "يعدّ <code>--cadre</code> الرمز الموجود داخل إطار؛ ويعدّ <code>--symbole-de</code> الرسم الواقع إلى يسار نص.",
+      "cadreConsigne": "يستهدف <code>--symbole-de</code> <strong>سطرًا من مفتاح الرموز</strong> (نص مكتوب مرة واحدة، ورمزه إلى يساره)؛ ويحدد <code>--cadre</code> <strong>رمزًا من المخطط</strong>. إذا كُتب النص عدة مرات فيرفض الأمر ويعدّد المواضع، كلٌّ منها مع <code>--cadre</code> الذي يجب إعادة تشغيله: ولا يختار واحدًا منها أبدًا. ومع <code>--cadre</code> يفيد <code>--legende</code> في ألا يُعدّ مفتاح الرموز نفسه أبدًا.",
+      "cadreAMetrer": "تكون هذه الحالات: إطار خالٍ من الرسم، أو نص غير موجود، أو مخطط ممسوح ضوئيًا بلا طبقة نصية، «بحاجة إلى قياس» مع سببها، وليست صفرًا أبدًا. وتُبرز المعاينة الإطار الذي استُخدم نموذجًا: تحقق منه قبل أن تنقل رقمًا.",
+      "cadreLimites": "تسري هذه الخيارات على مخططات PDF، مع <code>legende</code> و<code>compter</code> و<code>apercu</code> و<code>justificatif</code> (في <code>justificatif</code> يمكن تكرار <code>--cadre</code> و<code>--symbole-de</code>، نوع واحد فقط لكل أمر). أما <code>dossier</code> ومخططات DWG أو DXF فلا تقبلها.",
+      "cadreCaoPng": "بالنسبة إلى مخطط DWG أو DXF، يكتب <code>apercu --bloc</code> أيضًا صورة PNG (<code>--png</code>، أطول ضلع 1,568 px): تُرقَّم عليها الكتل المعدودة، رقمًا لكل إدراج. لا توجد شبكة ولا تحديد لموضع بعد: يُحدَّد مخطط DWG أو DXF بأسماء كتله.",
       "suite1": "ذكاؤك الاصطناعي لا يشغّل الأوامر لكنه يقبل MCP؟ انظر <a href=\"/mcp/\">ربط Kantibat عبر MCP</a>.",
       "suite2": "القواعد التي يجب أن يلتزم بها الذكاء الاصطناعي، والمسار من المخطط إلى جدول الكميات: <a href=\"/piloter-avec-une-ia/\">قيادة Kantibat بالذكاء الاصطناعي</a> (بالفرنسية).",
       "copie": "تم النسخ",

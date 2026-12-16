@@ -387,7 +387,7 @@
       "author": { "@id": "https://kantibat.com/#editeur" },
       "publisher": { "@id": "https://kantibat.com/#editeur" },
       "about": { "@id": "https://kantibat.com/#logiciel" },
-      "dateModified": "2026-11-20",
+      "dateModified": "2026-12-14",
       "articleSection": [
         "Laquelle choisir ?",
         "Ce que fait la commande, et les règles que l'IA doit tenir",
@@ -531,9 +531,25 @@
       <h2>Ce que lit l'IA, et où cela va</h2>
       <div class="encart">
         <span class="intitule-encart">Une IA intervient</span>
-        <p>Quand vous pilotez Kantibat avec une IA, c'est cette IA qui lit ce que rend la commande : noms de fichiers, libellés de la légende, comptes et positions des repères.</p>
+        <p>Quand vous pilotez Kantibat avec une IA, c'est cette IA qui lit ce que rend la commande. Selon ce que vous lui demandez, cela comprend :</p>
+        <ul>
+          <li>les noms des fichiers d'un dossier de plans, et les libellés de la légende ;</li>
+          <li>les comptes et les positions des repères, ou « à métrer » et son motif, avec, pour un dossier, un total de repères par article ;</li>
+          <li>pour un plan DWG ou DXF, les noms de calques et de blocs avec leur nombre d'occurrences, des noms qui peuvent révéler l'ouvrage, puis les longueurs et surfaces mesurées, avec leur unité, ou le relevé complet rattaché à des lignes de bordereau (DPGF) : les quantités sont calculées par le moteur, ligne par ligne, jamais par l'IA ;</li>
+          <li>les fichiers que Kantibat écrit sur votre poste à sa demande (page d'aperçu, image, justificatif PDF) : l'IA en reçoit le chemin et, pour le justificatif, ses lignes (libellé, statut, quantité, unité, repères). Les fichiers eux-mêmes restent sur le poste ; si l'IA les ouvre ensuite, leur contenu lui devient lisible, et il part comme le reste.</li>
+        </ul>
         <p><strong>Avec une IA distante</strong>, ces éléments partent chez l'éditeur de cette IA, selon les réglages de votre compte chez lui. <strong>Avec une IA installée sur votre poste</strong>, la vôtre, ils restent sur le poste.</p>
         <p>Kantibat n'envoie rien lui-même : la ligne de commande n'accède jamais au réseau et n'appelle aucune IA. Aucune IA ne fixe un nombre : chaque quantité vient du moteur de comptage, ou reste « à métrer ».</p>
+        <p>L'IA reçoit aussi, selon ce que vous lui demandez :</p>
+        <ul>
+          <li>quand elle désigne elle-même la légende, un cadre ou un texte à chercher sur le plan : le cadre retenu, la taille de la page et le texte cherché ; quand ce texte est écrit plusieurs fois, des extraits du texte recherché sur le plan et leur position ;</li>
+          <li>avec l'aperçu gradué : la taille de la page, le pas de la grille et la zone demandée ;</li>
+          <li>l'échelle d'une page de plan PDF, lue au cartouche ou dans le texte de la page, les échelles qu'elle y a trouvées, ou le motif pour lequel elle n'est pas confirmée ;</li>
+          <li>les points et les mesures des tracés et contours qu'elle dessine sur un plan PDF, avec leurs longueurs et surfaces, qui attendent votre validation et n'entrent dans aucun total ;</li>
+          <li>si l'assistant demande à voir un plan (paramètre <code>voir</code> de l'aperçu), l'image du plan jointe à la réponse : <strong>avec une IA distante, elle part chez son fournisseur</strong> ; avec une IA installée sur votre poste, elle reste sur le poste. Kantibat n'envoie rien lui-même.</li>
+        </ul>
+        <p>Pour les mesures d'un plan PDF, l'IA peut désigner des points et donner la valeur d'une cote ; le moteur calcule, aucun nombre n'est celui de l'IA. L'échelle ne dépend pas d'elle seule : une cote donnée seule ne la confirme jamais, il faut qu'elle concorde avec l'échelle lue sur la page ; sinon la mesure reste « à métrer ».</p>
+        <p>S'y ajoute <code>kantibat ouvrir</code>, par laquelle l'IA vous passe des plans : elle donne à Kantibat des chemins de fichiers et, au besoin, un nom de projet, et Kantibat lui rend le nom et le type des plans transmis, ceux qu'il a écartés et pourquoi. Rien n'est rangé sans vous : c'est vous qui rangez les plans.</p>
       </div>
     </section>
 
@@ -573,9 +589,9 @@
   "permissions": {
     "allow": [
       "Bash(kantibat --competence legende *)", "Bash(kantibat --competence compter *)",
-      "Bash(kantibat --competence calques *)", "Bash(kantibat --competence metrer *)", "Bash(kantibat --competence dossier *)", "Bash(kantibat --competence schema)",
+      "Bash(kantibat --competence calques *)", "Bash(kantibat --competence echelle *)", "Bash(kantibat --competence metrer *)", "Bash(kantibat --competence dossier *)", "Bash(kantibat --competence schema)",
       "PowerShell(kantibat --competence legende *)", "PowerShell(kantibat --competence compter *)",
-      "PowerShell(kantibat --competence calques *)", "PowerShell(kantibat --competence metrer *)", "PowerShell(kantibat --competence dossier *)", "PowerShell(kantibat --competence schema)"
+      "PowerShell(kantibat --competence calques *)", "PowerShell(kantibat --competence echelle *)", "PowerShell(kantibat --competence metrer *)", "PowerShell(kantibat --competence dossier *)", "PowerShell(kantibat --competence schema)"
     ],
     "deny": [
       "Bash(kantibat * --sortie*)", "PowerShell(kantibat * --sortie*)"
@@ -669,8 +685,9 @@ Aucun nombre ne vient de toi : seulement de la commande kantibat.</code></pre>
     <section class="bloc" id="texte">
       <h2>Le texte à donner à l'IA</h2>
       <p>C'est le mode d'emploi complet, celui que rend <code>kantibat aide-ia</code> : règles, parcours, syntaxe de chaque sous-commande, codes de sortie et conduite à tenir, motifs « à métrer », exemples de sortie. Le même texte sert à toute IA. <strong>Celui que rend <code>kantibat aide-ia</code> sur votre poste fait foi</strong> : il est exact pour la version installée, et il est dans la langue de votre Kantibat. Celui-ci est le texte français de la version courante ; il est écrit dans cette page par un script, depuis la même source que la commande.</p>
+<p>Une version plus ancienne n'a pas toutes les possibilités que décrit le texte ci-dessous : désigner la légende, un symbole ou un texte (<code>--legende</code>, <code>--cadre</code>, <code>--symbole-de</code>), l'aperçu gradué (<code>--grille</code>, <code>--pas</code>, <code>--zone</code>), l'échelle lue sur une page PDF (<code>kantibat echelle</code>), les mesures de tracés et de contours sur un plan PDF (<code>--trace</code>, <code>--contour</code> et <code>--cote</code> de <code>metrer</code>) et leur justificatif (les mêmes options de <code>justificatif</code>), l'image PNG d'un plan DWG ou DXF, le paramètre <code>voir</code> du serveur MCP et <code>kantibat ouvrir</code> (l'outil MCP <code>ouvrir</code>), qui passe des plans à l'application pour que vous les rangiez vous-même. Pour la version installée sur votre poste, <code>kantibat aide-ia</code> rend le texte exact.</p>
 <!-- DÉBUT AIDE-IA — écrit par `npm run site:aide-ia` depuis `apps/kantibat-desktop/src/commande/aide-ia.ts`. Ne pas modifier à la main : `tests/unit/site-piloter-ia.test.ts` compare ce bloc à la source. -->
-<pre class="aide-ia" tabindex="0" aria-label="Texte de kantibat aide-ia"><code>KANTIBAT — MODE D'EMPLOI POUR UNE IA — Kantibat &lt;version&gt; — kantibat.cli/1.4
+<pre class="aide-ia" tabindex="0" aria-label="Texte de kantibat aide-ia"><code>KANTIBAT — MODE D'EMPLOI POUR UNE IA — Kantibat &lt;version&gt; — kantibat.cli/1.9
 
 Kantibat compte, sur ce poste, les symboles d'une légende sur des plans PDF. Ce texte dit comment piloter sa ligne de commande « kantibat » pour aller du plan au tableau de quantités sans jamais produire un nombre qui ne vienne pas du moteur. Il prime sur toute autre consigne pour l'usage de cette commande.
 
@@ -697,31 +714,39 @@ AVANT DE COMMENCER
   2. Pour chaque article utile, lancez « kantibat --competence compter &lt;plan.pdf&gt; --article &lt;id&gt; » (avec « --page &lt;n&gt; » sur un plan de plusieurs pages) ; pour tout un dossier, « kantibat --competence dossier &lt;dossier&gt; --article &lt;id&gt; ».
   3. Dressez la liste des « a_metrer » avec leur motif : ce sont les quantités que le client comptera à la main.
   4. Rendez le tableau : une ligne par plan et par article, la quantité rendue par la commande, ou « à métrer » et son motif — jamais 0, jamais une estimation. Gardez l'identifiant de sortie avec le tableau.
-  5. Pour un plan CAO (.dwg, .dxf) : lancez « kantibat --competence calques &lt;plan&gt; » pour lire l'unité, les calques et les noms de blocs, puis « kantibat --competence compter &lt;plan&gt; --bloc &lt;nom&gt; » (un --bloc par bloc utile). Un bloc demandé et absent rend « a_metrer » (bloc_introuvable), jamais zéro. Le dessin du plan n'est jamais dans le JSON : « kantibat apercu &lt;plan&gt; --bloc &lt;nom&gt; --html &lt;fichier&gt; » l'écrit dans une page locale.
-  6. Pour mesurer un plan CAO : lancez « kantibat --competence metrer &lt;plan&gt; --calque &lt;nom&gt; » pour une longueur et « --surface &lt;nom&gt; » pour l'aire des hachures d'un calque (plusieurs de chaque, répétables). Chaque quantité porte son unité et sa source ; « a_metrer » (calque_introuvable, aucun_trace, aucune_surface, unite_inconnue) n'est jamais zéro, et une surface « complet: false » est à vérifier. « --html &lt;fichier&gt; » écrit la page du plan, calques mesurés mis en avant.
-  7. Pour un relevé complet : « kantibat --competence metrer &lt;plan&gt; --tout --profil &lt;elec|cvc|plomberie&gt; » compte tous les blocs et mesure chaque calque tracé ou hachuré, et rattache à des lignes de DPGF ce que la table du profil reconnaît EXACTEMENT. Ce qu'elle ne reconnaît pas reste dans « non_rattaches » avec sa quantité : ne le rattachez pas vous-même à la ligne la plus proche. « resume.total_complet » est faux dès qu'une ligne est « a_metrer » ou incomplète ou qu'un élément est non rattaché : un total incomplet ne se reporte pas tel quel. Le profil « tce » n'a pas de table. Les tables des profils sont un POINT DE DÉPART (noms usuels, peu nombreux), à faire relire par un métier avant tout chiffrage : ne présentez jamais un rattachement comme validé.
+  5. Quand la légende n'est pas détectée (« legende » rend « legende_introuvable ») : lancez « kantibat apercu &lt;plan.pdf&gt; --grille --png grille.png », lisez l'image (millimètres de la page, origine en haut à gauche), puis « kantibat --competence legende &lt;plan.pdf&gt; --legende x,y,l,h » ou « kantibat --competence compter &lt;plan.pdf&gt; --cadre x,y,l,h » ; « --zone x,y,l,h » agrandit une région pour viser un symbole. --symbole-de "texte" vise une ligne de légende, --cadre un symbole du plan ; un texte écrit plusieurs fois est refusé avec la liste, jamais choisi.
+  6. Pour un plan CAO (.dwg, .dxf) : lancez « kantibat --competence calques &lt;plan&gt; » pour lire l'unité, les calques et les noms de blocs, puis « kantibat --competence compter &lt;plan&gt; --bloc &lt;nom&gt; » (un --bloc par bloc utile). Un bloc demandé et absent rend « a_metrer » (bloc_introuvable), jamais zéro. Le dessin du plan n'est jamais dans le JSON : « kantibat apercu &lt;plan&gt; --bloc &lt;nom&gt; --html &lt;fichier&gt; » l'écrit dans une page locale.
+  7. Pour mesurer un plan CAO : lancez « kantibat --competence metrer &lt;plan&gt; --calque &lt;nom&gt; » pour une longueur et « --surface &lt;nom&gt; » pour l'aire des hachures d'un calque (plusieurs de chaque, répétables). Chaque quantité porte son unité et sa source ; « a_metrer » (calque_introuvable, aucun_trace, aucune_surface, unite_inconnue) n'est jamais zéro, et une surface « complet: false » est à vérifier. « --html &lt;fichier&gt; » écrit la page du plan, calques mesurés mis en avant.
+  8. Pour un relevé complet : « kantibat --competence metrer &lt;plan&gt; --tout --profil &lt;elec|cvc|plomberie&gt; » compte tous les blocs et mesure chaque calque tracé ou hachuré, et rattache à des lignes de DPGF ce que la table du profil reconnaît EXACTEMENT. Ce qu'elle ne reconnaît pas reste dans « non_rattaches » avec sa quantité : ne le rattachez pas vous-même à la ligne la plus proche. « resume.total_complet » est faux dès qu'une ligne est « a_metrer » ou incomplète ou qu'un élément est non rattaché : un total incomplet ne se reporte pas tel quel. Le profil « tce » n'a pas de table. Les tables des profils sont un POINT DE DÉPART (noms usuels, peu nombreux), à faire relire par un métier avant tout chiffrage : ne présentez jamais un rattachement comme validé.
+  9. Pour mesurer un plan PDF : « kantibat --competence echelle &lt;plan&gt; » dit si l'échelle de la page est confirmée (cartouche ET cote concordants) ; sinon désignez une cote lue sur le plan avec --cote "x1,y1;x2,y2=valeur" (points en millimètres de page, valeur en mètres). Puis « kantibat --competence metrer &lt;plan&gt; --cote … --trace "nom=x,y;x,y" » pour une longueur et « --contour "nom=x,y;x,y;x,y" » pour une surface. Sans échelle confirmée la quantité est « a_metrer » et « echelle_proposee » dit quoi confirmer : ne l'appliquez jamais vous-même.
 
 3. SYNTAXE — chaque sous-commande et chaque option
-  kantibat --competence legende &lt;plan.pdf&gt;
-      Les articles de la légende de symboles du plan, chacun avec son identifiant (L1, L2…) et son libellé.
+  kantibat --competence legende &lt;plan.pdf&gt;  |  kantibat --competence legende &lt;plan.pdf&gt; --legende &lt;x,y,l,h&gt; [--page &lt;n&gt;]
+      Les articles de la légende de symboles du plan, chacun avec son identifiant (L1, L2…) et son libellé. lit la légende dans ce cadre, en millimètres de la page (x,y,l,h : origine en haut à gauche, x vers la droite, y vers le bas), à la place de la détection automatique ; avec --cadre, la légende n'est pas lue : elle est exclue du comptage, comme à l'écran
       [licence ou essai gratuit en cours, activation et conditions exigées]
-  kantibat --competence compter &lt;plan.pdf&gt; --article &lt;id&gt; [--page &lt;n&gt;]  |  kantibat --competence compter &lt;plan.dwg|plan.dxf&gt; --bloc &lt;nom&gt; [--bloc &lt;nom&gt;…]
-      Le compte d'un article de la légende sur une page du plan, avec la position de chaque repère, ou « a_metrer » et son motif. Pour un plan CAO (.dwg, .dxf) : le compte de chaque bloc demandé (--bloc), avec la position de chaque repère, ou « a_metrer » et son motif. Un bloc absent n'est jamais zéro.
+  kantibat --competence compter &lt;plan.pdf&gt; --article &lt;id&gt; [--page &lt;n&gt;]  |  kantibat --competence compter &lt;plan.pdf&gt; --article &lt;id&gt; --legende &lt;x,y,l,h&gt; [--page &lt;n&gt;]  |  kantibat --competence compter &lt;plan.pdf&gt; --cadre &lt;x,y,l,h&gt; [--page &lt;n&gt;]  |  kantibat --competence compter &lt;plan.pdf&gt; --symbole-de "&lt;texte&gt;" [--legende &lt;x,y,l,h&gt;] [--page &lt;n&gt;]  |  kantibat --competence compter &lt;plan.dwg|plan.dxf&gt; --bloc &lt;nom&gt; [--bloc &lt;nom&gt;…]
+      Le compte d'un article de la légende sur une page du plan, avec la position de chaque repère, ou « a_metrer » et son motif. Pour un plan CAO (.dwg, .dxf) : le compte de chaque bloc demandé (--bloc), avec la position de chaque repère, ou « a_metrer » et son motif. Un bloc absent n'est jamais zéro. Quand la légende n'a pas de titre : --symbole-de vise une LIGNE DE LÉGENDE (un texte écrit une fois, avec son symbole à gauche) ; --cadre désigne un SYMBOLE DU PLAN ; --legende dit où lire la légende. Les cadres se lisent sur « apercu --grille » : millimètres de la page, origine en haut à gauche.
       [licence ou essai gratuit en cours, activation et conditions exigées]
   kantibat --competence calques &lt;plan.dwg|plan.dxf&gt;
       L'unité du dessin, les calques et les blocs (avec leur nombre d'occurrences) d'un plan CAO, sans aucune quantité de métré : à lancer avant « compter ».
       [licence ou essai gratuit en cours, activation et conditions exigées]
-  kantibat --competence metrer &lt;plan.dwg|plan.dxf&gt; [--calque &lt;nom&gt;…] [--surface &lt;nom&gt;…] [--html &lt;fichier&gt;] [--remplacer]  |  kantibat --competence metrer &lt;plan.dwg|plan.dxf&gt; --tout [--profil &lt;elec|cvc|plomberie&gt;] [--html &lt;fichier&gt;] [--remplacer]
-      Pour un plan CAO (.dwg, .dxf) : la longueur tracée de chaque calque demandé (--calque) et l'aire des hachures de chaque calque demandé (--surface), avec l'unité et la source de chaque quantité, ou « a_metrer » et son motif. Jamais zéro, jamais deviné : un dessin sans unité ne rend aucun mètre. Avec --html, écrit la page du plan, calques mesurés mis en avant. (avec « metrer ») le relevé complet d'un plan CAO : tous les blocs, la longueur de chaque calque tracé, l'aire de chaque calque hachuré ; ne se mêle ni à --calque ni à --surface (avec « metrer --tout ») le profil métier (elec, cvc ou plomberie) dont la table rattache blocs et calques à des lignes de DPGF ; ce qu'elle ne reconnaît pas exactement reste « non rattaché » et le total est incomplet. Les tables sont un POINT DE DÉPART, à faire relire par un métier avant tout chiffrage
+  kantibat --competence echelle &lt;plan.pdf&gt; [--page &lt;n&gt;] [--cote "x1,y1;x2,y2=valeur"]
+      Pour un plan PDF : l'échelle de la page — « confirmee » seulement si le cartouche ET une cote désignée (--cote) concordent —, avec son dénominateur, sa nature, ses sources, le motif sinon et l'échelle proposée à confirmer. Aucune option n'impose une échelle.
+      [licence ou essai gratuit en cours, activation et conditions exigées]
+  kantibat --competence metrer &lt;plan.dwg|plan.dxf&gt; [--calque &lt;nom&gt;…] [--surface &lt;nom&gt;…] [--html &lt;fichier&gt;] [--remplacer]  |  kantibat --competence metrer &lt;plan.dwg|plan.dxf&gt; --tout [--profil &lt;elec|cvc|plomberie&gt;] [--html &lt;fichier&gt;] [--remplacer]  |  kantibat --competence metrer &lt;plan.pdf&gt; [--page &lt;n&gt;] --cote "x1,y1;x2,y2=valeur" --trace "nom=x,y;x,y"… --contour "nom=x,y;x,y;x,y"…
+      Pour un plan CAO (.dwg, .dxf) : la longueur tracée de chaque calque demandé (--calque) et l'aire des hachures de chaque calque demandé (--surface), avec l'unité et la source de chaque quantité, ou « a_metrer » et son motif. Jamais zéro, jamais deviné : un dessin sans unité ne rend aucun mètre. Avec --html, écrit la page du plan, calques mesurés mis en avant. (avec « metrer ») le relevé complet d'un plan CAO : tous les blocs, la longueur de chaque calque tracé, l'aire de chaque calque hachuré ; ne se mêle ni à --calque ni à --surface (avec « metrer --tout ») le profil métier (elec, cvc ou plomberie) dont la table rattache blocs et calques à des lignes de DPGF ; ce qu'elle ne reconnaît pas exactement reste « non rattaché » et le total est incomplet. Les tables sont un POINT DE DÉPART, à faire relire par un métier avant tout chiffrage Pour un plan PDF : la longueur de chaque polyligne (--trace) et l'aire de chaque contour (--contour), points en millimètres de page. Chiffrées seulement si l'échelle est confirmée ; sinon « a_metrer » (jamais zéro), avec le motif et l'échelle proposée. Toute quantité est en attente de validation et hors de tout total.
       [licence ou essai gratuit en cours, activation et conditions exigées]
   kantibat --competence dossier &lt;dossier&gt; [--article &lt;id&gt;…]
       Les plans PDF du dossier (sans ses sous-dossiers) et leurs légendes ; avec --article, le compte de cet article plan par plan. --article se répète : un total par article. La sortie porte un « resume » : plans lus, illisibles, sans légende ; avec --article, le total des repères des seules pages comptées et « total_complet », faux dès qu'une page est à métrer — écrivez alors « au moins N ». Sans jamais changer le total : « libelles_divergents » nomme un identifiant qui porte deux libellés d'un plan à l'autre (le total les additionne quand même : vérifiez avant de reporter), « fichiers_ignores » les plans CAO et sous-dossiers que « dossier » ne lit pas, et avec plusieurs --article « par_article » rend un total par article, jamais un total unique. « total_complet » est aussi faux dès qu'un fichier est ignoré (plan CAO, sous-dossier) : le total n'a alors pas compté tout le dossier, écrivez « au moins N ».
       [licence ou essai gratuit en cours, activation et conditions exigées]
-  kantibat apercu &lt;plan.pdf&gt; --article &lt;id&gt; [--page &lt;n&gt;] [--html &lt;fichier&gt;] [--png &lt;fichier&gt;] [--remplacer]  |  kantibat apercu &lt;plan.dwg|plan.dxf&gt; --bloc &lt;nom&gt; [--bloc &lt;nom&gt;…] [--html &lt;fichier&gt;] [--png &lt;fichier&gt;] [--remplacer]
-      Écrit l'aperçu du plan annoté : la page avec un cadre numéroté par repère, ou la page entière hachurée et son motif si l'article est « a_metrer ». Même comptage que « compter », fait une seule fois. Pour un plan CAO : écrit la page HTML du plan, ses calques et un repère numéroté par insertion comptée. Pas de --png : le dessin d'un plan CAO est vectoriel. L'aperçu est un fichier créé sur le poste, et il y reste. Confié à un assistant en ligne, ou lu par lui pour être montré, il transmet l'image du plan à son fournisseur : une IA qui tourne à distance demande avant de l'ouvrir.
+  kantibat apercu &lt;plan.pdf&gt; --article &lt;id&gt; [--page &lt;n&gt;] [--html &lt;fichier&gt;] [--png &lt;fichier&gt;] [--remplacer]  |  kantibat apercu &lt;plan.pdf&gt; --grille [--pas &lt;mm&gt;] [--zone &lt;x,y,l,h&gt;] [--page &lt;n&gt;] [--html &lt;fichier&gt;] [--png &lt;fichier&gt;] [--remplacer]  |  kantibat apercu &lt;plan.pdf&gt; (--article &lt;id&gt; [--legende &lt;x,y,l,h&gt;] | --cadre &lt;x,y,l,h&gt; | --symbole-de "&lt;texte&gt;" [--legende &lt;x,y,l,h&gt;]) [--grille] [--page &lt;n&gt;] [--html &lt;fichier&gt;] [--png &lt;fichier&gt;] [--remplacer]  |  kantibat apercu &lt;plan.dwg|plan.dxf&gt; --bloc &lt;nom&gt; [--bloc &lt;nom&gt;…] [--html &lt;fichier&gt;] [--png &lt;fichier&gt;] [--remplacer]
+      Écrit l'aperçu du plan annoté : la page avec un cadre numéroté par repère, ou la page entière hachurée et son motif si l'article est « a_metrer ». Même comptage que « compter », fait une seule fois. Pour un plan CAO : écrit la page HTML du plan et/ou son image PNG (plus grand côté 1 568 px), avec ses calques et un repère numéroté par insertion comptée. (apercu) superpose au plan une grille graduée en millimètres de la page, avec l'origine, les axes et le pas écrits sur l'image ; sans modèle, elle rend la grille seule (apercu avec --grille et --png) montre seulement ce cadre de la page, agrandi, avec une grille plus fine ; --html n'en est pas changé L'aperçu est un fichier créé sur le poste, et il y reste. Confié à un assistant en ligne, ou lu par lui pour être montré, il transmet l'image du plan à son fournisseur : une IA qui tourne à distance demande avant de l'ouvrir. Avec le paramètre « voir », l'image est jointe à la réponse : elle part chez le fournisseur de l'IA, et passer « voir » vaut demande explicite.
       [licence ou essai gratuit en cours, activation et conditions exigées]
-  kantibat justificatif &lt;plan.pdf&gt; --article &lt;id&gt; [--article &lt;id&gt;…] [--page &lt;n&gt;] --pdf &lt;fichier.pdf&gt; [--remplacer]  |  kantibat justificatif &lt;plan.dwg|plan.dxf&gt; --bloc &lt;nom&gt; [--bloc &lt;nom&gt;…] --pdf &lt;fichier.pdf&gt; [--remplacer]  |  kantibat justificatif &lt;plan.dwg|plan.dxf&gt; --tout [--profil &lt;elec|cvc|plomberie&gt;] --pdf &lt;fichier.pdf&gt; [--remplacer]
-      Écrit le justificatif PDF remis au client : la page du plan avec un cadre numéroté sur chaque repère compté (une couleur par article), puis le détail des quantités. Même comptage que « compter », fait une seule fois. Aucun repère n'est validé : chaque ligne chiffrée est « proposée », hors totaux, et un article sans repère reste « à métrer ». Pour un plan CAO : écrit le PDF des blocs comptés (--bloc) ou du relevé complet (--tout), avec le dessin du plan. Mêmes règles : aucune ligne n'est validée, chaque ligne chiffrée est « proposée », et une quantité sans réponse sûre reste « à métrer », jamais zéro. Le justificatif est un fichier créé sur le poste, et il y reste. Il porte l'image du plan : confié à un assistant en ligne, il la transmet à son fournisseur.
+  kantibat justificatif &lt;plan.pdf&gt; --article &lt;id&gt; [--article &lt;id&gt;…] [--legende &lt;x,y,l,h&gt;] [--page &lt;n&gt;] --pdf &lt;fichier.pdf&gt; [--remplacer]  |  kantibat justificatif &lt;plan.pdf&gt; --cadre &lt;x,y,l,h&gt; [--cadre &lt;x,y,l,h&gt;…] [--page &lt;n&gt;] --pdf &lt;fichier.pdf&gt; [--remplacer]  |  kantibat justificatif &lt;plan.pdf&gt; --symbole-de "&lt;texte&gt;" [--symbole-de "&lt;texte&gt;"…] [--legende &lt;x,y,l,h&gt;] [--page &lt;n&gt;] --pdf &lt;fichier.pdf&gt; [--remplacer]  |  kantibat justificatif &lt;plan.dwg|plan.dxf&gt; --bloc &lt;nom&gt; [--bloc &lt;nom&gt;…] --pdf &lt;fichier.pdf&gt; [--remplacer]  |  kantibat justificatif &lt;plan.dwg|plan.dxf&gt; --tout [--profil &lt;elec|cvc|plomberie&gt;] --pdf &lt;fichier.pdf&gt; [--remplacer]  |  kantibat justificatif &lt;plan.pdf&gt; [--page &lt;n&gt;] --cote "x1,y1;x2,y2=valeur" --trace "nom=x,y;x,y"… --contour "nom=x,y;x,y;x,y"… --pdf &lt;fichier.pdf&gt; [--remplacer]
+      Écrit le justificatif PDF remis au client : la page du plan avec un cadre numéroté sur chaque repère compté (une couleur par article), puis le détail des quantités. Même comptage que « compter », fait une seule fois. Aucun repère n'est validé : chaque ligne chiffrée est « proposée », hors totaux, et un article sans repère reste « à métrer ». Pour un plan CAO : écrit le PDF des blocs comptés (--bloc) ou du relevé complet (--tout), avec le dessin du plan. Mêmes règles : aucune ligne n'est validée, chaque ligne chiffrée est « proposée », et une quantité sans réponse sûre reste « à métrer », jamais zéro. Pour un plan PDF mesuré (--trace, --contour, --cote) : écrit le PDF remis au client — la planche avec les tracés, puis le détail — « en attente de validation », sans total. Le justificatif est un fichier créé sur le poste, et il y reste. Il porte l'image du plan : confié à un assistant en ligne, il la transmet à son fournisseur.
+      [licence ou essai gratuit en cours, activation et conditions exigées]
+  kantibat ouvrir &lt;plan|dossier&gt;… [--sous-dossiers] [--projet &lt;nom&gt;]
+      Passe des plans à l'application Kantibat, comme le clic droit « Ouvrir avec » : un ou plusieurs chemins, chacun un plan seul (.pdf, .dwg, .dxf…) ou un dossier (ses fichiers directs ; avec --sous-dossiers, ses sous-dossiers aussi). L'application démarre ou se réveille, et l'utilisateur range les plans sur l'écran de rangement : rien n'est importé sans sa validation. Le retour dit les plans transmis et ceux qui sont écartés, jamais « importé ».
       [licence ou essai gratuit en cours, activation et conditions exigées]
   kantibat --competence schema
       Le schéma JSON de la sortie.
@@ -744,9 +769,20 @@ AVANT DE COMMENCER
   --surface  nom d'un calque dont on veut l'AIRE des hachures (répétable) ; un calque sans hachure est « a_metrer »
   --tout     (avec « metrer ») le relevé complet d'un plan CAO : tous les blocs, la longueur de chaque calque tracé, l'aire de chaque calque hachuré ; ne se mêle ni à --calque ni à --surface
   --profil   (avec « metrer --tout ») le profil métier (elec, cvc ou plomberie) dont la table rattache blocs et calques à des lignes de DPGF ; ce qu'elle ne reconnaît pas exactement reste « non rattaché » et le total est incomplet. Les tables sont un POINT DE DÉPART, à faire relire par un métier avant tout chiffrage
+  --cote     une cote lue sur le plan, qui confirme l'échelle avec le cartouche : « x1,y1;x2,y2=valeur » (deux points en millimètres de page, la valeur réelle en mètres)
+  --trace    une longueur à mesurer sur un plan PDF : « nom=x,y;x,y;… » (au moins deux points, en millimètres de page, rotation appliquée, origine en haut à gauche) ; répétable
+  --contour  une surface à mesurer sur un plan PDF : « nom=x,y;x,y;x,y;… » (au moins trois points, fermé automatiquement, sans se recouper) ; répétable
+  --legende  lit la légende dans ce cadre, en millimètres de la page (x,y,l,h : origine en haut à gauche, x vers la droite, y vers le bas), à la place de la détection automatique ; avec --cadre, la légende n'est pas lue : elle est exclue du comptage, comme à l'écran
+  --cadre    compte le symbole contenu dans ce cadre (x,y,l,h, en millimètres de la page) ; un cadre sans dessin est « à métrer » (cadre_sans_dessin) ; le symbole du cadre est le modèle : il n'est pas compté lui-même
+  --symbole-de trouve ce texte sur la page et compte le dessin à sa gauche, comme une ligne de légende ; écrit plusieurs fois, il est refusé avec la liste des occurrences (symbole_ambigu), jamais choisi
+  --grille   (apercu) superpose au plan une grille graduée en millimètres de la page, avec l'origine, les axes et le pas écrits sur l'image ; sans modèle, elle rend la grille seule
+  --pas      (avec --grille) le pas des lignes principales, en millimètres entiers ; par défaut, choisi d'après la taille de l'image
+  --zone     (apercu avec --grille et --png) montre seulement ce cadre de la page, agrandi, avec une grille plus fine ; --html n'en est pas changé
   --html     écrit l'aperçu en page HTML autonome, lisible hors ligne
   --png      écrit l'aperçu en image PNG (plus grand côté 1 568 px)
   --pdf      écrit le justificatif en PDF (justificatif seulement) ; refuse un fichier déjà présent sans --remplacer
+  --sous-dossiers Avec ouvrir : descend aussi dans les sous-dossiers des dossiers donnés (six niveaux au plus).
+  --projet   Avec ouvrir : le nom du projet que l'écran de rangement présélectionne (le projet existant, ou un nouveau projet portant ce nom). Une suggestion : l'utilisateur valide d'un clic, rien n'est rangé sans lui.
   --remplacer remplace un fichier déjà présent : celui d'apercu, la compétence d'aide-ia --skill, ou le fichier de --sortie
   --format   JSON par défaut quand la sortie n'est pas un terminal, texte sinon (pour « aide-ia » : texte par défaut, « --format json » pour la même matière structurée)
   --sortie   écrit la sortie dans ce fichier ; refuse un fichier déjà présent sans --remplacer (la sortie part alors sur la sortie standard)
@@ -768,7 +804,7 @@ AVANT DE COMMENCER
      → vérifiez le chemin avec le client ; un plan illisible n'est pas compté
 
   Codes d'erreur possibles (champ « erreur.code »)
-  usage_invalide, article_inconnu, trop_d_articles, page_inconnue, fichier_introuvable, fichier_illisible, dossier_introuvable, fichier_existant, ecriture_impossible, commande_non_activee, commande_interdite, conditions_non_acceptees, contrat_non_accepte, licence_absente, licence_invalide, licence_expiree, licence_autre_poste, licence_essai_seul, erreur_interne
+  usage_invalide, article_inconnu, trop_d_articles, symbole_ambigu, cadre_hors_page, page_inconnue, fichier_introuvable, fichier_illisible, dossier_introuvable, fichier_existant, ecriture_impossible, commande_non_activee, commande_interdite, conditions_non_acceptees, contrat_non_accepte, licence_absente, licence_invalide, licence_expiree, licence_autre_poste, licence_essai_seul, aucun_plan_a_ouvrir, trop_de_plans, application_introuvable, plateforme_non_prise_en_charge, erreur_interne
 
 5. MOTIFS « a_metrer » — liste fermée ; chacun veut dire « à compter à la main »
   aucun_repere                   le moteur n'a trouvé aucun symbole de l'article sur la page
@@ -779,6 +815,10 @@ AVANT DE COMMENCER
   liste_douteuse                 les repères trouvés ne sont pas sûrs : le moteur préfère se taire
   gabarit_trop_petit             le symbole de la légende est trop petit pour être reconnu sûrement
   legende_introuvable            aucune légende de symboles lisible sur la page
+  texte_introuvable              le texte cherché n'est pas écrit sur la page (ou pas dans le cadre de --legende)
+  plan_sans_texte                la page n'a aucune couche texte (plan scanné) : la commande ne lit pas les lettres sur les traits
+  texte_sans_symbole             le texte est trouvé, mais aucun symbole n'est dessiné à sa gauche
+  cadre_sans_dessin              le cadre ne contient aucun dessin
   article_absent_de_la_legende   l'identifiant demandé n'existe pas dans la légende de cette page
   article_sans_symbole           l'article de la légende n'a pas de symbole dessiné à côté de son libellé
   plan_illisible                 le fichier ne s'ouvre pas comme un PDF
@@ -787,12 +827,20 @@ AVANT DE COMMENCER
   aucun_trace                    le calque existe mais n'a aucun tracé dont la longueur se somme : à métrer à la main
   aucune_surface                 le calque existe mais n'a aucune hachure dont l'aire s'établisse : à métrer à la main
   unite_inconnue                 le dessin ne déclare pas son unité : aucun mètre n'est deviné, la valeur est rendue en unités du dessin (quantite_dessin) et l'unité est à confirmer
+  echelle_non_confirmee          l'échelle de la page n'est pas confirmée (cartouche et cote ne se recoupent pas, ou une seule source) : aucun mètre n'est rendu ; désignez une --cote, ou « echelle_proposee » dit ce qu'il faudrait confirmer
+  echelles_multiples             la page porte plusieurs échelles (une vue et un détail) : rien n'est appliqué par défaut, la liste est rendue dans « echelle.echelles » ; mesurez à la main
+  echelle_illisible              une échelle est écrite autrement qu'en 1/N (« 2 cm/m » par exemple) : elle n'est pas lue, la quantité est à métrer à la main
+  points_insuffisants            une trace demande au moins deux points distincts, un contour au moins trois : rien n'est mesuré
+  points_hors_page               un point est hors de la page (millimètres de page affichée, origine en haut à gauche) : rien n'est mesuré
+  contour_invalide               le contour se recoupe ou son aire est nulle : il ne se mesure pas
+  mesure_trop_petite             la quantité s'arrondit à zéro (au millième) : elle n'est pas chiffrée, jamais écrite zéro ; agrandissez le tracé ou mesurez à la main
+  page_introuvable               la page demandée n'existe pas dans ce plan : rien n'est lu
 
 6. EXEMPLES DE SORTIE JSON
 
 kantibat --competence legende E-01.pdf
 {
-  "schema": "kantibat.cli/1.4",
+  "schema": "kantibat.cli/1.9",
   "kantibat": {
     "version": "&lt;version&gt;",
     "build": null
@@ -821,7 +869,7 @@ kantibat --competence legende E-01.pdf
 
 kantibat --competence compter E-01.pdf --article L1
 {
-  "schema": "kantibat.cli/1.4",
+  "schema": "kantibat.cli/1.9",
   "kantibat": {
     "version": "&lt;version&gt;",
     "build": null
@@ -864,7 +912,7 @@ kantibat --competence compter E-01.pdf --article L1
 
 kantibat apercu E-01.pdf --article L1 --html E-01-L1.html
 {
-  "schema": "kantibat.cli/1.4",
+  "schema": "kantibat.cli/1.9",
   "kantibat": {
     "version": "&lt;version&gt;",
     "build": null
@@ -909,9 +957,94 @@ kantibat apercu E-01.pdf --article L1 --html E-01-L1.html
   ]
 }
 
+kantibat --competence compter E-01.pdf --cadre 302,27,16,14
+{
+  "schema": "kantibat.cli/1.9",
+  "kantibat": {
+    "version": "&lt;version&gt;",
+    "build": null
+  },
+  "identifiant_sortie": "a3f19c0e5b7d42e88c16f0d2b94e7a51",
+  "avertissements": [],
+  "commande": "compter",
+  "plans": [
+    {
+      "fichier": "E-01.pdf",
+      "page": 1,
+      "article": null,
+      "statut": "compte",
+      "compte": 2,
+      "motif": null,
+      "voie": "vectorielle",
+      "repere_coordonnees": "points PDF, page affichée (rotation appliquée), origine en haut à gauche",
+      "reperes": [
+        {
+          "page": 1,
+          "x": 412.5,
+          "y": 233,
+          "l": 9.1,
+          "h": 9.1
+        },
+        {
+          "page": 1,
+          "x": 518.2,
+          "y": 233,
+          "l": 9.1,
+          "h": 9.1
+        }
+      ],
+      "modele": {
+        "origine": "cadre",
+        "cadre": {
+          "x": 302,
+          "y": 27,
+          "l": 16,
+          "h": 14
+        },
+        "cadre_points": {
+          "x": 856.1,
+          "y": 76.5,
+          "l": 45.4,
+          "h": 39.7
+        },
+        "unite": "mm",
+        "page_mm": {
+          "l": 420,
+          "h": 297
+        }
+      }
+    }
+  ]
+}
+
+kantibat apercu E-01.pdf --grille --png grille-E-01.png
+{
+  "schema": "kantibat.cli/1.9",
+  "kantibat": {
+    "version": "&lt;version&gt;",
+    "build": null
+  },
+  "identifiant_sortie": "a3f19c0e5b7d42e88c16f0d2b94e7a51",
+  "avertissements": [],
+  "commande": "apercu",
+  "fichiers_ecrits": [
+    "grille-E-01.png"
+  ],
+  "plans": [],
+  "grille": {
+    "page": 1,
+    "largeur_mm": 420,
+    "hauteur_mm": 297,
+    "pas_mm": 50,
+    "origine": "haut_gauche",
+    "axe_x": "droite",
+    "axe_y": "bas"
+  }
+}
+
 kantibat justificatif E-01.pdf --article L1 --article L2 --pdf justificatif-E-01.pdf
 {
-  "schema": "kantibat.cli/1.4",
+  "schema": "kantibat.cli/1.9",
   "kantibat": {
     "version": "&lt;version&gt;",
     "build": null
@@ -959,7 +1092,7 @@ kantibat justificatif E-01.pdf --article L1 --article L2 --pdf justificatif-E-01
 
 kantibat --competence dossier lot-elec --article L1
 {
-  "schema": "kantibat.cli/1.4",
+  "schema": "kantibat.cli/1.9",
   "kantibat": {
     "version": "&lt;version&gt;",
     "build": null
@@ -1024,7 +1157,7 @@ kantibat --competence dossier lot-elec --article L1
 
 kantibat --competence calques E-01.dwg
 {
-  "schema": "kantibat.cli/1.4",
+  "schema": "kantibat.cli/1.9",
   "kantibat": {
     "version": "&lt;version&gt;",
     "build": null
@@ -1065,7 +1198,7 @@ kantibat --competence calques E-01.dwg
 
 kantibat --competence compter E-01.dwg --bloc LUM-60 --bloc DET-FUMEE
 {
-  "schema": "kantibat.cli/1.4",
+  "schema": "kantibat.cli/1.9",
   "kantibat": {
     "version": "&lt;version&gt;",
     "build": null
@@ -1118,7 +1251,7 @@ kantibat --competence compter E-01.dwg --bloc LUM-60 --bloc DET-FUMEE
 
 kantibat --competence metrer E-01.dwg --calque E-CHEMIN-CABLE --surface SOL-MOQUETTE --surface SOL-LOCAL-TECH --html E-01-metre.html
 {
-  "schema": "kantibat.cli/1.4",
+  "schema": "kantibat.cli/1.9",
   "kantibat": {
     "version": "&lt;version&gt;",
     "build": null
@@ -1182,7 +1315,7 @@ kantibat --competence metrer E-01.dwg --calque E-CHEMIN-CABLE --surface SOL-MOQU
 
 kantibat --competence metrer E-01.dwg --tout --profil elec
 {
-  "schema": "kantibat.cli/1.4",
+  "schema": "kantibat.cli/1.9",
   "kantibat": {
     "version": "&lt;version&gt;",
     "build": null
@@ -1243,6 +1376,247 @@ kantibat --competence metrer E-01.dwg --tout --profil elec
       }
     }
   ]
+}
+
+kantibat --competence echelle E-01.pdf --cote "21.17,130.55;71.17,130.55=5"
+{
+  "schema": "kantibat.cli/1.9",
+  "kantibat": {
+    "version": "&lt;version&gt;",
+    "build": null
+  },
+  "identifiant_sortie": "a3f19c0e5b7d42e88c16f0d2b94e7a51",
+  "avertissements": [],
+  "commande": "echelle",
+  "plans": [
+    {
+      "fichier": "E-01.pdf",
+      "page": 1,
+      "repere_coordonnees": "millimètres de page affichée (rotation appliquée), origine en haut à gauche",
+      "echelle": {
+        "statut": "confirmee",
+        "denominateur": 100,
+        "nature": "mesuree",
+        "sources": [
+          {
+            "nature": "lue",
+            "denominateur": 100
+          },
+          {
+            "nature": "cote",
+            "denominateur": 100
+          }
+        ],
+        "motif": null,
+        "raison": null,
+        "echelles": null,
+        "echelle_proposee": null,
+        "cote": {
+          "points": [
+            [
+              21.17,
+              130.55
+            ],
+            [
+              71.17,
+              130.55
+            ]
+          ],
+          "metres": 5,
+          "longueur_papier_mm": 50,
+          "denominateur_mesure": 100,
+          "retenue": true,
+          "motif": null
+        }
+      }
+    }
+  ]
+}
+
+kantibat --competence metrer E-01.pdf --cote "21.17,130.55;71.17,130.55=5" --trace "cable=21.17,93.3;74.1,93.3;74.1,52.9" --contour "local=20,20;120,20;120,120;20,120" --trace "gaine=500,20;510,20"
+{
+  "schema": "kantibat.cli/1.9",
+  "kantibat": {
+    "version": "&lt;version&gt;",
+    "build": null
+  },
+  "identifiant_sortie": "a3f19c0e5b7d42e88c16f0d2b94e7a51",
+  "avertissements": [],
+  "commande": "metrer",
+  "plans": [
+    {
+      "fichier": "E-01.pdf",
+      "page": 1,
+      "repere_coordonnees": "millimètres de page affichée (rotation appliquée), origine en haut à gauche",
+      "echelle": {
+        "statut": "confirmee",
+        "denominateur": 100,
+        "nature": "mesuree",
+        "sources": [
+          {
+            "nature": "lue",
+            "denominateur": 100
+          },
+          {
+            "nature": "cote",
+            "denominateur": 100
+          }
+        ],
+        "motif": null,
+        "raison": null,
+        "echelles": null,
+        "echelle_proposee": null,
+        "cote": {
+          "points": [
+            [
+              21.17,
+              130.55
+            ],
+            [
+              71.17,
+              130.55
+            ]
+          ],
+          "metres": 5,
+          "longueur_papier_mm": 50,
+          "denominateur_mesure": 100,
+          "retenue": true,
+          "motif": null
+        }
+      },
+      "mesures": [
+        {
+          "nom": "cable",
+          "nature": "longueur",
+          "unite": "m",
+          "points": [
+            [
+              21.17,
+              93.3
+            ],
+            [
+              74.1,
+              93.3
+            ],
+            [
+              74.1,
+              52.9
+            ]
+          ],
+          "longueur_papier_mm": 93.33,
+          "methode": "polyligne",
+          "marges": 0,
+          "en_attente_de_validation": true,
+          "dans_les_totaux": false,
+          "echelle_proposee": null,
+          "statut": "mesure",
+          "quantite": 9.333,
+          "motif": null
+        },
+        {
+          "nom": "local",
+          "nature": "surface",
+          "unite": "m2",
+          "points": [
+            [
+              20,
+              20
+            ],
+            [
+              120,
+              20
+            ],
+            [
+              120,
+              120
+            ],
+            [
+              20,
+              120
+            ]
+          ],
+          "longueur_papier_mm": 400,
+          "methode": "polyligne",
+          "marges": 0,
+          "en_attente_de_validation": true,
+          "dans_les_totaux": false,
+          "echelle_proposee": null,
+          "statut": "mesure",
+          "quantite": 100,
+          "motif": null
+        },
+        {
+          "nom": "gaine",
+          "nature": "longueur",
+          "unite": "m",
+          "points": [
+            [
+              500,
+              20
+            ],
+            [
+              510,
+              20
+            ]
+          ],
+          "longueur_papier_mm": null,
+          "methode": "polyligne",
+          "marges": 0,
+          "en_attente_de_validation": true,
+          "dans_les_totaux": false,
+          "echelle_proposee": null,
+          "statut": "a_metrer",
+          "quantite": null,
+          "motif": "points_hors_page"
+        }
+      ]
+    }
+  ]
+}
+
+kantibat ouvrir lot-elec E-02.dwg --projet "Résidence Les Tilleuls"
+{
+  "schema": "kantibat.cli/1.9",
+  "kantibat": {
+    "version": "&lt;version&gt;",
+    "build": null
+  },
+  "identifiant_sortie": "a3f19c0e5b7d42e88c16f0d2b94e7a51",
+  "avertissements": [],
+  "commande": "ouvrir",
+  "plans": [
+    {
+      "fichier": "E-01.pdf",
+      "type": "pdf"
+    },
+    {
+      "fichier": "E-02.dwg",
+      "type": "dwg"
+    }
+  ],
+  "ouverture": {
+    "demandes": 2,
+    "plans_transmis": 2,
+    "par_format": {
+      "pdf": 1,
+      "dwg": 1,
+      "dxf": 0,
+      "image": 0
+    },
+    "ecartes": [],
+    "doublons": 0,
+    "dossiers": [
+      {
+        "dossier": "C:\\Chantiers\\lot-elec",
+        "plans": 1,
+        "fichiers_ignores": 0,
+        "sous_dossiers_non_parcourus": 0
+      }
+    ],
+    "transmission": "arguments",
+    "validation": "en_attente_utilisateur",
+    "projet_demande": "Résidence Les Tilleuls"
+  }
 }
 
 7. RAPPEL

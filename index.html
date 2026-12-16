@@ -209,7 +209,7 @@
           "name": "Que fait l'intelligence artificielle dans Kantibat ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Kantibat n'embarque aucune intelligence artificielle : le métré est entièrement déterministe. Vous pouvez piloter Kantibat avec votre propre IA, par la CLI ou par le connecteur MCP. L'IA lit alors les réponses de Kantibat : noms de fichiers, libellés, comptes. Avec une IA distante, ces éléments partent chez l'éditeur de cette IA. Avec une IA installée sur votre poste, la vôtre, ils restent sur le poste. Aucune IA ne fixe un nombre : chaque quantité vient du moteur de comptage, ou reste « à métrer »."
+            "text": "Kantibat n'embarque aucune intelligence artificielle : le métré est entièrement déterministe. Vous pouvez piloter Kantibat avec votre propre IA, par la CLI ou par le connecteur MCP. L'IA lit alors les réponses de Kantibat : noms de fichiers, libellés, comptes et positions des repères ; pour un plan DWG ou DXF, noms de calques et de blocs et mesures ; chemins des fichiers écrits et lignes du justificatif. Avec une IA distante, ces éléments partent chez l'éditeur de cette IA. Avec une IA installée sur votre poste, la vôtre, ils restent sur le poste. L'IA désigne ce qui est compté et fait écrire des fichiers sur votre poste (aperçu, métré, justificatif). Aucune IA ne fixe un nombre : chaque quantité vient du moteur de comptage, ou reste « à métrer ». L'IA reçoit aussi des extraits du texte recherché sur le plan, l'échelle d'une page PDF et les points et les mesures des tracés dessinés sur un plan PDF (en attente de votre validation) ; elle peut aussi vous passer des plans avec « ouvrir »."
           }
         },
         {
@@ -668,7 +668,7 @@
      119 px, et le titre à 224. Mesuré, pas estimé.
 
      ❶ LE BADGE D'ÉTAT SORT, et ce qui se perd est nommé : « Version 1 en
-     préparation » n'est pas ce que dit le surtitre du héros — « Bêta 1.0.13,
+     préparation » n'est pas ce que dit le surtitre du héros — « Bêta 1.0.14,
      disponible maintenant » —, et les deux se lisaient à 46 px d'écart.
      C'est la ligne que la piste choisie sacrifie ; au-dessus de 30rem elle
      revient intacte, à sa place.
@@ -1724,7 +1724,7 @@
                étant le repère qu'il cherche, dans la langue de la page. La
                laisser sur le numéro de /installer/ : `site-version-annoncee.test.ts`
                le tient, huit langues comprises. -->
-          <p class="hero-version"><span data-t="versionCourante">Version 1.0.13 · Windows et Linux</span> <span data-t="nouveauCli" data-t-html="1">Nouveau : <a href="/cli/">CLI</a> et <a href="/mcp/">MCP</a></span> <a href="/version-1/" data-t="appelV1">Ce qui change avec la V1 →</a></p>
+          <p class="hero-version"><span data-t="versionCourante">Version 1.0.14 · Windows et Linux</span> <span data-t="nouveauCli" data-t-html="1">Nouveau : <a href="/cli/">CLI</a> et <a href="/mcp/">MCP</a></span> <a href="/version-1/" data-t="appelV1">Ce qui change avec la V1 →</a></p>
 
           <!-- Quatre gages, à la place où les pages concurrentes posent des
                logos de clients. Aucun n'est nouveau : les quatre sont dits
@@ -2087,7 +2087,7 @@
         <li class="faq-item">
           <span class="faq-repere" aria-hidden="true">06</span>
           <h3 class="faq-q" data-t="q5">Que fait l'intelligence artificielle dans Kantibat ?</h3>
-          <p class="faq-r" data-t="r5">Kantibat n'embarque aucune intelligence artificielle : le métré est entièrement déterministe. Vous pouvez piloter Kantibat avec votre propre IA, par la CLI ou par le connecteur MCP. L'IA lit alors les réponses de Kantibat : noms de fichiers, libellés, comptes. Avec une IA distante, ces éléments partent chez l'éditeur de cette IA. Avec une IA installée sur votre poste, la vôtre, ils restent sur le poste. Aucune IA ne fixe un nombre : chaque quantité vient du moteur de comptage, ou reste « à métrer ».</p>
+          <p class="faq-r" data-t="r5">Kantibat n'embarque aucune intelligence artificielle : le métré est entièrement déterministe. Vous pouvez piloter Kantibat avec votre propre IA, par la CLI ou par le connecteur MCP. L'IA lit alors les réponses de Kantibat : noms de fichiers, libellés, comptes et positions des repères ; pour un plan DWG ou DXF, noms de calques et de blocs et mesures ; chemins des fichiers écrits et lignes du justificatif. Avec une IA distante, ces éléments partent chez l'éditeur de cette IA. Avec une IA installée sur votre poste, la vôtre, ils restent sur le poste. L'IA désigne ce qui est compté et fait écrire des fichiers sur votre poste (aperçu, métré, justificatif). Aucune IA ne fixe un nombre : chaque quantité vient du moteur de comptage, ou reste « à métrer ». L'IA reçoit aussi des extraits du texte recherché sur le plan, l'échelle d'une page PDF et les points et les mesures des tracés dessinés sur un plan PDF (en attente de votre validation) ; elle peut aussi vous passer des plans avec « ouvrir ».</p>
         </li>
         <li class="faq-item">
           <span class="faq-repere" aria-hidden="true">07</span>
@@ -2352,7 +2352,7 @@
       resumePosteValeur: "Everything happens on your own PC",
       appel: "Download Kantibat",
       appelV1: "What changes with V1 →",
-      versionCourante: "Version 1.0.13 · Windows and Linux",
+      versionCourante: "Version 1.0.14 · Windows and Linux",
       nouveauCli: "New: <a href=\"/cli/\">CLI</a> and <a href=\"/mcp/\">MCP</a>",
       gages: "<li>PDF · DXF · DWG</li><li>No CAD licence</li><li>Nothing leaves your PC</li><li>Free to browse</li>",
       atout1Titre: "Time",
@@ -2415,7 +2415,7 @@
       q4: "Is there a macOS or Linux version of Kantibat?",
       r4: "Windows is Kantibat's reference platform: Windows 10 and 11 in 64-bit, with no Node.js and no database to install beforehand. A macOS package also exists, in version 1.0.13, for Apple Silicon Macs (M1 and later) — signed and notarised by Apple, it updates itself; Intel Macs are not supported. A Linux x64 package also exists, served by a signed APT repository that delivers updates automatically; if downloaded manually, the package stays on the installed version. An iOS version is planned for phase 2 of the project; it does not exist today. On the hardware side, plan for 8 GB of memory at a minimum, with an SSD: takeoff itself needs no dedicated graphics card.",
       q5: "What does the artificial intelligence do in Kantibat?",
-      r5: "Kantibat embeds no artificial intelligence: the takeoff is entirely deterministic. You can drive Kantibat with your own AI, through the CLI or the MCP connector. The AI then reads Kantibat's answers: file names, labels, counts. With a remote AI, this information goes to that AI's provider. With an AI installed on your computer, your own, it stays on the computer. No AI sets a number: every quantity comes from the counting engine, or stays “to be measured”.",
+      r5: "Kantibat embeds no artificial intelligence: the takeoff is entirely deterministic. You can drive Kantibat with your own AI, through the CLI or the MCP connector. The AI then reads Kantibat's answers: file names, labels, counts and marker positions; for a DWG or DXF plan, layer and block names and measurements; paths of the files written and lines of the justification file. With a remote AI, this information goes to that AI's provider. With an AI installed on your computer, your own, it stays on the computer. The AI chooses what is counted and has files written on your computer (preview, takeoff, PDF record). No AI sets a number: every quantity comes from the counting engine, or stays “to be measured”. The AI also receives excerpts of the text searched for on the plan, the scale of a PDF page and the points and measurements of lines traced on a PDF plan (awaiting your validation); it can also pass plans to you with “ouvrir”.",
       q6: "Where do the drawings imported into Kantibat go?",
       r6: "Drawings, measurements and projects are stored on your computer. You may voluntarily attach files to a support request. Account, licence and update services use separate technical exchanges without sending your drawings.",
       q7: "Who is Kantibat for?",
@@ -2479,7 +2479,7 @@
       resumePosteValeur: "Alles geschieht auf Ihrem Rechner",
       appel: "Kantibat herunterladen",
       appelV1: "Was sich mit V1 ändert →",
-      versionCourante: "Version 1.0.13 · Windows und Linux",
+      versionCourante: "Version 1.0.14 · Windows und Linux",
       nouveauCli: "Neu: <a href=\"/cli/\">CLI</a> und <a href=\"/mcp/\">MCP</a>",
       gages: "<li>PDF · DXF · DWG</li><li>Ohne CAD-Lizenz</li><li>Nichts verlässt den Rechner</li><li>Ansehen ist kostenlos</li>",
       atout1Titre: "Die Zeit",
@@ -2542,7 +2542,7 @@
       q4: "Gibt es Kantibat für macOS oder Linux?",
       r4: "Windows ist die Referenzplattform von Kantibat: Windows 10 und 11 in 64 Bit, ohne vorab zu installierendes Node.js und ohne Datenbank. Ein macOS-Paket gibt es ebenfalls, in Version 1.0.13, für Macs mit Apple-Silicon-Chip (M1 und neuer) — von Apple signiert und notarisiert, aktualisiert es sich selbst; Macs mit Intel-Prozessor werden nicht bedient. Ein Linux-x64-Paket gibt es auch, ausgeliefert über ein signiertes APT-Repository, das jede folgende Fassung von selbst bringt; von Hand geholt, bleibt das Paket auf der installierten Fassung. Eine iOS-Fassung ist für Phase 2 des Projekts vorgesehen; heute gibt es sie nicht. Auf der Hardwareseite rechnen Sie mit mindestens 8 GB Arbeitsspeicher, dazu eine SSD: das Aufmaß selbst benötigt keine eigene Grafikkarte.",
       q5: "Was macht die künstliche Intelligenz in Kantibat?",
-      r5: "Kantibat enthält keine künstliche Intelligenz: Die Mengenermittlung ist vollständig deterministisch. Sie können Kantibat mit Ihrer eigenen KI steuern, über die CLI oder den MCP-Konnektor. Die KI liest dann die Antworten von Kantibat: Dateinamen, Bezeichnungen, Zählungen. Bei einer entfernten KI gehen diese Angaben an deren Anbieter. Bei einer auf Ihrem Rechner installierten KI, Ihrer eigenen, bleiben sie auf dem Rechner. Keine KI legt eine Zahl fest: Jede Menge kommt von der Zähl-Engine oder bleibt „zu messen“.",
+      r5: "Kantibat enthält keine künstliche Intelligenz: Die Mengenermittlung ist vollständig deterministisch. Sie können Kantibat mit Ihrer eigenen KI steuern, über die CLI oder den MCP-Konnektor. Die KI liest dann die Antworten von Kantibat: Dateinamen, Bezeichnungen, Zählungen und Positionen der Markierungen; bei einem DWG- oder DXF-Plan Layer- und Blocknamen sowie Messungen; Pfade der geschriebenen Dateien und Zeilen der Nachweisdatei. Bei einer entfernten KI gehen diese Angaben an deren Anbieter. Bei einer auf Ihrem Rechner installierten KI, Ihrer eigenen, bleiben sie auf dem Rechner. Die KI bestimmt, was gezählt wird, und lässt Dateien auf Ihrem Rechner schreiben (Vorschau, Aufmaß, Nachweis). Keine KI legt eine Zahl fest: Jede Menge kommt von der Zähl-Engine oder bleibt „zu messen“. Die KI erhält außerdem Auszüge des auf dem Plan gesuchten Textes, den Maßstab einer PDF-Seite sowie die Punkte und Messungen der auf einem PDF-Plan gezeichneten Linienzüge (bis zu Ihrer Bestätigung ausstehend); außerdem kann sie Ihnen Pläne mit „ouvrir“ übergeben.",
       q6: "Wohin gehen die in Kantibat importierten Pläne?",
       r6: "Pläne, Messungen und Projekte werden auf Ihrem Rechner gespeichert. Dateien können Sie freiwillig an den Support senden. Konto, Lizenz und Updates nutzen getrennte technische Verbindungen, ohne Ihre Pläne zu übertragen.",
       q7: "An wen richtet sich Kantibat?",
@@ -2605,7 +2605,7 @@
       resumePosteValeur: "Todo ocurre en su propio equipo",
       appel: "Descargar Kantibat",
       appelV1: "Qué cambia con la V1 →",
-      versionCourante: "Versión 1.0.13 · Windows y Linux",
+      versionCourante: "Versión 1.0.14 · Windows y Linux",
       nouveauCli: "Nuevo: <a href=\"/cli/\">CLI</a> y <a href=\"/mcp/\">MCP</a>",
       gages: "<li>PDF · DXF · DWG</li><li>Sin licencia CAD</li><li>Nada sale de su equipo</li><li>Consulta gratuita</li>",
       atout1Titre: "El tiempo",
@@ -2668,7 +2668,7 @@
       q4: "¿Existe Kantibat para macOS o para Linux?",
       r4: "Windows es la plataforma de referencia de Kantibat: Windows 10 y 11 en 64 bits, sin Node.js ni base de datos que instalar previamente. También existe un paquete macOS, en la versión 1.0.13, para los Mac con chip Apple Silicon (M1 y posteriores) — firmado y notarizado por Apple, se actualiza solo; los Mac con procesador Intel no están servidos. También existe un paquete Linux x64, servido por un repositorio APT firmado que trae por sí solo cada versión siguiente; tomado a mano, el paquete se queda en la versión instalada. Está prevista una versión iOS en la fase 2 del proyecto; hoy no existe. En cuanto al equipo, cuente con 8 GB de memoria como mínimo, con un disco SSD: la medición en sí no exige ninguna tarjeta gráfica dedicada.",
       q5: "¿Qué hace la inteligencia artificial en Kantibat?",
-      r5: "Kantibat no incluye ninguna inteligencia artificial: la medición es totalmente determinista. Puede manejar Kantibat con su propia IA, mediante la CLI o el conector MCP. La IA lee entonces las respuestas de Kantibat: nombres de archivo, textos, recuentos. Con una IA remota, estos datos van al proveedor de esa IA. Con una IA instalada en su equipo, la suya, se quedan en el equipo. Ninguna IA fija un número: cada cantidad viene del motor de recuento, o queda «por medir».",
+      r5: "Kantibat no incluye ninguna inteligencia artificial: la medición es totalmente determinista. Puede manejar Kantibat con su propia IA, mediante la CLI o el conector MCP. La IA lee entonces las respuestas de Kantibat: nombres de archivo, textos, recuentos y posiciones de las marcas; para un plano DWG o DXF, nombres de capas y de bloques y mediciones; rutas de los archivos escritos y líneas del archivo de justificación. Con una IA remota, estos datos van al proveedor de esa IA. Con una IA instalada en su equipo, la suya, se quedan en el equipo. La IA designa lo que se cuenta y hace escribir archivos en su equipo (vista previa, medición, justificante). Ninguna IA fija un número: cada cantidad viene del motor de recuento, o queda «por medir». La IA recibe además extractos del texto buscado en el plano, la escala de una página PDF y los puntos y las mediciones de los trazados dibujados en un plano PDF (pendientes de su validación); también puede pasarle planos con «ouvrir».",
       q6: "¿A dónde van los planos importados en Kantibat?",
       r6: "Los planos, las mediciones y los proyectos se guardan en su equipo. Puede adjuntar archivos voluntariamente al soporte. La cuenta, la licencia y las actualizaciones usan intercambios técnicos separados, sin enviar sus planos.",
       q7: "¿A quién se dirige Kantibat?",
@@ -2731,7 +2731,7 @@
       resumePosteValeur: "Tất cả chạy trên máy của bạn",
       appel: "Tải Kantibat",
       appelV1: "Điều thay đổi với V1 →",
-      versionCourante: "Phiên bản 1.0.13 · Windows và Linux",
+      versionCourante: "Phiên bản 1.0.14 · Windows và Linux",
       nouveauCli: "Mới: <a href=\"/cli/\">CLI</a> và <a href=\"/mcp/\">MCP</a>",
       gages: "<li>PDF · DXF · DWG</li><li>Không cần bản quyền CAD</li><li>Không gì rời khỏi máy</li><li>Xem bản vẽ miễn phí</li>",
       atout1Titre: "Thời gian",
@@ -2794,7 +2794,7 @@
       q4: "Kantibat có bản cho macOS hoặc Linux không?",
       r4: "Windows là nền tảng chuẩn của Kantibat: Windows 10 và 11 bản 64 bit, không cần cài sẵn Node.js hay cơ sở dữ liệu. Cũng có gói macOS phiên bản 1.0.13 cho các máy Mac dùng chip Apple Silicon (M1 trở lên) — được Apple ký và công chứng, gói này tự cập nhật; các máy Mac dùng vi xử lý Intel không được hỗ trợ. Ngoài ra còn có gói Linux x64, được phân phối qua kho APT đã ký: kho này tự mang về từng phiên bản kế tiếp; nếu tải thủ công thì gói vẫn giữ nguyên phiên bản đã cài. Bản iOS được dự kiến ở giai đoạn 2 của dự án; đến nay bản này chưa có. Về phần cứng, hãy tính tối thiểu 8 GB bộ nhớ, kèm một ổ SSD: bản thân việc bóc tách khối lượng không cần card đồ họa rời.",
       q5: "Trí tuệ nhân tạo trong Kantibat làm những gì?",
-      r5: "Kantibat không tích hợp AI nào: phần tiên lượng hoàn toàn mang tính tất định. Bạn có thể điều khiển Kantibat bằng AI của riêng mình, qua CLI hoặc trình kết nối MCP. Khi đó AI đọc các câu trả lời của Kantibat: tên tệp, tên gọi, số lượng. Với AI từ xa, các thông tin này được gửi đến nhà cung cấp AI đó. Với AI cài đặt trên máy của bạn, chính AI của bạn, chúng ở lại trên máy. Không AI nào ấn định một con số: mọi khối lượng đến từ bộ máy đếm, hoặc giữ là “cần đo”.",
+      r5: "Kantibat không tích hợp AI nào: phần tiên lượng hoàn toàn mang tính tất định. Bạn có thể điều khiển Kantibat bằng AI của riêng mình, qua CLI hoặc trình kết nối MCP. Khi đó AI đọc các câu trả lời của Kantibat: tên tệp, tên gọi, số lượng và vị trí các dấu; với bản vẽ DWG hoặc DXF, tên lớp và tên khối cùng các số đo; đường dẫn các tệp đã ghi và các dòng của tệp PDF giải trình. Với AI từ xa, các thông tin này được gửi đến nhà cung cấp AI đó. Với AI cài đặt trên máy của bạn, chính AI của bạn, chúng ở lại trên máy. AI chỉ định thứ được đếm và yêu cầu ghi tệp trên máy của bạn (bản xem trước, bảng tiên lượng, tệp PDF giao khách). Không AI nào ấn định một con số: mọi khối lượng đến từ bộ máy đếm, hoặc giữ là “cần đo”. AI còn nhận thêm các trích đoạn văn bản được tìm trên bản vẽ, tỷ lệ của một trang PDF cùng các điểm và số đo của những đường vẽ trên bản vẽ PDF (chờ bạn xác nhận); AI cũng có thể chuyển bản vẽ cho bạn bằng “ouvrir”.",
       q6: "Bản vẽ nhập vào Kantibat đi đâu?",
       r6: "Bản vẽ, số đo và dự án được lưu trên máy của bạn. Bạn có thể tự nguyện gửi tệp cho bộ phận hỗ trợ. Tài khoản, giấy phép và cập nhật sử dụng trao đổi kỹ thuật riêng, không gửi bản vẽ của bạn.",
       q7: "Kantibat dành cho ai?",
@@ -2857,7 +2857,7 @@
       resumePosteValeur: "一切都在您自己的电脑上完成",
       appel: "下载 Kantibat",
       appelV1: "V1 带来了什么变化 →",
-      versionCourante: "版本 1.0.13 · Windows 和 Linux",
+      versionCourante: "版本 1.0.14 · Windows 和 Linux",
       nouveauCli: "新增：<a href=\"/cli/\">CLI</a> 和 <a href=\"/mcp/\">MCP</a>",
       gages: "<li>PDF · DXF · DWG</li><li>无需 CAD 授权</li><li>数据不离开本机</li><li>查阅免费</li>",
       atout1Titre: "时间",
@@ -2919,7 +2919,7 @@
       q4: "Kantibat 有 macOS 或 Linux 版本吗？",
       r4: "Windows 是 Kantibat 的基准平台：64 位的 Windows 10 和 Windows 11，无需事先安装 Node.js 或数据库。也有 macOS 软件包（版本 1.0.13），适用于搭载 Apple Silicon 芯片（M1 及更新）的 Mac——由 Apple 签名并公证，可自动更新；采用 Intel 处理器的 Mac 不在支持之列。此外还有 Linux x64 软件包，通过已签名的 APT 软件源分发：后续版本会自动送达；若手动下载安装，则停留在已安装的版本。iOS 版计划在项目第二阶段推出；目前尚不存在。硬件方面，请预留至少 8 GB 内存，并配一块固态硬盘：算量本身无需独立显卡。",
       q5: "Kantibat 中的人工智能具体做什么？",
-      r5: "Kantibat 不内置任何人工智能：算量完全是确定性的。您可以用自己的 AI，通过 CLI 或 MCP 连接器来操作 Kantibat。此时 AI 会读取 Kantibat 的回答：文件名、名称、数量。使用远程 AI 时，这些信息会发送给该 AI 的提供方。使用安装在您电脑上的 AI（您自己的 AI）时，它们留在电脑上。任何 AI 都不会确定数字：每个数量都来自统计引擎，否则保持“待测量”。",
+      r5: "Kantibat 不内置任何人工智能：算量完全是确定性的。您可以用自己的 AI，通过 CLI 或 MCP 连接器来操作 Kantibat。此时 AI 会读取 Kantibat 的回答：文件名、名称、数量和标记位置；对于 DWG 或 DXF 图纸，还有图层名和图块名以及测量值；已写入文件的路径和计量依据 PDF 的各行。使用远程 AI 时，这些信息会发送给该 AI 的提供方。使用安装在您电脑上的 AI（您自己的 AI）时，它们留在电脑上。AI 会指定要统计的对象，并让文件写入您的电脑（预览、算量、凭证）。任何 AI 都不会确定数字：每个数量都来自统计引擎，否则保持“待测量”。AI 还会收到在图纸上搜索的文字摘录、PDF 页面的比例，以及在 PDF 图纸上描绘的线条的点和测量值（待您确认）；它还能用“ouvrir”把图纸交给您。",
       q6: "导入 Kantibat 的图纸会传到哪里？",
       r6: "图纸、测量结果和项目保存在您的电脑上。您可以自愿向支持人员发送附件。账户、许可证和更新通过独立的技术连接运行，不发送您的图纸。",
       q7: "Kantibat 面向哪些人？",
@@ -2982,7 +2982,7 @@
       resumePosteValeur: "모든 작업은 사용자의 PC에서 이루어집니다",
       appel: "Kantibat 내려받기",
       appelV1: "V1에서 달라지는 점 →",
-      versionCourante: "버전 1.0.13 · Windows와 Linux",
+      versionCourante: "버전 1.0.14 · Windows와 Linux",
       nouveauCli: "신규: <a href=\"/cli/\">CLI</a>와 <a href=\"/mcp/\">MCP</a>",
       gages: "<li>PDF · DXF · DWG</li><li>CAD 라이선스 불필요</li><li>PC 밖으로 나가지 않음</li><li>열람은 무료</li>",
       atout1Titre: "시간",
@@ -3045,7 +3045,7 @@
       q4: "Kantibat에 macOS나 Linux 버전이 있나요?",
       r4: "Windows는 Kantibat의 기준 플랫폼입니다. 64비트 Windows 10과 11이고, Node.js도 데이터베이스도 미리 설치할 필요가 없습니다. macOS 패키지(버전 1.0.13)도 있습니다. Apple Silicon 칩(M1 이상)을 탑재한 Mac용이며, Apple이 서명하고 공증했고 스스로 업데이트됩니다. Intel 프로세서를 쓰는 Mac은 지원하지 않습니다. Linux x64 패키지도 있습니다. 서명된 APT 저장소로 제공되어 다음 버전이 자동으로 도착하며, 직접 내려받아 설치한 경우에는 설치된 버전에 머무릅니다. iOS 버전은 프로젝트 2단계로 예정되어 있으며, 현재는 존재하지 않습니다. 하드웨어는 최소 8 GB 메모리와 SSD를 준비하세요. 물량 산출 자체에는 별도 그래픽 카드가 필요하지 않습니다.",
       q5: "Kantibat에서 인공지능은 무엇을 하나요?",
-      r5: "Kantibat에는 인공지능이 내장되어 있지 않으며, 물량 산출은 전적으로 결정론적입니다. 자신의 AI로 CLI나 MCP 커넥터를 통해 Kantibat을 조작할 수 있습니다. 이때 AI는 Kantibat의 응답을 읽습니다: 파일 이름, 명칭, 개수. 원격 AI라면 이 정보가 해당 AI 제공자에게 전달됩니다. PC에 설치된 AI(본인의 AI)라면 PC에 남습니다. 어떤 AI도 숫자를 정하지 않습니다: 모든 수량은 계수 엔진에서 나오거나 ‘측정 필요’로 남습니다.",
+      r5: "Kantibat에는 인공지능이 내장되어 있지 않으며, 물량 산출은 전적으로 결정론적입니다. 자신의 AI로 CLI나 MCP 커넥터를 통해 Kantibat을 조작할 수 있습니다. 이때 AI는 Kantibat의 응답을 읽습니다: 파일 이름, 명칭, 개수와 표식 위치; DWG 또는 DXF 도면의 경우 레이어와 블록 이름 및 측정값; 기록된 파일의 경로와 산출근거 PDF의 각 줄. 원격 AI라면 이 정보가 해당 AI 제공자에게 전달됩니다. PC에 설치된 AI(본인의 AI)라면 PC에 남습니다. AI는 계수할 대상을 지정하고, PC에 파일을 쓰게 합니다(미리보기, 물량 산출, 증빙 PDF). 어떤 AI도 숫자를 정하지 않습니다: 모든 수량은 계수 엔진에서 나오거나 ‘측정 필요’로 남습니다. AI는 도면에서 검색한 텍스트 발췌, PDF 페이지의 축척, PDF 도면에 그린 선의 점과 측정값(사용자의 확인 대기 중)도 받습니다. 또한 ‘ouvrir’로 도면을 사용자에게 넘길 수 있습니다.",
       q6: "Kantibat에 가져온 도면은 어디로 가나요?",
       r6: "도면, 측정값, 프로젝트는 컴퓨터에 저장됩니다. 지원 요청에 자발적으로 파일을 첨부할 수 있습니다. 계정, 라이선스, 업데이트는 도면을 보내지 않는 별도의 기술 통신을 사용합니다.",
       q7: "Kantibat은 누구를 위한 것인가요?",
@@ -3111,7 +3111,7 @@
       resumePosteValeur: "كل ذلك يجري على جهازك",
       appel: "تنزيل Kantibat",
       appelV1: "ما الذي يتغيّر مع V1 ←",
-      versionCourante: "الإصدار 1.0.13 · Windows وLinux",
+      versionCourante: "الإصدار 1.0.14 · Windows وLinux",
       nouveauCli: "جديد: <a href=\"/cli/\">CLI</a> و<a href=\"/mcp/\">MCP</a>",
       gages: "<li>PDF · DXF · DWG</li><li>بدون رخصة CAD</li><li>لا شيء يغادر جهازك</li><li>الاطّلاع مجاني</li>",
       atout1Titre: "الوقت",
@@ -3173,7 +3173,7 @@
       q4: "هل يتوفر Kantibat لنظام macOS أو Linux؟",
       r4: "Windows هو المنصة المرجعية لـ Kantibat: Windows 10 و11 بمعمارية 64 بت، دون الحاجة إلى تثبيت Node.js ولا قاعدة بيانات مسبقًا. وتوجد أيضًا حزمة macOS بالإصدار 1.0.13 لأجهزة Mac المزوّدة بشريحة Apple Silicon (M1 وما بعدها) — موقَّعة ومُوثَّقة من Apple، وتُحدِّث نفسها تلقائيًا؛ أما أجهزة Mac ذات معالج Intel فغير مخدومة. وتوجد أيضًا حزمة Linux x64، تُقدَّم عبر مستودع APT موقَّع يجلب كل إصدار تالٍ من تلقاء نفسه؛ أما إذا أُخذت يدويًا فتبقى الحزمة عند الإصدار المثبَّت. ونسخة iOS مقررة في المرحلة الثانية من المشروع؛ وهي غير موجودة إلى اليوم. أما العتاد، فاحسب 8 غيغابايت من الذاكرة كحد أدنى، مع قرص SSD: الحصر نفسه لا يحتاج إلى بطاقة رسوميات مستقلة.",
       q5: "ماذا يفعل الذكاء الاصطناعي داخل Kantibat؟",
-      r5: "لا يتضمن Kantibat أي ذكاء اصطناعي: حصر الكميات حتمي بالكامل. يمكنك تشغيل Kantibat بذكاء اصطناعي خاص بك، عبر واجهة سطر الأوامر (CLI) أو موصّل MCP. ويقرأ الذكاء الاصطناعي حينئذٍ إجابات Kantibat: أسماء الملفات والتسميات والأعداد. مع ذكاء اصطناعي بعيد، تذهب هذه العناصر إلى مزوّده. مع ذكاء اصطناعي مثبّت على جهازك، أي ذكائك الخاص، تبقى على الجهاز. لا يحدد أي ذكاء اصطناعي رقمًا: كل كمية تأتي من محرك العدّ، أو تبقى «بحاجة إلى قياس».",
+      r5: "لا يتضمن Kantibat أي ذكاء اصطناعي: حصر الكميات حتمي بالكامل. يمكنك تشغيل Kantibat بذكاء اصطناعي خاص بك، عبر واجهة سطر الأوامر (CLI) أو موصّل MCP. ويقرأ الذكاء الاصطناعي حينئذٍ إجابات Kantibat: أسماء الملفات والتسميات والأعداد ومواضع العلامات؛ وفي مخطط DWG أو DXF، أسماء الطبقات والكتل والقياسات؛ ومسارات الملفات المكتوبة وأسطر ملف PDF المسوِّغ. مع ذكاء اصطناعي بعيد، تذهب هذه العناصر إلى مزوّده. مع ذكاء اصطناعي مثبّت على جهازك، أي ذكائك الخاص، تبقى على الجهاز. يحدّد الذكاء الاصطناعي ما يُعدّ ويطلب كتابة ملفات على جهازك (المعاينة والحصر وملف PDF للعميل). لا يحدد أي ذكاء اصطناعي رقمًا: كل كمية تأتي من محرك العدّ، أو تبقى «بحاجة إلى قياس». يتلقى الذكاء الاصطناعي أيضًا مقتطفات من النص المبحوث عنه على المخطط، ومقياس صفحة PDF، ونقاط وقياسات الخطوط المرسومة على مخطط PDF (بانتظار تأكيدك)؛ كما يتمكن من تمرير المخططات إليك بالأمر «ouvrir».",
       q6: "إلى أين تذهب المخططات المستوردة إلى Kantibat؟",
       r6: "تُحفظ المخططات والقياسات والمشاريع على جهازك. ويمكنك إرفاق ملفات طوعًا بطلب الدعم. تستخدم الحسابات والتراخيص والتحديثات اتصالات تقنية منفصلة دون إرسال مخططاتك.",
       q7: "لمن وُجِّه Kantibat؟",

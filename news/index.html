@@ -7,7 +7,7 @@
 <script>try{if(window.top!==window.self){window.top.location=window.self.location}}catch(e){document.documentElement.style.display='none'}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>What's new — Kantibat</title>
-<meta name="description" content="Kantibat's version log: what each version brings, in the order it was published.">
+<meta name="description" content="Kantibat's version log: what each version brings, in the order it was published. Every version, version 1 included, is listed one by one.">
 <meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://kantibat.com/news/">
 <link rel="alternate" hreflang="fr" href="https://kantibat.com/nouveautes/">
@@ -17,7 +17,7 @@
      ne sait pas de quel domaine elle vient, et un chemin relatif ne lui donne
      aucune image. -->
 <meta property="og:title" content="What's new in Kantibat">
-<meta property="og:description" content="What each version of Kantibat brings, in the order it was published.">
+<meta property="og:description" content="Kantibat's version log: what each version brings, in the order it was published. Every version, version 1 included, is listed one by one.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://kantibat.com/news/">
 <meta property="og:site_name" content="Kantibat">
@@ -501,11 +501,51 @@
       <p>Since version 1.0.4, Kantibat embeds no artificial intelligence. Older entries in this log mention an experimental local AI and a connection to a company AI server: both were removed, and each entry says what was true on its date.</p>
     </div>
 
+    <section class="version bloc" id="v1.0.14">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 1.0.14</h2>
+        <time class="version-date" datetime="2026-12-15">15 December 2026</time>
+        <span class="version-derniere">Latest version</span>
+      </div>
+      <ul class="entrees">
+        <li><code>kantibat ouvrir</code> no longer closes the application: when the command started it while it was not already open, it shut itself down about seven seconds after launching.</li>
+        <li>The license agreement (version 1.7) now spells out everything your AI assistant can read and do when you connect it to Kantibat through the command line or the MCP connector: layer and block names, positions and measurements, text searched for on the plan, receipt lines, the plan image attached at its request, files written to your computer, opening the application with plans, the symbol or path it points out.</li>
+        <li>The pages that explain how to drive Kantibat with an AI, and the notice shown in the settings, now say everything the AI receives and does: besides file names, labels and counts, it reads layer and block names, the PDF points and measurements, the text searched for on the plan and the lines of the PDF record, and can receive the image of the plan.</li>
+        <li>Your AI assistant (or a script) can show drawings to Kantibat: the <code>kantibat ouvrir</code> command and the <code>ouvrir</code> tool of the MCP connector pass drawings, alone or in a folder, to the application, launched like the right-click “Open with” on Windows, which opens on the filing screen.</li>
+        <li>Kantibat now updates itself even when you never open its window: the daily automatic backup looks for and downloads the new version in the background, at most once a day, without asking you anything or restarting your computer.</li>
+        <li>The command line and the MCP server report “version X available” when a new version has already been downloaded on the computer.</li>
+        <li>Counting bar: the "⛶ Auto-tighten" button is gone.</li>
+        <li>Behind a corporate proxy, the remote AI and the version check now follow the system's proxy and certificate store, like the rest of Kantibat.</li>
+        <li>Kantibat now works behind a corporate proxy: account sign-in, activation, licence, pricing and the Microsoft or Google sign-in follow the proxy set in Windows (manual setting or automatic configuration script) with the system's integrated authentication, and rely on the Windows certificate store, like the machine's browser.</li>
+        <li>A “Clean the symbol” checkbox, unchecked by default, sits next to “Scan a symbol”: when checked, the wall, cable or dimension line crossing the frame you drew no longer enters the model searched on the plan.</li>
+        <li>Counting now recognises a plan's legend even when its "LEGEND…" title is written separately above the table: the legend's own symbol is no longer counted as a mark on the plan.</li>
+        <li>The “Count” button on a quantity-table row now shows a circular arrow, the familiar “run again” symbol, in place of the sheet and its dots.</li>
+        <li>In the "Count where?" window, the Enter key now starts "On this plan": the window takes the keyboard as soon as it opens, Esc cancels it like the "Cancel" button, and Tab moves between its buttons.</li>
+        <li>Uninstalling now reliably removes Kantibat's "Open with" entry: it is erased first, before the slow steps Windows could cut short.</li>
+        <li>A development copy, or the test package, no longer takes over the <code>kantibat://</code> link: the "Activate Kantibat" button in the email always opens the installed application.</li>
+        <li>When a marker of the count falls inside the outline you drew — for example the legend's own symbol, when Kantibat did not recognise the legend — the line says so under its number.</li>
+        <li>Command line and MCP: <code>kantibat metrer</code> now measures a PDF drawing — the length of a polyline (<code>--trace "name=x,y;x,y"</code>) and the area of an automatically closed contour (<code>--contour "name=x,y;x,y;x,y"</code>), points in page millimetres.</li>
+        <li>Command line and MCP: <code>kantibat justificatif</code> also writes the PDF of a measured drawing (<code>--trace</code>, <code>--contour</code>, <code>--cote</code>): the sheet with the measured traces and contours, then the quantity detail, “awaiting validation” and with no total, the confirmed scale quoted in the title block.</li>
+        <li>Command line and MCP: <code>kantibat echelle</code> reads the scale of a PDF drawing page — “confirmed” only when the title block AND a dimension you designate (<code>--cote</code>, two points in page millimetres and the value in metres) agree.</li>
+        <li>A DWG or DXF drawing can also be previewed as a PNG image, counted blocks numbered (<code>kantibat apercu plan.dwg --bloc LUM --png apercu.png</code>), and the MCP server can attach the preview image of a drawing to its reply (<code>voir</code> parameter, on the assistant's explicit request: the image then goes to the AI's provider, or stays on your computer if the AI is installed there).</li>
+        <li>The command line and MCP can now count on a drawing whose legend has no title: you (or your AI) point out the legend (<code>--legende x,y,l,h</code>), a symbol (<code>--cadre x,y,l,h</code>) or a legend line by its text (<code>--symbole-de "Prise 16A"</code>), frames being in millimetres of the page, origin at the top left.</li>
+        <li>The preview of the command line and MCP now shows the drawing under a grid graduated in millimetres (<code>kantibat apercu plan.pdf --grille --png grille.png</code>, with <code>--zone x,y,l,h</code> to enlarge a region and <code>--pas</code> to force the step): you (or your AI) read the frames to point out on that grid.</li>
+        <li>In the detached “Tableau” window, the cells of the Équipement column (and the margins, unit and icon) can be edited again on lines that carry an icon or a unit: they were wrongly refused with “This line was modified in the meantime”.</li>
+        <li>When Kantibat cannot open your data, a rescue screen first says what was checked (data folder present, copy from before the update, cause), then offers a single recommended action, the other options staying folded — in all eight languages.</li>
+        <li>The first time a new version opens, Kantibat keeps a copy of your data folder as it was before the update — two copies at most, and only if disk space allows.</li>
+        <li>Converting the data of workstations installed with 1.0.12 no longer runs out of memory on a large database, and startup now reports that the conversion is progressing instead of staying silent.</li>
+        <li>Mac: the update is no longer silently stuck when Claude Desktop's MCP server (or a kantibat command) is running.</li>
+        <li>The "Version v… ready" banner no longer shows "vv".</li>
+        <li>Google's sign-in page now opens in the language chosen in Kantibat.</li>
+        <li>The Kantibat icon for Mac is redrawn to fill its tile, with the dark frame taking its shape.</li>
+        <li>Android tablet: you now sign in with the email address of your account and the code sent to it, with no web page involved.</li>
+      </ul>
+    </section>
+
     <section class="version bloc" id="v1.0.13">
       <div class="version-entete">
         <h2 class="version-numero">Version 1.0.13</h2>
         <time class="version-date" datetime="2026-12-06">6 December 2026</time>
-        <span class="version-derniere">Latest version</span>
       </div>
       <ul class="entrees">
         <li>The site now presents the Mac as shipped: “Mac: 1.0.10 (Apple Silicon)” on the installer page, the home page, pricing, documentation, enterprise deployment, the comparison page, the Version 1 page and the assistants file (<code>llms.txt</code>), in all eight languages.</li>
