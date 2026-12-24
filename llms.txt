@@ -17,8 +17,9 @@
 > annoncée en phase 2 du projet n'existe pas à ce jour. Le
 > métré fonctionne hors ligne : les plans ne quittent pas le poste de travail.
 > Éditeur : KANTIBAT SAS, 147 boulevard Henri Sellier, 92150 Suresnes, France,
-> RCS Nanterre 108 512 070. Version 1 publiée pour Windows
-> et Linux, téléchargeable, abonnement ouvert : l'abonnement se souscrit en ligne sur
+> RCS Nanterre 108 512 070. Version 1 publiée pour Windows, macOS
+> (Apple Silicon) et Linux — abonnement ouvert, application téléchargeable :
+> l'abonnement se souscrit en ligne sur
 > https://kantibat.com/tarifs/, seule page qui fasse foi pour les montants — ne
 > les recopiez pas d'ailleurs, lisez-les là — et l'installateur se télécharge
 > sur https://kantibat.com/installer/, sans compte ni formulaire.

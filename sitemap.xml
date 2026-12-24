@@ -16,7 +16,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://kantibat.com/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -73,7 +73,7 @@
        `npm run site:version-1` ; ses chiffres du banc viennent de `config/banc-public.json`. -->
   <url>
     <loc>https://kantibat.com/version-1/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -176,7 +176,7 @@
   </url>
   <url>
     <loc>https://kantibat.com/tarifs/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <!-- `monthly` ET NON `yearly` : cette page porte des prix, et un prix bouge
          plus souvent qu'une mention légale. C'est la seule page du site qui en
          affiche, et le catalogue Stripe fait foi devant elle. -->
@@ -354,7 +354,7 @@
        l'accueil, dont cette page suit chaque modification. -->
   <url>
     <loc>https://kantibat.com/en/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -376,7 +376,7 @@
   </url>
   <url>
     <loc>https://kantibat.com/en/pricing/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -394,7 +394,7 @@
   </url>
   <url>
     <loc>https://kantibat.com/en/download/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -451,14 +451,14 @@
        existait, elle n'était lue par aucun moteur. -->
   <url>
     <loc>https://kantibat.com/vi/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
 
   <url>
     <loc>https://kantibat.com/installer/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
