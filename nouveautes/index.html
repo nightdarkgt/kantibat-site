@@ -507,11 +507,67 @@
       <p>Depuis la version 1.0.4, Kantibat n'embarque aucune intelligence artificielle. Les entrées plus anciennes de ce journal parlent d'une IA locale expérimentale et d'une connexion à un serveur d'IA d'entreprise : ces deux options ont été retirées, et chaque entrée dit ce qui était vrai à sa date.</p>
     </div>
 
+    <section class="version bloc" id="v1.0.17">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 1.0.17</h2>
+        <time class="version-date" datetime="2026-12-24T03:47">24 décembre 2026 à 03 h 47</time>
+        <span class="version-derniere">Dernière version</span>
+      </div>
+      <ul class="entrees">
+        <li>Après un comptage avec « Nettoyer le symbole », le grand encadré laisse la place à une seule ligne au-dessus du plan, et plus rien ne s'affiche quand le nettoyage n'ajoute ni ne fait perdre aucun repère.</li>
+        <li>Quand un symbole lu dans la légende n'est pas retrouvé sur le dessin, le message dit « aucune copie trouvée dans le dessin de ce plan » au lieu d'affirmer qu'il n'y en a aucune.</li>
+        <li>Après « Scanner un symbole », un clic sur le plan ne pose plus de repère : la ligne se compte par « Compter », ou à la main après « Compter à la main ».</li>
+        <li>Retirer un repère que vous avez ajouté à la main, au clic ou par « Annuler », retire aussi ce que le logiciel en avait retenu pour les comptages suivants.</li>
+        <li>Pendant un comptage, les boutons grisés d'une ligne disent pourquoi au survol et au clavier : « Un comptage est en cours (47 %), patientez. », avec le plan parcouru pendant « Sur tous les plans ».</li>
+        <li>Un symbole recopié d'un autre plan et pas encore compté dit « à compter sur ce plan », sans parler d'échelle.</li>
+        <li>Ouvrir un plan pendant « Sur tous les plans » ne fait plus perdre ce que le balayage y pose : la ligne apparaît à l'écran et reste après vos saisies.</li>
+        <li>« Sur tous les plans » et « Compter » sur une ligne reprise donnent désormais le même résultat : mêmes repères écartés, même « à métrer », et sur un plan vectoriel sans aucune copie le résultat est zéro au lieu de repères cherchés sur l'image.</li>
+        <li>« Se déconnecter » tient même si la reprise de licence du lancement n'a pas encore fini : sa réponse tardive ne rouvre plus la session.</li>
+        <li>La quantité d'un comptage (« 9 u ») s'écrit désormais en petit, juste à côté de l'icône : elle couvre moins le plan, à l'écran comme sur le PDF annoté.</li>
+        <li>« Compter » sur une ligne reprise d'un autre plan lit désormais le tracé du plan PDF affiché, comme « Sur tous les plans », au lieu de le comparer à l'image : les repères faux sur les bords et les filets disparaissent.</li>
+        <li>Quand aucune légende n'est reconnue sur la page, le symbole que vous encadrez n'est plus compté d'office : la ligne le dit (« 1 repère dans votre cadre, non compté ») et « C'est un symbole du plan : le compter » le remet.</li>
+        <li>Après « Scanner un symbole », le cadre que vous avez tracé reste dessiné sur le plan pendant que vous nommez la ligne, et jusqu'à « Compter ».</li>
+        <li>La case « Nettoyer le symbole » est désormais cochée au premier usage.</li>
+        <li>« Compter » avec la case « Nettoyer le symbole » cochée va plus vite quand le nettoyage ne change pas le modèle du symbole : les copies ne sont plus cherchées une seconde fois.</li>
+        <li>Fenêtre « Tableau » détachée : « Valider », la corbeille et le bandeau de revue (« Bon », « Pas bon », « Valider la ligne ») n'agissent que sur ce qui est affiché ; si la ligne a été recomptée ou la revue fermée entre-temps, la demande est refusée et la fenêtre le dit.</li>
+        <li>Fenêtre « Tableau » détachée : un comptage très fourni, des textes très longs ou un projet à plus de 500 articles ne la figent plus.</li>
+        <li>Fenêtre « Tableau » détachée : pendant un comptage, « Compter » et les gestes de cadre répondent qu'il faut attendre, au lieu de ne rien faire ; un refus reste affiché jusqu'à votre demande suivante.</li>
+        <li>Fenêtre « Tableau » détachée : sur un plan ancien ouvert, elle affiche les mêmes nombres que le panneau sous le plan.</li>
+        <li>Fenêtre « Tableau » détachée : pendant le chargement d'un plan, elle dit que la fenêtre principale est occupée ; un plan illisible reste modifiable depuis elle ; glisser un repère n'est plus ralenti.</li>
+        <li>Tableau détaché sur un second écran : la relecture des repères (« Parcourir ») s'y mène désormais, avec le même bandeau que sous le plan — flèches, « Bon », « Pas bon », « Valider la ligne », « Annuler » et les touches B, N.</li>
+        <li>Tableau des quantitatifs : le bouton « Ajuster » est retiré des lignes.</li>
+        <li>Tableau des quantitatifs : le bouton « Exemplaire » est retiré des lignes.</li>
+        <li>Tableau des quantitatifs : le bouton « Re-détourer » est retiré des lignes.</li>
+        <li>« Voir » sur un comptage : les repères restent cerclés sur le plan et le bouton reste enfoncé, jusqu'à ce que vous rappuyiez dessus ; il s'éteint aussi quand vous ouvrez « Parcourir » ou masquez les annotations.</li>
+        <li>Tableau des quantitatifs : la colonne « Périmètre » est retirée.</li>
+        <li>Tableau des quantitatifs : les colonnes « Montée / descente » et « Raccordement » sont désormais masquées tant que vous n'avez rien choisi.</li>
+        <li>Sur l'écran d'essai terminé ou de licence expirée, un lien « Utiliser un autre compte » permet de se reconnecter, avec la même adresse ou une autre ; l'écran reste en place si l'on renonce. « Vérifier ma licence » redemande aussi la licence par le compte du poste, sans attendre le prochain lancement, et son message ne renvoie plus vers une page de l'espace qui n'existe pas pour tous les abonnements.</li>
+        <li>Sur tablette, le bandeau d'outils peut se coucher en bas de l'écran, et les réglages d'un outil s'ouvrent à côté du bandeau, toujours entiers.</li>
+        <li>Sur tablette, les outils ne recouvrent plus le plan : en portrait ils se rangent sous la liste des plans, en paysage à côté du plan, qui leur laisse la place.</li>
+        <li>Sur tablette, la flèche du bandeau d'outils ouvre un menu : bandeau à gauche ou à droite, barres grises fixes ou réglables.</li>
+        <li>Sur tablette, les barres grises entre la liste, le plan et le tableau sont fixes au départ : le doigt ne les déplace plus par mégarde.</li>
+        <li>Sur tablette, la tête de la liste du projet se lit d'un coup : « Changer de projet » en entier, « Importer » et « Exporter » écrits avec leur icône.</li>
+        <li>Sur tablette, l'échelle « Éch. 1/ » et sa case ont la même hauteur, plus facile à toucher du doigt.</li>
+        <li>Sur tablette, les lettres de clavier ne sont plus affichées sur les outils, le tableau vide dit « touche le plan », et le message d'un export se pose sur le plan puis s'efface après cinq secondes, sans rien déplacer.</li>
+        <li>« Exporter (Excel) » du portefeuille est désormais fermé comme « Exporter métré » quand le métré ne vous est pas ouvert (essai ou abonnement terminé, déconnexion, main reprise par un autre poste), sur Windows, iPad et Android.</li>
+        <li>L'aperçu Excel de l'atelier se ferme quand le métré cesse de vous être ouvert (main reprise par un autre poste, droit terminé) : il permettait encore d'écrire le classeur.</li>
+        <li>Sur tablette, un fichier <code>.kantibat</code> abîmé affiche son explication, sans la ligne d'erreur technique en bas d'écran.</li>
+        <li>Sur tablette, un plan DXF ou DWG qui appelle un fichier voisin s'ouvre et annonce la référence absente ; il ne s'ouvrait pas, ou paraissait vide.</li>
+        <li>Sur tablette, « Importer un projet… » n'est plus proposé : aucun de ses choix ne pouvait aboutir.</li>
+        <li>Sur tablette connectée, « Vos données » indique que l'éditeur détient votre compte et vos courriels de parcours ; la carte disait « aucune ».</li>
+        <li>Sur tablette, « Exporter le projet » fonctionne : il échouait sur une erreur, et « avec les plans » n'aurait embarqué aucun plan.</li>
+        <li>Sur tablette, les réglages disent « cette tablette » et non « ce poste » dans leurs titres, « À propos » ne parle plus du client lourd, et un compte reconnu n'est plus annoncé « Aucun compte ».</li>
+        <li>Sur tablette Android, « Signaler un problème » ouvre désormais votre application de courriel avec le message pré-rempli ; rien ne s'ouvrait.</li>
+        <li>Sur tablette Android sans compte, « Exporter (Excel) » du portefeuille est fermé comme « Exporter métré » : un projet reçu avec ses mesures livrait ses quantités.</li>
+        <li>Sur tablette, « Ouvrir avec » un projet <code>.kantibat</code> importe désormais le projet, plans compris, et le dit au portefeuille ; il était listé comme un plan à ranger, puis rien n'entrait.</li>
+        <li>Un plan reçu au lancement (premier démarrage de la tablette, « Ouvrir avec » application fermée) attend désormais votre session avant de proposer vos projets : plus de ligne d'erreur en bas d'écran, et les projets existants sont bien listés.</li>
+      </ul>
+    </section>
+
     <section class="version bloc" id="v1.0.16">
       <div class="version-entete">
         <h2 class="version-numero">Version 1.0.16</h2>
         <time class="version-date" datetime="2026-12-20T21:37">20 décembre 2026 à 21 h 37</time>
-        <span class="version-derniere">Dernière version</span>
       </div>
       <ul class="entrees">
         <li>Ardoise Android : une commande fermée en mode gratuit ne parle plus d'essai ni de 60 jours — son infobulle dit que la fonction demande un compte Kantibat et qu'il faut se connecter pour l'ouvrir.</li>

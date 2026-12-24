@@ -501,11 +501,67 @@
       <p>Since version 1.0.4, Kantibat embeds no artificial intelligence. Older entries in this log mention an experimental local AI and a connection to a company AI server: both were removed, and each entry says what was true on its date.</p>
     </div>
 
+    <section class="version bloc" id="v1.0.17">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 1.0.17</h2>
+        <time class="version-date" datetime="2026-12-24">24 December 2026</time>
+        <span class="version-derniere">Latest version</span>
+      </div>
+      <ul class="entrees">
+        <li>After a count with “Clean the symbol”, the large box gives way to a single line above the drawing, and nothing is shown when cleaning neither adds nor loses any marker.</li>
+        <li>When a symbol read from the legend is not found on the drawing, the message says “no copy found in the drawing of this plan” instead of stating that there is none.</li>
+        <li>After “Scan a symbol”, a click on the plan no longer drops a marker: the line is counted with “Count”, or by hand after “Count by hand”.</li>
+        <li>Removing a marker you added by hand, by click or with “Undo”, also removes what the software had learned from it for later counts.</li>
+        <li>While a count is running, the greyed buttons of a line say why, on hover and from the keyboard: “A count is running (47 %), please wait.”, naming the drawing being swept during “On all plans”.</li>
+        <li>A symbol brought over from another drawing and not yet counted now reads “to be counted on this drawing”, with no mention of scale.</li>
+        <li>Opening a drawing while “On all drawings” is running no longer loses what the sweep writes there: the line appears on screen and survives your next edits.</li>
+        <li>“On all plans” and “Count” on a brought-over line now give the same result: same marks left out, same “to be measured”, and on a vector plan with no copy at all the result is zero instead of marks guessed on the image.</li>
+        <li>"Sign out" now holds even when the licence recovery started at launch has not finished yet: its late answer no longer reopens the session.</li>
+        <li>The quantity of a count (“9 u”) is now written small, right next to the icon: it hides less of the drawing, on screen and in the annotated PDF.</li>
+        <li>“Count” on a line brought over from another plan now reads the drawing data of the PDF plan on screen, as “On all plans” does, instead of matching the image: false marks on sheet borders and rules are gone.</li>
+        <li>When no legend is recognised on the page, the symbol you outline is no longer counted by default: the line says so (“1 marker inside your outline, not counted”) and “It's a symbol on the plan: count it” puts it back.</li>
+        <li>After “Scan a symbol”, the frame you drew stays on the plan while you name the line, until you press “Count”.</li>
+        <li>The “Clean the symbol” checkbox is now checked on first use.</li>
+        <li>“Count” with “Clean the symbol” checked is faster when cleaning does not change the symbol's model: the copies are no longer searched a second time.</li>
+        <li>Detached “Table” window: “Confirm”, the bin and the review banner (“Good”, “Not good”, “Confirm the line”) only act on what is shown; if the line was recounted or the review closed meanwhile, the request is refused and the window says so.</li>
+        <li>Detached “Table” window: a very large count, very long texts or a project with more than 500 items no longer freeze it.</li>
+        <li>Detached “Table” window: while a count is running, “Count” and the frame actions now ask you to wait instead of doing nothing; a refusal stays visible until your next request.</li>
+        <li>Detached “Table” window: on an older drawing that is open, it shows the same numbers as the panel under the drawing.</li>
+        <li>Detached “Table” window: while a drawing is loading it says the main window is busy; an unreadable drawing can still be edited from it; dragging a mark is no longer slowed down.</li>
+        <li>Table detached to a second screen: reviewing markers ("Walk through") can now be done there, with the same strip as under the plan — arrows, "Good", "Not good", "Confirm the line", "Cancel" and the B and N keys.</li>
+        <li>Quantities table: the "Tighten" button has been removed from the rows.</li>
+        <li>Quantities table: the "Exemplar" button has been removed from the rows.</li>
+        <li>Quantities table: the "Reframe model" button has been removed from the rows.</li>
+        <li>"View" on a count: the markers stay circled on the plan and the button stays pressed until you press it again; it also goes off when you open the marker-by-marker review or hide the annotations.</li>
+        <li>Quantities table: the "Perimeter" column has been removed.</li>
+        <li>Quantities table: the "Rise / drop" and "Connection" columns are now hidden until you choose otherwise.</li>
+        <li>On the trial-ended or expired-licence screen, a "Use another account" link lets you sign in again, with the same address or another one; the screen stays if you give up.</li>
+        <li>On tablets, the toolbar can lie along the bottom of the screen, and a tool's settings open beside it, always in full.</li>
+        <li>On tablets, the tools no longer cover the drawing: in portrait they sit under the drawing list, in landscape beside the drawing, which makes room for them.</li>
+        <li>On tablets, the arrow on the toolbar opens a menu: toolbar on the left or right, grey bars fixed or adjustable.</li>
+        <li>On tablets, the grey bars between the list, the drawing and the table are fixed by default: a finger no longer moves them by accident.</li>
+        <li>On tablets, the top of the project list reads at a glance: “Change project” in full, “Import” and “Export” written next to their icon.</li>
+        <li>On tablets, the “Scale 1/” label and its box have the same height, easier to touch with a finger.</li>
+        <li>On tablets, keyboard letters are no longer shown on the tools, the empty table says “tap the drawing”, and an export message sits on top of the drawing, then fades after five seconds without moving anything.</li>
+        <li>The portfolio's “Export (Excel)” is now locked like “Export takeoff” when takeoff is not open to you (trial or subscription ended, signed out, seat taken over by another computer), on Windows, iPad and Android.</li>
+        <li>The workshop's Excel preview now closes when takeoff is no longer open to you (seat taken over, rights ended): it still let you write the workbook.</li>
+        <li>On tablets, a damaged <code>.kantibat</code> file shows its explanation without the technical error line at the bottom of the screen.</li>
+        <li>On tablets, a DXF or DWG drawing that references a neighbouring file now opens and reports the missing reference; it used to fail to open or look empty.</li>
+        <li>On tablets, “Import a project…” is no longer offered: none of its options could work.</li>
+        <li>On a signed-in tablet, “Your data” now states that the publisher holds your account and your journey emails; it used to say “none”.</li>
+        <li>On tablets, “Export project” now works: it used to fail with an error, and “with the drawings” would not have included any drawing.</li>
+        <li>On tablets, settings headings say “this tablet” instead of “this computer”, “About” no longer mentions the desktop client, and a recognised account is no longer shown as “No account”.</li>
+        <li>On Android tablets, “Report a problem” now opens your email app with the message filled in; nothing used to open.</li>
+        <li>On an Android tablet without an account, the portfolio's “Export (Excel)” is locked like “Export takeoff”: a received project with measurements was handing out its quantities.</li>
+        <li>On a tablet, “Open with” on a <code>.kantibat</code> project now imports the project, plans included, and says so in the portfolio; it was listed as a plan to file, then nothing came in.</li>
+        <li>A plan received at launch (first start of the tablet, “Open with” while the app is closed) now waits for your session before offering your projects: no more error line at the bottom of the screen, and existing projects are listed.</li>
+      </ul>
+    </section>
+
     <section class="version bloc" id="v1.0.16">
       <div class="version-entete">
         <h2 class="version-numero">Version 1.0.16</h2>
         <time class="version-date" datetime="2026-12-20">20 December 2026</time>
-        <span class="version-derniere">Latest version</span>
       </div>
       <ul class="entrees">
         <li>Android slate: a locked command in free mode no longer mentions a trial or 60 days — its tooltip says the feature needs a Kantibat account and that signing in opens it.</li>
