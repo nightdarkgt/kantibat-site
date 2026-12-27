@@ -387,7 +387,7 @@
       "author": { "@id": "https://kantibat.com/#editeur" },
       "publisher": { "@id": "https://kantibat.com/#editeur" },
       "about": { "@id": "https://kantibat.com/#logiciel" },
-      "dateModified": "2026-12-14",
+      "dateModified": "2026-12-24",
       "articleSection": [
         "Laquelle choisir ?",
         "Ce que fait la commande, et les règles que l'IA doit tenir",
@@ -495,7 +495,7 @@
       <p>Les deux premières passent par la ligne de commande ; la troisième par le serveur MCP. On choisit la porte selon l'outil d'IA :</p>
       <ul>
         <li><strong>La ligne de commande (CLI) <code>kantibat</code></strong>, pour une IA qui sait lancer une commande dans un terminal : Claude Code, Codex, Gemini CLI, Copilot dans le terminal, un modèle local piloté par un agent en terminal. On lui donne le mode d'emploi de <code>kantibat aide-ia</code>, en compétence quand elle les lit, sinon par une ligne de son fichier de consignes.</li>
-        <li><strong>Le serveur MCP <code>kantibat mcp</code></strong>, pour une application compatible MCP, qui ne lance pas de commande mais branche des outils : Claude Desktop, Copilot dans VS Code en mode agent, LM Studio. Chaque sous-commande y devient un outil, chargé à chaque session : à n'activer que si besoin.</li>
+        <li><strong>Le serveur MCP <code>kantibat mcp</code></strong>, pour une application compatible MCP, qui ne lance pas de commande mais branche des outils : Claude Desktop, Copilot dans VS Code en mode agent, LM Studio. Chaque sous-commande y devient un outil, sauf <code>kantibat releve</code>, qui reste à la ligne de commande ; les outils sont chargés à chaque session : à n'activer que si besoin.</li>
       </ul>
       <div class="tableau">
         <table>
@@ -537,6 +537,7 @@
           <li>les comptes et les positions des repères, ou « à métrer » et son motif, avec, pour un dossier, un total de repères par article ;</li>
           <li>pour un plan DWG ou DXF, les noms de calques et de blocs avec leur nombre d'occurrences, des noms qui peuvent révéler l'ouvrage, puis les longueurs et surfaces mesurées, avec leur unité, ou le relevé complet rattaché à des lignes de bordereau (DPGF) : les quantités sont calculées par le moteur, ligne par ligne, jamais par l'IA ;</li>
           <li>les fichiers que Kantibat écrit sur votre poste à sa demande (page d'aperçu, image, justificatif PDF) : l'IA en reçoit le chemin et, pour le justificatif, ses lignes (libellé, statut, quantité, unité, repères). Les fichiers eux-mêmes restent sur le poste ; si l'IA les ouvre ensuite, leur contenu lui devient lisible, et il part comme le reste.</li>
+          <li>avec <code>kantibat releve</code>, l'IA fait écrire sur votre poste le relevé des quantités d'un projet enregistré. S'il est ouvert par l'IA, le nom du projet et ceux des plans, qui peuvent contenir un nom de client, les articles et leurs quantités lui deviennent lisibles.</li>
         </ul>
         <p><strong>Avec une IA distante</strong>, ces éléments partent chez l'éditeur de cette IA, selon les réglages de votre compte chez lui. <strong>Avec une IA installée sur votre poste</strong>, la vôtre, ils restent sur le poste.</p>
         <p>Kantibat n'envoie rien lui-même : la ligne de commande n'accède jamais au réseau et n'appelle aucune IA. Aucune IA ne fixe un nombre : chaque quantité vient du moteur de comptage, ou reste « à métrer ».</p>
@@ -642,7 +643,7 @@ Aucun nombre ne vient de toi : seulement de la commande kantibat.</code></pre>
         <span class="intitule-encart">À activer seulement si besoin</span>
         <p>Une application branchée sur un serveur MCP charge ses outils, et leur description, à chaque session, même quand vous ne comptez rien. Prenez cette porte si votre IA ne sait pas lancer de commande, ou si vous ne voulez pas lui ouvrir le terminal ; sinon, préférez la <a href="#competence">compétence</a>.</p>
       </div>
-      <p>Une application compatible MCP lance elle-même <code>kantibat mcp</code> et dialogue avec lui par l'entrée et la sortie du programme : aucun port n'est ouvert, aucune connexion réseau n'est faite. Chaque sous-commande de la ligne de commande y devient un outil (<code>legende</code>, <code>compter</code>, <code>dossier</code>…), avec les mêmes règles, la même licence et la même activation : un outil appelé sans licence ou sans activation rend le même refus que la commande.</p>
+      <p>Une application compatible MCP lance elle-même <code>kantibat mcp</code> et dialogue avec lui par l'entrée et la sortie du programme : aucun port n'est ouvert, aucune connexion réseau n'est faite. Chaque sous-commande de la ligne de commande, sauf <code>kantibat releve</code>, y devient un outil (<code>legende</code>, <code>compter</code>, <code>dossier</code>…), avec les mêmes règles, la même licence et la même activation : un outil appelé sans licence ou sans activation rend le même refus que la commande.</p>
       <p>La configuration lance directement la commande <code>kantibat.exe</code> du dossier <code>bin</code> de Kantibat, <strong>par son chemin complet</strong>, avec le seul argument <code>mcp</code>. Ce chemin ne change pas avec les mises à jour. Un nom seul (<code>kantibat</code>) serait d'abord cherché dans le dossier courant de l'outil d'IA : un fichier du même nom déposé là, dans un dossier de plans reçu d'un tiers par exemple, s'exécuterait à la place. Remplacez <code>&lt;vous&gt;</code> par votre nom d'utilisateur Windows, ou copiez la configuration depuis Kantibat → Paramètres → MCP, où il est déjà rempli. <em>À confirmer par l'essai sous Windows.</em></p>
       <p>Le pas à pas application par application — le fichier à ouvrir, le bloc à coller, la phrase pour tester — est sur la page <a href="/mcp/">brancher Kantibat en MCP</a>.</p>
 
@@ -685,7 +686,7 @@ Aucun nombre ne vient de toi : seulement de la commande kantibat.</code></pre>
     <section class="bloc" id="texte">
       <h2>Le texte à donner à l'IA</h2>
       <p>C'est le mode d'emploi complet, celui que rend <code>kantibat aide-ia</code> : règles, parcours, syntaxe de chaque sous-commande, codes de sortie et conduite à tenir, motifs « à métrer », exemples de sortie. Le même texte sert à toute IA. <strong>Celui que rend <code>kantibat aide-ia</code> sur votre poste fait foi</strong> : il est exact pour la version installée, et il est dans la langue de votre Kantibat. Celui-ci est le texte français de la version courante ; il est écrit dans cette page par un script, depuis la même source que la commande.</p>
-<p>Une version plus ancienne n'a pas toutes les possibilités que décrit le texte ci-dessous : désigner la légende, un symbole ou un texte (<code>--legende</code>, <code>--cadre</code>, <code>--symbole-de</code>), l'aperçu gradué (<code>--grille</code>, <code>--pas</code>, <code>--zone</code>), l'échelle lue sur une page PDF (<code>kantibat echelle</code>), les mesures de tracés et de contours sur un plan PDF (<code>--trace</code>, <code>--contour</code> et <code>--cote</code> de <code>metrer</code>) et leur justificatif (les mêmes options de <code>justificatif</code>), l'image PNG d'un plan DWG ou DXF, le paramètre <code>voir</code> du serveur MCP et <code>kantibat ouvrir</code> (l'outil MCP <code>ouvrir</code>), qui passe des plans à l'application pour que vous les rangiez vous-même. Pour la version installée sur votre poste, <code>kantibat aide-ia</code> rend le texte exact.</p>
+<p>Une version plus ancienne n'a pas toutes les possibilités que décrit le texte ci-dessous : désigner la légende, un symbole ou un texte (<code>--legende</code>, <code>--cadre</code>, <code>--symbole-de</code>), l'aperçu gradué (<code>--grille</code>, <code>--pas</code>, <code>--zone</code>), l'échelle lue sur une page PDF (<code>kantibat echelle</code>), les mesures de tracés et de contours sur un plan PDF (<code>--trace</code>, <code>--contour</code> et <code>--cote</code> de <code>metrer</code>) et leur justificatif (les mêmes options de <code>justificatif</code>), l'image PNG d'un plan DWG ou DXF, le paramètre <code>voir</code> du serveur MCP et <code>kantibat ouvrir</code> (l'outil MCP <code>ouvrir</code>), qui passe des plans à l'application pour que vous les rangiez vous-même, et <code>kantibat releve</code>, qui écrit le relevé des quantités d'un projet enregistré. Pour la version installée sur votre poste, <code>kantibat aide-ia</code> rend le texte exact.</p>
 <!-- DÉBUT AIDE-IA — écrit par `npm run site:aide-ia` depuis `apps/kantibat-desktop/src/commande/aide-ia.ts`. Ne pas modifier à la main : `tests/unit/site-piloter-ia.test.ts` compare ce bloc à la source. -->
 <pre class="aide-ia" tabindex="0" aria-label="Texte de kantibat aide-ia"><code>KANTIBAT — MODE D'EMPLOI POUR UNE IA — Kantibat &lt;version&gt; — kantibat.cli/1.9
 
@@ -748,6 +749,9 @@ AVANT DE COMMENCER
   kantibat ouvrir &lt;plan|dossier&gt;… [--sous-dossiers] [--projet &lt;nom&gt;]
       Passe des plans à l'application Kantibat, comme le clic droit « Ouvrir avec » : un ou plusieurs chemins, chacun un plan seul (.pdf, .dwg, .dxf…) ou un dossier (ses fichiers directs ; avec --sous-dossiers, ses sous-dossiers aussi). L'application démarre ou se réveille, et l'utilisateur range les plans sur l'écran de rangement : rien n'est importé sans sa validation. Le retour dit les plans transmis et ceux qui sont écartés, jamais « importé ».
       [licence ou essai gratuit en cours, activation et conditions exigées]
+  kantibat releve &lt;projet.kantibat&gt; --sortie &lt;fichier.json&gt; [--remplacer]
+      Écrit le relevé des quantités d'un projet enregistré (kantibat.releve/1), pour reprendre ses quantités dans un devis : donnez le paquet du projet (.kantibat) exporté par l'application, et le fichier à écrire avec --sortie. Aucun plan n'est recompté. Une quantité inconnue reste « à métrer », jamais 0, et une proposition non validée ne compte pas. Le fichier porte le nom du projet et ceux des plans, qui peuvent contenir un nom de client. Dans le fichier, a_revoir compte les repères tombés dans une zone modifiée après un changement d'indice, à revérifier (1 au moins sur une ligne marquée). Chaque désignation saisie sur les lignes fait son propre article. Comme le classeur Excel, le relevé ne compte que le validé. Une entrée « compte » ou « mesure » accompagnée d'une entrée « a_metrer » du même article est incomplète. Une longueur à une échelle lue au cartouche sort en « mesure ». La clé d'un article se compare telle quelle : elle ne se recalcule pas depuis le libellé (un « | » écrit dans un libellé y devient « \| »). Elle peut changer d'un relevé au suivant quand une seconde désignation est saisie sous le même libellé. en_attente compte les repères proposés d'une ligne en u, et le nombre de tracés proposés en m ou m². dont.marges et dont.denivele à null : aucune part, ou des parts incohérentes avec le métré.
+      [licence ou essai gratuit en cours, activation et conditions exigées]
   kantibat --competence schema
       Le schéma JSON de la sortie.
       [sans licence]
@@ -785,7 +789,7 @@ AVANT DE COMMENCER
   --projet   Avec ouvrir : le nom du projet que l'écran de rangement présélectionne (le projet existant, ou un nouveau projet portant ce nom). Une suggestion : l'utilisateur valide d'un clic, rien n'est rangé sans lui.
   --remplacer remplace un fichier déjà présent : celui d'apercu, la compétence d'aide-ia --skill, ou le fichier de --sortie
   --format   JSON par défaut quand la sortie n'est pas un terminal, texte sinon (pour « aide-ia » : texte par défaut, « --format json » pour la même matière structurée)
-  --sortie   écrit la sortie dans ce fichier ; refuse un fichier déjà présent sans --remplacer (la sortie part alors sur la sortie standard)
+  --sortie   écrit la sortie dans ce fichier ; refuse un fichier déjà présent sans --remplacer (la sortie part alors sur la sortie standard ; avec releve, seule l'erreur s'affiche)
   --skill    (avec « aide-ia ») écrit ce mode d'emploi en compétence d'agent : un fichier SKILL.md, sous le dossier donné ou le dossier courant
   --competence interdit à cette commande toute écriture sur le poste (--sortie, --html, --png, --pdf, --remplacer, --skill, apercu, justificatif) : c'est la forme qu'une compétence d'agent autorise sans demande
   --version  version de Kantibat et identité de build

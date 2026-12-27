@@ -507,11 +507,73 @@
       <p>Depuis la version 1.0.4, Kantibat n'embarque aucune intelligence artificielle. Les entrées plus anciennes de ce journal parlent d'une IA locale expérimentale et d'une connexion à un serveur d'IA d'entreprise : ces deux options ont été retirées, et chaque entrée dit ce qui était vrai à sa date.</p>
     </div>
 
+    <section class="version bloc" id="v1.0.18">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 1.0.18</h2>
+        <time class="version-date" datetime="2026-12-27T07:53">27 décembre 2026 à 07 h 53</time>
+        <span class="version-derniere">Dernière version</span>
+      </div>
+      <ul class="entrees">
+        <li>Un export CSV ou Excel lancé juste après une validation porte bien cette validation : le plan ouvert est enregistré d'abord.</li>
+        <li>« Compter » ouvre une petite fenêtre au centre de l'écran : « Compter sur ce plan » (touche Entrée), ou « Compter sur plusieurs plans… » pour cocher ceux que vous voulez.</li>
+        <li>La consigne de l'outil en cours ne se pose plus en gris pâle sur le bas du plan : elle s'écrit à droite des onglets, en noir, le geste en gras et les touches dessinées, et reste tant que l'outil est actif.</li>
+        <li>Plan dézoomé, un clic juste à côté d'un repère de comptage prend ce repère, et plus la ligne entière : « Suppr » n'efface que lui, et le glisser ne déplace que lui.</li>
+        <li>Après un comptage sur plusieurs plans, le bilan dit le nombre de planches où des exemplaires sont proposés, et non plus le nombre de planches parcourues.</li>
+        <li>L'étiquette d'une zone exclue du comptage (légende comprise) reste entière dans la feuille, à l'écran comme au PDF, même quand la zone touche un bord.</li>
+        <li>Quand Kantibat est connecté à votre compte, votre licence se renouvelle aussi pendant qu'il est ouvert ou en arrière-plan : plus besoin de le quitter et de le relancer.</li>
+        <li>Quand personne n'est connecté, Paramètres → Licence ne dit plus « Sous licence » : il dit que ce poste est en version gratuite, que votre licence vous attend, et propose « Se connecter ».</li>
+        <li>De même pour un essai gratuit sans licence : quand personne n'est connecté, l'onglet invite à vous connecter pour le retrouver et dit les jours restants.</li>
+        <li>Sous licence, les jours d'essai restants sont annoncés comme gardés pour après, au lieu de ressembler à un second décompte.</li>
+        <li>Un plan rangé avec « Ranger ici » dans le projet ouvert s'affiche aussitôt.</li>
+        <li>« Exclure une zone » explique, en bas du plan, ce qu'il faut faire.</li>
+        <li>Le message d'un comptage disparaît quand vous supprimez sa ligne.</li>
+        <li>« Vider la proposition » s'écrit au singulier quand il n'y en a qu'une.</li>
+        <li>Glisser le séparateur du tableau ne sélectionne plus les textes du plan.</li>
+        <li>Quand rien n'est trouvé, « Valider » n'est plus proposé.</li>
+        <li>En ligne de commande, un échec d'écriture de <code>aide-ia --skill</code> dit bien qu'il s'agit d'écriture.</li>
+        <li>De même quand <code>--sortie</code> ne peut pas écrire son fichier.</li>
+        <li>Déconnecté, la liste des projets vous invite à vous connecter pour les retrouver.</li>
+        <li>Cette phrase se clique : elle ouvre la connexion.</li>
+        <li>L'avertissement « Une ancienne copie de vos données Kantibat existe » ne s'ouvre plus au démarrage.</li>
+        <li>« Passer à l'abonnement annuel » ouvre votre espace d'abonnement dans le navigateur, où le changement se confirme ; l'application n'annonce plus un prélèvement qui était ensuite refusé.</li>
+        <li>« Fermer là-bas et continuer ici », sur l'écran de connexion, rouvre la mesure aussitôt, sans relancer Kantibat.</li>
+        <li>La même reprise fonctionne avec un compte à mot de passe et avec un essai en cours.</li>
+        <li>Si le serveur tarde à confirmer la reprise, Kantibat redemande et rouvre la mesure dès la réponse.</li>
+        <li>Avec une licence expirée depuis des mois, le bandeau propose lui aussi « Se connecter ».</li>
+        <li>Si la fenêtre de connexion ne s'ouvre pas, le message propose de se connecter à nouveau.</li>
+        <li>Un poste dont vous vous êtes déconnecté ne reprend plus la place de votre autre machine quand vous le relancez.</li>
+        <li>Quand vous reprenez la main depuis l'atelier, ce poste la garde sans qu'il faille relancer Kantibat.</li>
+        <li>Licence expirée et personne de connecté : le bandeau propose « Se connecter », avec les tarifs à côté.</li>
+        <li><strong>La ligne de commande n'écrase plus le plan qu'elle lit</strong> : <code>--pdf</code>, <code>--html</code> et <code>--png</code> sont refusés quand ils désignent un fichier donné en argument, et <code>--sortie</code> quand il désigne un des plans PDF que <code>dossier</code> lit, même avec <code>--remplacer</code>.</li>
+        <li><strong>Une erreur de la ligne de commande ne s'écrit plus sur un plan ni sur un projet</strong> : quand <code>--sortie</code> porte un tel nom, l'erreur s'affiche à l'écran et le fichier reste intact.</li>
+        <li><strong>Dessins CAO</strong> : un chemin réseau écrit dans un dessin sous une forme moins courante n'est plus sondé non plus ; la référence est dite introuvable.</li>
+        <li><strong><code>kantibat ouvrir</code></strong> : quand l'application ne peut pas être lancée, le message ne montre plus le nom du compte Windows.</li>
+        <li><strong><code>kantibat aide-ia --skill</code></strong> : un échec d'écriture ne montre plus le nom du compte Windows.</li>
+        <li>Les totaux d'Excel et du CSV ne comptent plus que ce que vous avez validé, comme le justificatif PDF et le tableau à l'écran.</li>
+        <li><strong>Fichier importé : un nombre de comptage sans aucun repère sur le plan est dit « à métrer »</strong> au classeur Excel, au CSV, au justificatif PDF (la même règle) et au tableau « Métrés du projet ».</li>
+        <li>Sur une ligne « à métrer », le nombre que vous posez à la main est gardé à la réouverture du projet.</li>
+        <li>Tracer, déplacer ou retirer une zone exclue n'efface plus ce nombre : seuls les repères couverts par la zone en sortent.</li>
+        <li>Une ligne que vous n'avez pas encore comptée affiche « à compter sur ce plan » au lieu de « 0 » : après un scan, une légende, « Compter à la main » ou « Vider les propositions ».</li>
+        <li><strong>Le relevé des quantités d'un projet</strong> : la commande <code>kantibat releve</code> écrit, depuis le paquet d'un projet exporté par l'application, un fichier des quantités du projet, pour les reprendre dans un devis.</li>
+        <li><strong>La ligne de commande ne peut plus écraser un fichier qu'on lui donne</strong> : <code>--sortie</code> est refusé quand il désigne l'un des fichiers donnés en argument, même avec <code>--remplacer</code>.</li>
+        <li><strong>Exporter relevé pour devis</strong> : une ligne de plus dans les menus « Fichier » et « Exporter » écrit les quantités validées du projet, à reprendre dans un devis.</li>
+        <li>Recompter une ligne garde vos retouches : un repère ajouté à la main reste, un repère que vous avez retiré n'est pas remis, et une phrase le dit.</li>
+        <li>Un comptage qui ne trouve rien dit quoi refaire ; quand votre cadre prend sans doute plus que le symbole (un tableau de légende, par exemple), il le dit.</li>
+        <li>Dans un projet ancien, les montées et raccordements saisis mais jamais comptés sont désormais ajoutés à la quantité, au tableau du projet comme aux exports, même si le plan n'est pas rouvert.</li>
+        <li>PDF annoté : la valeur d'une surface se lit nettement, seul son remplissage reste léger.</li>
+        <li>PDF annoté : la quantité et le pourcentage des repères sont désormais écrits nettement, qu'ils soient à valider ou déjà validés.</li>
+        <li>PDF annoté : les longueurs, surfaces, angles et nuages s'affichent aussi avec les lecteurs PDF de Linux.</li>
+        <li>« Autres plans » compte tout de suite : sur une ligne qui offre « Compter », le bouton dit « Compter sur N plan(s) », le comptage part sur les plans cochés et les résultats arrivent « proposé — à valider ».</li>
+        <li>Un plan qui porte déjà ce nombre — validé, compté à la main, corrigé ou encadré sur ce plan — n'est pas recompté par « Autres plans » : le bilan le nomme avec son nombre.</li>
+        <li>L'accueil du site nomme Windows, macOS (Apple Silicon) et Linux dans les huit langues, y compris dans la fiche lue par les moteurs de recherche et les assistants ; les pages Tarifs, Installer et Version 1 le disent aussi.</li>
+        <li>L'accueil ne présente plus Kantibat comme une « application Windows » : « Windows, Mac et Linux, hors ligne », et la page d'accueil de l'application le dit de même.</li>
+      </ul>
+    </section>
+
     <section class="version bloc" id="v1.0.17">
       <div class="version-entete">
         <h2 class="version-numero">Version 1.0.17</h2>
         <time class="version-date" datetime="2026-12-24T03:47">24 décembre 2026 à 03 h 47</time>
-        <span class="version-derniere">Dernière version</span>
       </div>
       <ul class="entrees">
         <li>Après un comptage avec « Nettoyer le symbole », le grand encadré laisse la place à une seule ligne au-dessus du plan, et plus rien ne s'affiche quand le nettoyage n'ajoute ni ne fait perdre aucun repère.</li>

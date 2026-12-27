@@ -505,7 +505,7 @@
       "about": {
         "@id": "https://kantibat.com/#logiciel"
       },
-      "dateModified": "2026-12-06",
+      "dateModified": "2026-12-25",
       "articleSection": [
         "Who this page is for",
         "The point that decides everything: installation is per user",
@@ -804,7 +804,7 @@ msiexec /x Kantibat.msi /qn                    silent uninstall</code></pre>
             <tr>
               <td data-t="s9r2c1" data-t-html="1"><code>api.kantibat.com</code> — the publisher's subscription service</td>
               <td data-t="s9r2c2">Machine registration, licence, subscription status</td>
-              <td data-t="s9r2c3" data-t-html="1">Account, machine code, signed licence. <strong>Authorise explicitly</strong>: without it, the machine can neither open an account, nor register, nor receive its licence — only the offline path described further down remains.</td>
+              <td data-t="s9r2c3" data-t-html="1">Account, machine code, signed licence. <strong>Authorise explicitly</strong>: without it, the machine can neither open an account, nor register, nor receive or renew its licence — only the free version remains (open, annotate, draw).</td>
             </tr>
             <tr>
               <td><code>login.microsoftonline.com</code>, <code>accounts.google.com</code>, <code>oauth2.googleapis.com</code></td>
@@ -819,7 +819,7 @@ msiexec /x Kantibat.msi /qn                    silent uninstall</code></pre>
           </tbody>
         </table>
       </div>
-      <p data-t="s9p3">A machine denied these accesses remains usable for the takeoff work; it loses automatic updates and account management, and is then licensed through the offline path described further down.</p>
+      <p data-t="s9p3" data-t-html="1">A machine denied the update servers remains usable for takeoff work and keeps the installed version. Denied <code>api.kantibat.com</code>, it neither receives nor renews its licence: how long that lasts is set out further down.</p>
       <div class="encart">
         <span class="intitule-encart" data-t="s9encTitre">An allow-list that's too short breaks the most locked-down fleets</span>
         <p data-t="s9encP1" data-t-html="1">The authentication domains above cover the common case. A company that <strong>federates its identity</strong> — ADFS, an intermediate provider, an in-house authentication portal — crosses additional domains of its own, which no list written here can predict. Microsoft itself uses several more depending on the account type and the step (<code>login.microsoft.com</code>, <code>login.live.com</code>, static-resource domains).</p>
@@ -842,7 +842,7 @@ msiexec /x Kantibat.msi /qn                    silent uninstall</code></pre>
 
     <section class="bloc" id="sauvegarde">
       <h2 data-t="s11h2">Backing up takeoffs on a fleet</h2>
-      <p data-t="s11p1" data-t-html="1"><strong>Kantibat sends nothing anywhere</strong>: there is no central storage of projects, no admin console, and no backup on the publisher's side. That is the accepted trade-off of software that works offline — and it means that <strong>backing up takeoffs is a fleet policy of yours, not a product setting</strong>.</p>
+      <p data-t="s11p1" data-t-html="1"><strong>Kantibat sends your projects nowhere</strong>: there is no central storage of projects, no admin console, and no backup on the publisher's side. That is the accepted trade-off of software that works offline — and it means that <strong>backing up takeoffs is a fleet policy of yours, not a product setting</strong>.</p>
       <p data-t="s11p2">The product supplies what your existing policy needs to take it over: a dated archive, produced in a folder you designate.</p>
       <h3 data-t="s11h3a">Two things to back up, and they are not in the same place</h3>
       <div class="tableau">
@@ -897,7 +897,7 @@ msiexec /x Kantibat.msi /qn                    silent uninstall</code></pre>
         <li data-t="s12li3" data-t-html="1"><strong>Reinstalling Windows.</strong> The machine identifier changes; the machine requests a new licence, issued with its new code.</li>
       </ul>
       <p data-t="s12p2" data-t-html="1"><strong>The recommended path on a fleet requires no licence-file distribution at all</strong>: the company subscribes to a multi-licence plan, the user opens Kantibat and signs in with the company account — Microsoft sign-in works fine — and the machine requests and installs its licence by itself. There's no code to collect, no file to send, no administrator action to take.</p>
-      <p data-t="s12p3" data-t-html="1">For a machine meant to work <strong>without a network</strong> — a job site, a basement, a remote location — a single connection is needed <strong>once</strong>, on the first launch, to attach the machine to the account and install its licence. After that, none at all: the licence is a signed file the application checks locally, and the takeoff tool works entirely offline.</p>
+      <p data-t="s12p3" data-t-html="1">For a machine meant to work <strong>without a network</strong> — a job site, a basement, a remote location — a first connection attaches the machine to the account and installs its licence. That is not enough for what follows: <strong>a subscription licence is valid for 14 days at most</strong> and is renewed online as the end date approaches, at start-up as well as while the application is running, connected to the account, with a network; the trial lasts no longer without reaching the account. On Windows, closing the window leaves the application running in the background (the default setting): the licence is renewed there too. The licence is a signed file the application checks locally, and takeoff is calculated without a network until that date. Beyond it, measuring, counting and quantity exports close until the machine reconnects; opening, annotating and drawing remain available.</p>
     </section>
 
     <section class="bloc">
@@ -1095,12 +1095,12 @@ msiexec /x Kantibat.msi /qn                    silent uninstall</code></pre>
           "s9r1c3": "La version installée et la plateforme, puis le téléchargement de la mise à jour. Aucune donnée du poste ni des plans.",
           "s9r2c1": "<code>api.kantibat.com</code> — service d'abonnement de l'éditeur",
           "s9r2c2": "Rattachement du poste, licence, état de l'abonnement",
-          "s9r2c3": "Compte, code de poste, licence signée. <strong>À autoriser explicitement</strong> : sans lui, le poste ne peut ni ouvrir de compte, ni se rattacher, ni recevoir sa licence — il ne reste que le parcours hors réseau décrit plus bas.",
+          "s9r2c3": "Compte, code de poste, licence signée. <strong>À autoriser explicitement</strong> : sans lui, le poste ne peut ni ouvrir de compte, ni se rattacher, ni recevoir ou renouveler sa licence — il ne reste que la version gratuite (ouvrir, annoter, dessiner).",
           "s9r3c2": "Seulement si l'utilisateur choisit la connexion Microsoft ou Google",
           "s9r3c3": "L'échange d'authentification, dans une <strong>fenêtre de Kantibat</strong> — et non dans le navigateur du poste. Un filtrage <strong>par application</strong> doit donc autoriser Kantibat lui-même : autoriser le seul navigateur ne suffit pas. Le repli vers le navigateur du système n'a lieu que si le fournisseur refuse la fenêtre embarquée.",
           "s9r4c2": "Liens d'aide et de gestion du compte, ouverts dans le navigateur",
           "s9r4c3": "Une navigation ordinaire.",
-          "s9p3": "Un poste privé de ces accès reste utilisable pour le métré ; il perd la mise à jour automatique et la gestion du compte, et se licencie alors par le parcours hors réseau décrit plus bas.",
+          "s9p3": "Un poste privé de la mise à jour reste utilisable pour le métré et garde la version installée. Privé de <code>api.kantibat.com</code>, il ne reçoit ni ne renouvelle sa licence : sa durée est dite plus bas.",
           "s9encTitre": "Une liste blanche trop courte casse les parcs les plus encadrés",
           "s9encP1": "Les domaines d'identification ci-dessus sont ceux du cas courant. Une entreprise qui <strong>fédère son identité</strong> — ADFS, fournisseur intermédiaire, portail d'authentification maison — traverse en plus des domaines qui lui sont propres, et qu'aucune liste écrite ici ne peut prévoir. Microsoft en emploie par ailleurs plusieurs selon le type de compte et l'étape (<code>login.microsoft.com</code>, <code>login.live.com</code>, domaines de ressources statiques).",
           "s9encP2": "Si votre filtrage est strict, la règle qui tient est donc <strong>par application plutôt que par domaine</strong> : autoriser Kantibat à joindre les domaines d'authentification de votre fournisseur d'identité, comme vous le faites déjà pour un navigateur. Le symptôme d'une liste trop courte est une fenêtre de connexion qui reste blanche ou s'arrête en cours de parcours, sans message — et il ne se distingue pas, vu du poste, d'une panne du produit.",
@@ -1113,7 +1113,7 @@ msiexec /x Kantibat.msi /qn                    silent uninstall</code></pre>
           "s10p2": "Kantibat est conçu pour un poste de travail physique attribué à une personne. Il fonctionne sur bureau virtuel, mais ce n'est pas la configuration sur laquelle il est éprouvé : à valider sur un poste pilote avant d'engager un déploiement.",
           "s10p3": "La désinstallation retire l'application et laisse <code>%APPDATA%\\Kantibat</code> en place, pour qu'une réinstallation ou une mise à jour ne perde aucun métré. Une remise à zéro complète suppose de supprimer ce dossier explicitement.",
           "s11h2": "Sauvegarder les métrés sur un parc",
-          "s11p1": "<strong>Kantibat n'envoie rien nulle part</strong> : il n'existe aucun stockage central des projets, aucune console d'administration, et aucune sauvegarde côté éditeur. C'est la contrepartie assumée d'un logiciel qui travaille hors ligne — et cela veut dire que <strong>la sauvegarde des métrés est une politique de votre parc, pas un réglage du produit</strong>.",
+          "s11p1": "<strong>Kantibat n'envoie vos projets nulle part</strong> : il n'existe aucun stockage central des projets, aucune console d'administration, et aucune sauvegarde côté éditeur. C'est la contrepartie assumée d'un logiciel qui travaille hors ligne — et cela veut dire que <strong>la sauvegarde des métrés est une politique de votre parc, pas un réglage du produit</strong>.",
           "s11p2": "Le produit fournit ce qu'il faut pour que votre politique existante la prenne en charge : une archive datée, produite dans un dossier que vous désignez.",
           "s11h3a": "Deux choses à sauvegarder, et elles ne sont pas au même endroit",
           "labQuoi": "Quoi",
@@ -1147,7 +1147,7 @@ msiexec /x Kantibat.msi /qn                    silent uninstall</code></pre>
           "s12li2": "<strong>Stratégie fermant la lecture du registre.</strong> L'application bascule alors sur un identifiant de repli, moins discriminant : 2 postes clonés portant le même nom d'hôte peuvent le partager.",
           "s12li3": "<strong>Réinstallation de Windows.</strong> L'identifiant machine change ; le poste demande une nouvelle licence, émise avec son nouveau code.",
           "s12p2": "<strong>Le chemin recommandé sur un parc n'exige aucune distribution de fichier de licence</strong> : l'entreprise souscrit un abonnement à plusieurs licences, l'utilisateur ouvre Kantibat et se connecte au compte de l'entreprise — la connexion Microsoft convient — et le poste réclame et installe sa licence tout seul. Il n'y a ni code à collecter, ni fichier à envoyer, ni geste d'administrateur.",
-          "s12p3": "Pour un poste destiné à travailler <strong>sans réseau</strong> — un chantier, un sous-sol, un site isolé —, il faut <strong>une connexion une seule fois</strong>, à la première ouverture, pour rattacher le poste au compte et installer sa licence. Ensuite, plus aucune : la licence est un fichier signé que l'application vérifie sur le poste, et le métré fonctionne entièrement hors ligne.",
+          "s12p3": "Pour un poste destiné à travailler <strong>sans réseau</strong> — un chantier, un sous-sol, un site isolé —, une première connexion rattache le poste au compte et installe sa licence. Cela ne suffit pas pour la suite : <strong>la licence d'un abonnement est valable 14 jours au plus</strong> et se renouvelle en ligne à l'approche du terme, au démarrage comme pendant que l'application tourne, connectée au compte, avec du réseau ; l'essai ne tient pas davantage sans joindre le compte. Sous Windows, fermer la fenêtre laisse l'application ouverte en fond (réglage par défaut) : la licence s'y renouvelle aussi. La licence est un fichier signé que l'application vérifie sur le poste, et le métré se calcule sans réseau jusqu'à son terme. Au-delà, la mesure, le comptage et les exports de quantités se ferment jusqu'à la reconnexion ; ouvrir, annoter et dessiner restent possibles.",
           "s13h2": "Antivirus et EDR",
           "s13p1": "Un comportement légitime de l'application peut attirer l'attention d'une solution de détection, et mérite d'être connu avant le déploiement plutôt que découvert un mardi matin :",
           "s13li1": "L'application démarre un <strong>service local</strong>, à l'écoute sur <code>127.0.0.1</code> uniquement, sur un port tiré au hasard et protégé par un jeton de session. Il ne reçoit aucune connexion venue de l'extérieur du poste.",
@@ -1315,12 +1315,12 @@ msiexec /x Kantibat.msi /qn                    silent uninstall</code></pre>
       s9r1c3: "The installed version and platform, then the update download. No data from the machine or the drawings.",
       s9r2c1: "<code>api.kantibat.com</code> — the publisher's subscription service",
       s9r2c2: "Machine registration, licence, subscription status",
-      s9r2c3: "Account, machine code, signed licence. <strong>Authorise explicitly</strong>: without it, the machine can neither open an account, nor register, nor receive its licence — only the offline path described further down remains.",
+      s9r2c3: "Account, machine code, signed licence. <strong>Authorise explicitly</strong>: without it, the machine can neither open an account, nor register, nor receive or renew its licence — only the free version remains (open, annotate, draw).",
       s9r3c2: "Only if the user chooses Microsoft or Google sign-in",
       s9r3c3: "The authentication exchange, in a <strong>Kantibat window</strong> — not in the machine's browser. Application-level filtering must therefore authorise Kantibat itself: authorising the browser alone is not enough. The fallback to the system browser happens only if the provider refuses the embedded window.",
       s9r4c2: "Help and account-management links, opened in the browser",
       s9r4c3: "Ordinary browsing.",
-      s9p3: "A machine denied these accesses remains usable for the takeoff work; it loses automatic updates and account management, and is then licensed through the offline path described further down.",
+      s9p3: "A machine denied the update servers remains usable for takeoff work and keeps the installed version. Denied <code>api.kantibat.com</code>, it neither receives nor renews its licence: how long that lasts is set out further down.",
       s9encTitre: "An allow-list that's too short breaks the most locked-down fleets",
       s9encP1: "The authentication domains above cover the common case. A company that <strong>federates its identity</strong> — ADFS, an intermediate provider, an in-house authentication portal — crosses additional domains of its own, which no list written here can predict. Microsoft itself uses several more depending on the account type and the step (<code>login.microsoft.com</code>, <code>login.live.com</code>, static-resource domains).",
       s9encP2: "If your filtering is strict, the rule that holds up is therefore <strong>by application rather than by domain</strong>: authorise Kantibat to reach your identity provider's authentication domains, the way you already do for a browser. The symptom of a too-short allow-list is a sign-in window that stays blank or stalls mid-flow, without a message — and from the machine, it's indistinguishable from a product failure.",
@@ -1335,7 +1335,7 @@ msiexec /x Kantibat.msi /qn                    silent uninstall</code></pre>
       s10p3: "Uninstalling removes the application and leaves <code>%APPDATA%\\Kantibat</code> in place, so a reinstall or an update never loses a takeoff. A full reset means deleting that folder explicitly.",
 
       s11h2: "Backing up takeoffs on a fleet",
-      s11p1: "<strong>Kantibat sends nothing anywhere</strong>: there is no central storage of projects, no admin console, and no backup on the publisher's side. That is the accepted trade-off of software that works offline — and it means that <strong>backing up takeoffs is a fleet policy of yours, not a product setting</strong>.",
+      s11p1: "<strong>Kantibat sends your projects nowhere</strong>: there is no central storage of projects, no admin console, and no backup on the publisher's side. That is the accepted trade-off of software that works offline — and it means that <strong>backing up takeoffs is a fleet policy of yours, not a product setting</strong>.",
       s11p2: "The product supplies what your existing policy needs to take it over: a dated archive, produced in a folder you designate.",
       s11h3a: "Two things to back up, and they are not in the same place",
       labQuoi: "What",
@@ -1370,7 +1370,7 @@ msiexec /x Kantibat.msi /qn                    silent uninstall</code></pre>
       s12li2: "<strong>A policy blocking registry reads.</strong> The application then falls back to a less discriminating identifier: 2 cloned machines sharing the same hostname can end up sharing it.",
       s12li3: "<strong>Reinstalling Windows.</strong> The machine identifier changes; the machine requests a new licence, issued with its new code.",
       s12p2: "<strong>The recommended path on a fleet requires no licence-file distribution at all</strong>: the company subscribes to a multi-licence plan, the user opens Kantibat and signs in with the company account — Microsoft sign-in works fine — and the machine requests and installs its licence by itself. There's no code to collect, no file to send, no administrator action to take.",
-      s12p3: "For a machine meant to work <strong>without a network</strong> — a job site, a basement, a remote location — a single connection is needed <strong>once</strong>, on the first launch, to attach the machine to the account and install its licence. After that, none at all: the licence is a signed file the application checks locally, and the takeoff tool works entirely offline.",
+      s12p3: "For a machine meant to work <strong>without a network</strong> — a job site, a basement, a remote location — a first connection attaches the machine to the account and installs its licence. That is not enough for what follows: <strong>a subscription licence is valid for 14 days at most</strong> and is renewed online as the end date approaches, at start-up as well as while the application is running, connected to the account, with a network; the trial lasts no longer without reaching the account. On Windows, closing the window leaves the application running in the background (the default setting): the licence is renewed there too. The licence is a signed file the application checks locally, and takeoff is calculated without a network until that date. Beyond it, measuring, counting and quantity exports close until the machine reconnects; opening, annotating and drawing remain available.",
 
       s13h2: "Antivirus and EDR",
       s13p1: "A legitimate behaviour of the application can draw a detection solution's attention, and is worth knowing about before deployment rather than discovering on a Tuesday morning:",
@@ -1541,12 +1541,12 @@ msiexec /x Kantibat.msi /qn                    silent uninstall</code></pre>
       s9r1c3: "Die installierte Version und Plattform, dann der Download des Updates. Keine Daten vom Rechner oder aus den Plänen.",
       s9r2c1: "<code>api.kantibat.com</code> — Abonnementdienst des Herausgebers",
       s9r2c2: "Anbindung des Rechners, Lizenz, Abonnementstatus",
-      s9r2c3: "Konto, Rechnercode, signierte Lizenz. <strong>Ausdrücklich freizugeben</strong>: Ohne diese Verbindung kann der Rechner weder ein Konto eröffnen, sich anbinden noch seine Lizenz erhalten — es bleibt nur der weiter unten beschriebene Offline-Weg.",
+      s9r2c3: "Konto, Rechnercode, signierte Lizenz. <strong>Ausdrücklich freizugeben</strong>: Ohne diese Verbindung kann der Rechner weder ein Konto eröffnen, sich anbinden noch seine Lizenz erhalten oder erneuern — es bleibt nur die kostenlose Version (Öffnen, Kommentieren, Zeichnen).",
       s9r3c2: "Nur wenn der Benutzer die Microsoft- oder Google-Anmeldung wählt",
       s9r3c3: "Der Authentifizierungsaustausch, in einem <strong>Kantibat-Fenster</strong> — nicht im Browser des Rechners. Eine Filterung <strong>pro Anwendung</strong> muss also Kantibat selbst freigeben: Nur den Browser freizugeben genügt nicht. Der Rückfall auf den System-Browser erfolgt nur, wenn der Anbieter das eingebettete Fenster ablehnt.",
       s9r4c2: "Hilfe- und Kontoverwaltungslinks, im Browser geöffnet",
       s9r4c3: "Gewöhnliches Surfen.",
-      s9p3: "Ein Rechner ohne diese Zugänge bleibt für das Aufmaß nutzbar; er verliert die automatische Aktualisierung und die Kontoverwaltung und wird dann über den weiter unten beschriebenen Offline-Weg lizenziert.",
+      s9p3: "Ein Rechner ohne Zugang zu den Update-Servern bleibt für das Aufmaß nutzbar und behält die installierte Version. Ohne <code>api.kantibat.com</code> erhält und erneuert er keine Lizenz: Wie lange das reicht, steht weiter unten.",
       s9encTitre: "Eine zu kurze Positivliste legt die am strengsten abgeschotteten Flotten lahm",
       s9encP1: "Die oben genannten Identifizierungsdomänen decken den üblichen Fall ab. Ein Unternehmen, das seine <strong>Identität föderiert</strong> — ADFS, ein zwischengeschalteter Anbieter, ein hauseigenes Authentifizierungsportal — durchquert zusätzlich eigene Domänen, die keine hier geschriebene Liste vorhersehen kann. Microsoft selbst setzt je nach Kontotyp und Schritt mehrere weitere ein (<code>login.microsoft.com</code>, <code>login.live.com</code>, Domänen für statische Ressourcen).",
       s9encP2: "Ist Ihre Filterung streng, hält daher die Regel <strong>pro Anwendung statt pro Domäne</strong>: Geben Sie Kantibat frei, die Authentifizierungsdomänen Ihres Identitätsanbieters zu erreichen, wie Sie es für einen Browser bereits tun. Das Symptom einer zu kurzen Positivliste ist ein Anmeldefenster, das leer bleibt oder mitten im Vorgang stehen bleibt, ohne Meldung — und das ist vom Rechner aus nicht von einer Produktstörung zu unterscheiden.",
@@ -1561,7 +1561,7 @@ msiexec /x Kantibat.msi /qn                    silent uninstall</code></pre>
       s10p3: "Die Deinstallation entfernt die Anwendung und belässt <code>%APPDATA%\\Kantibat</code>, damit eine Neuinstallation oder ein Update kein Aufmaß verliert. Ein vollständiges Zurücksetzen erfordert, diesen Ordner ausdrücklich zu löschen.",
 
       s11h2: "Aufmaße auf einer Flotte sichern",
-      s11p1: "<strong>Kantibat sendet nichts an niemanden</strong>: Es gibt keine zentrale Speicherung der Projekte, keine Verwaltungskonsole und keine Sicherung auf Seiten des Herausgebers. Das ist der akzeptierte Gegenpart einer offline arbeitenden Software — und das bedeutet, dass <strong>die Sicherung der Aufmaße eine Richtlinie Ihrer Flotte ist, keine Produkteinstellung</strong>.",
+      s11p1: "<strong>Kantibat sendet Ihre Projekte nirgendwohin</strong>: Es gibt keine zentrale Speicherung der Projekte, keine Verwaltungskonsole und keine Sicherung auf Seiten des Herausgebers. Das ist der akzeptierte Gegenpart einer offline arbeitenden Software — und das bedeutet, dass <strong>die Sicherung der Aufmaße eine Richtlinie Ihrer Flotte ist, keine Produkteinstellung</strong>.",
       s11p2: "Das Produkt liefert, was Ihre bestehende Richtlinie braucht, um sie zu übernehmen: ein datiertes Archiv, erzeugt in einem von Ihnen bestimmten Ordner.",
       s11h3a: "Zwei Dinge zu sichern, und sie liegen nicht am selben Ort",
       labQuoi: "Was",
@@ -1596,7 +1596,7 @@ msiexec /x Kantibat.msi /qn                    silent uninstall</code></pre>
       s12li2: "<strong>Eine Richtlinie, die das Lesen der Registrierung blockiert.</strong> Die Anwendung wechselt dann auf eine weniger unterscheidungskräftige Ersatzkennung: Zwei geklonte Rechner mit demselben Hostnamen können sie sich teilen.",
       s12li3: "<strong>Neuinstallation von Windows.</strong> Die Maschinenkennung ändert sich; der Rechner fordert eine neue Lizenz an, ausgestellt mit seinem neuen Code.",
       s12p2: "<strong>Der empfohlene Weg auf einer Flotte erfordert keinerlei Verteilung von Lizenzdateien</strong>: Das Unternehmen schließt ein Abonnement mit mehreren Lizenzen ab, der Benutzer öffnet Kantibat und meldet sich am Konto des Unternehmens an — die Microsoft-Anmeldung eignet sich dafür —, und der Rechner fordert und installiert seine Lizenz selbständig. Es gibt weder einen zu sammelnden Code noch eine zu sendende Datei noch eine Administratorhandlung.",
-      s12p3: "Für einen Rechner, der <strong>ohne Netzwerk</strong> arbeiten soll — eine Baustelle, ein Keller, ein abgelegener Standort —, ist <strong>eine einzige Verbindung</strong> beim ersten Öffnen nötig, um den Rechner an das Konto anzubinden und seine Lizenz zu installieren. Danach keine mehr: Die Lizenz ist eine signierte Datei, die die Anwendung lokal prüft, und das Aufmaßprogramm funktioniert vollständig offline.",
+      s12p3: "Für einen Rechner, der <strong>ohne Netzwerk</strong> arbeiten soll — eine Baustelle, ein Keller, ein abgelegener Standort —, bindet eine erste Verbindung den Rechner an das Konto an und installiert seine Lizenz. Für die Folgezeit reicht das nicht: <strong>Die Lizenz eines Abonnements ist höchstens 14 Tage gültig</strong> und wird kurz vor Ablauf online erneuert, beim Start ebenso wie während die Anwendung läuft, mit dem Konto verbunden und mit Netzwerk; der Testzeitraum läuft ohne Kontakt zum Konto nicht länger. Unter Windows läuft die Anwendung beim Schließen des Fensters im Hintergrund weiter (Standardeinstellung): Die Lizenz wird auch dort erneuert. Die Lizenz ist eine signierte Datei, die die Anwendung lokal prüft, und das Aufmaß wird bis zum Ablauf ohne Netzwerk berechnet. Danach sind Messen, Zählen und der Mengenexport gesperrt, bis wieder eine Verbindung besteht; Öffnen, Kommentieren und Zeichnen bleiben möglich.",
 
       s13h2: "Antivirus und EDR",
       s13p1: "Eine legitime Verhaltensweise der Anwendung kann die Aufmerksamkeit einer Erkennungslösung wecken und sollte vor der Bereitstellung bekannt sein, statt an einem Dienstagmorgen entdeckt zu werden:",
@@ -1767,12 +1767,12 @@ msiexec /x Kantibat.msi /qn                    silent uninstall</code></pre>
       s9r1c3: "La versión instalada y la plataforma, y luego la descarga de la actualización. Ningún dato del equipo ni de los planos.",
       s9r2c1: "<code>api.kantibat.com</code> — servicio de suscripción del editor",
       s9r2c2: "Vinculación del equipo, licencia, estado de la suscripción",
-      s9r2c3: "Cuenta, código de equipo, licencia firmada. <strong>Debe autorizarse explícitamente</strong>: sin ella, el equipo no puede ni abrir una cuenta, ni vincularse, ni recibir su licencia — solo queda el recorrido sin conexión descrito más abajo.",
+      s9r2c3: "Cuenta, código de equipo, licencia firmada. <strong>Debe autorizarse explícitamente</strong>: sin ella, el equipo no puede abrir una cuenta, ni vincularse, ni recibir o renovar su licencia — solo queda la versión gratuita (abrir, anotar, dibujar).",
       s9r3c2: "Solo si el usuario elige el inicio de sesión de Microsoft o Google",
       s9r3c3: "El intercambio de autenticación, en una <strong>ventana de Kantibat</strong> — no en el navegador del equipo. Un filtrado <strong>por aplicación</strong> debe por tanto autorizar a Kantibat en sí: autorizar solo el navegador no basta. El recurso al navegador del sistema solo ocurre si el proveedor rechaza la ventana incrustada.",
       s9r4c2: "Enlaces de ayuda y gestión de la cuenta, abiertos en el navegador",
       s9r4c3: "Navegación ordinaria.",
-      s9p3: "Un equipo privado de estos accesos sigue siendo utilizable para el cómputo; pierde la actualización automática y la gestión de la cuenta, y se licencia entonces por el recorrido sin conexión descrito más abajo.",
+      s9p3: "Un equipo privado de la actualización sigue siendo utilizable para el cómputo y conserva la versión instalada. Privado de <code>api.kantibat.com</code>, no recibe ni renueva su licencia: su duración se indica más abajo.",
       s9encTitre: "Una lista blanca demasiado corta rompe los parques más restrictivos",
       s9encP1: "Los dominios de identificación anteriores son los del caso habitual. Una empresa que <strong>federa su identidad</strong> — ADFS, un proveedor intermediario, un portal de autenticación propio — atraviesa además dominios que le son propios, y que ninguna lista escrita aquí puede prever. Microsoft mismo emplea varios más según el tipo de cuenta y la etapa (<code>login.microsoft.com</code>, <code>login.live.com</code>, dominios de recursos estáticos).",
       s9encP2: "Si su filtrado es estricto, la regla que se sostiene es por tanto <strong>por aplicación más que por dominio</strong>: autorice a Kantibat a alcanzar los dominios de autenticación de su proveedor de identidad, tal como ya hace para un navegador. El síntoma de una lista blanca demasiado corta es una ventana de inicio de sesión que queda en blanco o se detiene a mitad de camino, sin mensaje — y desde el equipo no se distingue de un fallo del producto.",
@@ -1787,7 +1787,7 @@ msiexec /x Kantibat.msi /qn                    silent uninstall</code></pre>
       s10p3: "La desinstalación retira la aplicación y deja <code>%APPDATA%\\Kantibat</code> en su sitio, para que una reinstalación o una actualización no pierdan ningún cómputo. Un restablecimiento completo supone eliminar esa carpeta explícitamente.",
 
       s11h2: "Respaldar los cómputos en un parque",
-      s11p1: "<strong>Kantibat no envía nada a ningún sitio</strong>: no existe almacenamiento central de proyectos, ni consola de administración, ni copia de seguridad por parte del editor. Es la contrapartida asumida de un software que trabaja sin conexión — y eso significa que <strong>la copia de seguridad de los cómputos es una política de su parque, no un ajuste del producto</strong>.",
+      s11p1: "<strong>Kantibat no envía sus proyectos a ningún sitio</strong>: no existe almacenamiento central de proyectos, ni consola de administración, ni copia de seguridad por parte del editor. Es la contrapartida asumida de un software que trabaja sin conexión — y eso significa que <strong>la copia de seguridad de los cómputos es una política de su parque, no un ajuste del producto</strong>.",
       s11p2: "El producto proporciona lo necesario para que su política existente se haga cargo de ello: un archivo fechado, producido en una carpeta que usted designa.",
       s11h3a: "Dos cosas que respaldar, y no están en el mismo sitio",
       labQuoi: "Qué",
@@ -1822,7 +1822,7 @@ msiexec /x Kantibat.msi /qn                    silent uninstall</code></pre>
       s12li2: "<strong>Una política que bloquea la lectura del registro.</strong> La aplicación pasa entonces a un identificador de reserva, menos discriminante: 2 equipos clonados con el mismo nombre de host pueden compartirlo.",
       s12li3: "<strong>Reinstalación de Windows.</strong> El identificador de máquina cambia; el equipo solicita una nueva licencia, emitida con su nuevo código.",
       s12p2: "<strong>La vía recomendada en un parque no exige ninguna distribución de archivo de licencia</strong>: la empresa suscribe una suscripción de varias licencias, el usuario abre Kantibat y se conecta con la cuenta de la empresa — el inicio de sesión de Microsoft sirve —, y el equipo solicita e instala su licencia por sí solo. No hay código que recopilar, ni archivo que enviar, ni gesto de administrador.",
-      s12p3: "Para un equipo destinado a trabajar <strong>sin red</strong> — una obra, un sótano, un emplazamiento aislado —, hace falta <strong>una sola conexión</strong>, en la primera apertura, para vincular el equipo a la cuenta e instalar su licencia. Después, ninguna más: la licencia es un archivo firmado que la aplicación verifica localmente, y el programa de cómputo funciona íntegramente sin conexión.",
+      s12p3: "Para un equipo destinado a trabajar <strong>sin red</strong> — una obra, un sótano, un emplazamiento aislado —, una primera conexión vincula el equipo a la cuenta e instala su licencia. Eso no basta para lo que sigue: <strong>la licencia de una suscripción vale como máximo 14 días</strong> y se renueva en línea cuando se acerca su vencimiento, tanto al arrancar como mientras la aplicación está en marcha, conectada a la cuenta y con red; la prueba no dura más sin contactar con la cuenta. En Windows, cerrar la ventana deja la aplicación abierta en segundo plano (ajuste por defecto): la licencia también se renueva así. La licencia es un archivo firmado que la aplicación verifica localmente, y la medición se calcula sin red hasta ese vencimiento. Después, medir, contar y exportar cantidades quedan cerrados hasta la reconexión; abrir, anotar y dibujar siguen disponibles.",
 
       s13h2: "Antivirus y EDR",
       s13p1: "Un comportamiento legítimo de la aplicación puede llamar la atención de una solución de detección, y conviene conocerlo antes del despliegue en lugar de descubrirlo un martes por la mañana:",
@@ -1993,12 +1993,12 @@ msiexec /x Kantibat.msi /qn                    silent uninstall</code></pre>
       s9r1c3: "Phiên bản đã cài và nền tảng, sau đó là việc tải bản cập nhật. Không có dữ liệu nào của máy hay của bản vẽ.",
       s9r2c1: "<code>api.kantibat.com</code> — dịch vụ đăng ký của nhà phát hành",
       s9r2c2: "Gắn kết máy, giấy phép, trạng thái đăng ký",
-      s9r2c3: "Tài khoản, mã máy, giấy phép đã ký. <strong>Cần cho phép rõ ràng</strong>: nếu không, máy không thể mở tài khoản, không thể gắn kết, cũng không thể nhận giấy phép — chỉ còn cách duy nhất là quy trình ngoại tuyến mô tả bên dưới.",
+      s9r2c3: "Tài khoản, mã máy, giấy phép đã ký. <strong>Cần cho phép rõ ràng</strong>: nếu không, máy không thể mở tài khoản, không thể gắn kết, cũng không thể nhận hay gia hạn giấy phép — chỉ còn phiên bản miễn phí (mở, ghi chú, vẽ).",
       s9r3c2: "Chỉ khi người dùng chọn đăng nhập bằng Microsoft hoặc Google",
       s9r3c3: "Trao đổi xác thực, diễn ra trong một <strong>cửa sổ của Kantibat</strong> — chứ không phải trong trình duyệt của máy. Do đó việc lọc <strong>theo ứng dụng</strong> phải cho phép chính Kantibat: chỉ cho phép trình duyệt là chưa đủ. Việc quay về dùng trình duyệt hệ thống chỉ xảy ra khi nhà cung cấp từ chối cửa sổ nhúng.",
       s9r4c2: "Liên kết trợ giúp và quản lý tài khoản, mở trong trình duyệt",
       s9r4c3: "Duyệt web thông thường.",
-      s9p3: "Một máy bị chặn các quyền truy cập này vẫn có thể dùng được cho việc đo bóc; nó mất khả năng cập nhật tự động và quản lý tài khoản, và khi đó được cấp phép qua quy trình ngoại tuyến mô tả bên dưới.",
+      s9p3: "Một máy không truy cập được máy chủ cập nhật vẫn dùng được cho việc đo bóc và giữ phiên bản đã cài. Không truy cập được <code>api.kantibat.com</code>, máy không nhận cũng không gia hạn được giấy phép: thời hạn được nêu bên dưới.",
       s9encTitre: "Danh sách cho phép quá ngắn sẽ làm hỏng những hệ thống máy tính bị kiểm soát chặt chẽ nhất",
       s9encP1: "Các miền định danh nêu trên là những miền của trường hợp thông thường. Một công ty <strong>liên kết định danh (federated identity)</strong> — ADFS, một nhà cung cấp trung gian, một cổng xác thực nội bộ — sẽ còn đi qua thêm các miền riêng của mình, mà không danh sách nào viết ở đây có thể lường trước được. Bản thân Microsoft cũng dùng thêm nhiều miền khác tùy loại tài khoản và giai đoạn (<code>login.microsoft.com</code>, <code>login.live.com</code>, các miền tài nguyên tĩnh).",
       s9encP2: "Nếu việc lọc của bạn nghiêm ngặt, quy tắc bền vững do đó là <strong>theo ứng dụng thay vì theo miền</strong>: hãy cho phép Kantibat tiếp cận các miền xác thực của nhà cung cấp định danh của bạn, giống như bạn đã làm với một trình duyệt. Dấu hiệu của một danh sách cho phép quá ngắn là một cửa sổ đăng nhập trống trắng hoặc dừng lại giữa chừng, không có thông báo — và nhìn từ máy trạm, điều này không thể phân biệt được với một lỗi của sản phẩm.",
@@ -2013,7 +2013,7 @@ msiexec /x Kantibat.msi /qn                    silent uninstall</code></pre>
       s10p3: "Việc gỡ cài đặt sẽ gỡ ứng dụng và để lại <code>%APPDATA%\\Kantibat</code>, để một lần cài lại hay cập nhật không làm mất bất kỳ bảng đo bóc nào. Muốn đặt lại hoàn toàn thì phải xóa thư mục đó một cách rõ ràng.",
 
       s11h2: "Sao lưu các bảng đo bóc trên một hệ thống máy tính",
-      s11p1: "<strong>Kantibat không gửi bất cứ thứ gì đi bất cứ đâu</strong>: không có kho lưu trữ dự án tập trung, không có console quản trị, và không có bản sao lưu ở phía nhà phát hành. Đây là sự đánh đổi được chấp nhận của một phần mềm hoạt động ngoại tuyến — và điều đó có nghĩa là <strong>việc sao lưu các bảng đo bóc là chính sách của hệ thống máy tính của bạn, không phải là một tùy chọn của sản phẩm</strong>.",
+      s11p1: "<strong>Kantibat không gửi dự án của bạn đi bất cứ đâu</strong>: không có kho lưu trữ dự án tập trung, không có console quản trị, và không có bản sao lưu ở phía nhà phát hành. Đây là sự đánh đổi được chấp nhận của một phần mềm hoạt động ngoại tuyến — và điều đó có nghĩa là <strong>việc sao lưu các bảng đo bóc là chính sách của hệ thống máy tính của bạn, không phải là một tùy chọn của sản phẩm</strong>.",
       s11p2: "Sản phẩm cung cấp những gì cần thiết để chính sách hiện có của bạn tiếp quản việc đó: một bản lưu trữ có ghi ngày, được tạo trong một thư mục do bạn chỉ định.",
       s11h3a: "Hai thứ cần sao lưu, và chúng không nằm ở cùng một nơi",
       labQuoi: "Cái gì",
@@ -2048,7 +2048,7 @@ msiexec /x Kantibat.msi /qn                    silent uninstall</code></pre>
       s12li2: "<strong>Chính sách chặn việc đọc registry.</strong> Khi đó ứng dụng sẽ chuyển sang dùng một mã định danh dự phòng, ít đặc trưng hơn: hai máy được nhân bản (clone) cùng tên máy chủ có thể dùng chung mã đó.",
       s12li3: "<strong>Cài lại Windows.</strong> Mã định danh máy thay đổi; máy sẽ yêu cầu một giấy phép mới, được cấp với mã mới của nó.",
       s12p2: "<strong>Cách được khuyến nghị trên một hệ thống máy tính không đòi hỏi phải phân phối bất kỳ tệp giấy phép nào</strong>: doanh nghiệp đăng ký gói thuê bao nhiều giấy phép, người dùng mở Kantibat và đăng nhập bằng tài khoản của doanh nghiệp — đăng nhập Microsoft là phù hợp —, và máy sẽ tự yêu cầu và cài đặt giấy phép của mình. Không cần thu thập mã, không cần gửi tệp, không cần thao tác của quản trị viên.",
-      s12p3: "Đối với một máy được dùng để làm việc <strong>không có mạng</strong> — công trường, tầng hầm, địa điểm hẻo lánh — cần <strong>kết nối một lần duy nhất</strong>, ở lần mở đầu tiên, để gắn máy vào tài khoản và cài đặt giấy phép của nó. Sau đó không cần thêm lần nào nữa: giấy phép là một tệp đã ký mà ứng dụng kiểm tra ngay trên máy, và công cụ đo bóc hoạt động hoàn toàn ngoại tuyến.",
+      s12p3: "Đối với một máy được dùng để làm việc <strong>không có mạng</strong> — công trường, tầng hầm, địa điểm hẻo lánh — một lần kết nối đầu tiên gắn máy vào tài khoản và cài đặt giấy phép. Như vậy chưa đủ cho về sau: <strong>giấy phép của gói thuê bao có hiệu lực tối đa 14 ngày</strong> và được gia hạn trực tuyến khi gần đến hạn, lúc khởi động cũng như trong khi ứng dụng đang chạy, đã kết nối với tài khoản và có mạng; bản dùng thử cũng không kéo dài hơn nếu không liên lạc được với tài khoản. Trên Windows, đóng cửa sổ vẫn để ứng dụng chạy nền (thiết lập mặc định): giấy phép vẫn được gia hạn khi đó. Giấy phép là một tệp đã ký mà ứng dụng kiểm tra ngay trên máy, và việc bóc tách được tính không cần mạng cho đến hạn đó. Quá hạn, đo, đếm và xuất khối lượng bị khóa cho đến khi kết nối lại; mở, ghi chú và vẽ vẫn dùng được.",
 
       s13h2: "Chống virus và EDR",
       s13p1: "Một hành vi hợp lệ của ứng dụng có thể thu hút sự chú ý của một giải pháp phát hiện, và nên được biết trước khi triển khai thay vì phát hiện ra vào một sáng thứ Ba nào đó:",
@@ -2219,12 +2219,12 @@ msiexec /x Kantibat.msi /qn                    silent uninstall</code></pre>
       s9r1c3: "已安装的版本号与平台信息，随后是更新文件的下载。不包含本机数据，也不包含图纸内容。",
       s9r2c1: "<code>api.kantibat.com</code> — 发行方的订阅服务",
       s9r2c2: "机器注册、许可证、订阅状态相关操作",
-      s9r2c3: "账户信息、机器代码、已签名的许可证。<strong>必须明确放行</strong>：若未放行，机器既无法开设账户，也无法完成注册，更无法接收许可证——此时只剩下下文所述的离线流程可用。",
+      s9r2c3: "账户信息、机器代码、已签名的许可证。<strong>必须明确放行</strong>：若未放行，机器既无法开设账户，也无法完成注册，更无法接收或续期许可证——此时只剩免费版本可用（打开、批注、绘图）。",
       s9r3c2: "仅当用户选择使用 Microsoft 或 Google 登录时",
       s9r3c3: "身份验证的交互过程发生在<strong>Kantibat 自身的窗口中</strong>——而非本机的浏览器中。因此，<strong>按应用程序</strong>进行的过滤必须放行 Kantibat 本身：仅放行浏览器是不够的。只有当身份提供商拒绝嵌入式窗口时，才会回退到使用系统浏览器。",
       s9r4c2: "帮助与账户管理相关链接，在浏览器中打开",
       s9r4c3: "普通的网页浏览行为。",
-      s9p3: "被禁止访问这些地址的机器仍可正常用于工程量计算；但会失去自动更新与账户管理功能，此后将通过下文所述的离线流程进行许可授权。",
+      s9p3: "无法访问更新服务器的机器仍可用于工程量计算，并保留已安装的版本。无法访问 <code>api.kantibat.com</code> 时，机器既收不到也无法续期许可证：可用期限见下文。",
       s9encTitre: "白名单设置过短会导致管控最严格的设备群出现故障",
       s9encP1: "以上身份验证域名覆盖的是常见情形。若企业<strong>采用联合身份认证</strong>——例如 ADFS、某个中间身份提供商，或自建的内部身份验证门户——则还会额外访问其自有的域名，而这些域名是本文中任何清单都无法预先列举的。事实上，Microsoft 自身也会根据账户类型和验证阶段的不同，使用更多域名（<code>login.microsoft.com</code>、<code>login.live.com</code>，以及若干静态资源域名）。",
       s9encP2: "如果您的过滤策略较为严格，能够长期有效的规则是<strong>按应用程序放行，而非按域名放行</strong>：像您已经为浏览器所做的那样，放行 Kantibat 访问您身份提供商的验证域名。白名单过短的典型症状是：登录窗口始终空白，或在验证过程中卡住，且没有任何错误提示——从机器端来看，这与产品本身出现故障几乎无法区分。",
@@ -2239,7 +2239,7 @@ msiexec /x Kantibat.msi /qn                    silent uninstall</code></pre>
       s10p3: "卸载操作会移除应用程序本身，但会保留 <code>%APPDATA%\\Kantibat</code>，以确保重新安装或更新不会丢失任何工程量数据。如需彻底重置，则需要显式删除该文件夹。",
 
       s11h2: "在设备群上备份工程量数据",
-      s11p1: "<strong>Kantibat 不会向任何地方发送任何数据</strong>：不存在集中式项目存储，没有管理控制台，发行方一侧也不进行任何备份。这是离线工作软件所接受的取舍——这也意味着<strong>工程量数据的备份是您所在设备群的策略事务，而非产品本身的设置项</strong>。",
+      s11p1: "<strong>Kantibat 不会把您的项目发送到任何地方</strong>：不存在集中式项目存储，没有管理控制台，发行方一侧也不进行任何备份。这是离线工作软件所接受的取舍——这也意味着<strong>工程量数据的备份是您所在设备群的策略事务，而非产品本身的设置项</strong>。",
       s11p2: "本产品提供的能力，正是让您现有的备份策略能够接管这项工作：在您指定的文件夹中，生成一个带日期标记的归档文件。",
       s11h3a: "需要备份的是两类内容，且它们并不在同一个位置",
       labQuoi: "内容",
@@ -2274,7 +2274,7 @@ msiexec /x Kantibat.msi /qn                    silent uninstall</code></pre>
       s12li2: "<strong>阻止读取注册表的策略。</strong>此时应用程序会退回使用区分度较低的备用标识符：两台主机名相同的克隆机器，可能因此共用同一个标识符。",
       s12li3: "<strong>重新安装 Windows。</strong>机器标识符会随之改变；该机器需要重新申请一份新许可证，并使用其新代码进行签发。",
       s12p2: "<strong>在设备群上推荐采用的方式完全不需要分发任何许可证文件</strong>：企业订阅一份支持多许可证的方案，用户打开 Kantibat 并使用企业账户登录——使用 Microsoft 账户登录即可——机器随后会自动申请并安装自己的许可证。全程无需收集任何代码，无需发送任何文件，也无需管理员进行任何操作。",
-      s12p3: "对于需要<strong>在无网络环境</strong>下工作的机器——例如工地现场、地下室或偏远地点——只需在<strong>首次开机时进行一次连接</strong>，将该机器与账户关联并安装其许可证即可。此后无需再进行任何联网操作：许可证是一份经过签名的文件，应用程序会在本机进行校验，工程量计算工具可以完全离线运行。",
+      s12p3: "对于需要<strong>在无网络环境</strong>下工作的机器——例如工地现场、地下室或偏远地点——首次联网会将该机器与账户关联并安装其许可证。但这对之后并不够：<strong>订阅许可证的有效期最长为 14 天</strong>，需联网续期（临近到期时续期：启动应用程序时，以及应用程序运行期间，均需已连接账户且有网络）；试用期在无法联系账户时也不会超过这一期限。在 Windows 上，关闭窗口后应用程序仍在后台运行（默认设置）：许可证在此状态下同样会续期。许可证是一份经过签名的文件，应用程序在本机校验，到期之前算量无需网络。超过期限后，测量、计数和工程量导出将关闭，直至重新联网；打开、批注和绘图仍可使用。",
 
       s13h2: "防病毒软件与 EDR",
       s13p1: "该应用程序有一种正当行为可能会引起检测方案的注意，最好在部署之前就了解清楚，而不是等到某个周二早上才意外发现：",
@@ -2445,12 +2445,12 @@ msiexec /x Kantibat.msi /qn                    silent uninstall</code></pre>
       s9r1c3: "설치된 버전과 플랫폼 정보, 그 후 업데이트 파일 다운로드. PC나 도면의 데이터는 전송되지 않음.",
       s9r2c1: "<code>api.kantibat.com</code> — 배포사의 구독 서비스",
       s9r2c2: "PC 연결, 라이선스, 구독 상태 관련",
-      s9r2c3: "계정, PC 코드, 서명된 라이선스. <strong>명시적으로 허용해야 합니다</strong>: 이것 없이는 PC가 계정을 개설할 수도, 연결할 수도, 라이선스를 받을 수도 없습니다 — 아래 설명된 오프라인 경로만 남게 됩니다.",
+      s9r2c3: "계정, PC 코드, 서명된 라이선스. <strong>명시적으로 허용해야 합니다</strong>: 이것 없이는 PC가 계정을 개설할 수도, 연결할 수도, 라이선스를 받거나 갱신할 수도 없습니다 — 무료 버전(열기, 주석, 그리기)만 남습니다.",
       s9r3c2: "사용자가 Microsoft 또는 Google 로그인을 선택한 경우에만",
       s9r3c3: "인증 교환은 PC의 브라우저가 아니라 <strong>Kantibat 자체 창</strong>에서 이루어집니다. 따라서 <strong>애플리케이션 단위</strong> 필터링에서는 Kantibat 자체를 허용해야 합니다: 브라우저만 허용하는 것으로는 충분하지 않습니다. 제공업체가 임베디드 창을 거부하는 경우에만 시스템 브라우저로 대체됩니다.",
       s9r4c2: "도움말 및 계정 관리 링크, 브라우저에서 열림",
       s9r4c3: "일반적인 웹 탐색.",
-      s9p3: "이런 접근 권한이 차단된 PC도 물량 산출 작업에는 계속 사용할 수 있습니다; 다만 자동 업데이트와 계정 관리 기능을 잃게 되며, 아래 설명된 오프라인 경로를 통해 라이선스를 받게 됩니다.",
+      s9p3: "업데이트 서버에 접근할 수 없는 PC도 물량 산출에는 계속 사용할 수 있으며 설치된 버전을 유지합니다. <code>api.kantibat.com</code>에 접근할 수 없으면 라이선스를 받거나 갱신하지 못합니다: 그 기간은 아래에 설명되어 있습니다.",
       s9encTitre: "허용 목록이 너무 짧으면 가장 엄격하게 통제된 장비군에서 오히려 문제가 발생합니다",
       s9encP1: "위의 인증 도메인은 일반적인 경우를 다룬 것입니다. <strong>자체 통합 인증(federated identity)</strong>을 사용하는 기업 — ADFS, 중개 제공업체, 자체 인증 포털 등 — 은 여기 나열된 어떤 목록으로도 예측할 수 없는 고유한 도메인을 추가로 거치게 됩니다. Microsoft 자체도 계정 유형과 인증 단계에 따라 여러 다른 도메인을 사용합니다(<code>login.microsoft.com</code>, <code>login.live.com</code>, 정적 리소스 도메인 등).",
       s9encP2: "필터링이 엄격하다면, 유지 가능한 규칙은 <strong>도메인이 아니라 애플리케이션 단위</strong>입니다: 브라우저에 대해 이미 하고 계신 것처럼, Kantibat이 귀사의 ID 제공업체 인증 도메인에 접근하도록 허용하세요. 허용 목록이 너무 짧을 때 나타나는 증상은 로그인 창이 빈 상태로 남거나 진행 중에 멈추는 것이며, 아무런 메시지도 나타나지 않습니다 — PC 입장에서는 이것이 제품 자체의 장애와 구별되지 않습니다.",
@@ -2465,7 +2465,7 @@ msiexec /x Kantibat.msi /qn                    silent uninstall</code></pre>
       s10p3: "제거 작업은 애플리케이션만 삭제하고 <code>%APPDATA%\\Kantibat</code>은 그대로 남겨두어, 재설치나 업데이트로 물량 산출 데이터가 손실되지 않도록 합니다. 완전한 초기화를 원한다면 이 폴더를 명시적으로 삭제해야 합니다.",
 
       s11h2: "장비군에서 물량 산출 데이터 백업하기",
-      s11p1: "<strong>Kantibat은 어디로도 아무것도 전송하지 않습니다</strong>: 프로젝트를 중앙에 저장하는 시스템도, 관리 콘솔도, 배포사 측의 백업도 존재하지 않습니다. 이는 오프라인으로 작동하는 소프트웨어가 감수하는 대가이며 — 즉 <strong>물량 산출 데이터의 백업은 제품 설정이 아니라 여러분의 장비군 정책에 속한다는 뜻</strong>입니다.",
+      s11p1: "<strong>Kantibat은 프로젝트를 어디로도 전송하지 않습니다</strong>: 프로젝트를 중앙에 저장하는 시스템도, 관리 콘솔도, 배포사 측의 백업도 존재하지 않습니다. 이는 오프라인으로 작동하는 소프트웨어가 감수하는 대가이며 — 즉 <strong>물량 산출 데이터의 백업은 제품 설정이 아니라 여러분의 장비군 정책에 속한다는 뜻</strong>입니다.",
       s11p2: "제품은 기존 백업 정책이 이를 처리할 수 있도록 필요한 것을 제공합니다: 지정한 폴더에 날짜가 표시된 아카이브를 생성합니다.",
       s11h3a: "백업해야 할 두 가지, 그리고 그것들은 같은 곳에 있지 않습니다",
       labQuoi: "무엇을",
@@ -2500,7 +2500,7 @@ msiexec /x Kantibat.msi /qn                    silent uninstall</code></pre>
       s12li2: "<strong>레지스트리 읽기를 차단하는 정책.</strong> 이 경우 애플리케이션은 식별력이 낮은 대체 식별자로 전환합니다: 동일한 호스트 이름을 가진 두 복제 PC가 이를 공유하게 될 수 있습니다.",
       s12li3: "<strong>Windows 재설치.</strong> 머신 식별자가 변경됩니다; 해당 PC는 새 코드로 발급되는 새 라이선스를 요청합니다.",
       s12p2: "<strong>장비군에서 권장되는 방법은 라이선스 파일 배포가 전혀 필요하지 않습니다</strong>: 회사가 다중 라이선스 구독을 신청하고, 사용자가 Kantibat을 열어 회사 계정으로 로그인하면 — Microsoft 로그인이면 충분합니다 — PC가 스스로 라이선스를 요청하고 설치합니다. 수집할 코드도, 보낼 파일도, 관리자가 해야 할 조작도 전혀 없습니다.",
-      s12p3: "<strong>네트워크 없이</strong> 작업해야 하는 PC — 공사 현장, 지하실, 외딴 장소 등 — 의 경우, 처음 실행할 때 PC를 계정에 연결하고 라이선스를 설치하기 위해 <strong>단 한 번의 연결</strong>만 필요합니다. 그 이후로는 전혀 필요 없습니다: 라이선스는 애플리케이션이 로컬에서 검증하는 서명된 파일이며, 물량 산출 도구는 완전히 오프라인으로 작동합니다.",
+      s12p3: "<strong>네트워크 없이</strong> 작업해야 하는 PC — 공사 현장, 지하실, 외딴 장소 등 — 의 경우, 첫 연결에서 PC를 계정에 연결하고 라이선스를 설치합니다. 하지만 이것만으로 계속 쓸 수 있는 것은 아닙니다: <strong>구독 라이선스의 유효 기간은 최대 14일</strong>이며 온라인으로 갱신됩니다(만료가 가까워지면 애플리케이션을 시작할 때와 실행 중일 때, 계정에 연결되어 있고 네트워크가 있는 상태에서 갱신됩니다). 체험판도 계정에 연결하지 못한 채로는 그보다 오래 가지 않습니다. Windows에서는 창을 닫아도 애플리케이션이 백그라운드에서 계속 실행됩니다(기본 설정): 이 상태에서도 라이선스가 갱신됩니다. 라이선스는 애플리케이션이 로컬에서 검증하는 서명된 파일이며, 만료일까지 물량 산출은 네트워크 없이 계산됩니다. 그 이후에는 다시 연결할 때까지 측정, 개수 세기, 수량 내보내기가 닫힙니다. 열기, 주석, 그리기는 계속 사용할 수 있습니다.",
 
       s13h2: "백신 및 EDR",
       s13p1: "애플리케이션의 정상적인 동작 하나가 탐지 솔루션의 주의를 끌 수 있으며, 화요일 아침에 갑자기 발견하기보다는 배포 전에 미리 알아두는 편이 좋습니다:",
@@ -2671,12 +2671,12 @@ msiexec /x Kantibat.msi /qn                    silent uninstall</code></pre>
       s9r1c3: "الإصدار المثبَّت والمنصة، ثم تنزيل التحديث. لا بيانات من الجهاز ولا من المخططات.",
       s9r2c1: "<code>api.kantibat.com</code> — خدمة الاشتراك الخاصة بالناشر",
       s9r2c2: "ربط الجهاز، الترخيص، حالة الاشتراك",
-      s9r2c3: "الحساب، رمز الجهاز، الترخيص الموقَّع. <strong>يجب السماح به صراحةً</strong>: فبدونه، لا يستطيع الجهاز فتح حساب، ولا الارتباط، ولا استلام ترخيصه — ولا يبقى سوى المسار غير المتصل الموضَّح أدناه.",
+      s9r2c3: "الحساب، رمز الجهاز، الترخيص الموقَّع. <strong>يجب السماح به صراحةً</strong>: فبدونه لا يستطيع الجهاز فتح حساب ولا الارتباط ولا استلام ترخيصه أو تجديده — ولا يبقى سوى النسخة المجانية (الفتح والتعليق والرسم).",
       s9r3c2: "فقط إذا اختار المستخدم تسجيل الدخول عبر Microsoft أو Google",
       s9r3c3: "يجري تبادل المصادقة ضمن <strong>نافذة تابعة لـ Kantibat</strong> — وليس في متصفح الجهاز. لذا يجب أن تسمح التصفية <strong>على مستوى التطبيق</strong> بـ Kantibat نفسه: لا يكفي السماح بالمتصفح وحده. لا يحدث الرجوع إلى متصفح النظام إلا إذا رفض المزوّد النافذة المُضمَّنة.",
       s9r4c2: "روابط المساعدة وإدارة الحساب، تُفتح في المتصفح",
       s9r4c3: "تصفح اعتيادي.",
-      s9p3: "يبقى الجهاز المحروم من هذه الوصلات قابلًا للاستخدام في كشف الكميات؛ لكنه يفقد التحديث التلقائي وإدارة الحساب، ويُرخَّص عندئذ عبر المسار غير المتصل الموضَّح أدناه.",
+      s9p3: "الجهاز المحروم من خوادم التحديث يبقى قابلًا للاستخدام في كشف الكميات ويحتفظ بالإصدار المثبَّت. أما المحروم من <code>api.kantibat.com</code> فلا يستلم ترخيصه ولا يجدده: ومدة ذلك مبيَّنة أدناه.",
       s9encTitre: "قائمة سماح قصيرة جدًا تُعطِّل الأساطيل الأكثر تشددًا في التحكم",
       s9encP1: "نطاقات المصادقة المذكورة أعلاه تغطي الحالة المعتادة. أما الشركة التي <strong>توحّد هويتها اتحاديًا (federated identity)</strong> — عبر ADFS، أو مزوّد وسيط، أو بوابة مصادقة داخلية خاصة بها — فتمر إضافةً إلى ذلك عبر نطاقات خاصة بها، لا يمكن لأي قائمة مكتوبة هنا توقّعها. وتستخدم Microsoft نفسها عدة نطاقات أخرى حسب نوع الحساب والمرحلة (<code>login.microsoft.com</code>، <code>login.live.com</code>، نطاقات الموارد الثابتة).",
       s9encP2: "إذا كانت التصفية لديكم صارمة، فإن القاعدة التي تصمد هي إذًا <strong>على مستوى التطبيق وليس على مستوى النطاق</strong>: اسمحوا لـ Kantibat بالوصول إلى نطاقات المصادقة الخاصة بمزوّد الهوية لديكم، كما تفعلون فعلًا مع المتصفح. عَرَض قائمة السماح القصيرة جدًا هو نافذة تسجيل دخول تبقى فارغة أو تتوقف في منتصف العملية، دون أي رسالة — ولا يمكن تمييز ذلك من الجهاز عن عطل في المنتج نفسه.",
@@ -2691,7 +2691,7 @@ msiexec /x Kantibat.msi /qn                    silent uninstall</code></pre>
       s10p3: "يزيل إلغاء التثبيت التطبيق ويُبقي <code>%APPDATA%\\Kantibat</code> في مكانه، حتى لا تؤدي إعادة التثبيت أو التحديث إلى فقدان أي كشف كميات. أما إعادة الضبط الكاملة فتتطلب حذف هذا المجلد صراحةً.",
 
       s11h2: "نسخ كشوف الكميات احتياطيًا على أسطول أجهزة",
-      s11p1: "<strong>لا يرسل Kantibat أي شيء إلى أي مكان</strong>: لا يوجد تخزين مركزي للمشاريع، ولا وحدة تحكم إدارية، ولا نسخ احتياطي من جهة الناشر. هذا هو الثمن المقبول لبرنامج يعمل دون اتصال بالإنترنت — وهذا يعني أن <strong>النسخ الاحتياطي لكشوف الكميات هو سياسة تخص أسطولكم، وليس إعدادًا في المنتج نفسه</strong>.",
+      s11p1: "<strong>لا يرسل Kantibat مشاريعكم إلى أي مكان</strong>: لا يوجد تخزين مركزي للمشاريع، ولا وحدة تحكم إدارية، ولا نسخ احتياطي من جهة الناشر. هذا هو الثمن المقبول لبرنامج يعمل دون اتصال بالإنترنت — وهذا يعني أن <strong>النسخ الاحتياطي لكشوف الكميات هو سياسة تخص أسطولكم، وليس إعدادًا في المنتج نفسه</strong>.",
       s11p2: "يوفر المنتج ما يلزم لتتولى سياستكم الحالية هذه المهمة: أرشيف مؤرَّخ، يُنشَأ في مجلد تحددونه.",
       s11h3a: "شيئان ينبغي نسخهما احتياطيًا، وهما ليسا في المكان نفسه",
       labQuoi: "ماذا",
@@ -2726,7 +2726,7 @@ msiexec /x Kantibat.msi /qn                    silent uninstall</code></pre>
       s12li2: "<strong>سياسة تمنع قراءة سجل النظام (registry).</strong> عندئذ يتحول التطبيق إلى معرّف احتياطي أقل تمييزًا: قد يشترك جهازان مستنسَخان يحملان الاسم المضيف نفسه في هذا المعرّف.",
       s12li3: "<strong>إعادة تثبيت Windows.</strong> يتغير معرّف الجهاز؛ فيطلب الجهاز ترخيصًا جديدًا، يُصدَر برمزه الجديد.",
       s12p2: "<strong>الطريقة الموصى بها على أسطول الأجهزة لا تتطلب أي توزيع لملفات ترخيص</strong>: تشترك الشركة في خطة متعددة التراخيص، ويفتح المستخدم Kantibat ويسجّل الدخول بحساب الشركة — يكفي تسجيل الدخول عبر Microsoft —، فيطلب الجهاز ترخيصه ويثبّته بنفسه. لا رمز يجب جمعه، ولا ملف يجب إرساله، ولا تدخّل من مسؤول النظام.",
-      s12p3: "بالنسبة لجهاز مخصَّص للعمل <strong>دون شبكة</strong> — موقع بناء، قبو، موقع معزول — يلزم <strong>اتصال واحد فقط</strong>، عند أول تشغيل، لربط الجهاز بالحساب وتثبيت ترخيصه. بعد ذلك، لا حاجة لأي اتصال آخر: الترخيص ملف موقَّع يتحقق منه التطبيق محليًا، وتعمل أداة كشف الكميات بشكل كامل دون اتصال بالإنترنت.",
+      s12p3: "بالنسبة لجهاز مخصَّص للعمل <strong>دون شبكة</strong> — موقع بناء، قبو، موقع معزول — يربط اتصالٌ أول الجهازَ بالحساب ويثبّت ترخيصه. لكن ذلك لا يكفي لما بعده: <strong>ترخيص الاشتراك صالح لمدة 14 يومًا على الأكثر</strong> ويُجدَّد عبر الإنترنت قرب انتهاء المدة، عند بدء التشغيل وكذلك أثناء عمل التطبيق، وهو متصل بالحساب ومع وجود شبكة؛ والفترة التجريبية لا تدوم أطول من ذلك دون الاتصال بالحساب. في Windows، يُبقي إغلاقُ النافذة التطبيقَ يعمل في الخلفية (الإعداد الافتراضي): ويُجدَّد الترخيص في هذه الحالة أيضًا. الترخيص ملف موقَّع يتحقق منه التطبيق محليًا، ويُحسب حصر الكميات دون شبكة حتى ذلك التاريخ. بعده يُغلق القياس والعدّ وتصدير الكميات حتى إعادة الاتصال؛ ويبقى فتح المخططات والتعليق عليها والرسم متاحًا.",
 
       s13h2: "مضاد الفيروسات وحلول EDR",
       s13p1: "قد يلفت سلوك مشروع واحد للتطبيق انتباه حل من حلول الكشف، ومن الأفضل معرفته قبل النشر بدلًا من اكتشافه فجأة صباح أحد الأيام:",

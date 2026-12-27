@@ -41,7 +41,7 @@
       "@id": "https://kantibat.com/logiciel-metre-hors-ligne/#article",
       "url": "https://kantibat.com/logiciel-metre-hors-ligne/",
       "headline": "Logiciel de métré hors ligne : ce qui reste sur le poste",
-      "description": "Ce qui fonctionne hors ligne dans Kantibat, ce qui reste sur le poste de travail et ce qui demande une connexion : le premier geste de métré, les mises à jour, connexion par un fournisseur d'identité.",
+      "description": "Ce qui fonctionne hors ligne dans Kantibat, ce qui reste sur le poste de travail et ce qui demande une connexion : le premier geste de métré, le renouvellement de la licence, les mises à jour, connexion par un fournisseur d'identité.",
       "inLanguage": "fr-FR",
       "isPartOf": {
         "@id": "https://kantibat.com/#site"
@@ -55,7 +55,7 @@
       "about": {
         "@id": "https://kantibat.com/#logiciel"
       },
-      "dateModified": "2026-11-30",
+      "dateModified": "2026-12-25",
       "articleSection": [
         "Ce qui reste sur le poste",
         "Ce qui demande une connexion",
@@ -566,11 +566,11 @@
     <p class="surtitre">Page de fond</p>
     <h1>Logiciel de métré hors ligne : ce qui reste sur le poste</h1>
     <p class="chapo">
-      Kantibat est une application locale de métré sur plans PDF, DXF et DWG : le métré fonctionne
-      hors ligne, et les plans ne quittent pas le poste de travail. Ouvrir et annoter un plan ne demande
-      ni compte ni connexion ; mesurer et compter demandent un compte, ouvert au premier de ces gestes,
-      avec une connexion, une seule fois, pour rattacher le poste au compte et installer sa licence.
-      Ensuite, la licence est un fichier signé que l'application vérifie sur le poste.
+      Kantibat est une application locale de métré sur plans PDF, DXF et DWG : le métré se calcule
+      sur le poste, hors ligne, et les plans ne quittent pas le poste de travail. Ouvrir et annoter un
+      plan ne demande ni compte ni connexion ; mesurer et compter demandent un compte, ouvert au premier
+      de ces gestes, avec une connexion. La licence est un fichier signé que l'application vérifie sur
+      le poste ; elle est courte — 14 jours au plus pour un abonnement — et se renouvelle en ligne.
     </p>
     <p class="autre-langue"><a href="/en/offline-takeoff-software/" hreflang="en" lang="en">Read in English</a></p>
   </div>
@@ -605,8 +605,13 @@
         <dt>Le premier geste de métré</dt>
         <dd>Mesurer, caler l'échelle, compter les symboles et exporter le quantitatif demandent un compte,
           ouvert au premier de ces gestes. Rattacher le poste au compte et installer sa licence passe par le
-          service d'abonnement de l'éditeur (<code>api.kantibat.com</code>) : c'est la connexion, une seule
-          fois.</dd>
+          service d'abonnement de l'éditeur (<code>api.kantibat.com</code>) : il faut une connexion.</dd>
+        <dt>Le renouvellement de la licence</dt>
+        <dd>La licence d'un abonnement est valable 14 jours au plus. Une neuve est demandée à
+          <code>api.kantibat.com</code> à l'approche du terme, au démarrage comme pendant que
+          l'application tourne, connectée à votre compte, avec du réseau, sans geste de votre part. Sous
+          Windows, fermer la fenêtre la laisse ouverte en fond (réglage par défaut) : la licence s'y
+          renouvelle aussi. L'essai, lui, ne tient pas plus de 14 jours sans joindre le compte.</dd>
         <dt>La mise à jour</dt>
         <dd>Sous Windows, la recherche d'une mise à jour contacte <code>update.electronjs.org</code> au
           démarrage, puis toutes les 4 heures : elle transmet la version installée et la plateforme, aucune
@@ -622,12 +627,15 @@
     <section class="bloc" id="sans-reseau">
       <h2>Travailler sans réseau</h2>
       <p>
-        Pour un poste destiné à travailler sans réseau — un chantier, un sous-sol, un site isolé —, il faut
-        une connexion une seule fois, pour rattacher le poste au compte et installer sa licence. Ensuite, plus aucune : la licence est un
-        fichier signé que l'application vérifie sur le poste, et le métré fonctionne entièrement hors
-        ligne. Un poste privé des accès ci-dessus reste utilisable pour le métré ; il perd la mise à jour
-        automatique et la gestion du compte. Les cas particuliers — postes clonés, images maîtres,
-        licences sur un parc — sont décrits sur la page de déploiement.
+        Pour un poste destiné à travailler sans réseau — un chantier, un sous-sol, un site isolé —, une
+        première connexion rattache le poste au compte et installe sa licence. Ensuite le métré se calcule
+        sans réseau, mais pas indéfiniment : la licence d'un abonnement est valable 14 jours au plus et se
+        renouvelle en ligne, et l'essai ne tient pas davantage sans joindre le compte. Passé ce terme sans
+        réseau, la mesure, le comptage et les exports de quantités se ferment jusqu'à la reconnexion ;
+        ouvrir, annoter et dessiner restent possibles, et vos projets restent sur le poste. Un poste qui
+        ne peut jamais joindre <code>api.kantibat.com</code> ne reçoit donc pas de licence. Les cas
+        particuliers — postes clonés, images maîtres, licences sur un parc — sont décrits sur la page de
+        déploiement.
       </p>
     </section>
 
@@ -636,6 +644,8 @@
       <ul>
         <li><strong>Sans compte, pour tout.</strong> Seule la consultation est libre : mesurer, compter et
           exporter le quantitatif demandent un compte, puis une licence après 60 jours d'essai.</li>
+        <li><strong>Sans jamais se reconnecter.</strong> La licence est courte : un poste doit retrouver le
+          réseau pour la renouveler.</li>
         <li><strong>Sans mise à jour.</strong> Une mise à jour automatique suppose le réseau ; sans lui, le
           poste garde la version installée.</li>
         <li><strong>Une IA branchée par l'utilisateur.</strong> Kantibat n'embarque aucune
@@ -655,10 +665,10 @@
 
       <h3>Kantibat fonctionne-t-il sans connexion Internet ?</h3>
       <p>
-        Le métré fonctionne hors ligne, et ouvrir ou annoter un plan ne demande aucune connexion. Mesurer et
-        compter demandent un compte, ouvert au premier de ces gestes, avec une connexion, une seule fois,
-        pour rattacher le poste au compte et installer sa licence ; la mise à jour automatique, elle, suit
-        le réseau.
+        Le métré se calcule hors ligne, et ouvrir ou annoter un plan ne demande aucune connexion. Mesurer
+        et compter demandent un compte, ouvert au premier de ces gestes, avec une connexion ; la licence,
+        valable 14 jours au plus pour un abonnement, se renouvelle ensuite en ligne. La mise à jour
+        automatique, elle, suit le réseau.
       </p>
 
       <h3>Faut-il un compte pour ouvrir un plan ?</h3>

@@ -41,7 +41,7 @@
       "@id": "https://kantibat.com/en/offline-takeoff-software/#article",
       "url": "https://kantibat.com/en/offline-takeoff-software/",
       "headline": "Offline takeoff software: what stays on your PC",
-      "description": "What works offline in Kantibat, what stays on the workstation and what needs a connection: the first measuring action, updates, sign-in through an identity provider.",
+      "description": "What works offline in Kantibat, what stays on the workstation and what needs a connection: the first measuring action, licence renewal, updates, sign-in through an identity provider.",
       "inLanguage": "en-GB",
       "isPartOf": {
         "@id": "https://kantibat.com/#site"
@@ -55,7 +55,7 @@
       "about": {
         "@id": "https://kantibat.com/#logiciel"
       },
-      "dateModified": "2026-11-30",
+      "dateModified": "2026-12-25",
       "articleSection": [
         "What stays on the PC",
         "What needs a connection",
@@ -566,11 +566,11 @@
     <p class="surtitre">Background page</p>
     <h1>Offline takeoff software: what stays on your PC</h1>
     <p class="chapo">
-      Kantibat is a local application for takeoff on PDF, DXF and DWG drawings: the takeoff works
-      offline, and the drawings never leave the workstation. Opening and annotating a drawing needs no
-      account and no connection; measuring and counting need an account, opened with the first of those
-      actions, with a connection, once, to attach the PC to the account and install its licence. After
-      that, the licence is a signed file that the application checks on the PC.
+      Kantibat is a local application for takeoff on PDF, DXF and DWG drawings: the takeoff is
+      calculated on the PC, offline, and the drawings never leave the workstation. Opening and annotating
+      a drawing needs no account and no connection; measuring and counting need an account, opened with
+      the first of those actions, with a connection. The licence is a signed file that the application
+      checks on the PC; it is short-lived — 14 days at most for a subscription — and is renewed online.
     </p>
     <p class="autre-langue"><a href="/logiciel-metre-hors-ligne/" hreflang="fr" lang="fr">Lire en français</a></p>
   </div>
@@ -605,8 +605,15 @@
         <dt>The first measuring action</dt>
         <dd>Measuring, setting the scale, counting symbols and exporting the quantities need an account,
           opened with the first of those actions. Attaching the PC to the account and installing its licence
-          goes through the publisher's subscription service (<code>api.kantibat.com</code>): that is the
-          connection, once.</dd>
+          goes through the publisher's subscription service (<code>api.kantibat.com</code>): a connection
+          is needed.</dd>
+        <dt>Licence renewal</dt>
+        <dd>A subscription licence is valid for 14 days at most. A new one is requested from
+          <code>api.kantibat.com</code> as the end date approaches, at start-up as well as while the
+          application is running, connected to your account, with a network, with nothing for you to do.
+          On Windows, closing the window leaves the application running in the background (the default
+          setting): the licence is renewed there too. The trial, for its part, lasts no more than 14 days
+          without reaching the account.</dd>
         <dt>The update</dt>
         <dd>On Windows, the update check contacts <code>update.electronjs.org</code> at start-up, then every
           4 hours: it sends the installed version and the platform, and no data from the PC or the
@@ -622,12 +629,14 @@
     <section class="bloc" id="no-network">
       <h2>Working without a network</h2>
       <p>
-        For a PC meant to work with no network — a building site, a basement, an isolated site — one
-        connection is needed, once, to attach the PC to the account and install its licence. After that, none: the licence is a signed file that
-        the application checks on the PC, and the takeoff works entirely offline. A PC deprived of the
-        accesses above stays usable for takeoff; it loses automatic update and account management. The
-        special cases — cloned PCs, master images, licences across a fleet — are described on the
-        deployment page.
+        For a PC meant to work with no network — a building site, a basement, an isolated site — a first
+        connection attaches the PC to the account and installs its licence. The takeoff is then calculated
+        without a network, but not indefinitely: a subscription licence is valid for 14 days at most and
+        is renewed online, and the trial lasts no longer without reaching the account. Past that date
+        without a network, measuring, counting and quantity exports close until the PC reconnects;
+        opening, annotating and drawing remain available, and your projects stay on the PC. A PC that can
+        never reach <code>api.kantibat.com</code> therefore receives no licence. The special cases —
+        cloned PCs, master images, licences across a fleet — are described on the deployment page.
       </p>
     </section>
 
@@ -636,6 +645,8 @@
       <ul>
         <li><strong>No account, for everything.</strong> Only viewing is free: measuring, counting and
           exporting the quantities need an account, then a licence after a 60-day trial.</li>
+        <li><strong>Never reconnecting.</strong> The licence is short-lived: a PC has to get back on the
+          network to renew it.</li>
         <li><strong>No updates.</strong> An automatic update needs the network; without it, the PC keeps the
           installed version.</li>
         <li><strong>An AI the user connects.</strong> Kantibat embeds no artificial intelligence.
@@ -655,10 +666,10 @@
 
       <h3>Does Kantibat work without an internet connection?</h3>
       <p>
-        The takeoff works offline, and opening or annotating a drawing needs no connection. Measuring and
-        counting need an account, opened with the first of those actions, with a connection, once, to
-        attach the PC to the account and install its licence; automatic update, for its part, follows the
-        network.
+        The takeoff is calculated offline, and opening or annotating a drawing needs no connection.
+        Measuring and counting need an account, opened with the first of those actions, with a connection;
+        the licence, valid for 14 days at most for a subscription, is then renewed online. Automatic
+        update, for its part, follows the network.
       </p>
 
       <h3>Do you need an account to open a drawing?</h3>

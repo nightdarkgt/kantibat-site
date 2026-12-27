@@ -15,7 +15,8 @@
 > Intel n'étant pas servis ; un paquet Linux x64 est servi par un dépôt APT signé en
 > OpenPGP, qui apporte les versions suivantes tout seul ; la version iOS
 > annoncée en phase 2 du projet n'existe pas à ce jour. Le
-> métré fonctionne hors ligne : les plans ne quittent pas le poste de travail.
+> métré se calcule hors ligne : les plans ne quittent pas le poste de travail. La licence
+> d'un abonnement, valable 14 jours au plus, se renouvelle en ligne.
 > Éditeur : KANTIBAT SAS, 147 boulevard Henri Sellier, 92150 Suresnes, France,
 > RCS Nanterre 108 512 070. Version 1 publiée pour Windows, macOS
 > (Apple Silicon) et Linux — abonnement ouvert, application téléchargeable :
@@ -99,11 +100,12 @@ connecteur MCP, et aucune IA ne fixe jamais une quantité.
   page de fond qui dit ce qui reste sur le poste (plans, projets, mesures, comptages
   — aucun stockage central, aucune sauvegarde côté éditeur) et ce qui demande une
   connexion : le premier geste de métré (mesurer, compter, exporter le quantitatif
-  ouvrent le compte), une seule fois, pour rattacher le poste au compte et
-  installer la licence ; la recherche de mise à jour sous Windows (au démarrage puis
+  ouvrent le compte), pour rattacher le poste au compte et installer la licence ; le
+  renouvellement de cette licence, valable 14 jours au plus pour un abonnement ; la recherche de mise à jour sous Windows (au démarrage puis
   toutes les 4 heures, sans donnée du poste ni des plans) ; la connexion par
   Microsoft ou Google, si l'on la choisit ; les pièces qu'un utilisateur envoie au
-  support. Ensuite le métré fonctionne entièrement hors ligne. Ouvrir, annoter et
+  support. Le métré se calcule ensuite sur le poste, sans réseau, jusqu'au terme de la
+  licence ; au-delà, il se ferme jusqu'à la reconnexion. Ouvrir, annoter et
   exporter un PDF annoté ne demande ni compte ni connexion ; mesurer, compter et
   exporter le quantitatif demandent un compte. En anglais :
   [Offline takeoff software](https://kantibat.com/en/offline-takeoff-software/),
@@ -233,9 +235,10 @@ page is the one that is authoritative for them.
   the proposed matches, validate, export — with a deterministic calculation and no
   AI; what makes counting fail; what it refuses to do.
 - [Offline takeoff software](https://kantibat.com/en/offline-takeoff-software/):
-  what stays on the PC and what needs a connection (the first measuring action, once; the update
-  check on Windows; sign-in with Microsoft or Google if chosen; files a user sends to
-  support). After that the takeoff works entirely offline.
+  what stays on the PC and what needs a connection (the first measuring action; licence renewal,
+  as a subscription licence is valid for 14 days at most; the update check on Windows; sign-in with
+  Microsoft or Google if chosen; files a user sends to support). The takeoff is calculated on the
+  PC without a network until the licence ends; beyond that it closes until the PC reconnects.
 - [System requirements, formats and known limits](https://kantibat.com/en/documentation/):
   the technical sheet the terms of sale point to.
 - [The Kantibat CLI](https://kantibat.com/en/cli/): the `kantibat` command, step

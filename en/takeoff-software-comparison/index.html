@@ -53,7 +53,7 @@
       "about": {
         "@id": "https://kantibat.com/#logiciel"
       },
-      "dateModified": "2026-12-06",
+      "dateModified": "2026-12-25",
       "articleSection": [
         "What this comparison is, and what it is not",
         "The table",
@@ -788,7 +788,7 @@
       </div>
       <ol class="notes">
         <li id="n1" data-t="n1Texte">Kantibat reads PNG, JPEG and TIFF, the latter including multi-page and CCITT G3/G4-compressed files — the format is recognised from its bytes, not its extension. One nuance concerns how a file is found: when scanning a project folder, only TIFF is picked up automatically, because a PNG or JPEG there is almost always something other than a drawing. Both still open when you point to the file directly — drag and drop, file browser, “Open with”.</li>
-        <li id="n2" data-t="n2Texte">Kantibat's takeoff engine makes no network calls, and a connection loss does not interrupt a job in progress. Opening, annotating and exporting a drawing needs neither an account nor a connection. The account itself is managed by the publisher: it is created at the first takeoff action, which needs a connection just long enough to create it and attach the machine.</li>
+        <li id="n2" data-t="n2Texte">Kantibat's takeoff engine makes no network calls, and a connection loss does not interrupt a job in progress. Opening, annotating and exporting a drawing needs neither an account nor a connection. The account itself is managed by the publisher: it is created at the first takeoff action, which needs a connection just long enough to create it and attach the machine. A subscription licence is valid for 14 days at most and is renewed online; past that without a network, takeoff closes until reconnection.</li>
         <li id="n3" data-t="n3Texte">CalculoCAD advertises automatic snapping to points on the drawing and automatic scale calculation, which is not the same thing as symbol counting.</li>
         <li id="n4" data-t="n4Texte" data-t-html="1">On Linux, the proven path is a signed OpenPGP APT repository: <code>apt</code> checks every package and delivers updates automatically. A <code>.deb</code> package installed by hand, by contrast, carries no publisher signature and never updates itself — each new release has to be reinstalled by hand. The macOS package, though, is signed: signed with a Developer ID, notarised by Apple, and self-updating. It only supports Apple Silicon Macs; Intel Macs are not supported. Its version can lag behind the Windows one, since building it requires a Mac rented by the day.</li>
         <li id="n5" data-t="n5Texte">E-Plans advertises areas, lengths, sums, segments and angles, and offers pictograms; its features page does not describe automatic symbol counting. “Not specified” does not mean absent.</li>
@@ -867,7 +867,7 @@
         <li data-t="s7Li3" data-t-html="1"><strong>You work on a Mac</strong>: Kantibat publishes a native application, signed and notarised by Apple, for Apple Silicon Macs — no virtual machine, where CalculoCAD advertises use via Parallels. The Mac package is version 1.0.13 (Apple Silicon). On an Intel Mac, however, Kantibat has nothing to offer.</li>
         <li data-t="s7Li4" data-t-html="1"><strong>You work on Linux</strong>: Kantibat is the only one of the six to advertise a Linux package, served through a signed APT repository that delivers updates automatically.</li>
         <li data-t="s7Li5" data-t-html="1"><strong>You still survey paper drawings</strong> on a digitizing table: CalculoCAD.</li>
-        <li data-t="s7Li6" data-t-html="1"><strong>Your drawings are confidential and your machine is not connected</strong>, or you want a written commitment that nothing leaves: Kantibat.</li>
+        <li data-t="s7Li6" data-t-html="1"><strong>Your drawings are confidential and must stay on your machine</strong>, or you want a written commitment that they go to no server: Kantibat. A connection is still needed for the licence.</li>
         <li data-t="s7Li7" data-t-html="1"><strong>You receive a lot of DWG files</strong> and do not want a converter to install: Kantibat, CalculoCAD or Quantiplan.</li>
         <li data-t="s7Li8" data-t-html="1"><strong>You count symbols all day long</strong> on technical drawings: try each one's automatic counting on your own drawings before choosing. It is the feature whose performance varies most from one drawing to the next, and no product sheet will tell you that.</li>
       </ul>
@@ -983,7 +983,7 @@
           "tarifCalculo": "affiché sur le site de l'éditeur",
           "tarifQuantiplan": "non affiché, sur demande",
           "n1Texte": "\n          Kantibat lit le PNG, le JPEG et le TIFF, ce dernier y compris multipage et compressé en\n          CCITT G3/G4 — le format est reconnu aux octets, pas à l'extension. Une nuance tient au\n          geste : en balayage d'un dossier d'affaire, seul le TIFF est ramassé automatiquement,\n          parce qu'un PNG ou un JPEG y est presque toujours autre chose qu'un plan. Ces deux-là\n          entrent quand vous désignez le fichier — glisser-déposer, explorateur, « Ouvrir avec ».\n        ",
-          "n2Texte": "\n          Le métré de Kantibat ne fait aucun appel réseau, et une coupure n'interrompt pas un\n          dossier en cours. Ouvrir, annoter et exporter un plan ne demande ni compte ni connexion.\n          Le compte, lui, est tenu par l'éditeur : il se crée au premier geste de métré, qui demande\n          une connexion, le temps de le créer et d'y rattacher le poste.\n        ",
+          "n2Texte": "\n          Le métré de Kantibat ne fait aucun appel réseau, et une coupure n'interrompt pas un\n          dossier en cours. Ouvrir, annoter et exporter un plan ne demande ni compte ni connexion.\n          Le compte, lui, est tenu par l'éditeur : il se crée au premier geste de métré, qui demande\n          une connexion, le temps de le créer et d'y rattacher le poste.\n          La licence est courte — 14 jours au plus pour un abonnement — et se renouvelle en ligne ;\n          au-delà sans réseau, le métré se ferme jusqu'à la reconnexion.\n        ",
           "n3Texte": "\n          CalculoCAD annonce une accroche automatique aux points du dessin et un calcul automatique\n          de l'échelle, ce qui n'est pas la même chose qu'un comptage de symboles.\n        ",
           "n4Texte": "\n          Sous Linux, la voie éprouvée est un dépôt APT signé en OpenPGP : <code>apt</code> vérifie\n          chaque paquet et apporte les versions suivantes tout seul. Le paquet <code>.deb</code>\n          pris à la main, lui, ne porte aucune signature d'éditeur et ne se met jamais à jour —\n          chaque nouvelle version s'y réinstalle à la main.\n          Le paquet macOS, lui, l'est : signé d'un Developer ID, notarisé par Apple et mis à jour\n          tout seul. Il ne sert que les Mac à puce Apple Silicon ; les Mac Intel ne sont pas\n          servis. Sa version peut être en retard sur celle de Windows, la construction exigeant un\n          Mac loué à la journée.\n        ",
           "n5Texte": "\n          E-Plans annonce des surfaces, des longueurs, des sommes, des segments et des angles, et\n          met des pictogrammes à disposition ; sa page de fonctionnalités ne décrit pas de comptage\n          automatique de symboles. « Non précisé » ne veut pas dire absent.\n        ",
@@ -1030,7 +1030,7 @@
           "s7Li3": "<strong>Vous travaillez sur Mac</strong> : Kantibat publie une application native, signée et notarisée par Apple, pour les Mac à puce Apple Silicon — pas de machine virtuelle, là où CalculoCAD annonce un usage via Parallels. Le paquet Mac est en version 1.0.13 (Apple Silicon) . Sur un Mac Intel, en revanche, Kantibat n'a rien à proposer.",
           "s7Li4": "<strong>Vous travaillez sous Linux</strong> : Kantibat est le seul des six à annoncer un paquet Linux, servi par un dépôt APT signé qui apporte les versions suivantes tout seul.",
           "s7Li5": "<strong>Vous relevez encore des plans papier</strong> à la table à digitaliser : CalculoCAD.",
-          "s7Li6": "<strong>Vos plans sont confidentiels et votre poste n'est pas connecté</strong>, ou vous voulez un engagement écrit que rien ne sort : Kantibat.",
+          "s7Li6": "<strong>Vos plans sont confidentiels et doivent rester sur le poste</strong>, ou vous voulez un engagement écrit qu'ils ne partent sur aucun serveur : Kantibat. Une connexion reste nécessaire pour la licence.",
           "s7Li7": "<strong>Vous recevez beaucoup de DWG</strong> et ne voulez pas de convertisseur à installer : Kantibat, CalculoCAD ou Quantiplan.",
           "s7Li8": "<strong>Vous comptez des symboles à longueur de journée</strong> sur des plans techniques : essayez le comptage automatique de chacun sur vos propres plans avant de choisir. C'est la fonction dont les performances varient le plus d'un plan à l'autre, et aucune fiche produit ne vous le dira.",
           "s8Titre": "Une erreur dans ce tableau ?",
@@ -1113,7 +1113,7 @@
       tarifCalculo: "shown on the publisher's website",
       tarifQuantiplan: "not shown, on request",
       n1Texte: "Kantibat reads PNG, JPEG and TIFF, the latter including multi-page and CCITT G3/G4-compressed files — the format is recognised from its bytes, not its extension. One nuance concerns how a file is found: when scanning a project folder, only TIFF is picked up automatically, because a PNG or JPEG there is almost always something other than a drawing. Both still open when you point to the file directly — drag and drop, file browser, “Open with”.",
-      n2Texte: "Kantibat's takeoff engine makes no network calls, and a connection loss does not interrupt a job in progress. Opening, annotating and exporting a drawing needs neither an account nor a connection. The account itself is managed by the publisher: it is created at the first takeoff action, which needs a connection just long enough to create it and attach the machine.",
+      n2Texte: "Kantibat's takeoff engine makes no network calls, and a connection loss does not interrupt a job in progress. Opening, annotating and exporting a drawing needs neither an account nor a connection. The account itself is managed by the publisher: it is created at the first takeoff action, which needs a connection just long enough to create it and attach the machine. A subscription licence is valid for 14 days at most and is renewed online; past that without a network, takeoff closes until reconnection.",
       n3Texte: "CalculoCAD advertises automatic snapping to points on the drawing and automatic scale calculation, which is not the same thing as symbol counting.",
       n4Texte: "On Linux, the proven path is a signed OpenPGP APT repository: <code>apt</code> checks every package and delivers updates automatically. A <code>.deb</code> package installed by hand, by contrast, carries no publisher signature and never updates itself — each new release has to be reinstalled by hand. The macOS package, though, is signed: signed with a Developer ID, notarised by Apple, and self-updating. It only supports Apple Silicon Macs; Intel Macs are not supported. Its version can lag behind the Windows one, since building it requires a Mac rented by the day.",
       n5Texte: "E-Plans advertises areas, lengths, sums, segments and angles, and offers pictograms; its features page does not describe automatic symbol counting. “Not specified” does not mean absent.",
@@ -1160,7 +1160,7 @@
       s7Li3: "<strong>You work on a Mac</strong>: Kantibat publishes a native application, signed and notarised by Apple, for Apple Silicon Macs — no virtual machine, where CalculoCAD advertises use via Parallels. The Mac package is version 1.0.13 (Apple Silicon). On an Intel Mac, however, Kantibat has nothing to offer.",
       s7Li4: "<strong>You work on Linux</strong>: Kantibat is the only one of the six to advertise a Linux package, served through a signed APT repository that delivers updates automatically.",
       s7Li5: "<strong>You still survey paper drawings</strong> on a digitizing table: CalculoCAD.",
-      s7Li6: "<strong>Your drawings are confidential and your machine is not connected</strong>, or you want a written commitment that nothing leaves: Kantibat.",
+      s7Li6: "<strong>Your drawings are confidential and must stay on your machine</strong>, or you want a written commitment that they go to no server: Kantibat. A connection is still needed for the licence.",
       s7Li7: "<strong>You receive a lot of DWG files</strong> and do not want a converter to install: Kantibat, CalculoCAD or Quantiplan.",
       s7Li8: "<strong>You count symbols all day long</strong> on technical drawings: try each one's automatic counting on your own drawings before choosing. It is the feature whose performance varies most from one drawing to the next, and no product sheet will tell you that.",
       s8Titre: "An error in this table?",
@@ -1242,7 +1242,7 @@
       tarifCalculo: "angezeigt auf der Website des Herstellers",
       tarifQuantiplan: "nicht angezeigt, auf Anfrage",
       n1Texte: "Kantibat liest PNG, JPEG und TIFF, letzteres auch mehrseitig und CCITT-G3/G4-komprimiert — das Format wird anhand der Bytes erkannt, nicht der Dateiendung. Eine Nuance betrifft die Erfassung: Beim Durchsuchen eines Projektordners wird nur TIFF automatisch aufgenommen, da ein PNG oder JPEG dort fast immer etwas anderes als ein Plan ist. Beide öffnen sich, sobald Sie die Datei gezielt angeben — per Ziehen und Ablegen, im Explorer oder über „Öffnen mit“.",
-      n2Texte: "Die Mengenermittlung von Kantibat macht keine Netzwerkanfragen, und ein Verbindungsabbruch unterbricht keine laufende Arbeit. Öffnen, Kommentieren und Exportieren eines Plans erfordert weder Konto noch Verbindung. Das Konto selbst wird vom Hersteller verwaltet: Es wird beim ersten Schritt der Mengenermittlung angelegt, wofür kurz eine Verbindung nötig ist, um es zu erstellen und dem Gerät zuzuordnen.",
+      n2Texte: "Die Mengenermittlung von Kantibat macht keine Netzwerkanfragen, und ein Verbindungsabbruch unterbricht keine laufende Arbeit. Öffnen, Kommentieren und Exportieren eines Plans erfordert weder Konto noch Verbindung. Das Konto selbst wird vom Hersteller verwaltet: Es wird beim ersten Schritt der Mengenermittlung angelegt, wofür kurz eine Verbindung nötig ist, um es zu erstellen und dem Gerät zuzuordnen. Die Lizenz eines Abonnements ist höchstens 14 Tage gültig und wird online erneuert; darüber hinaus ohne Netzwerk ist das Aufmaß gesperrt, bis wieder eine Verbindung besteht.",
       n3Texte: "CalculoCAD wirbt mit automatischem Einrasten an Punkten der Zeichnung und automatischer Maßstabsberechnung, was nicht dasselbe ist wie eine Symbolzählung.",
       n4Texte: "Unter Linux ist der bewährte Weg ein signiertes OpenPGP-APT-Repository: <code>apt</code> prüft jedes Paket und holt Folgeversionen von selbst. Das von Hand installierte <code>.deb</code>-Paket dagegen trägt keine Herstellersignatur und aktualisiert sich nie von selbst — jede neue Version muss von Hand neu installiert werden. Das macOS-Paket hingegen ist signiert: mit einer Developer-ID versehen, von Apple notariell beglaubigt und selbstaktualisierend. Es bedient nur Macs mit Apple-Silicon-Chip; Intel-Macs werden nicht bedient. Seine Version kann der von Windows hinterherhinken, da der Build einen tageweise gemieteten Mac erfordert.",
       n5Texte: "E-Plans wirbt mit Flächen, Längen, Summen, Segmenten und Winkeln und bietet Piktogramme; seine Funktionsseite beschreibt keine automatische Symbolzählung. „Nicht angegeben“ bedeutet nicht fehlend.",
@@ -1289,7 +1289,7 @@
       s7Li3: "<strong>Sie arbeiten auf einem Mac</strong>: Kantibat veröffentlicht eine native, von Apple signierte und notariell beglaubigte Anwendung für Macs mit Apple-Silicon-Chip — keine virtuelle Maschine, wo CalculoCAD eine Nutzung über Parallels anpreist. Das Mac-Paket liegt in Version 1.0.13 vor (Apple Silicon). Auf einem Intel-Mac hat Kantibat dagegen nichts zu bieten.",
       s7Li4: "<strong>Sie arbeiten unter Linux</strong>: Kantibat ist als einziges der sechs mit einem Linux-Paket beworben, ausgeliefert über ein signiertes APT-Repository, das Folgeversionen von selbst bringt.",
       s7Li5: "<strong>Sie vermessen noch Papierpläne</strong> am Digitalisiertablett: CalculoCAD.",
-      s7Li6: "<strong>Ihre Pläne sind vertraulich und Ihr Gerät ist nicht verbunden</strong>, oder Sie möchten eine schriftliche Zusage, dass nichts nach außen dringt: Kantibat.",
+      s7Li6: "<strong>Ihre Pläne sind vertraulich und müssen auf Ihrem Gerät bleiben</strong>, oder Sie möchten eine schriftliche Zusage, dass sie an keinen Server gehen: Kantibat. Für die Lizenz ist dennoch eine Verbindung nötig.",
       s7Li7: "<strong>Sie erhalten viele DWG-Dateien</strong> und möchten keinen Konverter installieren: Kantibat, CalculoCAD oder Quantiplan.",
       s7Li8: "<strong>Sie zählen tagein, tagaus Symbole</strong> auf technischen Plänen: Testen Sie vor der Wahl die automatische Zählung jedes einzelnen Programms an Ihren eigenen Plänen. Das ist die Funktion, deren Leistung von Plan zu Plan am stärksten schwankt, und kein Datenblatt wird Ihnen das sagen.",
       s8Titre: "Ein Fehler in dieser Tabelle?",
@@ -1371,7 +1371,7 @@
       tarifCalculo: "mostrado en el sitio del editor",
       tarifQuantiplan: "no mostrado, bajo petición",
       n1Texte: "Kantibat lee PNG, JPEG y TIFF, este último incluso multipágina y comprimido en CCITT G3/G4 — el formato se reconoce por sus bytes, no por la extensión. Un matiz afecta al gesto: al explorar una carpeta de proyecto, solo el TIFF se recoge automáticamente, porque un PNG o un JPEG casi siempre es allí algo distinto de un plano. Ambos se abren en cuanto usted señala el archivo — arrastrar y soltar, explorador, «Abrir con».",
-      n2Texte: "La medición de Kantibat no hace ninguna llamada de red, y un corte no interrumpe un expediente en curso. Abrir, anotar y exportar un plano no requiere ni cuenta ni conexión. La cuenta, por su parte, la gestiona el editor: se crea en el primer gesto de medición, que requiere una conexión el tiempo de crearla y vincularla al equipo.",
+      n2Texte: "La medición de Kantibat no hace ninguna llamada de red, y un corte no interrumpe un expediente en curso. Abrir, anotar y exportar un plano no requiere ni cuenta ni conexión. La cuenta, por su parte, la gestiona el editor: se crea en el primer gesto de medición, que requiere una conexión el tiempo de crearla y vincularla al equipo. La licencia de una suscripción vale como máximo 14 días y se renueva en línea; pasado ese plazo sin red, la medición queda cerrada hasta la reconexión.",
       n3Texte: "CalculoCAD anuncia un enganche automático a los puntos del dibujo y un cálculo automático de la escala, lo cual no es lo mismo que un conteo de símbolos.",
       n4Texte: "En Linux, la vía probada es un repositorio APT firmado en OpenPGP: <code>apt</code> verifica cada paquete y trae las versiones siguientes por sí solo. El paquete <code>.deb</code> instalado a mano, en cambio, no lleva ninguna firma del editor y nunca se actualiza solo — cada nueva versión debe reinstalarse a mano. El paquete de macOS, en cambio, sí lo está: firmado con un Developer ID, notarizado por Apple y con actualización automática. Solo sirve a los Mac con chip Apple Silicon; los Mac Intel no están servidos. Su versión puede ir por detrás de la de Windows, ya que la compilación requiere un Mac alquilado por día.",
       n5Texte: "E-Plans anuncia superficies, longitudes, sumas, segmentos y ángulos, y ofrece pictogramas; su página de funciones no describe conteo automático de símbolos. «No especificado» no significa ausente.",
@@ -1418,7 +1418,7 @@
       s7Li3: "<strong>Trabaja en Mac</strong>: Kantibat publica una aplicación nativa, firmada y notarizada por Apple, para Mac con chip Apple Silicon — sin máquina virtual, donde CalculoCAD anuncia un uso mediante Parallels. El paquete para Mac está en la versión 1.0.13 (Apple Silicon). En un Mac Intel, en cambio, Kantibat no tiene nada que ofrecer.",
       s7Li4: "<strong>Trabaja en Linux</strong>: Kantibat es el único de los seis que anuncia un paquete Linux, servido mediante un repositorio APT firmado que trae las versiones siguientes por sí solo.",
       s7Li5: "<strong>Aún levanta planos en papel</strong> con tabla digitalizadora: CalculoCAD.",
-      s7Li6: "<strong>Sus planos son confidenciales y su equipo no está conectado</strong>, o quiere un compromiso escrito de que nada sale: Kantibat.",
+      s7Li6: "<strong>Sus planos son confidenciales y deben quedarse en su equipo</strong>, o quiere un compromiso escrito de que no van a ningún servidor: Kantibat. La licencia sigue exigiendo conexión.",
       s7Li7: "<strong>Recibe muchos DWG</strong> y no quiere instalar un convertidor: Kantibat, CalculoCAD o Quantiplan.",
       s7Li8: "<strong>Cuenta símbolos todo el día</strong> en planos técnicos: pruebe el conteo automático de cada uno en sus propios planos antes de elegir. Es la función cuyo rendimiento más varía de un plano a otro, y ninguna ficha de producto se lo dirá.",
       s8Titre: "¿Un error en esta tabla?",
@@ -1500,7 +1500,7 @@
       tarifCalculo: "hiển thị trên trang web của nhà phát hành",
       tarifQuantiplan: "không hiển thị, theo yêu cầu",
       n1Texte: "Kantibat đọc được PNG, JPEG và TIFF, trong đó TIFF kể cả dạng nhiều trang và nén CCITT G3/G4 — định dạng được nhận diện qua dữ liệu nhị phân, không qua phần mở rộng tên tệp. Có một khác biệt nhỏ về thao tác: khi quét một thư mục hồ sơ, chỉ TIFF được tự động thu nhận, vì PNG hay JPEG ở đó hầu như luôn là thứ khác chứ không phải bản vẽ. Cả hai định dạng này vẫn mở được khi bạn chỉ định trực tiếp tệp — kéo thả, trình duyệt tệp, “Mở bằng”.",
-      n2Texte: "Công cụ bóc tách của Kantibat không thực hiện bất kỳ yêu cầu mạng nào, và mất kết nối không làm gián đoạn một hồ sơ đang xử lý. Mở, ghi chú và xuất một bản vẽ không cần tài khoản cũng không cần kết nối. Còn tài khoản, do nhà phát hành quản lý: được tạo ở thao tác bóc tách đầu tiên, thao tác này cần kết nối trong thời gian tạo tài khoản và gắn với máy.",
+      n2Texte: "Công cụ bóc tách của Kantibat không thực hiện bất kỳ yêu cầu mạng nào, và mất kết nối không làm gián đoạn một hồ sơ đang xử lý. Mở, ghi chú và xuất một bản vẽ không cần tài khoản cũng không cần kết nối. Còn tài khoản, do nhà phát hành quản lý: được tạo ở thao tác bóc tách đầu tiên, thao tác này cần kết nối trong thời gian tạo tài khoản và gắn với máy. Giấy phép của gói thuê bao có hiệu lực tối đa 14 ngày và được gia hạn trực tuyến; quá hạn mà không có mạng, việc bóc tách bị khóa cho đến khi kết nối lại.",
       n3Texte: "CalculoCAD công bố tính năng tự động bắt điểm trên bản vẽ và tự động tính tỷ lệ, đây không phải điều giống với việc đếm ký hiệu.",
       n4Texte: "Trên Linux, cách đã được kiểm chứng là một kho APT đã ký OpenPGP: <code>apt</code> kiểm tra từng gói và tự mang các phiên bản sau về. Gói <code>.deb</code> tải thủ công, ngược lại, không mang chữ ký nào của nhà phát hành và không bao giờ tự cập nhật — mỗi phiên bản mới phải cài lại thủ công. Gói macOS thì có: được ký bằng Developer ID, được Apple công chứng và tự cập nhật. Gói này chỉ phục vụ Mac chip Apple Silicon; Mac Intel không được phục vụ. Phiên bản của nó có thể chậm hơn phiên bản Windows, vì việc xây dựng đòi hỏi thuê một máy Mac theo ngày.",
       n5Texte: "E-Plans công bố diện tích, chiều dài, tổng, đoạn và góc, và cung cấp các biểu tượng; trang tính năng của họ không mô tả việc đếm ký hiệu tự động. “Không nêu rõ” không có nghĩa là không có.",
@@ -1547,7 +1547,7 @@
       s7Li3: "<strong>Bạn làm việc trên Mac</strong>: Kantibat phát hành một ứng dụng gốc, được Apple ký và công chứng, cho Mac chip Apple Silicon — không cần máy ảo, trong khi CalculoCAD công bố cách dùng qua Parallels. Gói cho Mac là phiên bản 1.0.13 (Apple Silicon). Ngược lại, trên Mac chip Intel, Kantibat không có gì để đề xuất.",
       s7Li4: "<strong>Bạn làm việc trên Linux</strong>: Kantibat là phần mềm duy nhất trong sáu phần mềm công bố một gói Linux, được cung cấp qua kho APT đã ký, tự mang về các phiên bản sau.",
       s7Li5: "<strong>Bạn vẫn đang khảo sát bản vẽ giấy</strong> bằng bàn số hóa: CalculoCAD.",
-      s7Li6: "<strong>Bản vẽ của bạn là bảo mật và máy của bạn không kết nối mạng</strong>, hoặc bạn muốn một cam kết bằng văn bản rằng không có gì bị lộ ra ngoài: Kantibat.",
+      s7Li6: "<strong>Bản vẽ của bạn là bảo mật và phải ở lại trên máy của bạn</strong>, hoặc bạn muốn một cam kết bằng văn bản rằng chúng không được gửi lên máy chủ nào: Kantibat. Giấy phép vẫn cần kết nối.",
       s7Li7: "<strong>Bạn nhận nhiều tệp DWG</strong> và không muốn cài thêm bộ chuyển đổi: Kantibat, CalculoCAD hoặc Quantiplan.",
       s7Li8: "<strong>Bạn đếm ký hiệu suốt cả ngày</strong> trên các bản vẽ kỹ thuật: hãy thử tính năng đếm tự động của từng phần mềm trên chính bản vẽ của bạn trước khi chọn. Đây là chức năng có hiệu quả thay đổi nhiều nhất từ bản vẽ này sang bản vẽ khác, và không có bảng thông số sản phẩm nào cho bạn biết điều đó.",
       s8Titre: "Bảng này có sai sót?",
@@ -1629,7 +1629,7 @@
       tarifCalculo: "公示于发行商网站",
       tarifQuantiplan: "未公示，需咨询",
       n1Texte: "Kantibat 可读取 PNG、JPEG 和 TIFF，其中 TIFF 还支持多页及 CCITT G3/G4 压缩格式——格式识别基于文件字节内容，而非扩展名。使用方式上存在一个细微差别：在扫描项目文件夹时，只有 TIFF 会被自动纳入，因为其中的 PNG 或 JPEG 几乎总是图纸以外的其他内容。这两种格式在您直接指定文件时仍可打开——拖放、文件浏览器或“打开方式”均可。",
-      n2Texte: "Kantibat 的算量功能不发出任何网络请求，断网也不会中断正在进行的工作。打开、批注和导出图纸无需账号也无需联网。账号本身由发行商管理：在首次执行算量操作时创建，该操作需要短暂联网以创建账号并绑定设备。",
+      n2Texte: "Kantibat 的算量功能不发出任何网络请求，断网也不会中断正在进行的工作。打开、批注和导出图纸无需账号也无需联网。账号本身由发行商管理：在首次执行算量操作时创建，该操作需要短暂联网以创建账号并绑定设备。订阅许可证有效期最长 14 天，需联网续期；超过期限仍无网络时，算量功能将关闭，直至重新联网。",
       n3Texte: "CalculoCAD 宣传自动捕捉图纸上的点以及自动计算比例，这与符号计数并不是同一回事。",
       n4Texte: "在 Linux 上，经过验证的方式是使用经 OpenPGP 签名的 APT 源：<code>apt</code> 会校验每个软件包，并自动获取后续版本。相比之下，手动下载安装的 <code>.deb</code> 软件包不带任何发行商签名，也永远不会自动更新——每个新版本都必须手动重新安装。而 macOS 软件包则不同：使用 Developer ID 签名，经 Apple 公证，并可自动更新。它仅支持搭载 Apple 芯片的 Mac；不支持 Intel 芯片的 Mac。其版本可能落后于 Windows 版本，因为构建过程需要按日租用一台 Mac。",
       n5Texte: "E-Plans 宣传面积、长度、总和、线段和角度的测量，并提供图例符号；其功能页面未描述符号自动计数功能。“未说明”并不代表不存在。",
@@ -1676,7 +1676,7 @@
       s7Li3: "<strong>您在 Mac 上工作</strong>：Kantibat 发布了一款原生应用，经 Apple 签名并公证，适用于 Apple 芯片 Mac——无需虚拟机，而 CalculoCAD 宣传的是通过 Parallels 使用。Mac 软件包为版本 1.0.13（Apple Silicon）。 但在 Intel 芯片 Mac 上，Kantibat 则无能为力。",
       s7Li4: "<strong>您在 Linux 上工作</strong>：Kantibat 是六款软件中唯一宣布提供 Linux 软件包的，通过已签名的 APT 源分发，可自动获取后续版本。",
       s7Li5: "<strong>您仍在使用数字化仪测绘纸质图纸</strong>：选择 CalculoCAD。",
-      s7Li6: "<strong>您的图纸属于保密内容，且设备未联网</strong>，或您希望获得书面承诺以确保任何内容都不外泄：选择 Kantibat。",
+      s7Li6: "<strong>您的图纸属于保密内容，必须留在本机</strong>，或您希望获得书面承诺，确保图纸不会发送到任何服务器：选择 Kantibat。许可证仍需联网。",
       s7Li7: "<strong>您经常收到大量 DWG 文件</strong>，且不希望安装转换器：可选择 Kantibat、CalculoCAD 或 Quantiplan。",
       s7Li8: "<strong>您每天都要在技术图纸上进行大量符号计数</strong>：请在自己的图纸上分别试用各软件的自动计数功能后再做选择。这是各软件之间表现差异最大的功能，任何产品说明都不会告诉您这一点。",
       s8Titre: "本表中有错误？",
@@ -1758,7 +1758,7 @@
       tarifCalculo: "제조사 웹사이트에 게시",
       tarifQuantiplan: "게시되지 않음, 문의 필요",
       n1Texte: "Kantibat은 PNG, JPEG, TIFF를 읽을 수 있으며, TIFF는 여러 페이지 및 CCITT G3/G4 압축 파일도 포함합니다 — 형식은 확장자가 아니라 바이트 자체로 인식됩니다. 다만 작업 방식에는 미묘한 차이가 있습니다. 프로젝트 폴더를 스캔할 때는 TIFF만 자동으로 수집되는데, 그곳의 PNG나 JPEG는 거의 항상 도면이 아닌 다른 것이기 때문입니다. 두 형식 모두 파일을 직접 지정하면 열립니다 — 끌어다 놓기, 파일 탐색기, “다른 프로그램으로 열기” 모두 가능합니다.",
-      n2Texte: "Kantibat의 물량 산출 엔진은 어떤 네트워크 요청도 하지 않으며, 연결이 끊겨도 진행 중인 작업이 중단되지 않습니다. 도면을 열고 주석을 달고 내보내는 데에는 계정도 연결도 필요하지 않습니다. 계정 자체는 제조사가 관리합니다. 계정은 첫 물량 산출 작업 시 생성되며, 이때 계정을 만들고 기기를 연결하는 짧은 시간 동안 연결이 필요합니다.",
+      n2Texte: "Kantibat의 물량 산출 엔진은 어떤 네트워크 요청도 하지 않으며, 연결이 끊겨도 진행 중인 작업이 중단되지 않습니다. 도면을 열고 주석을 달고 내보내는 데에는 계정도 연결도 필요하지 않습니다. 계정 자체는 제조사가 관리합니다. 계정은 첫 물량 산출 작업 시 생성되며, 이때 계정을 만들고 기기를 연결하는 짧은 시간 동안 연결이 필요합니다. 구독 라이선스는 최대 14일 유효하며 온라인으로 갱신됩니다. 그 기간이 지나도록 네트워크가 없으면 다시 연결할 때까지 물량 산출이 닫힙니다.",
       n3Texte: "CalculoCAD는 도면 위 점에 자동으로 스냅되는 기능과 자동 축척 계산 기능을 홍보하는데, 이는 심볼 계수와는 다른 기능입니다.",
       n4Texte: "Linux에서 검증된 방식은 서명된 OpenPGP APT 저장소입니다. <code>apt</code>가 각 패키지를 검증하고 이후 버전을 자동으로 가져옵니다. 반면 수동으로 내려받은 <code>.deb</code> 패키지는 제조사 서명이 전혀 없고 자동으로 업데이트되지 않습니다 — 새 버전이 나올 때마다 수동으로 재설치해야 합니다. macOS 패키지는 다릅니다. Developer ID로 서명되고 Apple이 공증했으며 스스로 업데이트됩니다. 다만 Apple Silicon 칩을 탑재한 Mac만 지원하며, Intel Mac은 지원하지 않습니다. 빌드에 하루 단위로 대여한 Mac이 필요하기 때문에 버전이 Windows보다 늦어질 수 있습니다.",
       n5Texte: "E-Plans는 면적, 길이, 합계, 선분, 각도를 홍보하고 픽토그램을 제공하지만, 기능 페이지에는 심볼 자동 계수에 대한 설명이 없습니다. “명시되지 않음”이 없다는 뜻은 아닙니다.",
@@ -1805,7 +1805,7 @@
       s7Li3: "<strong>Mac에서 작업한다면</strong>: Kantibat은 Apple이 서명하고 공증한 네이티브 애플리케이션을 Apple Silicon Mac용으로 제공합니다—가상 머신 없이 말이죠. CalculoCAD는 Parallels를 통한 사용을 홍보합니다. Mac용 패키지는 버전 1.0.13(Apple Silicon)입니다. 반면 Intel Mac에서는 Kantibat이 제공할 것이 없습니다.",
       s7Li4: "<strong>Linux에서 작업한다면</strong>: Kantibat은 여섯 개 중 유일하게 Linux 패키지를 홍보하며, 서명된 APT 저장소를 통해 이후 버전을 자동으로 가져옵니다.",
       s7Li5: "<strong>여전히 디지타이저 태블릿으로 종이 도면을 측량한다면</strong>: CalculoCAD.",
-      s7Li6: "<strong>도면이 기밀이고 기기가 연결되어 있지 않거나</strong>, 아무것도 유출되지 않는다는 서면 약속을 원한다면: Kantibat.",
+      s7Li6: "<strong>도면이 기밀이라 기기에 남아 있어야 하거나</strong>, 도면이 어떤 서버로도 전송되지 않는다는 서면 약속을 원한다면: Kantibat. 라이선스에는 여전히 연결이 필요합니다.",
       s7Li7: "<strong>DWG 파일을 많이 받고</strong> 변환기를 설치하고 싶지 않다면: Kantibat, CalculoCAD, Quantiplan.",
       s7Li8: "<strong>기술 도면에서 하루 종일 심볼을 계수한다면</strong>: 선택하기 전에 각 소프트웨어의 자동 계수 기능을 본인의 도면으로 직접 시험해 보세요. 이는 도면마다 성능 차이가 가장 큰 기능이며, 어떤 제품 소개서도 이를 알려주지 않습니다.",
       s8Titre: "이 표에 오류가 있나요?",
@@ -1887,7 +1887,7 @@
       tarifCalculo: "معلَن على موقع الناشر",
       tarifQuantiplan: "غير معلَن، عند الطلب",
       n1Texte: "يقرأ Kantibat صيغ PNG وJPEG وTIFF، بما في ذلك هذه الأخيرة متعددة الصفحات والمضغوطة بصيغة CCITT G3/G4 — إذ يُتعرَّف على الصيغة من محتوى بايتاتها لا من امتداد الملف. وثمة فارق دقيق في طريقة العمل: عند مسح مجلد مشروع، لا يُلتقط تلقائيًا سوى TIFF، لأن ملف PNG أو JPEG فيه يكون غالبًا شيئًا آخر غير مخطط. ويظل كلاهما قابلًا للفتح عند تحديد الملف مباشرة — بالسحب والإفلات، أو مستكشف الملفات، أو «فتح باستخدام».",
-      n2Texte: "لا يجري محرك حصر الكميات في Kantibat أي اتصال بالشبكة، وانقطاع الشبكة لا يوقف عملًا جاريًا. فتح مخطط أو التعليق عليه أو تصديره لا يتطلب حسابًا ولا اتصالًا. أما الحساب نفسه فيديره الناشر: يُنشأ عند أول خطوة من حصر الكميات، التي تتطلب اتصالًا لفترة وجيزة لإنشائه وربطه بالجهاز.",
+      n2Texte: "لا يجري محرك حصر الكميات في Kantibat أي اتصال بالشبكة، وانقطاع الشبكة لا يوقف عملًا جاريًا. فتح مخطط أو التعليق عليه أو تصديره لا يتطلب حسابًا ولا اتصالًا. أما الحساب نفسه فيديره الناشر: يُنشأ عند أول خطوة من حصر الكميات، التي تتطلب اتصالًا لفترة وجيزة لإنشائه وربطه بالجهاز. ترخيص الاشتراك صالح 14 يومًا على الأكثر ويُجدَّد عبر الإنترنت؛ وبعد ذلك دون شبكة يُغلق حصر الكميات حتى إعادة الاتصال.",
       n3Texte: "يعلن CalculoCAD عن الالتقاط الآلي بنقاط الرسم وحساب المقياس تلقائيًا، وهذا ليس الأمر نفسه كعدّ الرموز.",
       n4Texte: "على نظام Linux، الطريقة المُثبَتة هي مستودع APT موقّع بمعيار OpenPGP: يتحقق <code>apt</code> من كل حزمة ويجلب الإصدارات اللاحقة تلقائيًا. أما حزمة <code>.deb</code> المُحمَّلة يدويًا فلا تحمل أي توقيع من الناشر ولا تُحدَّث تلقائيًا أبدًا — إذ يجب إعادة تثبيت كل إصدار جديد يدويًا. أما حزمة macOS فهي موقَّعة: موقَّعة بمعرّف مطوّر، ومصدَّقة من Apple، وتُحدَّث تلقائيًا. وهي تخدم فقط أجهزة Mac ذات معالج Apple Silicon؛ أما أجهزة Mac بمعالج Intel فلا تُخدَم. وقد يتأخر إصدارها عن إصدار ويندوز، لأن بناءها يتطلب استئجار جهاز Mac باليوم.",
       n5Texte: "يعلن E-Plans عن المساحات والأطوال والمجاميع والقطع والزوايا، ويوفر رموزًا تصويرية؛ لكن صفحة ميزاته لا تصف عدًّا آليًا للرموز. و«غير محدد» لا تعني غائبًا.",
@@ -1934,7 +1934,7 @@
       s7Li3: "<strong>تعملون على Mac</strong>: ينشر Kantibat تطبيقًا أصليًا، موقّعًا ومصدَّقًا من Apple، لأجهزة Mac بمعالج Apple Silicon — دون آلة افتراضية، في حين يعلن CalculoCAD عن استخدام عبر Parallels. حزمة Mac بالإصدار 1.0.13 (Apple Silicon). أما على Mac بمعالج Intel، فلا يملك Kantibat ما يقترحه.",
       s7Li4: "<strong>تعملون على Linux</strong>: Kantibat هو الوحيد بين الستة الذي يعلن عن حزمة Linux، تُقدَّم عبر مستودع APT موقَّع يجلب الإصدارات اللاحقة تلقائيًا.",
       s7Li5: "<strong>ما زلتم ترفعون مخططات ورقية</strong> بلوحة رقمنة: CalculoCAD.",
-      s7Li6: "<strong>مخططاتكم سرية وجهازكم غير متصل</strong>، أو ترغبون في التزام مكتوب بأن لا شيء يخرج: Kantibat.",
+      s7Li6: "<strong>مخططاتكم سرية ويجب أن تبقى على جهازكم</strong>، أو ترغبون في التزام مكتوب بأنها لا تُرسل إلى أي خادم: Kantibat. ويظل الترخيص بحاجة إلى اتصال.",
       s7Li7: "<strong>تستلمون كثيرًا من ملفات DWG</strong> ولا ترغبون في تثبيت محوّل: Kantibat أو CalculoCAD أو Quantiplan.",
       s7Li8: "<strong>تعدّون رموزًا طوال اليوم</strong> على مخططات تقنية: جرّبوا العدّ الآلي لكل برنامج على مخططاتكم الخاصة قبل الاختيار. إنها الميزة التي يتفاوت أداؤها أكثر من غيرها من مخطط لآخر، ولن تخبركم بذلك أي نشرة منتج.",
       s8Titre: "خطأ في هذا الجدول؟",

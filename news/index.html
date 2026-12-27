@@ -501,11 +501,73 @@
       <p>Since version 1.0.4, Kantibat embeds no artificial intelligence. Older entries in this log mention an experimental local AI and a connection to a company AI server: both were removed, and each entry says what was true on its date.</p>
     </div>
 
+    <section class="version bloc" id="v1.0.18">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 1.0.18</h2>
+        <time class="version-date" datetime="2026-12-27">27 December 2026</time>
+        <span class="version-derniere">Latest version</span>
+      </div>
+      <ul class="entrees">
+        <li>A CSV or Excel export started right after a validation now carries it: the open plan is saved first.</li>
+        <li>“Count” opens a small window in the middle of the screen: “Count on this drawing” (Enter key), or “Count on several drawings…” to tick the ones you want.</li>
+        <li>The current tool's instruction no longer sits in pale grey over the bottom of the drawing: it is written to the right of the plan tabs, in black, with the action in bold and the keys drawn, and stays while the tool is active.</li>
+        <li>With the drawing zoomed out, clicking just beside a count marker now selects that marker instead of the whole line: Delete removes only that one, and dragging moves only that one.</li>
+        <li>After counting across several drawings, the summary gives the number of sheets where items are proposed, no longer the number of sheets searched.</li>
+        <li>The label of an area excluded from counting (including the legend) now stays fully within the sheet, on screen and in the PDF, even when the area touches an edge.</li>
+        <li>When Kantibat is connected to your account, your licence now also renews while it is open or running in the background: no need to quit and restart it.</li>
+        <li>When nobody is signed in, Settings → License no longer says “Licensed”: it says this computer is on the free version, that your licence is waiting for you, and offers “Sign in”.</li>
+        <li>The same goes for a free trial without a licence: when nobody is signed in, the tab invites you to sign in to get it back and shows the days left.</li>
+        <li>Under a licence, remaining trial days are shown as kept for afterwards, instead of looking like a second countdown.</li>
+        <li>A drawing filed with "File here" into the open project now shows right away.</li>
+        <li>"Exclude an area" now tells you what to do at the bottom of the drawing.</li>
+        <li>A count message goes away when you delete its line.</li>
+        <li>"Clear the proposal" reads in the singular when there is only one.</li>
+        <li>Dragging the table divider no longer selects the text on the drawing.</li>
+        <li>When nothing is found, "Confirm" is no longer offered.</li>
+        <li>On the command line, a failed write by <code>aide-ia --skill</code> now says it is a write failure.</li>
+        <li>Same when <code>--sortie</code> cannot write its file.</li>
+        <li>When signed out, the project list invites you to sign in to find your projects.</li>
+        <li>That sentence is clickable: it opens sign-in.</li>
+        <li>The “old copy of your Kantibat data” warning no longer opens at start-up.</li>
+        <li>“Switch to the annual subscription” now opens your subscription area in the browser, where the change is confirmed; the app no longer announces a charge that was then refused.</li>
+        <li>“Close it there and continue here”, on the sign-in screen, reopens measuring right away, without restarting Kantibat.</li>
+        <li>With a licence that expired months ago, the banner also offers “Sign in”.</li>
+        <li>If the sign-in window does not open, the message offers to sign in again.</li>
+        <li>The same takeover works with a password account and during a free trial.</li>
+        <li>If the server is slow to confirm the takeover, Kantibat asks again and reopens measuring as soon as it answers.</li>
+        <li>A computer you signed out of no longer takes the seat back from your other machine when you restart it.</li>
+        <li>When you take control back from the workspace, this computer keeps it without restarting Kantibat.</li>
+        <li>With an expired licence and nobody signed in, the banner offers “Sign in”, with pricing next to it.</li>
+        <li><strong>The command line no longer overwrites the drawing it reads</strong>: <code>--pdf</code>, <code>--html</code> and <code>--png</code> are refused when they name a file passed as an argument, and <code>--sortie</code> when it names one of the PDF drawings <code>dossier</code> reads, even with <code>--remplacer</code>.</li>
+        <li><strong>A command-line error is no longer written over a drawing or a project</strong>: when <code>--sortie</code> carries such a name, the error is shown on screen and the file is left untouched.</li>
+        <li><strong>CAD drawings</strong>: a network path written in a drawing in a less common form is no longer probed either; the reference is reported as not found.</li>
+        <li><strong><code>kantibat ouvrir</code></strong>: when the application cannot be started, the message no longer shows the Windows account name.</li>
+        <li><strong><code>kantibat aide-ia --skill</code></strong>: a failed write no longer shows the Windows account name.</li>
+        <li>Excel and CSV totals now count only what you have validated, like the PDF supporting statement and the on-screen table.</li>
+        <li><strong>Imported file: a count with no marker on the drawing now reads “to be measured”</strong> in the Excel workbook, the CSV, the PDF supporting statement (same rule) and the “Project measurements” table.</li>
+        <li>On a “to be measured” line, the count you place by hand is kept when you reopen the project.</li>
+        <li>Drawing, moving or removing an excluded zone no longer erases that count: only the markers covered by the zone leave it.</li>
+        <li>A row you have not counted yet now reads “to be counted on this drawing” instead of “0”: after a scan, a legend, “Count by hand” or clearing the proposals.</li>
+        <li><strong>The quantity statement of a project</strong>: the <code>kantibat releve</code> command writes, from a project package exported by the application, a file of the project quantities, to carry them into a quote.</li>
+        <li><strong>The command line can no longer overwrite a file you give it</strong>: <code>--sortie</code> is refused when it names one of the files passed as arguments, even with <code>--remplacer</code>.</li>
+        <li><strong>Export quantities for a quote</strong>: one more line in the “File” and “Export” menus writes the project's validated quantities, to carry into a quote.</li>
+        <li>Counting a line again keeps your edits: a marker added by hand stays, a marker you removed is not put back, and a sentence says so.</li>
+        <li>A count that finds nothing says what to do again; when your frame probably takes more than the symbol (a legend table, for instance), it says so.</li>
+        <li>In an older project, the rise / drop and connection lengths that were entered but never counted are now added to the quantity, in the project table and in exports, even if the drawing is not reopened.</li>
+        <li>Annotated PDF: the value of an area now reads clearly, only its fill stays light.</li>
+        <li>Annotated PDF: the quantity and percentage of marks are now written clearly, whether still to be validated or already validated.</li>
+        <li>Annotated PDF: lengths, areas, angles and clouds now also show in Linux PDF readers.</li>
+        <li>“Other sheets” now counts right away: on a row that offers “Count”, the button reads “Count on N drawing(s)”, counting starts on the ticked drawings and results arrive as “proposed — to validate”.</li>
+        <li>A drawing that already holds a number for this item — validated, counted by hand, corrected or framed on that drawing — is not recounted by “Other sheets”: the summary names it with its number.</li>
+        <li>The website home page names Windows, macOS (Apple Silicon) and Linux in all eight languages, including in the listing read by search engines and assistants; the Pricing, Download and Version 1 pages say so too.</li>
+        <li>The home page no longer calls Kantibat a "Windows application": "Windows, Mac and Linux, offline", and so does the application's home screen.</li>
+      </ul>
+    </section>
+
     <section class="version bloc" id="v1.0.17">
       <div class="version-entete">
         <h2 class="version-numero">Version 1.0.17</h2>
         <time class="version-date" datetime="2026-12-24">24 December 2026</time>
-        <span class="version-derniere">Latest version</span>
       </div>
       <ul class="entrees">
         <li>After a count with “Clean the symbol”, the large box gives way to a single line above the drawing, and nothing is shown when cleaning neither adds nor loses any marker.</li>
