@@ -111,11 +111,11 @@ connecteur MCP, et aucune IA ne fixe jamais une quantité.
   [Offline takeoff software](https://kantibat.com/en/offline-takeoff-software/),
   la même page traduite ; le français fait foi.
 - [Comparatif de six logiciels de métré sur plan](https://kantibat.com/comparatif-logiciels-metre/) :
-  Kantibat, JustBIM (SOC Informatique), Quoter Plan (Quotex), CalculoCAD
+  Kantibat, JustBIM (SOC Informatique), Quoter Plan (Logiciels Quoter Inc.), CalculoCAD
   (Cogistem), Quantiplan (ELA Software) et E-Plans (Les Services Informatisés),
   comparés sur les formats lus, la
   plateforme, le fonctionnement hors ligne, le comptage automatique, l'IA et
-  les exports — d'après les sites des éditeurs, consultés le 13 août 2026.
+  les exports — d'après les sites des éditeurs, consultés le 13 août 2026 ; colonne Quoter Plan consultée le 2026-12-26.
   Comparatif de fonctions annoncées, pas un essai ; écrit par l'éditeur de
   Kantibat, et comportant une section sur les défauts de Kantibat. Aucun prix
   n'y figure. En anglais :
