@@ -507,11 +507,39 @@
       <p>Depuis la version 1.0.4, Kantibat n'embarque aucune intelligence artificielle. Les entrées plus anciennes de ce journal parlent d'une IA locale expérimentale et d'une connexion à un serveur d'IA d'entreprise : ces deux options ont été retirées, et chaque entrée dit ce qui était vrai à sa date.</p>
     </div>
 
+    <section class="version bloc" id="v1.0.19">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 1.0.19</h2>
+        <time class="version-date" datetime="2026-12-28T03:32">28 décembre 2026 à 03 h 32</time>
+        <span class="version-derniere">Dernière version</span>
+      </div>
+      <ul class="entrees">
+        <li>Renommer un plan attend maintenant la fin des enregistrements en cours, y compris ce qui vient d’être écrit sur un autre plan dans le tableau des métrés, sur le même écran ou sur le second.</li>
+        <li>Un fichier rangé comme variante d'un plan, dans un autre projet et sous le même nom exactement, suit le renommage : ses quantités restent comptées.</li>
+        <li>Si un renommage ne peut pas être enregistré, le fichier reprend son ancien nom quand le disque le permet.</li>
+        <li>Une panne passagère d'enregistrement est de nouveau retentée, même après un refus reçu plus tôt sur le même plan.</li>
+        <li>Une écriture en retard sous un ancien nom reste refusée, même si un autre projet a donné ce nom à un autre fichier.</li>
+        <li>Quand Kantibat ne peut plus se mettre à jour seul, il le dit dans un bandeau et propose la page de téléchargement ; vos projets et votre licence sont conservés.</li>
+        <li>Si la mise à jour ne démarre pas, Kantibat reste ouvert au lieu de se fermer.</li>
+        <li>La recherche de mise à jour ne reste plus bloquée à l'écran.</li>
+        <li>Les liens de téléchargement de ces messages s'ouvrent bien dans votre navigateur.</li>
+        <li>« Tout effacer », dans les réglages de l'apprentissage, efface aussi les corrections qui attendaient encore d'être enregistrées ; l'apprentissage coupé le reste même si l'écriture du réglage échoue en route.</li>
+        <li>L'enregistrement de la planche ne ralentit plus quand on corrige beaucoup de repères.</li>
+        <li>Les quantités d'un plan retiré du projet ne sont plus comptées, ni au tableau, ni dans les exports, ni dans le relevé pour devis.</li>
+        <li>Elles sont gardées : une ligne dans la colonne du projet permet de les voir et, après confirmation, de les effacer ; réimporter le plan les compte de nouveau.</li>
+        <li>Après cette mise à jour, le total d'un projet dont un plan avait été retiré, ou dont une ancienne variante avait été écartée, peut baisser : rien n'est effacé.</li>
+        <li>Renommer un plan juste après l'avoir modifié ne laisse plus deux copies de ses quantités : le renommage attend que la modification soit enregistrée.</li>
+        <li>Quand une mise à jour corrige un défaut sérieux, un bandeau en bas de la fenêtre vous prévient, plan ouvert compris.</li>
+        <li>Demander une mise à jour ne fait plus jamais redémarrer Kantibat sans vous le demander.</li>
+        <li>« Redémarrer pour l'installer » ne ferme plus Kantibat d'un seul clic : une petite fenêtre demande d'abord « Redémarrer maintenant » ou « Plus tard », et prévient si un comptage ou un export est en cours, un tracé commencé ou un texte pas encore posé.</li>
+        <li>Une touche tapée dans la petite fenêtre « Compter » ou « Redémarrer » n'agit plus sur le plan derrière elle.</li>
+      </ul>
+    </section>
+
     <section class="version bloc" id="v1.0.18">
       <div class="version-entete">
         <h2 class="version-numero">Version 1.0.18</h2>
         <time class="version-date" datetime="2026-12-27T07:53">27 décembre 2026 à 07 h 53</time>
-        <span class="version-derniere">Dernière version</span>
       </div>
       <ul class="entrees">
         <li>Un export CSV ou Excel lancé juste après une validation porte bien cette validation : le plan ouvert est enregistré d'abord.</li>
