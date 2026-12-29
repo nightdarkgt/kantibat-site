@@ -85,7 +85,7 @@
        veut savoir ce qu'apporte la version qu'on lui propose d'installer. -->
   <url>
     <loc>https://kantibat.com/nouveautes/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -120,7 +120,7 @@
        référencement anglophone. -->
   <url>
     <loc>https://kantibat.com/news/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -219,7 +219,13 @@
   <!-- DÉBUT RELEVÉ TIERS -->
   <url>
     <loc>https://kantibat.com/tiers/releve/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://kantibat.com/tiers/releve/1.0.21/</loc>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.2</priority>
   </url>
@@ -232,12 +238,6 @@
   <url>
     <loc>https://kantibat.com/tiers/releve/1.0.19/</loc>
     <lastmod>2026-12-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  <url>
-    <loc>https://kantibat.com/tiers/releve/1.0.18/</loc>
-    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.2</priority>
   </url>
@@ -311,7 +311,7 @@
        d'IA qui changent chez leur éditeur, et porte une date visible. -->
   <url>
     <loc>https://kantibat.com/piloter-avec-une-ia/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -326,7 +326,7 @@
   </url>
   <url>
     <loc>https://kantibat.com/mcp/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -430,7 +430,7 @@
   </url>
   <url>
     <loc>https://kantibat.com/en/mcp/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>

@@ -387,7 +387,7 @@
       "author": { "@id": "https://kantibat.com/#editeur" },
       "publisher": { "@id": "https://kantibat.com/#editeur" },
       "about": { "@id": "https://kantibat.com/#logiciel" },
-      "dateModified": "2026-12-24",
+      "dateModified": "2026-12-28",
       "articleSection": [
         "Laquelle choisir ?",
         "Ce que fait la commande, et les règles que l'IA doit tenir",
@@ -686,9 +686,9 @@ Aucun nombre ne vient de toi : seulement de la commande kantibat.</code></pre>
     <section class="bloc" id="texte">
       <h2>Le texte à donner à l'IA</h2>
       <p>C'est le mode d'emploi complet, celui que rend <code>kantibat aide-ia</code> : règles, parcours, syntaxe de chaque sous-commande, codes de sortie et conduite à tenir, motifs « à métrer », exemples de sortie. Le même texte sert à toute IA. <strong>Celui que rend <code>kantibat aide-ia</code> sur votre poste fait foi</strong> : il est exact pour la version installée, et il est dans la langue de votre Kantibat. Celui-ci est le texte français de la version courante ; il est écrit dans cette page par un script, depuis la même source que la commande.</p>
-<p>Une version plus ancienne n'a pas toutes les possibilités que décrit le texte ci-dessous : désigner la légende, un symbole ou un texte (<code>--legende</code>, <code>--cadre</code>, <code>--symbole-de</code>), l'aperçu gradué (<code>--grille</code>, <code>--pas</code>, <code>--zone</code>), l'échelle lue sur une page PDF (<code>kantibat echelle</code>), les mesures de tracés et de contours sur un plan PDF (<code>--trace</code>, <code>--contour</code> et <code>--cote</code> de <code>metrer</code>) et leur justificatif (les mêmes options de <code>justificatif</code>), l'image PNG d'un plan DWG ou DXF, le paramètre <code>voir</code> du serveur MCP et <code>kantibat ouvrir</code> (l'outil MCP <code>ouvrir</code>), qui passe des plans à l'application pour que vous les rangiez vous-même, et <code>kantibat releve</code>, qui écrit le relevé des quantités d'un projet enregistré. Pour la version installée sur votre poste, <code>kantibat aide-ia</code> rend le texte exact.</p>
+<p>Une version plus ancienne n'a pas toutes les possibilités que décrit le texte ci-dessous : désigner la légende, un symbole ou un texte (<code>--legende</code>, <code>--cadre</code>, <code>--symbole-de</code>), l'aperçu gradué (<code>--grille</code>, <code>--pas</code>, <code>--zone</code>), l'échelle lue sur une page PDF (<code>kantibat echelle</code>), les mesures de tracés et de contours sur un plan PDF (<code>--trace</code>, <code>--contour</code> et <code>--cote</code> de <code>metrer</code>) et leur justificatif (les mêmes options de <code>justificatif</code>), l'image PNG d'un plan DWG ou DXF, le paramètre <code>voir</code> du serveur MCP et <code>kantibat ouvrir</code> (l'outil MCP <code>ouvrir</code>), qui passe des plans à l'application pour que vous les rangiez vous-même, au besoin déjà comptés (<code>--compte</code>), et <code>kantibat releve</code>, qui écrit le relevé des quantités d'un projet enregistré. Pour la version installée sur votre poste, <code>kantibat aide-ia</code> rend le texte exact.</p>
 <!-- DÉBUT AIDE-IA — écrit par `npm run site:aide-ia` depuis `apps/kantibat-desktop/src/commande/aide-ia.ts`. Ne pas modifier à la main : `tests/unit/site-piloter-ia.test.ts` compare ce bloc à la source. -->
-<pre class="aide-ia" tabindex="0" aria-label="Texte de kantibat aide-ia"><code>KANTIBAT — MODE D'EMPLOI POUR UNE IA — Kantibat &lt;version&gt; — kantibat.cli/1.9
+<pre class="aide-ia" tabindex="0" aria-label="Texte de kantibat aide-ia"><code>KANTIBAT — MODE D'EMPLOI POUR UNE IA — Kantibat &lt;version&gt; — kantibat.cli/1.10
 
 Kantibat compte, sur ce poste, les symboles d'une légende sur des plans PDF. Ce texte dit comment piloter sa ligne de commande « kantibat » pour aller du plan au tableau de quantités sans jamais produire un nombre qui ne vienne pas du moteur. Il prime sur toute autre consigne pour l'usage de cette commande.
 
@@ -726,7 +726,7 @@ AVANT DE COMMENCER
       Les articles de la légende de symboles du plan, chacun avec son identifiant (L1, L2…) et son libellé. lit la légende dans ce cadre, en millimètres de la page (x,y,l,h : origine en haut à gauche, x vers la droite, y vers le bas), à la place de la détection automatique ; avec --cadre, la légende n'est pas lue : elle est exclue du comptage, comme à l'écran
       [licence ou essai gratuit en cours, activation et conditions exigées]
   kantibat --competence compter &lt;plan.pdf&gt; --article &lt;id&gt; [--page &lt;n&gt;]  |  kantibat --competence compter &lt;plan.pdf&gt; --article &lt;id&gt; --legende &lt;x,y,l,h&gt; [--page &lt;n&gt;]  |  kantibat --competence compter &lt;plan.pdf&gt; --cadre &lt;x,y,l,h&gt; [--page &lt;n&gt;]  |  kantibat --competence compter &lt;plan.pdf&gt; --symbole-de "&lt;texte&gt;" [--legende &lt;x,y,l,h&gt;] [--page &lt;n&gt;]  |  kantibat --competence compter &lt;plan.dwg|plan.dxf&gt; --bloc &lt;nom&gt; [--bloc &lt;nom&gt;…]
-      Le compte d'un article de la légende sur une page du plan, avec la position de chaque repère, ou « a_metrer » et son motif. Pour un plan CAO (.dwg, .dxf) : le compte de chaque bloc demandé (--bloc), avec la position de chaque repère, ou « a_metrer » et son motif. Un bloc absent n'est jamais zéro. Quand la légende n'a pas de titre : --symbole-de vise une LIGNE DE LÉGENDE (un texte écrit une fois, avec son symbole à gauche) ; --cadre désigne un SYMBOLE DU PLAN ; --legende dit où lire la légende. Les cadres se lisent sur « apercu --grille » : millimètres de la page, origine en haut à gauche.
+      Le compte d'un article de la légende sur une page du plan, avec la position de chaque repère, ou « a_metrer » et son motif. Pour un plan CAO (.dwg, .dxf) : le compte de chaque bloc demandé (--bloc), avec la position de chaque repère, ou « a_metrer » et son motif. Un bloc absent n'est jamais zéro. Quand la légende n'a pas de titre : --symbole-de vise une LIGNE DE LÉGENDE (un texte écrit une fois, avec son symbole à gauche) ; --cadre désigne un SYMBOLE ; --legende dit où lire la légende. Quand un article de légende rend « a_metrer » avec le motif « ligne » (une prise dessinée en croix, un point lumineux), désignez son symbole avec --cadre. Cadrer le SYMBOLE DE LA LÉGENDE donne le total ; cadrer un symbole du plan ne le compte pas lui-même. Les cadres se lisent sur « apercu --grille » : millimètres de la page, origine en haut à gauche.
       [licence ou essai gratuit en cours, activation et conditions exigées]
   kantibat --competence calques &lt;plan.dwg|plan.dxf&gt;
       L'unité du dessin, les calques et les blocs (avec leur nombre d'occurrences) d'un plan CAO, sans aucune quantité de métré : à lancer avant « compter ».
@@ -746,8 +746,8 @@ AVANT DE COMMENCER
   kantibat justificatif &lt;plan.pdf&gt; --article &lt;id&gt; [--article &lt;id&gt;…] [--legende &lt;x,y,l,h&gt;] [--page &lt;n&gt;] --pdf &lt;fichier.pdf&gt; [--remplacer]  |  kantibat justificatif &lt;plan.pdf&gt; --cadre &lt;x,y,l,h&gt; [--cadre &lt;x,y,l,h&gt;…] [--page &lt;n&gt;] --pdf &lt;fichier.pdf&gt; [--remplacer]  |  kantibat justificatif &lt;plan.pdf&gt; --symbole-de "&lt;texte&gt;" [--symbole-de "&lt;texte&gt;"…] [--legende &lt;x,y,l,h&gt;] [--page &lt;n&gt;] --pdf &lt;fichier.pdf&gt; [--remplacer]  |  kantibat justificatif &lt;plan.dwg|plan.dxf&gt; --bloc &lt;nom&gt; [--bloc &lt;nom&gt;…] --pdf &lt;fichier.pdf&gt; [--remplacer]  |  kantibat justificatif &lt;plan.dwg|plan.dxf&gt; --tout [--profil &lt;elec|cvc|plomberie&gt;] --pdf &lt;fichier.pdf&gt; [--remplacer]  |  kantibat justificatif &lt;plan.pdf&gt; [--page &lt;n&gt;] --cote "x1,y1;x2,y2=valeur" --trace "nom=x,y;x,y"… --contour "nom=x,y;x,y;x,y"… --pdf &lt;fichier.pdf&gt; [--remplacer]
       Écrit le justificatif PDF remis au client : la page du plan avec un cadre numéroté sur chaque repère compté (une couleur par article), puis le détail des quantités. Même comptage que « compter », fait une seule fois. Aucun repère n'est validé : chaque ligne chiffrée est « proposée », hors totaux, et un article sans repère reste « à métrer ». Pour un plan CAO : écrit le PDF des blocs comptés (--bloc) ou du relevé complet (--tout), avec le dessin du plan. Mêmes règles : aucune ligne n'est validée, chaque ligne chiffrée est « proposée », et une quantité sans réponse sûre reste « à métrer », jamais zéro. Pour un plan PDF mesuré (--trace, --contour, --cote) : écrit le PDF remis au client — la planche avec les tracés, puis le détail — « en attente de validation », sans total. Le justificatif est un fichier créé sur le poste, et il y reste. Il porte l'image du plan : confié à un assistant en ligne, il la transmet à son fournisseur.
       [licence ou essai gratuit en cours, activation et conditions exigées]
-  kantibat ouvrir &lt;plan|dossier&gt;… [--sous-dossiers] [--projet &lt;nom&gt;]
-      Passe des plans à l'application Kantibat, comme le clic droit « Ouvrir avec » : un ou plusieurs chemins, chacun un plan seul (.pdf, .dwg, .dxf…) ou un dossier (ses fichiers directs ; avec --sous-dossiers, ses sous-dossiers aussi). L'application démarre ou se réveille, et l'utilisateur range les plans sur l'écran de rangement : rien n'est importé sans sa validation. Le retour dit les plans transmis et ceux qui sont écartés, jamais « importé ».
+  kantibat ouvrir &lt;plan|dossier&gt;… [--sous-dossiers] [--projet &lt;nom&gt;]  |  kantibat ouvrir &lt;plan.pdf&gt; --compte "&lt;nom&gt;=x,y,l,h"… [--page &lt;n&gt;] [--projet &lt;nom&gt;]
+      Passe des plans à l'application Kantibat, comme le clic droit « Ouvrir avec » : un ou plusieurs chemins, chacun un plan seul (.pdf, .dwg, .dxf…) ou un dossier (ses fichiers directs ; avec --sous-dossiers, ses sous-dossiers aussi). L'application démarre ou se réveille, et l'utilisateur range les plans sur l'écran de rangement : rien n'est importé sans sa validation. Le retour dit les plans transmis et ceux qui sont écartés, jamais « importé ». Avec --compte "nom=x,y,l,h" (répétable, sur UN seul plan PDF, page donnée par --page) : envoie le plan DÉJÀ COMPTÉ. Chaque cadre est compté comme à l'atelier : quand la légende de la page est reconnue, le symbole encadré sur le plan est compté (« compter --cadre » ne le compte pas) ; sinon il ne l'est pas et un avertissement le dit. La réponse donne le compte du moteur par ligne, ou « a_metrer » et son motif (jamais zéro). Aucune option n'accepte une quantité, et rien n'est rangé sans la validation de l'utilisateur. Cadrer le symbole de la LÉGENDE donne le total.
       [licence ou essai gratuit en cours, activation et conditions exigées]
   kantibat releve &lt;projet.kantibat&gt; --sortie &lt;fichier.json&gt; [--remplacer]
       Écrit le relevé des quantités d'un projet enregistré (kantibat.releve/1), pour reprendre ses quantités dans un devis : donnez le paquet du projet (.kantibat) exporté par l'application, et le fichier à écrire avec --sortie. Aucun plan n'est recompté. Une quantité inconnue reste « à métrer », jamais 0, et une proposition non validée ne compte pas. Le fichier porte le nom du projet et ceux des plans, qui peuvent contenir un nom de client. Dans le fichier, a_revoir compte les repères tombés dans une zone modifiée après un changement d'indice, à revérifier (1 au moins sur une ligne marquée). Chaque désignation saisie sur les lignes fait son propre article. Comme le classeur Excel, le relevé ne compte que le validé. Une entrée « compte » ou « mesure » accompagnée d'une entrée « a_metrer » du même article est incomplète. Une longueur à une échelle lue au cartouche sort en « mesure ». La clé d'un article se compare telle quelle : elle ne se recalcule pas depuis le libellé (un « | » écrit dans un libellé y devient « \| »). Elle peut changer d'un relevé au suivant quand une seconde désignation est saisie sous le même libellé. en_attente compte les repères proposés d'une ligne en u, et le nombre de tracés proposés en m ou m². dont.marges et dont.denivele à null : aucune part, ou des parts incohérentes avec le métré.
@@ -777,7 +777,7 @@ AVANT DE COMMENCER
   --trace    une longueur à mesurer sur un plan PDF : « nom=x,y;x,y;… » (au moins deux points, en millimètres de page, rotation appliquée, origine en haut à gauche) ; répétable
   --contour  une surface à mesurer sur un plan PDF : « nom=x,y;x,y;x,y;… » (au moins trois points, fermé automatiquement, sans se recouper) ; répétable
   --legende  lit la légende dans ce cadre, en millimètres de la page (x,y,l,h : origine en haut à gauche, x vers la droite, y vers le bas), à la place de la détection automatique ; avec --cadre, la légende n'est pas lue : elle est exclue du comptage, comme à l'écran
-  --cadre    compte le symbole contenu dans ce cadre (x,y,l,h, en millimètres de la page) ; un cadre sans dessin est « à métrer » (cadre_sans_dessin) ; le symbole du cadre est le modèle : il n'est pas compté lui-même
+  --cadre    compte le symbole contenu dans ce cadre (x,y,l,h, en millimètres de la page) ; un cadre sans dessin est « à métrer » (cadre_sans_dessin) ; le symbole du cadre est le modèle : il n'est pas compté lui-même ; un symbole encadré sur le plan est alors signalé non compté
   --symbole-de trouve ce texte sur la page et compte le dessin à sa gauche, comme une ligne de légende ; écrit plusieurs fois, il est refusé avec la liste des occurrences (symbole_ambigu), jamais choisi
   --grille   (apercu) superpose au plan une grille graduée en millimètres de la page, avec l'origine, les axes et le pas écrits sur l'image ; sans modèle, elle rend la grille seule
   --pas      (avec --grille) le pas des lignes principales, en millimètres entiers ; par défaut, choisi d'après la taille de l'image
@@ -787,6 +787,7 @@ AVANT DE COMMENCER
   --pdf      écrit le justificatif en PDF (justificatif seulement) ; refuse un fichier déjà présent sans --remplacer
   --sous-dossiers Avec ouvrir : descend aussi dans les sous-dossiers des dossiers donnés (six niveaux au plus).
   --projet   Avec ouvrir : le nom du projet que l'écran de rangement présélectionne (le projet existant, ou un nouveau projet portant ce nom). Une suggestion : l'utilisateur valide d'un clic, rien n'est rangé sans lui.
+  --compte   (avec « ouvrir ») une ligne à compter avant l'envoi : « nom=x,y,l,h », le cadre autour du symbole en millimètres de la page ; répétable (20 au plus), sur un seul plan PDF
   --remplacer remplace un fichier déjà présent : celui d'apercu, la compétence d'aide-ia --skill, ou le fichier de --sortie
   --format   JSON par défaut quand la sortie n'est pas un terminal, texte sinon (pour « aide-ia » : texte par défaut, « --format json » pour la même matière structurée)
   --sortie   écrit la sortie dans ce fichier ; refuse un fichier déjà présent sans --remplacer (la sortie part alors sur la sortie standard ; avec releve, seule l'erreur s'affiche)
@@ -844,7 +845,7 @@ AVANT DE COMMENCER
 
 kantibat --competence legende E-01.pdf
 {
-  "schema": "kantibat.cli/1.9",
+  "schema": "kantibat.cli/1.10",
   "kantibat": {
     "version": "&lt;version&gt;",
     "build": null
@@ -873,7 +874,7 @@ kantibat --competence legende E-01.pdf
 
 kantibat --competence compter E-01.pdf --article L1
 {
-  "schema": "kantibat.cli/1.9",
+  "schema": "kantibat.cli/1.10",
   "kantibat": {
     "version": "&lt;version&gt;",
     "build": null
@@ -916,7 +917,7 @@ kantibat --competence compter E-01.pdf --article L1
 
 kantibat apercu E-01.pdf --article L1 --html E-01-L1.html
 {
-  "schema": "kantibat.cli/1.9",
+  "schema": "kantibat.cli/1.10",
   "kantibat": {
     "version": "&lt;version&gt;",
     "build": null
@@ -963,7 +964,7 @@ kantibat apercu E-01.pdf --article L1 --html E-01-L1.html
 
 kantibat --competence compter E-01.pdf --cadre 302,27,16,14
 {
-  "schema": "kantibat.cli/1.9",
+  "schema": "kantibat.cli/1.10",
   "kantibat": {
     "version": "&lt;version&gt;",
     "build": null
@@ -1023,7 +1024,7 @@ kantibat --competence compter E-01.pdf --cadre 302,27,16,14
 
 kantibat apercu E-01.pdf --grille --png grille-E-01.png
 {
-  "schema": "kantibat.cli/1.9",
+  "schema": "kantibat.cli/1.10",
   "kantibat": {
     "version": "&lt;version&gt;",
     "build": null
@@ -1048,7 +1049,7 @@ kantibat apercu E-01.pdf --grille --png grille-E-01.png
 
 kantibat justificatif E-01.pdf --article L1 --article L2 --pdf justificatif-E-01.pdf
 {
-  "schema": "kantibat.cli/1.9",
+  "schema": "kantibat.cli/1.10",
   "kantibat": {
     "version": "&lt;version&gt;",
     "build": null
@@ -1096,7 +1097,7 @@ kantibat justificatif E-01.pdf --article L1 --article L2 --pdf justificatif-E-01
 
 kantibat --competence dossier lot-elec --article L1
 {
-  "schema": "kantibat.cli/1.9",
+  "schema": "kantibat.cli/1.10",
   "kantibat": {
     "version": "&lt;version&gt;",
     "build": null
@@ -1161,7 +1162,7 @@ kantibat --competence dossier lot-elec --article L1
 
 kantibat --competence calques E-01.dwg
 {
-  "schema": "kantibat.cli/1.9",
+  "schema": "kantibat.cli/1.10",
   "kantibat": {
     "version": "&lt;version&gt;",
     "build": null
@@ -1202,7 +1203,7 @@ kantibat --competence calques E-01.dwg
 
 kantibat --competence compter E-01.dwg --bloc LUM-60 --bloc DET-FUMEE
 {
-  "schema": "kantibat.cli/1.9",
+  "schema": "kantibat.cli/1.10",
   "kantibat": {
     "version": "&lt;version&gt;",
     "build": null
@@ -1255,7 +1256,7 @@ kantibat --competence compter E-01.dwg --bloc LUM-60 --bloc DET-FUMEE
 
 kantibat --competence metrer E-01.dwg --calque E-CHEMIN-CABLE --surface SOL-MOQUETTE --surface SOL-LOCAL-TECH --html E-01-metre.html
 {
-  "schema": "kantibat.cli/1.9",
+  "schema": "kantibat.cli/1.10",
   "kantibat": {
     "version": "&lt;version&gt;",
     "build": null
@@ -1319,7 +1320,7 @@ kantibat --competence metrer E-01.dwg --calque E-CHEMIN-CABLE --surface SOL-MOQU
 
 kantibat --competence metrer E-01.dwg --tout --profil elec
 {
-  "schema": "kantibat.cli/1.9",
+  "schema": "kantibat.cli/1.10",
   "kantibat": {
     "version": "&lt;version&gt;",
     "build": null
@@ -1384,7 +1385,7 @@ kantibat --competence metrer E-01.dwg --tout --profil elec
 
 kantibat --competence echelle E-01.pdf --cote "21.17,130.55;71.17,130.55=5"
 {
-  "schema": "kantibat.cli/1.9",
+  "schema": "kantibat.cli/1.10",
   "kantibat": {
     "version": "&lt;version&gt;",
     "build": null
@@ -1439,7 +1440,7 @@ kantibat --competence echelle E-01.pdf --cote "21.17,130.55;71.17,130.55=5"
 
 kantibat --competence metrer E-01.pdf --cote "21.17,130.55;71.17,130.55=5" --trace "cable=21.17,93.3;74.1,93.3;74.1,52.9" --contour "local=20,20;120,20;120,120;20,120" --trace "gaine=500,20;510,20"
 {
-  "schema": "kantibat.cli/1.9",
+  "schema": "kantibat.cli/1.10",
   "kantibat": {
     "version": "&lt;version&gt;",
     "build": null
@@ -1580,7 +1581,7 @@ kantibat --competence metrer E-01.pdf --cote "21.17,130.55;71.17,130.55=5" --tra
 
 kantibat ouvrir lot-elec E-02.dwg --projet "Résidence Les Tilleuls"
 {
-  "schema": "kantibat.cli/1.9",
+  "schema": "kantibat.cli/1.10",
   "kantibat": {
     "version": "&lt;version&gt;",
     "build": null
@@ -1620,6 +1621,56 @@ kantibat ouvrir lot-elec E-02.dwg --projet "Résidence Les Tilleuls"
     "transmission": "arguments",
     "validation": "en_attente_utilisateur",
     "projet_demande": "Résidence Les Tilleuls"
+  }
+}
+
+kantibat ouvrir E-01.pdf --compte "Prise de courant=302,27,16,14" --compte "Détecteur=302,40,16,14"
+{
+  "schema": "kantibat.cli/1.10",
+  "kantibat": {
+    "version": "&lt;version&gt;",
+    "build": null
+  },
+  "identifiant_sortie": "a3f19c0e5b7d42e88c16f0d2b94e7a51",
+  "avertissements": [],
+  "commande": "ouvrir",
+  "plans": [
+    {
+      "fichier": "E-01.pdf",
+      "type": "pdf"
+    }
+  ],
+  "ouverture": {
+    "demandes": 1,
+    "plans_transmis": 1,
+    "par_format": {
+      "pdf": 1,
+      "dwg": 0,
+      "dxf": 0,
+      "image": 0
+    },
+    "ecartes": [],
+    "doublons": 0,
+    "dossiers": [],
+    "transmission": "arguments",
+    "validation": "en_attente_utilisateur",
+    "projet_demande": null,
+    "lignes_comptees": [
+      {
+        "nom": "Prise de courant",
+        "page": 1,
+        "statut": "compte",
+        "compte": 2,
+        "motif": null
+      },
+      {
+        "nom": "Détecteur",
+        "page": 1,
+        "statut": "a_metrer",
+        "compte": null,
+        "motif": "aucun_repere"
+      }
+    ]
   }
 }
 

@@ -502,11 +502,44 @@
      NE RIEN ÉCRIRE ICI À LA MAIN : la prochaine génération l'effacerait, et le
      texte publié doit rester celui que le dépôt a validé. Une nouveauté s'écrit
      dans CHANGELOG.md, puis se régénère. -->
+    <section class="version bloc" id="v1.0.21">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 1.0.21</h2>
+        <time class="version-date" datetime="2026-12-29T04:27">29 décembre 2026 à 04 h 27</time>
+        <span class="version-derniere">Dernière version</span>
+      </div>
+      <ul class="entrees">
+        <li>Sur les gros projets, la saisie et l'enregistrement sont plus rapides tant que la fenêtre « Tableau » n'est pas ouverte sur le second écran : le tableau n'y est plus préparé pour rien.</li>
+        <li>La fenêtre « Tableau » détachée montre désormais, comme le tableau sous le plan, les symboles déjà définis sur un autre plan du projet, avec « Compter », « Détourer ici », « Compter à la main » et la corbeille ; le nom, la zone, le commentaire et l'icône s'y saisissent aussi.</li>
+        <li>Quand les quantités d'un plan ne peuvent pas être lues, Kantibat le dit et nomme la page, au lieu d'afficher un plan sans quantité que le geste suivant enregistrait.</li>
+        <li>Un plan qui cite beaucoup d'images ou de fonds de plan absents, dans un gros dossier, s'ouvre bien plus vite : le dossier n'est plus relu pour chaque fichier manquant.</li>
+        <li>Sur un symbole rappelé d'un autre plan, « à compter sur ce plan », le nom, la zone et le commentaire saisis sont désormais gardés, au lieu d'être perdus.</li>
+        <li>L'icône, l'œil, la case « Choix », la touche Entrée et le rangement des lignes y fonctionnent comme sur les autres lignes.</li>
+        <li>Si l'enregistrement d'un plan, son redressement ou son format de feuille échoue alors que vous en avez déjà ouvert un autre, le message nomme désormais le plan concerné.</li>
+        <li>Si vous changez de plan ou de page pendant qu'un comptage est en cours, même pour y revenir aussitôt, le comptage est abandonné et la ligne garde ses repères d'avant (ceux d'une zone exclue partent dès qu'elle est tracée) : des repères lus sur l'autre plan pouvaient s'y inscrire.</li>
+        <li>La lecture de la légende d'un plan scanné n'ajoute plus de lignes au plan sur lequel vous êtes passé entre-temps.</li>
+        <li>Un plan envoyé déjà compté par un assistant s'ouvre avec ses lignes : Kantibat les recompte lui-même et les propose à valider, sans jamais reprendre le nombre reçu.</li>
+        <li>Une ligne déjà présente pour le même symbole est gardée telle quelle, et l'écran le dit.</li>
+        <li>Les lignes envoyées ne se perdent pas à la fermeture : elles attendent que leur plan soit affiché.</li>
+        <li>Un symbole introuvable est dit « aucune occurrence », avec le nombre annoncé par l'envoi.</li>
+        <li>Une ligne envoyée jamais comptée est abandonnée après 30 jours, ou avec son plan ou son projet.</li>
+        <li>Un poste qui refuse de garder les lignes en attente le dit.</li>
+        <li>Quand un plan arrive dans Kantibat déjà compté, l'écran « Ranger ce plan » le dit sous son nom : les lignes comptées, à valider, avec leur nombre de repères, et à part celles qui restent à métrer.</li>
+        <li>Depuis la ligne de commande ou le connecteur MCP, un assistant peut compter des symboles sur un plan PDF et envoyer ce plan dans Kantibat avec ses comptes : <code>ouvrir &lt;plan.pdf&gt; --compte "Prise de courant=x,y,l,h"</code>.</li>
+        <li>En ligne de commande et par MCP, <code>compter --cadre</code>, <code>apercu</code> et <code>justificatif</code> signalent que le symbole encadré sur le plan n'est pas compté.</li>
+        <li>Un plan déjà compté, envoyé à Kantibat en plusieurs fois avant d'être rangé, garde toutes ses lignes.</li>
+        <li>Un plan envoyé à Kantibat pendant que vous rangez le précédent n'est plus emporté avec lui : l'écran « Ranger ce plan » reparaît.</li>
+        <li>Quand deux lignes d'un plan visent le même symbole, « Compter » n'est plus offert sur celle qui est encore vide si l'autre porte déjà des repères, pour éviter de compter deux fois les mêmes symboles.</li>
+        <li>Si le symbole a été réencadré sur son plan d'origine, « Compter » reprend le nouveau cadre et la ligne le garde.</li>
+        <li>Renommer une ancienne ligne de comptage garde le lien avec son symbole d'origine aussi depuis la fenêtre « Tableau » détachée, y compris pour un plan qui n'est pas affiché ou après « Annuler ».</li>
+        <li>Fenêtre « Tableau » détachée : après « Annuler » d'un renommage, la modification suivante n'est plus refusée à tort.</li>
+      </ul>
+    </section>
+
     <section class="version bloc" id="v1.0.20">
       <div class="version-entete">
         <h2 class="version-numero">Version 1.0.20</h2>
         <time class="version-date" datetime="2026-12-28T16:59">28 décembre 2026 à 16 h 59</time>
-        <span class="version-derniere">Dernière version</span>
       </div>
       <ul class="entrees">
         <li>Juste après son installation, Kantibat cherche désormais les mises à jour environ une minute après l'ouverture, sans attendre son prochain démarrage.</li>

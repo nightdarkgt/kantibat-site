@@ -496,11 +496,44 @@
      NE RIEN ÉCRIRE ICI À LA MAIN : la prochaine génération l'effacerait, et le
      texte publié doit rester celui que le dépôt a validé. Une nouveauté se
      traduit dans CHANGELOG.en.md, puis se régénère. -->
+    <section class="version bloc" id="v1.0.21">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 1.0.21</h2>
+        <time class="version-date" datetime="2026-12-29">29 December 2026</time>
+        <span class="version-derniere">Latest version</span>
+      </div>
+      <ul class="entrees">
+        <li>On large projects, editing and saving are faster while the “Table” window is not open on the second screen: its table is no longer prepared for nothing.</li>
+        <li>The detached “Table” window now shows, like the table under the drawing, the symbols already defined on another drawing of the project, with “Count”, “Outline here”, “Count by hand” and the bin; name, zone, comment and icon can be edited there too.</li>
+        <li>When a drawing's quantities cannot be read, Kantibat now says so and names the page, instead of showing a drawing with no quantities that the next action would then save.</li>
+        <li>A drawing that cites many missing images or external references, inside a large folder, now opens much faster: the folder is no longer read again for each missing file.</li>
+        <li>On a symbol recalled from another drawing, not yet counted on this one, the name, zone and comment you type are now kept instead of being lost.</li>
+        <li>The icon, the eye, the “Select” box, the Enter key and row reordering now work there as on any other row.</li>
+        <li>If saving a drawing, straightening it or setting its sheet size fails after you have already opened another one, the message now names the drawing concerned.</li>
+        <li>If you switch drawing or page while a count is running, even if you come straight back, the count is dropped and the line keeps its earlier markers (those in an excluded area go as soon as you draw it): markers read from the other drawing could be written to it.</li>
+        <li>Reading the legend of a scanned drawing no longer adds lines to the drawing you have moved to in the meantime.</li>
+        <li>A drawing sent already counted by an assistant opens with its lines: Kantibat recounts them itself and proposes them for validation, never taking over the number received.</li>
+        <li>A line already there for the same symbol is kept as it is, and the screen says so.</li>
+        <li>The lines sent are not lost when the application closes: they wait for their drawing to be shown.</li>
+        <li>A symbol that cannot be found is reported as “no occurrence”, with the number the request announced.</li>
+        <li>A line sent but never counted is dropped after 30 days, or along with its drawing or project.</li>
+        <li>A computer that refuses to keep the waiting lines says so.</li>
+        <li>When a drawing arrives in Kantibat already counted, the “File this drawing” screen says so under its name: the counted lines, to be validated, with their number of markers, and separately those still to be measured.</li>
+        <li>From the command line or the MCP connector, an assistant can count symbols on a PDF drawing and send that drawing to Kantibat with its counts: <code>ouvrir &lt;plan.pdf&gt; --compte "Socket=x,y,l,h"</code>.</li>
+        <li>From the command line and MCP, <code>compter --cadre</code>, <code>apercu</code> and <code>justificatif</code> now say when the framed symbol on the drawing is not counted.</li>
+        <li>An already counted drawing sent to Kantibat in several goes before being filed keeps all its lines.</li>
+        <li>A drawing sent to Kantibat while you are filing the previous one is no longer taken away with it: the “File this drawing” screen comes back.</li>
+        <li>When two rows of a drawing point to the same symbol, “Count” is no longer offered on the one still empty if the other already has markers, to avoid counting the same symbols twice.</li>
+        <li>If the symbol has been framed again on its original drawing, “Count” uses the new frame and the row keeps it.</li>
+        <li>Renaming an older count line now keeps the link to its original symbol from the detached “Table” window too, including for a drawing that is not on screen or after “Undo”.</li>
+        <li>Detached “Table” window: after undoing a rename, the next change is no longer wrongly rejected.</li>
+      </ul>
+    </section>
+
     <section class="version bloc" id="v1.0.20">
       <div class="version-entete">
         <h2 class="version-numero">Version 1.0.20</h2>
         <time class="version-date" datetime="2026-12-28">28 December 2026</time>
-        <span class="version-derniere">Latest version</span>
       </div>
       <ul class="entrees">
         <li>Right after installation, Kantibat now checks for updates about a minute after it opens, without waiting for its next start.</li>
