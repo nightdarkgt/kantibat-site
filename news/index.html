@@ -496,11 +496,28 @@
      NE RIEN ÉCRIRE ICI À LA MAIN : la prochaine génération l'effacerait, et le
      texte publié doit rester celui que le dépôt a validé. Une nouveauté se
      traduit dans CHANGELOG.en.md, puis se régénère. -->
+    <section class="version bloc" id="v1.0.22">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 1.0.22</h2>
+        <time class="version-date" datetime="2026-12-29">29 December 2026</time>
+        <span class="version-derniere">Latest version</span>
+      </div>
+      <ul class="entrees">
+        <li>Counting a drawing while it is being displayed (on opening, on zoom) can no longer count by mistake a copy lying under the grey veil of a stamp.</li>
+        <li>On a heavily counted sheet, dragging a marker now redraws only its row, so the gesture follows the mouse more closely.</li>
+        <li>When a count is dropped because you switched drawing or page, the message now waits for you to come back to that sheet, and names together the lines that were still to be recounted.</li>
+        <li>The same goes for a count that fails after you have left its sheet.</li>
+        <li>“Undo” during a recount after excluding an area is no longer overwritten by the result of that recount.</li>
+        <li>A failed recount now says so and no longer stops the ones that follow.</li>
+        <li>The message for a failed count can now be read with the hand tool too.</li>
+        <li>"On all drawings" and "Other drawings" now hold less memory on multi-page PDFs: each swept sheet is released once processed, except the one on screen.</li>
+      </ul>
+    </section>
+
     <section class="version bloc" id="v1.0.21">
       <div class="version-entete">
         <h2 class="version-numero">Version 1.0.21</h2>
         <time class="version-date" datetime="2026-12-29">29 December 2026</time>
-        <span class="version-derniere">Latest version</span>
       </div>
       <ul class="entrees">
         <li>On large projects, editing and saving are faster while the “Table” window is not open on the second screen: its table is no longer prepared for nothing.</li>

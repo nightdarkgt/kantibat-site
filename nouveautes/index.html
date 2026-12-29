@@ -502,11 +502,28 @@
      NE RIEN ÉCRIRE ICI À LA MAIN : la prochaine génération l'effacerait, et le
      texte publié doit rester celui que le dépôt a validé. Une nouveauté s'écrit
      dans CHANGELOG.md, puis se régénère. -->
+    <section class="version bloc" id="v1.0.22">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 1.0.22</h2>
+        <time class="version-date" datetime="2026-12-29T14:27">29 décembre 2026 à 14 h 27</time>
+        <span class="version-derniere">Dernière version</span>
+      </div>
+      <ul class="entrees">
+        <li>Compter un plan pendant qu'il s'affiche (à l'ouverture, au zoom) ne peut plus faire compter en trop la copie placée sous le voile gris d'un tampon.</li>
+        <li>Sur une planche très comptée, glisser un repère ne redessine plus que sa ligne : le geste suit la souris de plus près.</li>
+        <li>Quand un comptage est abandonné parce que vous avez changé de plan ou de page, le message vous attend à votre retour sur la planche, et nomme ensemble les lignes qui restaient à recompter.</li>
+        <li>Il en va de même d'un comptage qui échoue après que vous avez quitté sa planche.</li>
+        <li>« Annuler » pendant un recomptage après une zone exclue n'est plus écrasé par le résultat de ce recomptage.</li>
+        <li>Un recomptage en échec l'annonce et n'empêche plus les suivants.</li>
+        <li>Le message d'un comptage en échec se lit aussi avec l'outil main.</li>
+        <li>« Sur tous les plans » et « Autres plans » gardent moins de mémoire sur les PDF de plusieurs pages : chaque planche balayée est libérée une fois traitée, sauf celle affichée à l'écran.</li>
+      </ul>
+    </section>
+
     <section class="version bloc" id="v1.0.21">
       <div class="version-entete">
         <h2 class="version-numero">Version 1.0.21</h2>
         <time class="version-date" datetime="2026-12-29T04:27">29 décembre 2026 à 04 h 27</time>
-        <span class="version-derniere">Dernière version</span>
       </div>
       <ul class="entrees">
         <li>Sur les gros projets, la saisie et l'enregistrement sont plus rapides tant que la fenêtre « Tableau » n'est pas ouverte sur le second écran : le tableau n'y est plus préparé pour rien.</li>
