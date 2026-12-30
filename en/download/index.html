@@ -1053,6 +1053,69 @@
   /* LES FAITS DU FICHIER, SOUS LE BOUTON DE SA CARTE. Le nom du fichier, ce
      que la signature vaut, ce que la mise à jour fait : les trois choses qui
      décident, à l'endroit où l'on décide, et non trois sections plus bas. */
+  /* La forme est celle de l'image validée par l'Éditeur : une intro grise, puis UN cadre d'un seul tenant —
+     la commande à gauche, « Copier » à droite — et, après le clic, la suite en bleu. */
+  .winget { font-size: .8rem; line-height: 1.45; }
+  .winget p { margin: 0; }
+  /* .2rem, plus les .5rem de la rangée : les .7rem de l'image sous le bouton. */
+  .winget p.winget-intro { margin: .2rem 0 .3rem; color: var(--graphite); }
+  .winget-cadre {
+    display: flex; flex-wrap: wrap; align-items: stretch; overflow: hidden;
+    border: 1px solid var(--filet); border-radius: 8px; background: var(--papier);
+  }
+  /* La commande ne se coupe pas (collée en deux morceaux, elle échoue) : dans une carte trop étroite,
+     « Copier » passe dessous, dans le même cadre. */
+  .winget-cadre code {
+    flex: 999 0 auto; padding: .55rem .7rem; white-space: nowrap; font-size: .85rem; color: var(--encre);
+    background: none; border: 0; border-radius: 0;
+  }
+  [dir="rtl"] .winget-cadre code { text-align: right; }
+  /* Le trait de 1 px est une ombre : vertical à côté de la commande, horizontal dessous, rogné ailleurs. */
+  .winget-copier {
+    flex: 1 0 auto; min-height: 2.1rem; padding: 0 .8rem; cursor: pointer;
+    font: inherit; font-size: .82rem; font-weight: 700;
+    background: var(--surface); color: var(--cote); border: 0; box-shadow: 0 0 0 1px var(--filet);
+  }
+  .winget-copier:hover { text-decoration: underline; }
+  /* L'anneau est dedans : dehors, le cadre le rognerait. */
+  .winget-copier:focus-visible { outline: 2px solid var(--cote); outline-offset: -3px; border-radius: 7px; }
+  /* Les deux libellés occupent la même case : « Copié » ne change pas la largeur, et rien ne passe à la ligne. */
+  .winget-copier { display: grid; place-items: center; }
+  .winget-copier span { grid-area: 1 / 1; }
+  .winget-copier .winget-fait, .winget-copier.copie span { visibility: hidden; }
+  .winget-copier.copie .winget-fait { visibility: visible; }
+  .winget-copier[hidden] { display: none; }
+  /* Trois cartes sur un petit écran d'ordinateur : quelques pixels de marge en moins gardent le cadre sur une ligne. */
+  @media (min-width: 48.01rem) and (max-width: 68rem) {
+    .winget-cadre code { padding-inline: .5rem; }
+    .winget-copier { padding: 0 .6rem; }
+  }
+  .winget p.winget-suite { min-height: 1.25em; line-height: 1.25; margin: .35rem 0 .25rem; }
+  .winget-ouvrir {
+    font: inherit; padding: 0; background: none; border: 0; color: var(--cote); cursor: pointer;
+    text-decoration: underline; text-underline-offset: 3px;
+  }
+  .winget-ouvrir[hidden] { display: none; }
+  /* « Copié », dit aux lecteurs d'écran et à eux seuls. */
+  .winget-dit { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  /* L'explication pour qui n'a jamais ouvert PowerShell : une petite fenêtre à part, fermée par Échap ou « Fermer ». */
+  .winget-aide {
+    width: min(30rem, calc(100vw - 2rem)); max-height: calc(100vh - 2rem); overflow: auto; box-sizing: border-box; margin: auto;
+    padding: 1.4rem 1.5rem; border: 1px solid var(--filet); border-radius: 12px;
+    background: var(--surface); color: var(--encre); font-size: .95rem; line-height: 1.5; text-align: start;
+  }
+  .winget-aide::backdrop { background: rgba(20, 25, 40, .35); }
+  .winget-aide h2 { margin: 0 0 .6rem; font-family: inherit; font-size: 1.35rem; line-height: 1.2; letter-spacing: 0; }
+  .winget-aide p { margin: 0 0 .8rem; }
+  .winget-aide ol { margin: 0 0 .9rem; padding-inline-start: 1.4rem; }
+  .winget-aide li { margin: .5rem 0; }
+  .winget-aide .winget-cadre { margin: .4rem 0 .2rem; }
+  .winget-aide p.winget-mieux { color: var(--graphite); font-size: .88rem; }
+  .winget-aide form { margin: 0; text-align: end; }
+  .winget-fermer {
+    font: inherit; font-weight: 700; padding: .5rem 1.1rem; border: 0; border-radius: 8px;
+    background: var(--cote); color: #fff; cursor: pointer;
+  }
   .sys-faits { margin: 0; font-size: .76rem; line-height: 1.5; color: var(--muet); }
   .sys-faits b { font-weight: 600; color: var(--encre); }
   .sys-faits code { background: none; border: none; padding: 0; font-size: .95em; }
@@ -1824,7 +1887,17 @@
           </div>
         </div>
         <a class="bouton" data-t="sysWindowsBouton" href="https://github.com/nightdarkgt/kantibat-releases/releases/download/v1.0.22/Kantibat-Setup.exe">Download 1.0.22 · 200 MB</a>
-        <p class="sys-faits" data-t="sysWindowsFaits" data-t-html="1"><code>Kantibat-Setup.exe</code> · <b>signed</b>, certificate issued by Microsoft · updates itself</p>
+        <!-- F???1102 — la commande partage la case du texte du fichier, pas celle du bouton : sur macOS et Linux, ce
+             texte reste collé sous son bouton, et les liens restent alignés. Le même Kantibat que le bouton (C1101 A).
+             winget sert `Kantibat-Setup.exe` depuis la fiche 1.0.22 (2026-12-30) ; avant, il servait le MSI. -->
+        <div>
+          <div class="winget">
+            <p class="winget-intro" data-t="wingetIntro" data-t-html="1">or, in PowerShell:</p>
+            <div class="winget-cadre"><code id="winget-commande" dir="ltr">winget install Kantibat</code><button type="button" class="winget-copier" aria-describedby="winget-commande" hidden=""><span data-t="wingetCopier">Copy</span><span class="winget-fait" data-t="wingetCopie">Copied</span></button></div><span class="winget-dit" role="status"></span>
+            <p class="winget-suite"><button type="button" class="winget-ouvrir" hidden="" data-t="wingetAide" data-t-html="1">How do I do that?</button></p>
+          </div>
+          <p class="sys-faits" data-t="sysWindowsFaits" data-t-html="1"><code>Kantibat-Setup.exe</code> · <b>signed</b>, certificate issued by Microsoft · updates itself</p>
+        </div>
         <p class="sys-liens" data-t="sysWindowsLiens" data-t-html="1"><a href="#verifier">Fingerprint</a> · <a href="#parc">MSI for managed fleets</a></p>
         <p class="sys-mention" data-t="sysExcuses1012" data-t-html="1" data-avis-1-0-12=""><a href="/incident-1-0-12.html">Kantibat 1.0.12 won't open? Our apologies, your data is intact: here is what to do.</a></p>
       </li>
@@ -1854,6 +1927,20 @@
         <p class="sys-mention" data-t="sysLinuxMigration" data-t-html="1" data-avis-linux=""><a href="#linux-mises-a-jour">Installed before 1 December 2026? Restore updates.</a></p>
       </li>
     </ul>
+    <!-- F???1111 — hors de la carte : elle s'ouvre par-dessus la page. -->
+    <dialog class="winget-aide" aria-labelledby="winget-titre">
+      <h2 id="winget-titre" data-t="wingetTitre" data-t-html="1">Install with a line to paste</h2>
+      <p data-t="wingetQuoi" data-t-html="1">PowerShell is a Windows window where you type a line instead of clicking. It is already on your PC.</p>
+      <ol>
+        <li><span data-t="wingetEtape1" data-t-html="1">Copy this line:</span>
+          <div class="winget-cadre"><code id="winget-commande-aide" dir="ltr">winget install Kantibat</code><button type="button" class="winget-copier" aria-describedby="winget-commande-aide" hidden=""><span data-t="wingetCopier">Copy</span><span class="winget-fait" data-t="wingetCopie">Copied</span></button></div><span class="winget-dit" role="status"></span></li>
+        <li data-t="wingetEtape2" data-t-html="1">Open the Windows Start menu, type “PowerShell”, then press Enter.</li>
+        <li data-t="wingetEtape3" data-t-html="1">Right-click inside the window that opens: the line is pasted. Press Enter.</li>
+        <li data-t="wingetEtape4" data-t-html="1">If Windows asks a question, answer yes: type the letter shown, then press Enter. When it is done, open Kantibat from the Start menu.</li>
+      </ol>
+      <p class="winget-mieux" data-t="wingetMieux" data-t-html="1">Prefer to click? The blue “Download” button installs the same Kantibat.</p>
+      <form method="dialog"><button class="winget-fermer" data-t="wingetFermer" data-t-html="1">Close</button></form>
+    </dialog>
 
     <!-- LES DEUX LIENS DE SUIVI : voir `.suivi`. Les adresses sont celles des
          deux pages publiques, sans ancre ; les libellés sont dans les huit
@@ -2391,6 +2478,10 @@ sudo touch /etc/apt/apt.conf.d/52kantibat-auto.retire</pre>
           "tabNote": "Rien à installer aujourd'hui&nbsp;; votre abonnement y ouvrira la version complète, sans licence supplémentaire. <a href=\"#tablette\">Ce que la tablette apportera</a>",
           "sysWindowsQuoi": "10 et 11 · 64 bits",
           "sysWindowsBouton": "Télécharger 1.0.22 · 200 Mo",
+          "wingetIntro": "ou, dans PowerShell&nbsp;:",
+          "wingetCopier": "Copier",
+          "wingetCopie": "Copié",
+          "wingetAide": "Comment faire&nbsp;?",
           "sysWindowsFaits": "<code>Kantibat-Setup.exe</code> · <b>signé</b>, certificat délivré par Microsoft · se met à jour tout seul",
           "sysWindowsLiens": "<a href=\"#verifier\">Empreinte</a> · <a href=\"#parc\">MSI pour parc géré</a>",
           "sysExcuses1012": "<a href=\"/incident-1-0-12.html\">Kantibat 1.0.12 ne s'ouvre plus ? Nos excuses, vos données sont intactes : voici que faire.</a>",
@@ -2403,6 +2494,14 @@ sudo touch /etc/apt/apt.conf.d/52kantibat-auto.retire</pre>
           "sysLinuxFaits": "dépôt <b>signé OpenPGP</b> · se met à jour tout seul",
           "sysLinuxLiens": "<a href=\"#linux\">Paquet <code>.deb</code> seul</a> · <a href=\"#linux\">Archive <code>.zip</code></a> · <a href=\"#linux\">Empreinte</a>",
           "sysLinuxMigration": "<a href=\"#linux-mises-a-jour\">Installé avant le 1er décembre 2026 ? Rétablir les mises à jour.</a>",
+          "wingetTitre": "Installer avec une ligne à coller",
+          "wingetQuoi": "PowerShell est une fenêtre de Windows où l'on écrit une ligne au lieu de cliquer. Elle est déjà sur votre PC.",
+          "wingetEtape1": "Copiez cette ligne&nbsp;:",
+          "wingetEtape2": "Ouvrez le menu Démarrer de Windows, tapez «&nbsp;PowerShell&nbsp;», puis Entrée.",
+          "wingetEtape3": "Faites un clic droit dans la fenêtre qui s'ouvre&nbsp;: la ligne se colle. Appuyez sur Entrée.",
+          "wingetEtape4": "Si Windows pose une question, répondez oui&nbsp;: tapez la lettre indiquée, puis Entrée. À la fin, ouvrez Kantibat depuis le menu Démarrer.",
+          "wingetMieux": "Vous préférez cliquer&nbsp;? Le bouton bleu «&nbsp;Télécharger&nbsp;» installe le même Kantibat.",
+          "wingetFermer": "Fermer",
           "suiviNouveautesTitre": "Les nouveautés de Kantibat",
           "suiviNouveautesTexte": "Chaque version et ce qu'elle apporte, dans l'ordre des publications.",
           "suiviBancTitre": "Les tests sur banc",
@@ -2580,6 +2679,18 @@ sudo touch /etc/apt/apt.conf.d/52kantibat-auto.retire</pre>
       tabNote: "Nothing to install today; your subscription will unlock the full version there, at no extra licence. <a href=\"#tablette\">What the tablet will bring</a>",
       sysWindowsQuoi: "10 and 11 · 64-bit",
       sysWindowsBouton: "Download 1.0.22 · 200 MB",
+      wingetIntro: "or, in PowerShell:",
+      wingetCopier: "Copy",
+      wingetCopie: "Copied",
+      wingetAide: "How do I do that?",
+      wingetTitre: "Install with a line to paste",
+      wingetQuoi: "PowerShell is a Windows window where you type a line instead of clicking. It is already on your PC.",
+      wingetEtape1: "Copy this line:",
+      wingetEtape2: "Open the Windows Start menu, type “PowerShell”, then press Enter.",
+      wingetEtape3: "Right-click inside the window that opens: the line is pasted. Press Enter.",
+      wingetEtape4: "If Windows asks a question, answer yes: type the letter shown, then press Enter. When it is done, open Kantibat from the Start menu.",
+      wingetMieux: "Prefer to click? The blue “Download” button installs the same Kantibat.",
+      wingetFermer: "Close",
       sysWindowsFaits: "<code>Kantibat-Setup.exe</code> · <b>signed</b>, certificate issued by Microsoft · updates itself",
       sysWindowsLiens: "<a href=\"#verifier\">Fingerprint</a> · <a href=\"#parc\">MSI for managed fleets</a>",
       sysMacosQuoi: "Apple Silicon",
@@ -2776,6 +2887,18 @@ sudo touch /etc/apt/apt.conf.d/52kantibat-auto.retire</pre>
       tabNote: "Heute nichts zu installieren&nbsp;; Ihr Abonnement schaltet dort die Vollversion frei, ohne zusätzliche Lizenz. <a href=\"#tablette\">Was das Tablet bringen wird</a>",
       sysWindowsQuoi: "10 und 11 · 64 Bit",
       sysWindowsBouton: "1.0.22 herunterladen · 200 MB",
+      wingetIntro: "oder in PowerShell:",
+      wingetCopier: "Kopieren",
+      wingetCopie: "Kopiert",
+      wingetAide: "Wie geht das?",
+      wingetTitre: "Mit einer Zeile installieren",
+      wingetQuoi: "PowerShell ist ein Windows-Fenster, in das man eine Zeile schreibt, statt zu klicken. Es ist bereits auf Ihrem PC.",
+      wingetEtape1: "Kopieren Sie diese Zeile:",
+      wingetEtape2: "Öffnen Sie das Windows-Startmenü, tippen Sie „PowerShell“, dann Enter.",
+      wingetEtape3: "Klicken Sie mit der rechten Maustaste in das geöffnete Fenster: Die Zeile wird eingefügt. Drücken Sie Enter.",
+      wingetEtape4: "Wenn Windows eine Frage stellt, antworten Sie mit Ja: Tippen Sie den angezeigten Buchstaben, dann Enter. Öffnen Sie Kantibat danach über das Startmenü.",
+      wingetMieux: "Lieber klicken? Die blaue Schaltfläche zum Herunterladen installiert dasselbe Kantibat.",
+      wingetFermer: "Schließen",
       sysWindowsFaits: "<code>Kantibat-Setup.exe</code> · <b>signiert</b>, Zertifikat von Microsoft ausgestellt · aktualisiert sich selbst",
       sysWindowsLiens: "<a href=\"#verifier\">Prüfsumme</a> · <a href=\"#parc\">MSI für verwaltete Geräteparks</a>",
       sysMacosQuoi: "Apple Silicon",
@@ -2972,6 +3095,18 @@ sudo touch /etc/apt/apt.conf.d/52kantibat-auto.retire</pre>
       tabNote: "Nada que instalar hoy&nbsp;; su suscripción abrirá allí la versión completa, sin licencia adicional. <a href=\"#tablette\">Lo que aportará la tableta</a>",
       sysWindowsQuoi: "10 y 11 · 64 bits",
       sysWindowsBouton: "Descargar 1.0.22 · 200 MB",
+      wingetIntro: "o, en PowerShell:",
+      wingetCopier: "Copiar",
+      wingetCopie: "Copiado",
+      wingetAide: "¿Cómo se hace?",
+      wingetTitre: "Instalar pegando una línea",
+      wingetQuoi: "PowerShell es una ventana de Windows en la que se escribe una línea en lugar de hacer clic. Ya está en su PC.",
+      wingetEtape1: "Copie esta línea:",
+      wingetEtape2: "Abra el menú Inicio de Windows, escriba «PowerShell» y pulse Intro.",
+      wingetEtape3: "Haga clic derecho dentro de la ventana que se abre: la línea se pega. Pulse Intro.",
+      wingetEtape4: "Si Windows hace una pregunta, responda que sí: escriba la letra indicada y pulse Intro. Al terminar, abra Kantibat desde el menú Inicio.",
+      wingetMieux: "¿Prefiere hacer clic? El botón azul de descarga instala el mismo Kantibat.",
+      wingetFermer: "Cerrar",
       sysWindowsFaits: "<code>Kantibat-Setup.exe</code> · <b>firmado</b>, certificado emitido por Microsoft · se actualiza solo",
       sysWindowsLiens: "<a href=\"#verifier\">Huella</a> · <a href=\"#parc\">MSI para parque gestionado</a>",
       sysMacosQuoi: "Apple Silicon",
@@ -3168,6 +3303,18 @@ sudo touch /etc/apt/apt.conf.d/52kantibat-auto.retire</pre>
       tabNote: "Hôm nay chưa có gì để cài đặt&nbsp;; gói đăng ký của bạn sẽ mở phiên bản đầy đủ ở đó, không tốn thêm giấy phép. <a href=\"#tablette\">Máy tính bảng sẽ mang lại điều gì</a>",
       sysWindowsQuoi: "10 và 11 · 64 bit",
       sysWindowsBouton: "Tải 1.0.22 · 200 MB",
+      wingetIntro: "hoặc, trong PowerShell:",
+      wingetCopier: "Chép",
+      wingetCopie: "Đã chép",
+      wingetAide: "Làm thế nào?",
+      wingetTitre: "Cài đặt bằng một dòng để dán",
+      wingetQuoi: "PowerShell là một cửa sổ của Windows để gõ một dòng thay vì nhấp chuột. Cửa sổ này đã có sẵn trên máy của bạn.",
+      wingetEtape1: "Chép dòng này:",
+      wingetEtape2: "Mở menu Start của Windows, gõ “PowerShell”, rồi nhấn Enter.",
+      wingetEtape3: "Nhấp chuột phải vào trong cửa sổ vừa mở: dòng lệnh được dán vào. Nhấn Enter.",
+      wingetEtape4: "Nếu Windows hỏi, hãy trả lời đồng ý: gõ chữ cái được chỉ dẫn, rồi nhấn Enter. Khi xong, mở Kantibat từ menu Start.",
+      wingetMieux: "Bạn thích nhấp chuột hơn? Nút tải xuống màu xanh cài đặt cùng một Kantibat.",
+      wingetFermer: "Đóng",
       sysWindowsFaits: "<code>Kantibat-Setup.exe</code> · <b>đã ký</b>, chứng chỉ do Microsoft cấp · tự cập nhật",
       sysWindowsLiens: "<a href=\"#verifier\">Mã băm</a> · <a href=\"#parc\">MSI cho hệ thống máy do doanh nghiệp quản lý</a>",
       sysMacosQuoi: "Apple Silicon",
@@ -3364,6 +3511,18 @@ sudo touch /etc/apt/apt.conf.d/52kantibat-auto.retire</pre>
       tabNote: "今天暂无可安装的版本&nbsp;；届时您的订阅将在其中开通完整版，不占用任何额外许可证。<a href=\"#tablette\">平板版将带来什么</a>",
       sysWindowsQuoi: "10 和 11 · 64 位",
       sysWindowsBouton: "下载 1.0.22 · 200 MB",
+      wingetIntro: "或者，在 PowerShell 中：",
+      wingetCopier: "复制",
+      wingetCopie: "已复制",
+      wingetAide: "怎么操作？",
+      wingetTitre: "粘贴一行即可安装",
+      wingetQuoi: "PowerShell 是 Windows 的一个窗口，可以在其中输入一行文字来代替点击。您的电脑上已经有了。",
+      wingetEtape1: "复制这一行：",
+      wingetEtape2: "打开 Windows 的“开始”菜单，输入“PowerShell”，然后按 Enter 键。",
+      wingetEtape3: "在打开的窗口中点击右键：这一行会自动粘贴。按 Enter 键。",
+      wingetEtape4: "如果 Windows 提问，请回答“是”：输入提示的字母，然后按 Enter 键。完成后，从“开始”菜单打开 Kantibat。",
+      wingetMieux: "更喜欢点击？蓝色的下载按钮安装的是同一个 Kantibat。",
+      wingetFermer: "关闭",
       sysWindowsFaits: "<code>Kantibat-Setup.exe</code> · <b>已签名</b>，证书由 Microsoft 颁发 · 自动更新",
       sysWindowsLiens: "<a href=\"#verifier\">校验值</a> · <a href=\"#parc\">供受管终端部署的 MSI</a>",
       sysMacosQuoi: "Apple Silicon",
@@ -3560,6 +3719,18 @@ sudo touch /etc/apt/apt.conf.d/52kantibat-auto.retire</pre>
       tabNote: "오늘은 설치할 것이 없습니다&nbsp;; 구독을 시작하시면 추가 라이선스 없이 그곳에서 전체 버전이 열립니다. <a href=\"#tablette\">태블릿이 제공할 기능</a>",
       sysWindowsQuoi: "10 및 11 · 64비트",
       sysWindowsBouton: "1.0.22 다운로드 · 200 MB",
+      wingetIntro: "또는 PowerShell에서:",
+      wingetCopier: "복사",
+      wingetCopie: "복사됨",
+      wingetAide: "어떻게 하나요?",
+      wingetTitre: "한 줄을 붙여넣어 설치하기",
+      wingetQuoi: "PowerShell은 클릭하는 대신 한 줄을 입력하는 Windows 창입니다. 이미 PC에 있습니다.",
+      wingetEtape1: "이 줄을 복사하세요:",
+      wingetEtape2: "Windows 시작 메뉴를 열고 ‘PowerShell’을 입력한 다음 Enter를 누르세요.",
+      wingetEtape3: "열린 창 안에서 마우스 오른쪽 단추를 클릭하면 줄이 붙여넣어집니다. Enter를 누르세요.",
+      wingetEtape4: "Windows가 질문하면 ‘예’로 답하세요. 표시된 글자를 입력하고 Enter를 누르면 됩니다. 끝나면 시작 메뉴에서 Kantibat을 여세요.",
+      wingetMieux: "클릭이 더 편하신가요? 파란색 다운로드 버튼도 같은 Kantibat을 설치합니다.",
+      wingetFermer: "닫기",
       sysWindowsFaits: "<code>Kantibat-Setup.exe</code> · <b>서명됨</b>, Microsoft 발급 인증서 · 자동 업데이트",
       sysWindowsLiens: "<a href=\"#verifier\">체크섬</a> · <a href=\"#parc\">관리형 PC 환경용 MSI</a>",
       sysMacosQuoi: "Apple Silicon",
@@ -3756,6 +3927,18 @@ sudo touch /etc/apt/apt.conf.d/52kantibat-auto.retire</pre>
       tabNote: "لا شيء لتثبيته اليوم&nbsp;؛ سيفتح اشتراكك هناك النسخة الكاملة، دون أي ترخيص إضافي. <a href=\"#tablette\">ما سيوفره الجهاز اللوحي</a>",
       sysWindowsQuoi: "10 و11 · 64 بت",
       sysWindowsBouton: "تنزيل 1.0.22 · 200 ميجابايت",
+      wingetIntro: "أو في PowerShell:",
+      wingetCopier: "نسخ",
+      wingetCopie: "تم النسخ",
+      wingetAide: "كيف أفعل ذلك؟",
+      wingetTitre: "التثبيت بلصق سطر واحد",
+      wingetQuoi: "PowerShell نافذة في Windows يُكتب فيها سطر بدلًا من النقر، وهي موجودة بالفعل على حاسوبكم.",
+      wingetEtape1: "انسخوا هذا السطر:",
+      wingetEtape2: "افتحوا قائمة «ابدأ» في Windows، واكتبوا «PowerShell»، ثم اضغطوا Enter.",
+      wingetEtape3: "انقروا بالزر الأيمن داخل النافذة التي تُفتح: يُلصق السطر. ثم اضغطوا Enter.",
+      wingetEtape4: "إذا طرح Windows سؤالًا، فأجيبوا بنعم: اكتبوا الحرف المشار إليه، ثم اضغطوا Enter. وعند الانتهاء، افتحوا Kantibat من قائمة «ابدأ».",
+      wingetMieux: "تفضلون النقر؟ زر التنزيل الأزرق يثبّت Kantibat نفسه.",
+      wingetFermer: "إغلاق",
       sysWindowsFaits: "<code>Kantibat-Setup.exe</code> · <b>موقَّع</b>، شهادة صادرة عن Microsoft · يُحدَّث تلقائيًا",
       sysWindowsLiens: "<a href=\"#verifier\">البصمة</a> · <a href=\"#parc\">MSI لأسطول الأجهزة المُدار</a>",
       sysMacosQuoi: "Apple Silicon",
@@ -3939,9 +4122,38 @@ sudo touch /etc/apt/apt.conf.d/52kantibat-auto.retire</pre>
       languesAria: "اللغة"
     }
   };
-  var HORS_DOM = {}; // aucune chaîne hors document sur cette page : pas de formulaire, tout le texte traduit est déjà dans le DOM au chargement.
+  var HORS_DOM = {}; // aucune chaîne hors document : tout le texte traduit est déjà dans le DOM au chargement.
   function demarrer() { window.KantibatLangue.init(TRADUCTIONS, HORS_DOM); }
   if (window.KantibatLangue) { demarrer(); } else { document.addEventListener("DOMContentLoaded", demarrer); }
+
+  // F???1102 — les boutons n'existent qu'avec le script. « Copié » ne s'écrit que si le presse-papiers a accepté ;
+  // refusé ou absent, la commande est sélectionnée, prête pour Ctrl+C.
+  function selectionner(commande) {
+    var plage = document.createRange();
+    plage.selectNodeContents(commande);
+    var sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(plage);
+  }
+  document.querySelectorAll(".winget-cadre").forEach(function (cadre) {
+    var commande = cadre.querySelector("code");
+    var copier = cadre.querySelector(".winget-copier");
+    function refuse() { selectionner(commande); }
+    copier.hidden = false;
+    copier.addEventListener("click", function () {
+      if (!(navigator.clipboard && navigator.clipboard.writeText)) { refuse(); return; }
+      navigator.clipboard.writeText(commande.textContent).then(function () {
+        copier.classList.add("copie");
+        cadre.nextElementSibling.textContent = copier.querySelector(".winget-fait").textContent;
+      }, refuse);
+    });
+  });
+  var aide = document.querySelector(".winget-aide");
+  if (aide && aide.showModal) {
+    var ouvrir = document.querySelector(".winget-ouvrir");
+    ouvrir.hidden = false;
+    ouvrir.addEventListener("click", function () { aide.showModal(); });
+  }
 })();
 </script>
 
