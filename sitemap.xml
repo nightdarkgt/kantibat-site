@@ -16,7 +16,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://kantibat.com/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -238,6 +238,12 @@
     <priority>0.2</priority>
   </url>
   <url>
+    <loc>https://kantibat.com/tiers/releve/1.0.24/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  <url>
     <loc>https://kantibat.com/tiers/releve/1.0.23/</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
@@ -245,12 +251,6 @@
   </url>
   <url>
     <loc>https://kantibat.com/tiers/releve/1.0.22/</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  <url>
-    <loc>https://kantibat.com/tiers/releve/1.0.21/</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.2</priority>
@@ -368,7 +368,7 @@
        l'accueil, dont cette page suit chaque modification. -->
   <url>
     <loc>https://kantibat.com/en/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -408,7 +408,7 @@
   </url>
   <url>
     <loc>https://kantibat.com/en/download/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -465,14 +465,14 @@
        existait, elle n'était lue par aucun moteur. -->
   <url>
     <loc>https://kantibat.com/vi/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
 
   <url>
     <loc>https://kantibat.com/installer/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
