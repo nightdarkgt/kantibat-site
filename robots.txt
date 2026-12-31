@@ -63,6 +63,18 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
+# Mistral : MistralAI-Training (collecte pour l'entraînement), MistralAI-Index
+# (index de la recherche), MistralAI-User (visite déclenchée par une question
+# d'utilisateur). Noms d'après https://docs.mistral.ai/robots.
+User-agent: MistralAI-Training
+Allow: /
+
+User-agent: MistralAI-Index
+Allow: /
+
+User-agent: MistralAI-User
+Allow: /
+
 # Autres moteurs de réponse.
 User-agent: PerplexityBot
 Allow: /

@@ -496,11 +496,42 @@
      NE RIEN ÉCRIRE ICI À LA MAIN : la prochaine génération l'effacerait, et le
      texte publié doit rester celui que le dépôt a validé. Une nouveauté se
      traduit dans CHANGELOG.en.md, puis se régénère. -->
+    <section class="version bloc" id="v1.0.23">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 1.0.23</h2>
+        <time class="version-date" datetime="2026-12-31">31 December 2026</time>
+        <span class="version-derniere">Latest version</span>
+      </div>
+      <ul class="entrees">
+        <li>The website has two new pages, in French: electrical takeoff on PDF drawings, and HVAC and plumbing takeoff on PDF drawings.</li>
+        <li>The website's robots file now names Mistral's three crawlers.</li>
+        <li>Download page: under the Windows button, the <code>winget install Kantibat</code> command and a “Copy” button, to install Kantibat with a single line. “How do I do that?” explains it in four steps.</li>
+        <li>The command help, the CLI and MCP pages and the ChatGPT note now say it: the command sends nothing, but what an online AI that runs it reads of the drawing goes to its provider.</li>
+        <li>The MCP card in Settings says it too: Kantibat does not use the network, but an online AI sends its provider what it reads of the drawing.</li>
+        <li>On a scanned drawing, marks to check are shown with an orange circle and are not counted.</li>
+        <li>On a scanned drawing, recognised legend tables are excluded from counting and shown; one click brings them back.</li>
+        <li>On a scanned drawing, the similarity slider and its counts are no longer shown; "Recount" stays with the other row actions.</li>
+        <li>On a scanned plan, fewer than six markers no longer make a number: the line stays "to be measured" and each marker is circled on the plan, to be counted one by one.</li>
+        <li>On a large-format scan, the framed legend is now recognised and its symbols are no longer counted, even with tight rows or a thick frame.</li>
+        <li>A legend framed with a thin grey line is now recognised too.</li>
+        <li>On a colour scan, a shape that differs from the framed symbol (a star for a disc, a copy one and a half times larger) is no longer counted when it stands clear of its background: it is circled for you to judge.</li>
+        <li>On a black-and-grey scan, some symbols that came out as "to be measured" are counted again, when the count can tell unambiguously which of its two readings is reliable.</li>
+        <li>On a scanned plan, a counted line now says that a symbol drawn over another one may be missing, on screen and in the command line.</li>
+        <li>On a scanned plan (an image with no vector paths), a marker is now placed only when two neighbouring crops of the symbol both find it: fewer false markers, a few symbols fewer on some plans.</li>
+        <li>On a black-and-grey scan, far more symbols are found and the result depends less on how the frame is drawn; an identical shape that is slightly paler is offered "to be checked"; a clearly paler or darker one is neither counted nor offered, even in a badly faded corner of the sheet.</li>
+        <li>On a scanned plan, a table showing the counted symbol is recognised as its legend: the framed marker is counted and the "legend not recognised" warning no longer shows wrongly.</li>
+        <li>For a scanned plan, the command line reports the legend areas it did not count and the number of symbols seen only once.</li>
+        <li>“Restart Kantibat?”: when nothing is running, “Restart now” is highlighted in blue and the Enter key restarts.</li>
+        <li>The same window now also warns you when an import, a backup or a recovery is running.</li>
+        <li>A received project replaces the previous one in a single step: a power cut no longer makes it lose its measurements.</li>
+        <li>Arabic interface: text on PDF drawings now displays as in other languages; letters used to overlap or disappear, and a count made from the image could find nothing.</li>
+      </ul>
+    </section>
+
     <section class="version bloc" id="v1.0.22">
       <div class="version-entete">
         <h2 class="version-numero">Version 1.0.22</h2>
         <time class="version-date" datetime="2026-12-29">29 December 2026</time>
-        <span class="version-derniere">Latest version</span>
       </div>
       <ul class="entrees">
         <li>Counting a drawing while it is being displayed (on opening, on zoom) can no longer count by mistake a copy lying under the grey veil of a stamp.</li>

@@ -502,11 +502,42 @@
      NE RIEN ÉCRIRE ICI À LA MAIN : la prochaine génération l'effacerait, et le
      texte publié doit rester celui que le dépôt a validé. Une nouveauté s'écrit
      dans CHANGELOG.md, puis se régénère. -->
+    <section class="version bloc" id="v1.0.23">
+      <div class="version-entete">
+        <h2 class="version-numero">Version 1.0.23</h2>
+        <time class="version-date" datetime="2026-12-31T14:05">31 décembre 2026 à 14 h 05</time>
+        <span class="version-derniere">Dernière version</span>
+      </div>
+      <ul class="entrees">
+        <li>Le site a deux nouvelles pages d'explication : le métré électricité sur plan PDF, et le métré CVC et plomberie sur plan PDF.</li>
+        <li>Le fichier du site destiné aux robots nomme désormais les trois robots de Mistral.</li>
+        <li>Page d'installation : sous le bouton Windows, la commande <code>winget install Kantibat</code> et un bouton « Copier », pour installer Kantibat en une ligne. « Comment faire ? » l'explique en quatre étapes.</li>
+        <li>L'aide de la commande, les pages CLI et MCP et la fiche ChatGPT le disent : la commande n'envoie rien, mais ce qu'une IA en ligne qui la lance lit du plan part chez son fournisseur.</li>
+        <li>La carte MCP des Paramètres le dit aussi : Kantibat n'utilise pas le réseau, mais une IA en ligne envoie à son fournisseur ce qu'elle lit du plan.</li>
+        <li>Sur un plan scanné, les repères à vérifier sont montrés d'un cercle orange et ne sont pas comptés. « Les vérifier un par un » les passe en revue : « Le compter » ajoute le repère, « Ne pas compter » retire le cercle.</li>
+        <li>Sur un plan scanné, les tableaux de légende reconnus sont écartés du comptage et montrés ; un clic permet de les reprendre.</li>
+        <li>Sur un plan scanné, le curseur de ressemblance et ses comptes ne sont plus affichés ; « Recompter » reste avec les autres actions de la ligne.</li>
+        <li>Sur un plan scanné, moins de six repères ne donnent plus un nombre : la ligne reste « à métrer » et chaque repère est cerclé sur le plan, à compter un par un.</li>
+        <li>Sur un plan scanné de grand format, la légende encadrée est désormais reconnue et ses symboles ne sont plus comptés, même quand ses lignes sont serrées ou son cadre épais.</li>
+        <li>Une légende encadrée d'un filet fin et gris est désormais reconnue elle aussi.</li>
+        <li>Sur un scan en couleur, une forme différente du symbole encadré (une étoile pour un disque, une copie une fois et demie plus grande), quand elle se détache du fond, n'est plus comptée : elle est cerclée, à vous de juger.</li>
+        <li>Sur un plan scanné en noir et gris, certains symboles qui sortaient « à métrer » sont de nouveau comptés, quand le comptage trouve sans ambiguïté lequel de ses deux relevés est fiable.</li>
+        <li>Sur un plan scanné, une ligne comptée dit désormais qu'un symbole dessiné sur un autre peut manquer, à l'écran comme dans la ligne de commande.</li>
+        <li>Sur un plan scanné (une image, sans tracés), le comptage ne pose plus un repère que s'il le retrouve avec deux cadrages voisins du symbole : moins de repères en trop, quelques symboles de moins sur certains plans.</li>
+        <li>Sur un scan en noir et gris, beaucoup plus de symboles sont retrouvés et le résultat dépend moins de la façon de tracer le cadre ; une forme identique mais à peine plus pâle est proposée « à vérifier » ; franchement plus pâle ou plus noire, elle n'est ni comptée ni proposée, même dans un coin très délavé de la feuille.</li>
+        <li>Sur un plan scanné, un tableau qui montre le symbole compté est reconnu comme sa légende : le repère encadré compte et l'avertissement « Légende non reconnue » ne paraît plus à tort.</li>
+        <li>Pour un plan scanné, la ligne de commande dit les zones de légende non comptées et le nombre de symboles vus une seule fois.</li>
+        <li>« Redémarrer Kantibat ? » : quand rien n'est en cours, « Redémarrer maintenant » est en bleu et la touche Entrée redémarre.</li>
+        <li>La même fenêtre prévient désormais aussi quand un import, une sauvegarde ou une reprise est en cours.</li>
+        <li>Un projet reçu remplace l'ancien d'un seul coup : une coupure ne lui fait plus perdre ses mesures.</li>
+        <li>Interface en arabe : le texte des plans PDF s'affiche désormais comme dans les autres langues ; des lettres s'y chevauchaient ou disparaissaient, et un comptage sur l'image pouvait n'y rien retrouver.</li>
+      </ul>
+    </section>
+
     <section class="version bloc" id="v1.0.22">
       <div class="version-entete">
         <h2 class="version-numero">Version 1.0.22</h2>
         <time class="version-date" datetime="2026-12-29T14:27">29 décembre 2026 à 14 h 27</time>
-        <span class="version-derniere">Dernière version</span>
       </div>
       <ul class="entrees">
         <li>Compter un plan pendant qu'il s'affiche (à l'ouverture, au zoom) ne peut plus faire compter en trop la copie placée sous le voile gris d'un tampon.</li>

@@ -96,6 +96,16 @@ connecteur MCP, et aucune IA ne fixe jamais une quantité.
   chiffre n'y est écrit : ceux du comptage sont sur le banc public. En anglais :
   [Count symbols on a PDF drawing automatically](https://kantibat.com/en/count-symbols-pdf/),
   la même page traduite ; le français fait foi.
+- [Métré électricité sur plan PDF](https://kantibat.com/metre-electricite-plan-pdf/) :
+  page de fond pour un lot électricité — profil métier, comptage des appareils
+  depuis la légende (repères proposés, relus puis validés), longueurs de chemins
+  de câbles, de goulottes et de tranchées, dénivelés et raccordements déclarés par
+  l'utilisateur, ce qu'il faut vérifier soi-même. Français uniquement.
+- [Métré CVC et plomberie sur plan PDF](https://kantibat.com/metre-cvc-plomberie-plan-pdf/) :
+  page de fond pour les lots de chauffage, ventilation et plomberie — réseaux
+  tracés par l'utilisateur et mesurés, diamètre ou section saisis, cumul par
+  désignation, tôle développée et calorifuge (épaisseur saisie), appareils comptés
+  puis validés, ce que le plan ne donne pas. Français uniquement.
 - [Logiciel de métré hors ligne](https://kantibat.com/logiciel-metre-hors-ligne/) :
   page de fond qui dit ce qui reste sur le poste (plans, projets, mesures, comptages
   — aucun stockage central, aucune sauvegarde côté éditeur) et ce qui demande une
