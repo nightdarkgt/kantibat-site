@@ -37,12 +37,17 @@
  * extraits de recherche : c'est une annonce passagère, pas le contenu de la page.
  *
  * LE DÉCOR DE NOËL (F2252, décision C125 de l'Éditeur, maquette validée). Du
- * 1er décembre au 6 janvier, la bande s'habille : flocons en CSS, deux sapins en
+ * 1er au 31 décembre, la bande s'habille : flocons en CSS, deux sapins en
  * SVG, une guirlande. Le texte, le lien et la structure ne changent pas — le
  * décor est posé AUTOUR, aria-hidden, sous le texte (z-index) et sans capter le
  * pointeur. Hors de la période, la bande est EXACTEMENT celle d'avant : ni
  * classe, ni feuille de style, ni élément de plus. La règle de date est une
  * fonction pure (`dansPeriodeNoel`), exposée pour le test et rien d'autre.
+ *
+ * LA NOUVELLE ANNÉE (F2838, C1135, maquette « A »). Du 1er au 31 janvier, à la
+ * place du décor de Noël : feux d'artifice et confettis de chaque côté, hors du
+ * texte, et la pastille dorée dit le vœu (l'année seule sur téléphone). Même
+ * principe : hors période, rien de plus ; `?an=1` force la recette.
  *
  * Même facture que `sonde-api.js` et `discussion.js` : un IIFE, `var`, aucune
  * dépendance, `defer`, et la page reste entière sans lui.
@@ -56,51 +61,69 @@
   /* La page que la bannière annonce. */
   var CIBLE = "/version-1/";
 
-  /* ─── LE DÉCOR DE NOËL : LA RÈGLE DE DATE (pure, sans DOM) ─────────────────
-     La période ordinaire va du 1er décembre au 6 janvier INCLUS, d'après la date
-     du NAVIGATEUR du visiteur (jour local) : pas d'horloge serveur, pas de
-     réseau, et le décor disparaît seul le 7 janvier, sans rien redéployer.
+  /* ─── LES SAISONS : LA RÈGLE DE DATE (pure, sans DOM) ──────────────────────
+     Noël du 1er au 31 décembre, la nouvelle année du 1er au 31 janvier INCLUS,
+     rien le reste du temps, d'après la date du NAVIGATEUR du visiteur (jour
+     local) : pas d'horloge serveur, pas de réseau, rien à redéployer.
 
-     ⚠️ NOEL_DEBUT EST UNE EXCEPTION D'UNE SEULE ANNÉE. L'Éditeur a voulu voir le
-     décor EN LIGNE tout de suite (2026-11-23), une semaine avant le 1er
-     décembre. NOEL_DEBUT avance donc le début de la période — mais seulement
-     pour la saison qui commence l'année qu'il nomme (2026, qui court jusqu'au
-     6 janvier 2027). Pour toute autre saison, 2027 et suivantes, le début
-     redevient le 1er décembre, sans y toucher. Rien à retirer après coup :
-     la constante peut rester, ou être supprimée avec le décor. */
+     ⚠️ DEUX EXCEPTIONS D'UNE SEULE SAISON, demandées par l'Éditeur pour voir le
+     décor EN LIGNE tout de suite : NOEL_DEBUT a avancé Noël au 2026-11-23, et
+     AN_DEBUT avance la nouvelle année au 2026-12-31. Elles ne valent que pour
+     l'année qu'elles nomment ; rien à retirer après coup. */
   var NOEL_DEBUT = "2026-11-23";
-  var NOEL_FIN = 106; /* le 6 janvier, en mois × 100 + jour */
+  var AN_DEBUT = "2026-12-31";
 
-  /* Le jour (mois × 100 + jour) où commence la saison qui s'ouvre en `annee`. */
-  function debutDeSaison(annee) {
-    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(NOEL_DEBUT);
+  function jourDe(date) {
+    return (date.getMonth() + 1) * 100 + date.getDate();
+  }
+
+  /* Le jour (mois × 100 + jour) avancé par `exception` en `annee`, sinon `ordinaire`. */
+  function debut(exception, annee, ordinaire) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(exception);
     if (m && parseInt(m[1], 10) === annee) return parseInt(m[2], 10) * 100 + parseInt(m[3], 10);
-    return 1201;
+    return ordinaire;
   }
 
-  /* Vrai du 1er décembre au 6 janvier inclus (début avancé la seule année de
-     NOEL_DEBUT). `date` est lue en heure LOCALE, comme le calendrier du visiteur. */
+  function dansNouvelleAnnee(date) {
+    var jour = jourDe(date);
+    return jour <= 131 || jour >= debut(AN_DEBUT, date.getFullYear(), 9999);
+  }
+
   function dansPeriodeNoel(date) {
-    var annee = date.getFullYear();
-    var jour = (date.getMonth() + 1) * 100 + date.getDate();
-    if (jour <= NOEL_FIN) return true; /* début janvier : fin de la saison de l'an dernier */
-    return jour >= debutDeSaison(annee);
+    return !dansNouvelleAnnee(date) && jourDe(date) >= debut(NOEL_DEBUT, date.getFullYear(), 1201);
   }
 
-  /* `?noel=1` force le décor pour la recette, hors saison comme en saison. Il ne
-     touche à rien d'autre : il n'est ni retenu ni relayé, il se lit ici seulement. */
+  /* L'année que la pastille souhaite : en décembre, celle qui arrive. */
+  function anneeAffichee(date) {
+    return date.getFullYear() + (date.getMonth() === 11 ? 1 : 0);
+  }
+
+  /* `?noel=1` et `?an=1` forcent un décor pour la recette, hors saison comme en
+     saison. Ils ne sont ni retenus ni relayés, ils se lisent ici seulement. */
   function noelForce(recherche) {
     return /(^|[?&])noel=1(&|$)/.test(recherche || "");
   }
+  function anForce(recherche) {
+    return /(^|[?&])an=1(&|$)/.test(recherche || "");
+  }
 
-  /* Exposé POUR LE TEST, et rien d'autre : aucune des deux fonctions ne touche au
+  /* Exposé POUR LE TEST, et rien d'autre : aucune de ces fonctions ne touche au
      DOM. Posé avant tout `return`, pour que la règle se teste même interrupteur éteint. */
-  window.KantibatBandeauNoel = { dansPeriodeNoel: dansPeriodeNoel, noelForce: noelForce };
+  window.KantibatBandeauNoel = {
+    dansPeriodeNoel: dansPeriodeNoel,
+    noelForce: noelForce,
+    dansNouvelleAnnee: dansNouvelleAnnee,
+    anneeAffichee: anneeAffichee
+  };
 
   if (!ACTIF) return;
   if (window.location.pathname.indexOf(CIBLE) === 0) return;
 
-  var NOEL = noelForce(window.location.search) || dansPeriodeNoel(new Date());
+  var recherche = window.location.search;
+  var aujourdhui = new Date();
+  /* Un seul décor à la fois ; un forçage l'emporte sur la date. */
+  var AN = anForce(recherche) || (!noelForce(recherche) && dansNouvelleAnnee(aujourdhui));
+  var NOEL = !AN && (noelForce(recherche) || dansPeriodeNoel(aujourdhui));
 
   /* ─── LE DÉCOR DE NOËL : LA FEUILLE ET LES PIÈCES ──────────────────────────
      Posées seulement si NOEL. La feuille est écrite UNE fois dans <head> (la CSP
@@ -192,11 +215,135 @@
     if (bande) bande.style.setProperty("--noel-h", (bande.offsetHeight + 8) + "px");
   }
 
-  function poserFeuille() {
-    if (document.getElementById("bandeau-v1-noel")) return;
+  /* ─── LA NOUVELLE ANNÉE : LA FEUILLE, LES PIÈCES, LES VŒUX ────────────────
+     La marge du texte et la zone du décor ont la MÊME mesure (GOUTTIERE) : les
+     feux et les confettis ne peuvent pas passer sur le texte, à aucune largeur.
+     Au-delà de 1212 px le texte garde 1040 px au centre. */
+  var GOUTTIERE = "max(86px,calc(50% - 520px))";
+  var FEUILLE_AN = [
+    "#bandeau-v1.an{position:relative;overflow:hidden;isolation:isolate;min-height:68px;"
+      + "padding-left:" + GOUTTIERE + " !important;padding-right:" + GOUTTIERE + " !important}",
+    "#bandeau-v1.an>:not(.an-decor){position:relative;z-index:1}",
+    "#bandeau-v1 .an-decor{position:absolute;left:0;top:0;right:0;bottom:0;z-index:0;pointer-events:none;overflow:hidden}",
+    "#bandeau-v1 .an-cote{position:absolute;top:0;bottom:0;overflow:hidden;width:" + GOUTTIERE + "}",
+    "#bandeau-v1 .an-cote.g{left:0}",
+    "#bandeau-v1 .an-cote.d{right:0}",
+    "#bandeau-v1 .an-confetti{position:absolute;width:7px;height:3px;border-radius:1px;opacity:.75;"
+      + "animation:an-flotte 3s ease-in-out infinite alternate}",
+    "#bandeau-v1 .an-loin{position:absolute;top:0;bottom:0;display:none}",
+    "#bandeau-v1 .g>.an-loin{left:144px;right:0}",
+    "#bandeau-v1 .d>.an-loin{left:0;right:144px}",
+    "#bandeau-v1 .an-feu{position:absolute;display:block;animation:an-eclat 2.6s ease-in-out infinite alternate}",
+    "#bandeau-v1 .an-feu.a1{top:3px;width:62px;height:62px}",
+    "#bandeau-v1 .an-feu.a2{top:20px;width:40px;height:40px;display:none}",
+    "#bandeau-v1 .g>.a1{left:14px}",
+    "#bandeau-v1 .d>.a1{right:14px}",
+    "#bandeau-v1 .g>.a2{left:96px}",
+    "#bandeau-v1 .d>.a2{right:96px}",
+    "#bandeau-v1 .an-court{display:none}",
+    "@keyframes an-eclat{from{transform:scale(.8);opacity:.6}to{transform:scale(1);opacity:1}}",
+    "@keyframes an-flotte{from{translate:0 -2px}to{translate:0 3px}}",
+    /* Le second feu n'entre que si la marge le contient (136 px). */
+    "@media (min-width:1340px){#bandeau-v1 .an-feu.a2{display:block}}",
+    /* Les confettis lointains n'entrent que s'ils ont la place de se répartir. */
+    "@media (min-width:1536px){#bandeau-v1 .an-loin{display:block}}",
+    "@media (max-width:640px){",
+    "#bandeau-v1.an{padding-left:50px !important;padding-right:50px !important}",
+    "#bandeau-v1 .an-cote{width:50px}",
+    "#bandeau-v1 .an-feu.a1{width:38px;height:38px;top:8px}",
+    "#bandeau-v1 .g>.a1{left:6px}",
+    "#bandeau-v1 .d>.a1{right:6px}",
+    "#bandeau-v1 .an-confetti,#bandeau-v1 .an-long{display:none}",
+    "#bandeau-v1 .an-court{display:inline}",
+    "}",
+    "@media (prefers-reduced-motion:reduce){",
+    "#bandeau-v1 .an-feu,#bandeau-v1 .an-confetti{animation:none !important}",
+    "}"
+  ].join("\n");
+
+  var OR = "#e9c46a", CORAIL = "#ff6b6b", BLEU = "#7aa7ff", VERT = "#5fd08a";
+
+  /* Le vœu de la pastille, l'année à la place de {an}. */
+  var VOEUX = {
+    fr: "BONNE ANNÉE {an}",
+    en: "HAPPY NEW YEAR {an}",
+    de: "FROHES NEUES JAHR {an}",
+    es: "FELIZ AÑO NUEVO {an}",
+    vi: "CHÚC MỪNG NĂM MỚI {an}",
+    zh: "{an} 新年快乐",
+    ko: "{an}년 새해 복 많이 받으세요",
+    ar: "سنة جديدة سعيدة {an}"
+  };
+
+  /* Un feu : douze rayons, longs et courts, chacun terminé par un point. */
+  function feu(classe, c1, c2) {
+    var svg = '<svg class="an-feu ' + classe + '" viewBox="0 0 64 64" aria-hidden="true" '
+      + 'focusable="false" xmlns="http://www.w3.org/2000/svg">';
+    for (var i = 0; i < 12; i++) {
+      var a = i * Math.PI / 6, long = i % 2 ? 19 : 26, c = i % 2 ? c2 : c1;
+      var x = function (r) { return (32 + r * Math.cos(a)).toFixed(1); };
+      var y = function (r) { return (32 + r * Math.sin(a)).toFixed(1); };
+      svg += '<line x1="' + x(8) + '" y1="' + y(8) + '" x2="' + x(long) + '" y2="' + y(long)
+        + '" stroke="' + c + '" stroke-width="2.2" stroke-linecap="round"/>'
+        + '<circle cx="' + x(long + 4) + '" cy="' + y(long + 4) + '" r="1.6" fill="' + c + '"/>';
+    }
+    return svg + "</svg>";
+  }
+
+  /* Les confettis, répartis à la main. PRES : à l'écart en px depuis le bord,
+     autour des deux feux et jamais dessus. LOIN : au-delà des feux, en % de la
+     largeur restante. */
+  var PRES = [[3, 12], [5, 42], [80, 8], [84, 46], [104, 6], [128, 12], [112, 63], [140, 36]];
+  var LOIN = [[4, 10], [11, 41], [20, 24], [28, 56], [37, 7], [45, 35],
+    [54, 53], [62, 16], [70, 44], [77, 5], [84, 27], [92, 50]];
+
+  function confetti(bord, x, unite, y, i) {
+    var couleurs = [OR, BLEU, CORAIL, VERT, "#fff"];
+    return '<span class="an-confetti" style="' + bord + ':' + x + unite + ';top:' + y + 'px;background:'
+      + couleurs[i % 5] + ';transform:rotate(' + ((i * 41) % 180) + 'deg);animation-delay:-' + (i % 6) * 0.5 + 's"></span>';
+  }
+
+  /* Un côté : ses confettis et ses deux feux. À droite, tout se compte depuis le
+     bord droit, et les hauteurs lointaines sont décalées pour ne pas faire miroir. */
+  function cote(nom, feux) {
+    var droite = nom === "d";
+    var bord = droite ? "right" : "left";
+    var html = '<div class="an-cote ' + nom + '">';
+    for (var i = 0; i < PRES.length; i++) html += confetti(bord, PRES[i][0], "px", PRES[i][1], i + (droite ? 2 : 0));
+    html += '<div class="an-loin">';
+    for (var j = 0; j < LOIN.length; j++) {
+      var y = LOIN[droite ? (j + 5) % LOIN.length : j][1];
+      html += confetti(bord, LOIN[j][0], "%", y, j + (droite ? 3 : 1));
+    }
+    return html + "</div>" + feux + "</div>";
+  }
+
+  function decorAn() {
+    return '<div class="an-decor" aria-hidden="true">'
+      + cote("g", feu("a1", OR, CORAIL) + feu("a2", BLEU, OR))
+      + cote("d", feu("a1", OR, BLEU) + feu("a2", CORAIL, OR))
+      + "</div>";
+  }
+
+  /* La pastille de la nouvelle année : dorée, texte sombre, le vœu entier sur
+     ordinateur et l'année seule sur téléphone (la feuille choisit). */
+  function habillerPastille(pastille, voeu, annee) {
+    pastille.style.background = OR;
+    pastille.style.color = "#16181c";
+    var parties = [["an-long", voeu], ["an-court", String(annee)]];
+    for (var i = 0; i < parties.length; i++) {
+      var span = document.createElement("span");
+      span.className = parties[i][0];
+      span.textContent = parties[i][1];
+      pastille.appendChild(span);
+    }
+  }
+
+  function poserFeuille(id, regles) {
+    if (document.getElementById(id)) return;
     var style = document.createElement("style");
-    style.id = "bandeau-v1-noel";
-    style.appendChild(document.createTextNode(FEUILLE_NOEL));
+    style.id = id;
+    style.appendChild(document.createTextNode(regles));
     (document.head || document.documentElement).appendChild(style);
   }
 
@@ -277,8 +424,12 @@
         + "font-size:.95rem;line-height:1.4;background:var(--encre,#16181c);color:var(--papier,#f4f2ed);"
         + "text-align:center";
       if (NOEL) {
-        poserFeuille();
+        poserFeuille("bandeau-v1-noel", FEUILLE_NOEL);
         bande.className = "noel";
+      }
+      if (AN) {
+        poserFeuille("bandeau-v1-an", FEUILLE_AN);
+        bande.className = "an";
       }
       document.body.insertBefore(bande, document.body.firstChild);
     }
@@ -286,14 +437,17 @@
     while (bande.firstChild) bande.removeChild(bande.firstChild);
     bande.setAttribute("lang", code);
     bande.setAttribute("dir", code === "ar" ? "rtl" : "ltr");
-    bande.setAttribute("aria-label", t.pastille);
+    var annee = anneeAffichee(aujourdhui);
+    var voeu = VOEUX[code].replace("{an}", annee);
+    bande.setAttribute("aria-label", AN ? voeu : t.pastille);
 
     var pastille = document.createElement("span");
     if (NOEL) pastille.className = "noel-texte";
-    pastille.textContent = t.pastille;
+    if (!AN) pastille.textContent = t.pastille;
     pastille.style.cssText = "background:var(--cote,#1f4fd0);color:#fff;border-radius:.2rem;"
       + "padding:.1rem .5rem;font-family:var(--releve,'JetBrains Mono',ui-monospace,monospace);"
       + "font-size:.75rem;font-weight:700;letter-spacing:.1em";
+    if (AN) habillerPastille(pastille, voeu, annee);
     bande.appendChild(pastille);
 
     var phrase = document.createElement("span");
@@ -309,6 +463,8 @@
     lien.style.cssText = "display:inline-flex;align-items:center;min-height:44px;color:inherit;"
       + "font-weight:600;text-decoration:underline;text-underline-offset:3px";
     bande.appendChild(lien);
+
+    if (AN) bande.insertAdjacentHTML("afterbegin", decorAn());
 
     if (NOEL) {
       bande.insertAdjacentHTML("afterbegin", decor());
