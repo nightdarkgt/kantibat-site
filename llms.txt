@@ -31,8 +31,8 @@ d'origine que l'on allume et éteint ; classement des plans d'un projet par
 bâtiments, étages et types ; annotations et dessin sur un calque distinct, sans
 modifier le fichier d'origine (stylet, texte, gomme) ; calage d'échelle ;
 mesures de longueurs, de surfaces et d'angles ; comptage de symboles ; export
-CSV du métré, export Excel du quantitatif croisé par niveaux et export PDF de la
-planche annotée avec son cartouche ; sauvegarde et restauration locales.
+CSV du métré, export Excel du quantitatif croisé par niveaux, export PDF du plan
+annoté et justificatif PDF avec cartouche ; sauvegarde et restauration locales.
 
 Ce que le découpage en consultation libre et métré sous licence décrit : la
 consultation sans compte est un usage réellement livré depuis le 14 août 2026

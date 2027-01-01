@@ -323,6 +323,9 @@
       "  border:0;border-radius:999px;padding:.8rem 1.3rem;cursor:pointer;",
       "  background:var(--kb-bleu);color:#fff;font:600 1rem/1.2 var(--texte,sans-serif);",
       "  box-shadow:0 24px 70px -20px rgba(28,27,25,.26);transition:filter .15s ease}",
+      /* Sur un téléphone, la bulle couvrait les dernières lignes du pied de
+         page : la page finit un peu plus bas qu'elle (F2858). */
+      "@media (max-width:48rem){body{padding-block-end:5.5rem}}",
       ".kb-bulle:hover{filter:brightness(1.12)}",
       ".kb-bulle:active{transform:translateY(1px)}",
       /* 17 px, pas 16 : le site tourne à 19 px, et une bulle plus petite que la

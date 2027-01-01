@@ -16,7 +16,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://kantibat.com/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -51,7 +51,7 @@
        plomberie, sur un plan PDF. En français seulement. -->
   <url>
     <loc>https://kantibat.com/metre-electricite-plan-pdf/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -99,7 +99,7 @@
        veut savoir ce qu'apporte la version qu'on lui propose d'installer. -->
   <url>
     <loc>https://kantibat.com/nouveautes/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -134,7 +134,7 @@
        référencement anglophone. -->
   <url>
     <loc>https://kantibat.com/news/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -233,7 +233,13 @@
   <!-- DÉBUT RELEVÉ TIERS -->
   <url>
     <loc>https://kantibat.com/tiers/releve/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://kantibat.com/tiers/releve/1.0.25/</loc>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.2</priority>
   </url>
@@ -246,12 +252,6 @@
   <url>
     <loc>https://kantibat.com/tiers/releve/1.0.23/</loc>
     <lastmod>2026-12-31</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  <url>
-    <loc>https://kantibat.com/tiers/releve/1.0.22/</loc>
-    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.2</priority>
   </url>
@@ -316,7 +316,7 @@
        demande si sa machine suffit, et celle vers laquelle pointe le contrat. -->
   <url>
     <loc>https://kantibat.com/documentation/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -368,7 +368,7 @@
        l'accueil, dont cette page suit chaque modification. -->
   <url>
     <loc>https://kantibat.com/en/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -402,13 +402,13 @@
        elles partent avec leurs sources. -->
   <url>
     <loc>https://kantibat.com/en/documentation/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://kantibat.com/en/download/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -465,14 +465,14 @@
        existait, elle n'était lue par aucun moteur. -->
   <url>
     <loc>https://kantibat.com/vi/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
 
   <url>
     <loc>https://kantibat.com/installer/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
