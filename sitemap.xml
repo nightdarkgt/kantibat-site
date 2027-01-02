@@ -99,7 +99,7 @@
        veut savoir ce qu'apporte la version qu'on lui propose d'installer. -->
   <url>
     <loc>https://kantibat.com/nouveautes/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -233,7 +233,13 @@
   <!-- DÉBUT RELEVÉ TIERS -->
   <url>
     <loc>https://kantibat.com/tiers/releve/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://kantibat.com/tiers/releve/1.0.26/</loc>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.2</priority>
   </url>
@@ -245,12 +251,6 @@
   </url>
   <url>
     <loc>https://kantibat.com/tiers/releve/1.0.24/</loc>
-    <lastmod>2026-12-31</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  <url>
-    <loc>https://kantibat.com/tiers/releve/1.0.23/</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.2</priority>
